@@ -164,6 +164,7 @@ flowchart TD
 - [[function-calling-mcp-a2a]] — MCP 與 A2A 的分工,對照 AG-UI
 - [[cross-model-review-claude-codex-harness]] — 獨立審查者的另一種做法
 - [[mcp-stateless-migration-guide]] — MCP 的最新演進
+- [[issue-140]] — 下一期:MAGI-2、Claude-BugHunter、ffmpeg-skill 等
 
 ## 來源
 
