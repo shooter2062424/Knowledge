@@ -279,3 +279,4 @@ gh api repos/getpaseo/paseo/license --jq '.content | @base64d' | head -20
 
 - [[issue-132]] — 同主題:第 132 期:Jev 開源復刻 Laya、Cloudflare 安全審計 Sk
 - [[issue-133]] — 同主題:第 133 期:給 Agent 開家公司(Paperclip)、讓 Agent 
+- [[t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist]] — 同影片的多機、手機與遙測核實版(Agent 煉金術士)

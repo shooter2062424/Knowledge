@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**562 個 YouTube video id**、**195 個 arXiv 編號**,涵蓋 **435 篇**筆記。
+> 統計:**565 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **437 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(562 部,依 video id 排序)
+## YouTube(565 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -80,6 +80,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `4t8QcDdrL6Y` | AI 時代怎麼「讀」程式碼:6 個技巧(KodeKloud) | [knowledge/technology/ai-productivity/reading-code-ai-era-6-techniques.md](./knowledge/technology/ai-productivity/reading-code-ai-era-6-techniques.md) |
 | `4Ylr5S60YJ4` | Agent 為什麼會長成 Runtime:DeepSeek Harness 的插件樹與事件日誌,以及底下那篇 Cordis 論文 | [knowledge/technology/ai-agents/foundations/agent-runtime-deepseek-harness-cordis.md](./knowledge/technology/ai-agents/foundations/agent-runtime-deepseek-harness-cordis.md) |
 | `51z1s4rrkdg` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
+| `5bs405BZ7J4` | RepoClean:AI 會寫程式卻不會刪程式,最強 Agent 只解決 23%(Why QQ) | [knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md](./knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md) |
 | `5gHSazZA2OU` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `5XeVLt9WejM` | AI 時代最被低估的技能:語音輸入,以及「把世界看成一場 context 轉換遊戲」 | [knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md](./knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md) |
 | `63_Y_8Cw7_U` | 別再叫 Claude「做專業一點」:把設計規則寫成 Skill,25 個技巧串成工作流 | [knowledge/technology/applied-ai/design/claude-design-25-tricks-design-rules-skill.md](./knowledge/technology/applied-ai/design/claude-design-25-tricks-design-rules-skill.md) |
@@ -218,6 +219,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `ExWlrAQrfdc` | 非技術者的資安入門:用五個問題做威脅建模,再交給 Codex Security 掃描 | [knowledge/technology/ai-safety/vibe-coding-security-threat-modeling.md](./knowledge/technology/ai-safety/vibe-coding-security-threat-modeling.md) |
 | `EyZEJPP2JNQ` | AI Operating System(AIOS):一套讓 AI 長期懂你、替你工作的系統 | [knowledge/technology/ai-agents/applications/ai-operating-system-aios.md](./knowledge/technology/ai-agents/applications/ai-operating-system-aios.md) |
 | `F22wTQzVkI8` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
+| `f4gCe5wY-d0` | T3 Code 多機工作流:把 agent 丟給 Mac mini 與雲端,手機只負責批准(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist.md](./knowledge/technology/ai-agents/applications/t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist.md) |
 | `f4mI3d-nTrI` | MCP 無狀態化的維運視角:砍掉 Redis、恢復 round robin、伺服器能縮到零 | [knowledge/technology/ai-agents/foundations/mcp-stateless-deployment-ops-view.md](./knowledge/technology/ai-agents/foundations/mcp-stateless-deployment-ops-view.md) |
 | `F7oNfszczVc` | 再訪田淵棟:46.5 億美金估值的 RSI,押注「AI 自進化」與前沿實驗室的組織架構之爭 | [knowledge/technology/ai-industry/tian-yuandong-rsi-recursive-self-improvement.md](./knowledge/technology/ai-industry/tian-yuandong-rsi-recursive-self-improvement.md) |
 | `fA7gNVUkkc8` | whisper.cpp vs faster-whisper:本機 CPU 轉錄 Benchmark(中英文速度與準確度) | [knowledge/technology/dev-tools/whisper-cpp-vs-faster-whisper-benchmark.md](./knowledge/technology/dev-tools/whisper-cpp-vs-faster-whisper-benchmark.md) |
@@ -257,6 +259,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `h9fLB0aS2AM` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `hC-rt4_F3mQ` | 債市比股市聰明?美債殖利率創高、美股創高的「背離」:估值已先跌,真正要看盈利(美投君) | [knowledge/investing/strategy/us-bond-stock-divergence-valuation-vs-earnings-1994.md](./knowledge/investing/strategy/us-bond-stock-divergence-valuation-vs-earnings-1994.md) |
 | `HcbjFO1mRIw` | Project Cairn:把「做過的事」沉澱成可複用知識的開源 Skill(高體感 × 低阻力) | [knowledge/technology/ai-agents/memory-retrieval/project-cairn-experience-to-knowledge-skill.md](./knowledge/technology/ai-agents/memory-retrieval/project-cairn-experience-to-knowledge-skill.md) |
+| `hDn8-fK3XaU` | T3 Code 多機工作流:把 agent 丟給 Mac mini 與雲端,手機只負責批准(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist.md](./knowledge/technology/ai-agents/applications/t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist.md) |
 | `hfgeEa-rg0A` | 怎麼確保結構化 JSON 輸出真的可靠:提示詞 → Tool Use → 校驗器 → 帶錯誤的重試 | [knowledge/technology/ai-agents/foundations/reliable-structured-json-output-tool-use.md](./knowledge/technology/ai-agents/foundations/reliable-structured-json-output-tool-use.md) |
 | `HhZcnM9tR7s` | Pi:只有 4 個工具的極簡 Agent —— 雙層循環、對話樹,以及「刻意不做沙箱」 | [knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md](./knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md) |
 | `hLIX_1AyL_Q` | REA:讓 Claude Code 帶著證據做逆向工程——分工、三類成品、四個案例與五個新手坑(YAHA學堂 + 原始碼) | [knowledge/technology/software-engineering/rea-ai-reverse-engineering-claude-code.md](./knowledge/technology/software-engineering/rea-ai-reverse-engineering-claude-code.md) |
@@ -593,7 +596,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(195 篇,依編號排序)
+## arXiv(196 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -792,6 +795,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2610.14224` | Harness²:不換模型、不訓練,讓 agent 遞迴改自己的配置檔,弱模型反超強模型 | [knowledge/technology/ai-agents/foundations/harness2-recursive-agent-harnessing-google.md](./knowledge/technology/ai-agents/foundations/harness2-recursive-agent-harnessing-google.md) |
 | `2610.30054` | OpenAI 稱矩陣乘法指數恰為 9/4(2.25):上界、下界、Lean 範圍,與對訓練、推理、晶片的真實影響(Why QQ + 一手來源核實) | [knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md](./knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md) |
 | `2610.35138` | AI 日報 2026-11-09:Claude Code「不要再問」外流密碼、純 CPU 跑 284B、寫碼全對只有 26.4%(維維 AI 技術工坊) | [knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md](./knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md) |
+| `2611.30350` | RepoClean:AI 會寫程式卻不會刪程式,最強 Agent 只解決 23%(Why QQ) | [knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md](./knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md) |
 
 ---
 

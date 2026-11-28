@@ -127,3 +127,4 @@ flowchart TD
 ## 相關筆記
 
 - [[issue-138]] — IT咖啡馆第 138 期同樣介紹 T3 Code,角度是與 Orca 比較
+- [[t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist]] — 同影片的多機、手機與遙測核實版(Agent 煉金術士)
