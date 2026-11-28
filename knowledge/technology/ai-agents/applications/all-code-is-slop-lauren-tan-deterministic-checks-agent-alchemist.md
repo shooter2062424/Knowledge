@@ -95,3 +95,7 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 - ai-heartland(撤回率口徑與 70% token 出處提醒):https://ai-heartland.com/agent/code-is-slop/
 - Bombadil 專案(MIT):https://github.com/antithesishq/bombadil
 - INSIDE 報導(HTTP 403,未能讀取):https://www.inside.com.tw/article/42920-lauren-tan-spacexsi-trust-pyramid-ai-engineer-code-2026
+
+## 相關筆記
+
+- [[repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq]] — AI 刪不掉舊程式:RepoClean 基準 23% 與回歸 72/115(Why QQ)

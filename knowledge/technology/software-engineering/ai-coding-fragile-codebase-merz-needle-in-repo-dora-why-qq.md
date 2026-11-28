@@ -79,6 +79,7 @@ flowchart LR
 - [[addy-osmani-critical-thinking-when-agents-do-the-work]] — Agent 做事時人類要保留的判斷
 - [[claude-code-team-code-review-seven-layers]] — 把審查分層,對應「依風險審查」
 - [[llm-evals-how-to-know-ai-works]] — 測試與評測怎麼證明東西有效,而不只是通過
+- [[repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq]] — AI 刪不掉舊程式:RepoClean 基準 23% 與回歸 72/115(Why QQ)
 
 ## 來源
 
