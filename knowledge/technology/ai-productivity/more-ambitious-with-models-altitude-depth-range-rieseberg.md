@@ -190,6 +190,10 @@ flowchart TD
 
 ### 貼文內容
 
+![Poteto(@poteto)2026-11-29 X 貼文截圖:你的提示應該感覺有點妄想](assets/more-ambitious-with-models-altitude-depth-range-rieseberg/poteto-delusional-prompt-tweet.jpg)
+
+*圖:使用者提供的 X 貼文截圖(Grok 翻譯自英文,03:04,67 萬次查看)。四條範例的文字已抄錄於下,可複製。*
+
 標題句:「你的提示應該感覺有點妄想」,後接四條範例:
 
 1. 讓這件事快 100 倍
