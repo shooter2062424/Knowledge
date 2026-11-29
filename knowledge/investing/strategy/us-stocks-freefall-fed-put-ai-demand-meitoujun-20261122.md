@@ -93,6 +93,8 @@ flowchart TD
 - [[us-stocks-rate-hike-risk-2026]] — 同作者:美股升息風險研判
 - [[us-treasury-selloff-warsh-communication-shift]] — Warsh 溝通方式與美債拋售
 - [[anthropic-ipo-compute-bill-vs-growth-424b4-agent-alchemist]] — Anthropic 424B4 帳單 vs 成長
+- [[us-stocks-2018-analog-december-fed-warsh-meitoujun-20261129]] — 下一週:以 2018 年為鏡,重算當年漲跌幅並看 12/9 FOMC
+
 
 ## 六、來源
 

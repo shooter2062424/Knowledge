@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**571 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **441 篇**筆記。
+> 統計:**572 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **442 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(571 部,依 video id 排序)
+## YouTube(572 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -478,6 +478,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `TBVjqvueeCo` | qm(YC 開源):把個人 Agent 變成「多人可用」的 Agent Harness —— scope 隔離、權限審批與可換 harness | [knowledge/technology/ai-agents/applications/qm-yc-multiplayer-agent-harness.md](./knowledge/technology/ai-agents/applications/qm-yc-multiplayer-agent-harness.md) |
 | `tE-ahWIDFIs` | Claude Artifact「Install as app」:小工具一鍵裝成桌面 App、權限分級,與「個人軟體時代」的說法核實 | [knowledge/technology/ai-productivity/claude-artifact-install-as-app-personal-software-gary-chen.md](./knowledge/technology/ai-productivity/claude-artifact-install-as-app-personal-software-gary-chen.md) |
 | `tEjPWVEuu_8` | 為什麼「賺好賺滿」反而會害了你:社會資產與「不最大化」的選擇 | [knowledge/investing/strategy/not-maximizing-income-social-assets-nick.md](./knowledge/investing/strategy/not-maximizing-income-social-assets-nick.md) |
+| `tGHBqLDUxYU` | 美股像 2018:當年一路跌到平安夜,這次美聯儲會轉向嗎?(美投君 11/29) | [knowledge/investing/strategy/us-stocks-2018-analog-december-fed-warsh-meitoujun-20261129.md](./knowledge/investing/strategy/us-stocks-2018-analog-december-fed-warsh-meitoujun-20261129.md) |
 | `tGp6Ns9GtSU` | KV Cache:每個 LLM 背後那個看不見的把戲 | [knowledge/technology/llm-internals/inference/kv-cache.md](./knowledge/technology/llm-internals/inference/kv-cache.md) |
 | `thIPYsSsuIs` | 推理成本腰斬的背後:GPT-5.6 Sol 讓模型自己重寫核心,與 Luna 降價 80% 的算盤 | [knowledge/technology/ai-industry/gpt-5-6-sol-kernel-self-optimization-luna-pricing.md](./knowledge/technology/ai-industry/gpt-5-6-sol-kernel-self-optimization-luna-pricing.md) |
 | `TN3ZrSQ4DTc` | AI 旅遊規劃組合技:NotebookLM + Gemini + Google My Maps 從 0 到 100 | [knowledge/technology/ai-productivity/ai-travel-planning-notebooklm-gemini.md](./knowledge/technology/ai-productivity/ai-travel-planning-notebooklm-gemini.md) |
