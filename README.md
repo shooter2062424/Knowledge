@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-487_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-488_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -159,6 +159,7 @@ flowchart LR
 | **P & H** — AI 工具實測(多選手同題橫評) | 1 | [Claude 做網頁該裝哪個 Skill?10 位選手兩輪實測](./knowledge/technology/applied-ai/design/claude-web-design-skills-benchmark-pnh.md) |
 | **Mia 码上 AI(@mia_ma_shang_ai)** — AI 入門科普(排程巡檢,內容要延伸到一手來源) | 6 | [量化完整地圖(Q4/Q8/QAT/三值)](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) · [讓 Claude 和 GPT 做 PPT:四步提示法](./knowledge/technology/ai-productivity/ai-ppt-claude-vs-gpt-four-prompt-steps-mia.md) · [一張圖變成會動的 VTuber(Live2D 流程)](./knowledge/technology/applied-ai/design/ai-live2d-vtuber-see-through-anime25drig-pipeline-mia.md) · [AI 老板 Luna 開除第一個真人(Andon Market)](./knowledge/technology/ai-agents/applications/ai-boss-luna-andon-market-fired-human-mia.md) · [AI 補幀把動畫補更難看(RIFE、一拍二)](./knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md) · [竖式是最慢的乘法:Karatsuba、FFT 到 OpenAI 低於 n log n](./knowledge/technology/ai-industry/openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia.md) |
 | **愛文芒果(oceanads_dev)** — Blender / Three.js / AI 3D 與網頁遊戲(⚠️ 推廣自家遊戲) | 1 | [Blender + Three.js 三種玩法](./knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md) |
+| **三立新聞網 / LINE TODAY** — 新聞轉載(健康生活,逐項核對原論文摘要) | 1 | [晚吃、少睡、節食:三項研究怎麼說](./knowledge/health/wellness/late-eating-sleep-dieting-hunger-leptin-three-studies-setn.md) |
 | **AI 策略室** — 本地 AI 實作(Mac / 影片生成) | 1 | [Mac mini 跑 MiniMax H3 本地影片生成](./knowledge/technology/applied-ai/design/minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room.md) |
 | **Jim AI Notebook** — AI 每日深度解析 | 2 | [MCP 2026-07-28 最大改版](./knowledge/technology/ai-agents/foundations/mcp-2026-07-28-stateless-rewrite.md) · [Stanford CS336 訓練成本餐巾紙算法](./knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md) |
 | **Simon Scrapes** — Claude skill/自動化實作(⚠️ 推廣 Skool 付費社群) | 1 | [官方 skill 最佳實踐七條(併入 Skill 實戰 §8)](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
@@ -891,6 +892,7 @@ flowchart LR
 | 主題 | 一句話 |
 |---|---|
 | [你以為健康,其實天天慢性發炎:四個敵人與四個對策](./knowledge/health/wellness/chronic-inflammation-four-enemies.md) | 超加工食品/久坐/內臟脂肪/睡眠不足走四條路徑;只改一個或吞薑黃素沒用;驗 HS-CRP |
+| [晚吃、少睡、節食:三項研究怎麼說(三立新聞網,核對哈佛/芝大/UCLA 摘要)](./knowledge/health/wellness/late-eating-sleep-dieting-hunger-leptin-three-studies-setn.md) | 晚吃增加飢餓並降低能量消耗(哈佛 Cell Metab 2022)、多睡 1.2 小時少吃 270 大卡(芝大 JAMA IM 2022)、節食者 1/3–2/3 復胖超過減掉的(UCLA 2007);⚠️ 16%、2 倍、31 項等數字摘要未寫,未能核實;巧克力建議無實驗佐證 |
 
 ### ❤️ cardiovascular(心血管)
 | 主題 | 一句話 |
