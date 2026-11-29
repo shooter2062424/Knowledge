@@ -573,7 +573,7 @@ flowchart LR
 | [AI 編程的三個致命錯覺(OpenCode Dax Raad)](./knowledge/technology/ai-productivity/ai-coding-three-illusions-opencode.md) | 自動變快/執行就贏/在飛皆是幻覺;瓶頸是想清楚做什麼,慢下來打地基才最快 |
 | [別跟單一模型結婚:Model Agnostic 才是槓桿位置](./knowledge/technology/ai-productivity/model-agnostic-ai-workflow.md) | 沒有魔法模型;按任務選模型而非把任務塞進最強模型;擁有自有 infra 讓模型可替換 |
 | [Model Routing:同一任務 $21.7→$9.15,重點是「算力分配」不是挑模型](./knowledge/technology/ai-productivity/model-routing-compute-allocation.md) | 模型選擇×推理強度四象限;先過「公司准用」與「特殊資料源」兩道限制;五步交付鏈(Research/Spec/Execute/Review/Fix);**能驗收才能交給便宜模型**;Output 比 Input 貴故 Execute 最值得 Routing |
-| [怎麼對模型更有野心:速度、高度、深度、廣度四種提問升級(Felix Rieseberg,Anthropic 員工)](./knowledge/technology/ai-productivity/more-ambitious-with-models-altitude-depth-range-rieseberg.md) | 從任務升到結果;用專家的原始資料與工具;名詞換動詞;外部裁判;不合理目標需防作假 |
+| [怎麼對模型更有野心:速度、高度、深度、廣度四種提問升級(Felix Rieseberg,Anthropic 員工)](./knowledge/technology/ai-productivity/more-ambitious-with-models-altitude-depth-range-rieseberg.md) | 從任務升到結果;用專家的原始資料與工具;名詞換動詞;外部裁判;不合理目標需防作假;➕ §九 Poteto「妄想型提示」:目標超出人的成本直覺並附可檢查的完成條件 |
 | [你不是不會寫 Prompt,是不會定義任務](./knowledge/technology/ai-productivity/defining-tasks-not-prompts.md) | 目標/背景/素材/邊界/完成定義五欄位寫成 brief;AI 能幫你問不能替你想;本質是管理力 |
 | [AI 時代怎麼「讀」程式碼:6 個技巧](./knowledge/technology/ai-productivity/reading-code-ai-era-6-techniques.md) | 從進入點/先讀測試/跟著資料走/跳雜訊/讀一條失敗路徑/壓成一句話 |
 | [AI 旅遊規劃組合技:NotebookLM + Gemini + My Maps](./knowledge/technology/ai-productivity/ai-travel-planning-notebooklm-gemini.md) | 蒐集即時資料→整合零散素材→Canvas排程當裁判→CSV匯地圖→Live現場助理;分工是關鍵 |

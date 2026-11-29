@@ -99,3 +99,4 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 ## 相關筆記
 
 - [[repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq]] — AI 刪不掉舊程式:RepoClean 基準 23% 與回歸 72/115(Why QQ)
+- [[more-ambitious-with-models-altitude-depth-range-rieseberg]] — Poteto「妄想型提示」:目標要超出人的成本直覺,但要附檢查器(§九)

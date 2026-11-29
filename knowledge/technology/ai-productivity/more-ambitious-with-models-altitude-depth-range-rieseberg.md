@@ -4,6 +4,8 @@
 >
 > ⚠️ **立場揭露**:作者是 **Anthropic 的工程經理**(曾帶領 Claude.ai、Cowork、Claude Code Desktop 的工程;也是 Electron 共同維護者,先前待過 Notion、Stripe、Slack、Microsoft)。文章談的是 Claude 的用法,出自 Claude 的製造商員工之手,文中的產品體驗屬作者自述。
 >
+> **增補(2026-11-29):** 新增 §九,整理 Poteto 的「妄想型提示」貼文與中文評論。
+>
 > **增補(2026-11-08):** 新增 §八,整理 Gary Chen〈To Use AI Effectively, You Need to Be More Ambitious〉(2026-11-07)對本文的中文解讀;該影片說明欄導向作者的付費 Skool 社群,影片中的「升級版提示詞」放在付費文章,**本庫不轉述付費內容**。
 >
 > 資料取得方式:我透過網頁擷取摘要工具讀取文章,**得到的是結構化摘要與改寫,不是逐字全文**;以下技巧與範例提示詞為忠實改寫,不是原文引號。要原句請讀原文。
@@ -182,6 +184,51 @@ flowchart TD
 
 ---
 
+## 九、增補:Poteto 的「妄想型提示」(2026-11-29 X 貼文與一則中文評論)
+
+> 素材:使用者貼的 X 貼文截圖(@poteto 即 Lauren Tan,Grok 翻自英文,2026-11-29 03:04,畫面顯示 67 萬次查看)與一則中文社群評論(作者未署名、無網址,**非原始文章,只能當轉述**)。我沒有讀到貼文原文英文版,下列條目以截圖中文為準。⚠️ 貼文的瀏覽與互動數只是截圖當下數字,未獨立核實。
+
+### 貼文內容
+
+標題句:「你的提示應該感覺有點妄想」,後接四條範例:
+
+1. 讓這件事快 100 倍
+2. 刪除一半的程式碼庫而不破壞任何東西
+3. 將我們修復過的所有錯誤轉換成屬性測試(property tests)
+4. 找出所有隱含的不變量(invariants),正式證明它們或找出反例
+
+### 評論者的觀察
+
+- 評論者(簡報常講「想像力是超能力,別成為 AI 的限制器」)指出:自己過去的做法是「只描述目標、不提做法」,但前提是**自己已知道要做什麼**。
+- Poteto 的例子更進一層:人類**根本不會想到**要「刪一半程式碼但不改行為」,因為從人的成本看「不可能」。
+- 評論者自述的慣用句是「我感覺這可以增加效率,可以平行處理之類的?」:**有看見問題,卻順手把解法也塞進去**,等於當了模型的限制器。
+- 他也提到先前分享過的「找出程式中所有的隱式狀態機」(**本庫沒有這篇,出處未能核實**),與第 4 條同一類。留言也有人說「對我沒用」。
+
+### 與本文 §二 高度的對照
+
+| 層次 | 典型說法 | 限制在哪 |
+|---|---|---|
+| 指定做法 | 「用平行處理加速」 | 解法被人的想像上限卡住 |
+| 只描述目標 | 「讓它更快」 | 模型自選做法,但目標仍是人想得到的 |
+| 妄想型目標 | 「快 100 倍」「刪一半不壞」 | 目標本身超出人的成本直覺,逼模型找結構性解法 |
+
+四條範例的共通點是**都附帶一個機器可檢查的完成條件**:行為不變靠既有測試、屬性測試本身是可執行檢查、不變量要「證明或給反例」。這正是本文 §七「野心越高、驗證成本越高」與 [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]] 的實作面:沒有檢查器的妄想只會得到看似完成的假成果。
+
+### 我的判斷(非貼文結論)
+
+- 「刪一半程式碼」可對照 [[repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq]]:最強 Agent 完整解決率僅 23%,不明確要求清理時刪除覆蓋率掉 28–37 點。所以妄想提示要**明講目標與驗收**,模型才不會只把報錯糊掉。
+- 「快 100 倍」是否可達取決於現況(多數程式有大段低垂果實,但不保證);**100 倍是方向,不是承諾**。以 benchmark 前後數字為準。
+- 屬性測試、不變量與形式化證明是真實存在的技術(property-based testing、TLA+、Lean),但**貼文本身沒有給成功案例數據**,效果未能核實。
+
+### 應用案例
+
+- **慢查詢**:不說「加個快取」,改說「這支 API 的 p95 要降 10 倍,附前後 benchmark,既有測試全綠」,讓模型自己找索引、批次、演算法等路。
+- **舊程式碼**:「找出沒被任何路徑呼叫的程式碼,刪除後測試與型別檢查必須全過,每項附依據」,再由人審刪除清單。
+- **修過的 Bug**:「把近 30 天修過的 bug 各寫成一條屬性測試,先證明在修復前會失敗」,比單純補單元測試多一層驗證。
+- **不變量**:「列出訂單狀態機隱含的不變量(例如已出貨不得退回待付款),能證明就證明,不能就給反例」。
+
+---
+
 ## 相關筆記
 
 - [[defining-tasks-not-prompts]]:定義任務而非寫提示詞。
@@ -189,6 +236,8 @@ flowchart TD
 - [[long-running-agents-goal-evaluation]]:長時間 agent 的目標與評估。
 - [[bitter-lesson-cut-old-patterns]]:模型變強後,砍掉舊的提示技巧。
 - [[agent-verification-before-scale-lauren-tan-reaction]]:先給 Agent 驗證,再談規模。
+- [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]]:Lauren Tan 把糾正變成確定性檢查(§九 對照)。
+- [[repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq]]:刪舊程式的實測難度(§九 對照)。
 
 ---
 - [[opus-5-5-prompting-guide-13-points]] — 同樣講如何對新模型下指令
@@ -199,6 +248,7 @@ flowchart TD
 
 - Felix Rieseberg,〈How to be more ambitious: A tutorial for humans with models〉(2026-10-13): https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ (以擷取摘要工具讀取,非逐字全文)
 - Gary Chen,〈To Use AI Effectively, You Need to Be More Ambitious〉(2026-11-07,官方 zh 字幕):https://www.youtube.com/watch?v=MzklWMQ87Yw
+- Poteto(Lauren Tan)X 貼文「你的提示應該感覺有點妄想」,2026-11-29(使用者提供截圖,Grok 中文翻譯;原貼文網址未取得)與一則未署名中文評論(使用者貼文字,無網址)。§九 引用。
 - Sam Altman,〈How to Be Successful〉第 5 節:https://blog.samaltman.com/how-to-be-successful
 - 太空候選天體二手報導:https://cybernews.com/tech/claude-code-possible-exoplanet-found-in-nasa-data/ 、 https://egamers.io/amateur-uses-claude-code-codex-and-nasa-data-to-flag-a-possible-exoplanet-and-tess-will-test-it-in-november.md
 - LIFT 模型六因素:https://conversion.com/blog/the-six-landing-page-conversion-rate-factors/
