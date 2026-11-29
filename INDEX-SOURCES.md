@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**569 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **440 篇**筆記。
+> 統計:**571 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **441 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(569 部,依 video id 排序)
+## YouTube(571 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -103,6 +103,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `7oF-JqEtWDU` | 帕梅拉(Pamela Reif)怎麼「賺」:從健身 YouTuber 到多品牌企業主的商業模式 | [knowledge/career/creator-business/pamela-reif-creator-to-entrepreneur-business-model.md](./knowledge/career/creator-business/pamela-reif-creator-to-entrepreneur-business-model.md) |
 | `7pSZx9-VT3k` | 「Token 省 120 倍」該怎麼讀?Codebase-Memory-MCP vs CodeGraph:同一個痛點的兩條路線 | [knowledge/technology/ai-agents/memory-retrieval/codebase-memory-vs-codegraph-two-routes.md](./knowledge/technology/ai-agents/memory-retrieval/codebase-memory-vs-codegraph-two-routes.md) |
 | `7qWH7e_AEDs` | 資本如何接連引爆多國金融危機:1994 墨西哥到 1998 俄羅斯,同一條「資金流入 → 熱錢撤離 → 空頭補刀」主線 | [knowledge/investing/strategy/capital-flows-1990s-crisis-chain-mexico-asia-russia.md](./knowledge/investing/strategy/capital-flows-1990s-crisis-chain-mexico-asia-russia.md) |
+| `7zlarARWtJU` | Leopold 的 167 頁投資人信:SA 基金單月跌 67% 後,仍說「市場看錯了」(Agent 煉金術士) | [knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md](./knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md) |
 | `8BN8p5xDkzw` | 日圓創 40 年新低:主導因素從「利差」換成「財政風險」,以及美日 15 年來首次聯手干預 | [knowledge/investing/strategy/yen-40-year-low-takaichi-trade-and-us-japan-intervention.md](./knowledge/investing/strategy/yen-40-year-low-takaichi-trade-and-us-japan-intervention.md) |
 | `8C4bh59FtsI` | Agent 長期記憶怎麼分:事實進 SQL、理解進向量庫、原始影音不進記憶(Google Cloud Tech) | [knowledge/technology/ai-agents/memory-retrieval/agent-memory-facts-vs-understanding-google-cloud-tech.md](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-facts-vs-understanding-google-cloud-tech.md) |
 | `8ji5vURIllM` | AI 額度老是不夠用?三招省 Token:丟掉、縮減、打折 | [knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md](./knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md) |
@@ -582,6 +583,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `z2GFDO4HrZY` | AI 編程的三個致命錯覺(OpenCode 創辦人 Dax Raad) | [knowledge/technology/ai-productivity/ai-coding-three-illusions-opencode.md](./knowledge/technology/ai-productivity/ai-coding-three-illusions-opencode.md) |
 | `Z613KdxJpKg` | Claude Design 使用評測:AI 設計工具,以及設計師的核心競爭力往哪移動 | [knowledge/technology/applied-ai/design/claude-design-review.md](./knowledge/technology/applied-ai/design/claude-design-review.md) |
 | `Z6AxbfCXeX8` | 一萬個 agent 破解千禧年難題:Navier-Stokes、抄襲指控,與「誰該被署名」 | [knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md](./knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md) |
+| `zdbVtZIn9IM` | Leopold 的 167 頁投資人信:SA 基金單月跌 67% 後,仍說「市場看錯了」(Agent 煉金術士) | [knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md](./knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md) |
 | `Zez7CMkSZsI` | AI 名詞地圖:從 Token 到 Agent Skills——三種分層框架對照(八概念演進鏈 / 四層技術全景 / 職場四層選型) | [knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md](./knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md) |
 | `zFSWbN7VKB8` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `zjkBMFhNj_g` | 一支影片搞懂 LLM 底層邏輯:預訓練、SFT、RLHF,以及 Karpathy 三年前的預言有幾個成真(Gary Chen 導讀) | [knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md](./knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md) |
