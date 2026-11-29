@@ -38,3 +38,7 @@ new/
 
 # --- 台股清單快取(scripts/market/tw_stock_lookup.py update 產生) ---
 scripts/market/data/
+
+# --- 測試暫存 ---
+.hypothesis/
+.pytest_cache/
