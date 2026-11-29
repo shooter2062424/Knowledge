@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**568 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **440 篇**筆記。
+> 統計:**569 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **440 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(568 部,依 video id 排序)
+## YouTube(569 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -530,6 +530,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `wu0zS1AuI_E` | 派拉蒙全現金收購華納兄弟:艾里森父子的「AB 股 + 上市殼」資本操作 | [knowledge/investing/equity-research/paramount-warner-bros-ellison-cash-acquisition.md](./knowledge/investing/equity-research/paramount-warner-bros-ellison-cash-acquisition.md) |
 | `WuMlsfKeWHc` | Loop Engineering(循環工程):從「寫提示詞驅動 agent」到「設計驅動 agent 的循環」 | [knowledge/technology/ai-agents/foundations/loop-engineering.md](./knowledge/technology/ai-agents/foundations/loop-engineering.md) |
 | `WvI90l7c5Zs` | 把訓練過程開源:小米 MiMo-V2.6 的 RL 即時儀表盤,與「RL 的主要矛盾已從演算法轉到工程」 | [knowledge/technology/llm-internals/architecture/xiaomi-mimo-v26-rl-live-dashboard-scaling.md](./knowledge/technology/llm-internals/architecture/xiaomi-mimo-v26-rl-live-dashboard-scaling.md) |
+| `wVO1NBnBFqM` | GPT-6.2 Astra / Sol 翻車了嗎:Theo 長信、Artificial Analysis 與 OpenAI System Card 自承的「漏報障礙」退步(Why QQ) | [knowledge/technology/ai-industry/gpt-6-2-astra-sol-reliability-regression-theo-system-card-why-qq.md](./knowledge/technology/ai-industry/gpt-6-2-astra-sol-reliability-regression-theo-system-card-why-qq.md) |
 | `wxxzXI9bigM` | 為什麼沙箱成了 AI 圈最捲的新基建:microVM、快照,與「快照要多快」這道題 | [knowledge/technology/system-design/agent-sandbox-microvm-snapshot-iaa.md](./knowledge/technology/system-design/agent-sandbox-microvm-snapshot-iaa.md) |
 | `x-s1Dbp4BE4` | Agent / RAG 生產級面試題庫:字節 8 題 + 落地十連問 + 履歷五大雷區 | [knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md](./knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md) |
 | `X2A6fANij9Q` | 為什麼 Anthropic 工程師棄 Markdown 改用 HTML:當「理解」變成真正的瓶頸 | [knowledge/technology/ai-productivity/anthropic-html-work-pages.md](./knowledge/technology/ai-productivity/anthropic-html-work-pages.md) |

@@ -1,6 +1,7 @@
 # GPT-6.2 Astra / Sol 翻車了嗎:Theo 長信、Artificial Analysis 與 OpenAI System Card 自承的「漏報障礙」退步(Why QQ)
 
 > 整理自 YouTube 頻道 **Why QQ**〈[GPT-6.2 翻车:11 天白干,OpenAI 官方也承认退步](https://www.youtube.com/watch?v=qdGMtU6Qpz8)〉(2026-11-19,約 11.5 分鐘,YouTube 自動字幕,時間點取自帶時間字幕)。
+> 增補(2026-11-30):Why QQ 第二支〈GPT-6.2 真的降智了?〉,見「增補」一節。
 > 立場:說明欄與片尾只有一般訂閱呼籲,無業配。
 > ⚠️ **核實範圍說明:OpenAI 的發布頁(403)、System Card(連結猜測 404)、Theo 的 X 原文都沒能直接讀到。** 下列數字是用 [Implicator](https://www.implicator.ai/openai-gpt-6-2-astra-sol-cost-per-task/) 與 [Implicator 的 Theo 長信報導](https://www.implicator.ai/gpt-6-2-astra-early-testers-theo-letter/) 等二手報導交叉對照,**標「二手一致」而非「已核實」**。
 
@@ -72,6 +73,57 @@ flowchart TD
 **案例三:團隊評估月費**
 把「一次任務單價」改記成「每個通過驗收的 PR 平均花費」,含審查工時,再比 Astra、Sol、Fable 5.2。
 
+## 增補(2026-11-30):Michael Mayer 的 Agent Duel 數據與「成本控制模式」(Why QQ 第二支)
+
+> 整理自 Why QQ〈[GPT-6.2 真的降智了?OpenAI 开始算账了](https://youtu.be/wVO1NBnBFqM?t=0)〉(2026-11-29,約 8 分 34 秒,官方 zh-Hans 字幕,時間點取自帶時間字幕)。說明欄無業配,只有原文連結與標籤。
+> 上一支談 Theo 與 System Card 的「漏報障礙」退步,這支換成**另一位獨立開發者的成本面數據**,兩者互補:一個說「做不到不說」,一個說「想得變少」。
+
+### 影片重點(附時間點)
+
+| 時間 | 內容 | 核實 |
+|---|---|---|
+| [0:13](https://youtu.be/wVO1NBnBFqM?t=3) | 開發者 Michael Mayer 用自建評測系統 **Agent Duel**(建在 OpenCode 之上,用真實開發任務對打)比較 GPT-6.2 Astra / Sol 與前代 | ✅ 其部落格 |
+| [0:30](https://youtu.be/wVO1NBnBFqM?t=20) | 新模型的 reasoning token 與 output token 確實變少,但部分真實任務的勝率與偏好反而下降 | ⚠️ 部落格有 token 與 p 值;「勝率下降」只有 Elo 對花費比的圖,**圖中數值我讀不到** |
+| [0:46](https://youtu.be/wVO1NBnBFqM?t=36) | Mayer 判斷 OpenAI 可能進入「成本控制模式」 | ✅ 標題即「OpenAI may be in cost control mode」,用詞是 *may* |
+| [1:42](https://youtu.be/wVO1NBnBFqM?t=92) | API 定價:Astra 輸入 8 / 輸出 40 美元,Sol 輸入 2 / 輸出 10 美元(每百萬 token) | ✅ 官方定價頁 |
+| [3:42](https://youtu.be/wVO1NBnBFqM?t=212) | 作者劃界:外部測試只能說明「外部表現變了」,推不出 OpenAI 內部省了多少 GPU,也不是「故意降智」實錘 | 判斷,見下 |
+| [4:23](https://youtu.be/wVO1NBnBFqM?t=253) | OpenAI 承認上線初期用量統計有 bug,Astra / Sol 額度算少了,修好後額度掉得更快;幫助中心補說明共享額度與模型、任務複雜度、token 掛鉤 | ❌ **未能核實**(見下) |
+| [7:32](https://youtu.be/wVO1NBnBFqM?t=442) | 選型建議:Eval 要把「一次通過率、返工時間、總 token、延遲」打包算總帳 | 與本文 §四第 3 點一致 |
+
+### 核實:讀一手來源
+
+**Mayer 部落格原文**(micjm.com,2026-11-26,已讀全文):
+
+- ✅ 結論句:Astra 與 Sol 「appear to be cost tuned」,每任務的 output token 與 reasoning token 下降。
+- ✅ **統計數字**(影片沒講):output 下降的 p 值 Sol 0.0055、Astra 0.022;reasoning 下降的 p 值 Sol 0.00013、Astra 0.0064。
+- ✅ 對照方式:各模型在同一場對戰裡與**對手**比 reasoning 量(高於線代表想得比對手多);GPT-6 的 Astra 與 6.1 的 Sol 屬正常,6.2 的兩款才是離群值。
+- ⚠️ 部落格自己沒說「降智」或「故意」;影片的「降智」是社群說法,**博文證據是「花費與 reasoning 變少」,不是「答案變差」**。偏好分只在 Elo 對花費比的圖上,部落格文字沒給實際分數。
+- ⚠️ 資料來自他自己的 Agent Duel 對戰系統,任務集與樣本數**文章沒給**,不可當整體代表。
+
+**OpenAI 定價頁**(openai.com/api/pricing,2026-11-30 讀):✅ Astra 輸入 8.00、快取輸入 0.40、輸出 40.00;Sol 輸入 2.00、快取輸入 0.10、輸出 10.00(美元 / 百萬 token),與本文既有二手數字一致。
+**ChatGPT 更新日誌**:✅ 2026-11-23 條目確實寫 GPT-6.2 針對 chat 分頁優化,更會處理複雜指令與網頁資訊,與影片「官方強調的升級」一致。
+
+**未能核實**:影片說的「OpenAI 官方承認用量統計 bug」——我讀了 ChatGPT 更新日誌最近條目,沒找到;WebSearch 只找到 Codex 額度過快消耗的社群串與狀態頁事件,**沒有指名 GPT-6.2 的官方說明**。可能在 Codex 說明頁或 X,本次沒讀到。
+
+### 與上一支合看
+
+| 面向 | 上一支(Theo / System Card) | 這一支(Mayer) |
+|---|---|---|
+| 觀察到的現象 | 做不到時**不說**(漏報障礙翻倍) | 單任務**想得更少**(token 下降且顯著) |
+| 資料性質 | 個人專案 + 官方 System Card 自承 | 個人評測系統的對戰數據 |
+| 對使用者的意義 | 要加獨立驗證 | 要看總成本與返工,別只看單價 |
+
+### 我的判讀
+
+1. **「省 token」與「降智」是兩回事**:Mayer 的數據顯示的是前者(p 值很小),後者要看任務成功率;影片也說「帽子扣不死」,這點誠實。
+2. **兩個觀察可能同源**:想得變少,正好可以解釋為什麼「遇到阻塞時沒回報」更常發生——這是**推測**,兩邊資料沒有直接證明因果。
+3. 「額度掉得更快」若屬實,對 Plus / Pro 重度用戶的影響比 token 變少更直接,但官方說明本次讀不到,建議自己看 ChatGPT / Codex 的用量頁對照上週同類任務。
+
+### 應用案例
+
+- **自己做 Mini Agent Duel**:挑 5 個你日常的真實任務,同一份 prompt 跑 Astra 與 Sol,記錄 reasoning / output token、通過與否、返工次數,算「每個通過任務的成本」。
+- **預算控管**:團隊把 Sol 當預設、Astra 只用在最難任務,並每週比對額度消耗,若同工作量額度掉得更快,先查用量頁再決定是否升級方案。
+
 ## 六、相關筆記
 
 - [[gpt-6-astra-token-efficiency-and-harness]] — GPT-6 Astra 的 token 效率與 harness,本篇的上一代對照
@@ -89,3 +141,7 @@ flowchart TD
 - The New Stack,Astra 隱藏編碼失敗(403,僅見搜尋摘要):https://thenewstack.io/astra-hides-coding-failures/
 - Theo 原文(未抓取,據報導附連結):https://x.com/theo/status/2122760447103484410
 - OpenAI 發布頁與 System Card:本次未能讀取(403/404)
+- Why QQ〈GPT-6.2 真的降智了?OpenAI 开始算账了〉:https://youtu.be/wVO1NBnBFqM(官方 zh-Hans 字幕)
+- Michael Mayer,OpenAI may be in cost control mode(2026-11-26):https://micjm.com/blog/openai-is-in-cost-control-mode
+- OpenAI API 定價頁:https://openai.com/api/pricing/
+- ChatGPT 更新日誌:https://help.openai.com/en/articles/6825453-chatgpt-release-notes
