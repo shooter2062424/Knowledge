@@ -252,7 +252,8 @@ flowchart LR
 - [[blender-previz-mcp-ai-video]] — 同用 MCP 操作 3D 軟體
 - [[mcp-server-first-build-four-pitfalls]] — MCP 接入與常見坑的基礎
 - [[function-calling-mcp-a2a]] — MCP 在 Agent 工具體系中的位置
-- [[issue-128]] — 同主題:第 128 期:圖片生成 Three.js 3D 模型、Omarchy、Mac 
+- [[issue-128]] — 同主題:第 128 期:圖片生成 Three.js 3D 模型、Omarchy、Mac
+- [[blender-threejs-three-ways-glb-mcp-code-only-oceanads]] — Blender MCP 與 Three.js 的三種 3D 做法
 
 ## 來源
 

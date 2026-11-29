@@ -152,3 +152,4 @@ flowchart TD
 - [[long-running-agents-goal-evaluation]] — 長時間 Agent 的成本與評估
 - [[claude-haiku-5-5-cheap-model-computer-use]] — 同一系列模型的價格結構
 - [[prompting-claude-fable-5-2-official-guide-checklist-why-qq]] — 同主題:Fable 5.2 該怎麼下提示:Anthropic 官方提示指南的十項調整與影
+- [[blender-threejs-three-ways-glb-mcp-code-only-oceanads]] — Blender MCP 與 Three.js 的三種 3D 做法
