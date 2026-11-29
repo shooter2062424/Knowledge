@@ -250,3 +250,4 @@ flowchart LR
 ## 相關筆記
 
 - [[issue-127]] — 同主題:第 127 期:DeepSeek Harness、出版級圖表 Skill、自我進
+- [[orca-bots-how-many-bots-to-build-ai-suifeng]] — 同一頻道:Orca Bot 以職責切分、審批點寫進提示詞

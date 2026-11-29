@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**567 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **439 篇**筆記。
+> 統計:**568 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **440 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(567 部,依 video id 排序)
+## YouTube(568 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -177,6 +177,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `CM4oCnvoK6E` | AI 日報 2026-11-09:Claude Code「不要再問」外流密碼、純 CPU 跑 284B、寫碼全對只有 26.4%(維維 AI 技術工坊) | [knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md](./knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md) |
 | `CMs8YMU6_RM` | AI 改 code 一直「改 A 壞 B」?讓 AI 安全接手舊專案(Brownfield)的五個步驟 | [knowledge/technology/ai-productivity/ai-brownfield-codebase-five-steps.md](./knowledge/technology/ai-productivity/ai-brownfield-codebase-five-steps.md) |
 | `CSfhmC_tUh8` | Claude Code Mods:從「調旋鈕」到「改程式本身」——事件關卡、三種動作、會畫介面(howie和小能熊 + 官方文件 + 範例原始碼) | [knowledge/technology/claude-code/claude-code-mods-explained.md](./knowledge/technology/claude-code/claude-code-mods-explained.md) |
+| `CsyDVkVUp9E` | Orca Bots 怎麼建、該建幾個:先分類 12 件事,再切成三個 Bot(AI随风) | [knowledge/technology/ai-agents/applications/orca-bots-how-many-bots-to-build-ai-suifeng.md](./knowledge/technology/ai-agents/applications/orca-bots-how-many-bots-to-build-ai-suifeng.md) |
 | `CV7HX6qFglc` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `Cx-pVoBR7C0` | 在家跑 27B 比雲端便宜 8 倍?Qwen3.8 27B 的本地經濟學,與八月「三天四個模型」的 checkpoint 浪潮 | [knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md](./knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md) |
 | `d3EvaR3FKnY` | 「一切都沒有意義了」:一則 HN 熱帖與 175 則回覆裡的程式設計師價值重排 | [knowledge/career/mindset/programmer-meaning-crisis-hn-thread.md](./knowledge/career/mindset/programmer-meaning-crisis-hn-thread.md) |

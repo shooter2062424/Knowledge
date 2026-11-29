@@ -657,3 +657,4 @@ herdr 自己的 skill description 就寫得很保守:「**不要僅僅因為某�
 - [[issue-113]] — 同主題:GitHub Weekly 第 113 期:AI 終端機開源、駭客工具箱、Ski
 - [[issue-123]] — 同主題:第 123 期:多說話人 ASR、並行 Agent 工作台、DESIGN.md 
 - [[issue-129]] — 同主題:第 129 期:Agent 辦公室、GPT-Image-2 提示詞庫、Codex
+- [[orca-bots-how-many-bots-to-build-ai-suifeng]] — 同一頻道的另一款編排工具 Orca 的 Bot 模式與切 Bot 方法
