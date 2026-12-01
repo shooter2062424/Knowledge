@@ -28,6 +28,10 @@ flowchart LR
     B -->|"前一步不足才往下"| C["3. 微調 Fine-tuning<br/>改變模型的行為"]
 ```
 
+![原圖:先提示、再 RAG、最後才微調](assets/ai-engineering-five-cards-llm-rag-agents-evals-finetune/prompt-rag-finetune-order.jpg)
+
+*原圖出處:圖卡第 5/5 頁(裁出流程圖)。重點:橘色是第一步,圖註「只有在前一步不足時,才往下一步」,上方 Mermaid 是我重畫的同義版。*
+
 | 步驟 | 什麼時候用 | 圖卡的說法 | 我的補充 |
 |---|---|---|---|
 | Prompting | 先試,最快最便宜 | 更好的 prompt 是最快、最便宜的修正方式 | 有 eval 才知道「更好」,見第四節 |
@@ -56,6 +60,10 @@ flowchart LR
 
 圖卡範例:在輸入「The sky is」之後,可能的下一個 token:blue 62%、clear 15%、dark 9%、cloudy 6%、falling 1%(圖註:較低 temperature 下幾乎總是選 blue)。✅ 這五個加起來是 93%,剩下 7% 是其他 token,和「這是示意」的說法一致;**數字是示意,不是任何模型的實測**。
 
+![原圖:輸入 The sky is 後的下一個 token 機率](assets/ai-engineering-five-cards-llm-rag-agents-evals-finetune/sampling-next-token.jpg)
+
+*原圖出處:圖卡第 1/5 頁(裁出長條圖)。重點:低 temperature 幾乎總選 blue,高 temperature 才會選到 clear、dark 等其他選項。*
+
 ---
 
 ## 三、RAG(第 2 頁)
@@ -70,6 +78,10 @@ flowchart LR
     end
     V -.-> S
 ```
+
+![原圖:RAG 建立索引與回答問題兩條流程](assets/ai-engineering-five-cards-llm-rag-agents-evals-finetune/rag-index-and-query-flow.jpg)
+
+*原圖出處:圖卡第 2/5 頁(裁出兩條流程)。重點:索引一次性做,回答問題每次提問都跑;橘色是兩條線各自的終點(向量資料庫、LLM 生成答案)。*
 
 - **Embedding:** 文字轉成向量(數百到上千個數字);語意相近則向量靠近。例:「Reset my password」與「I can't log in」沒有共同字詞,向量仍很接近。細節見 [[token-vs-embedding-llm-and-rag]]。
 - **向量資料庫用近似最近鄰(ANN)加速:** 逐一比對數百萬向量太慢,ANN 索引(如 HNSW)用極少的準確度換巨大的速度。✅ HNSW 論文(arXiv 1603.09320)摘要:多層近似圖結構、以指數衰減機率決定元素最高層、用於近似 K 近鄰搜尋。
@@ -89,6 +101,10 @@ flowchart LR
     D -->|"是"| E["發佈"]
     D -->|"否"| F["修正"]
 ```
+
+![原圖:Evals 迭代流程](assets/ai-engineering-five-cards-llm-rag-agents-evals-finetune/eval-loop.jpg)
+
+*原圖出處:圖卡第 4/5 頁(裁出流程圖)。重點:每次變更都要跑評測集,比上一版更好才發佈,否則修正。*
 
 - **Eval = 一組輸入 + 一套判斷好壞的方法。** 每次修改 prompt、模型或資料都跑,沒有 eval 就只是猜。
 - **從真實失敗建評測集:** 幾十個真實案例起步,不是成千上萬個捏造的;正式環境看到的每個失敗都加進去;涵蓋邊界情況(空輸入、其他語言、特殊或刁鑽請求)。
@@ -112,6 +128,10 @@ flowchart LR
     R -->|"結果回饋"| L
     T -->|"達成目標"| Z["完成"]
 ```
+
+![原圖:Agent 迴圈](assets/ai-engineering-five-cards-llm-rag-agents-evals-finetune/agent-loop.jpg)
+
+*原圖出處:圖卡第 3/5 頁(裁出流程圖)。重點:LLM 決定動作 → tool call → 執行工具 → 結果回饋,直到達成目標。*
 
 - **Agent 是在迴圈中運作的模型:** 聊天機器人回答一次,agent 為達成目標經過多個步驟;每步選動作、執行工具、取得結果,重複到達成目標或觸發限制。
 - **Tools:** 模型可請求使用的函式,有名稱、描述、結構化輸入(通常 JSON);模型透過 tool call 呼叫,**你的程式執行工具並回傳結果**。**MCP** 是開放標準,把各種工具接入模型。(✅ 一手說明見 [[ai-engineering-twenty-concepts-serving-rag-ops]] 查證表與 [[function-calling-mcp-a2a]])
@@ -162,7 +182,7 @@ flowchart LR
 
 ## 來源
 
-- 使用者在對話中提供的 5 張圖卡截圖(2026-12-01),標題「AI Engineering 在 LLMs / RAG / agents / Evals / 微調與推論上」,共五頁;無署名、無網址、無日期。
+- 使用者在對話中提供的 5 張圖卡截圖(2026-12-01;本文 5 張配圖為其中流程圖與長條圖的裁切壓縮版),標題「AI Engineering 在 LLMs / RAG / agents / Evals / 微調與推論上」,共五頁;無署名、無網址、無日期。
 - Vaswani 等,Attention Is All You Need:https://arxiv.org/abs/1706.03762
 - Ouyang 等,Training language models to follow instructions with human feedback:https://arxiv.org/abs/2203.02155
 - Rafailov 等,Direct Preference Optimization:https://arxiv.org/abs/2305.18290
