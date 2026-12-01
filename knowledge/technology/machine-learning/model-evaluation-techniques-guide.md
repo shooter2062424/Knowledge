@@ -348,3 +348,4 @@ flowchart TD
 - [[data-analyst-10-projects-code-review]] — 同主題:資料分析師作品集 10 專案:讀完原始碼、實跑 9 支後的真實評估(Anjana
 - [[ml-practice-projects-fifteen]] — 同主題:機器學習 15 個實戰專案整理(含信用卡詐欺偵測深入版與程式碼問題檢討)
 - [[ml-ten-core-concepts-guide]] — 同主題:機器學習十大核心概念:維度災難、R²、偏差變異、梯度下降、核技巧、混淆矩陣、過擬
+- [[probability-distribution-transformation-map-chihua]] — 機率分布轉換地圖:從 Uniform 一路串到 Chi-square,每條轉換用模擬核實

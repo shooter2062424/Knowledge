@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-491_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-492_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -546,6 +546,7 @@ flowchart LR
 | [監督式機器學習演算法速查與實作指南(Anjana PDF 長短版合併)](./knowledge/technology/machine-learning/supervised-ml-algorithms-guide.md) | 線性/邏輯迴歸、樹、森林、SVM、KNN、貝氏、XGBoost;對 scikit-learn 1.9.1 文件核實,指出 R² 範圍、隨機森林投票、SVM 機率等原稿簡化 |
 | [非監督式機器學習演算法完整指南(Anjana PDF 長短版合併)](./knowledge/technology/machine-learning/unsupervised-ml-algorithms-guide.md) | K-Means/階層式/DBSCAN/PCA/t-SNE/UMAP 與聚類評估 |
 | [機器學習模型評估完整指南(Anjana PDF 長短版合併)](./knowledge/technology/machine-learning/model-evaluation-techniques-guide.md) | 驗證策略與迴歸/分類/分群/排序/時間序列指標、統計嚴謹性;重算 8 張卡的範例並指出 MCC 與過擬合圖的原稿說法有誤 |
+| [機率分布不是清單,是一張轉換地圖:Uniform → Bernoulli → Binomial/Geometric → Poisson/Exponential → Gamma → Chi-square/Beta(@chihua.wang.3 十頁圖卡)](./knowledge/technology/machine-learning/probability-distribution-transformation-map-chihua.md) | 同一個丟硬幣實驗數成功次數得 Binomial、數等待次數得 Geometric;漸近(樣本平均→常態)與有限樣本精確(Chi-square,自由度 n−1)要分清;✅ 數十萬次模擬核實每條轉換;❌ 圖卡第 9 頁 Gamma→Chi-square 標「取比值」不正確(是特例);⚠️ Beta 取比值須兩個 Gamma 尺度相同(不同尺度 KS 0.43)、Gamma=Exponential 加總僅整數形狀成立 |
 | [機器學習十大核心概念(Anjana 兩份 PDF 合併)](./knowledge/technology/machine-learning/ml-ten-core-concepts-guide.md) | 維度災難/R²/偏差變異/梯度下降/核技巧/混淆矩陣/過擬合;程式範例全部本機重跑一致 |
 | [機器學習 15 個實戰專案整理與程式碼檢討(Anjana PDF)](./knowledge/technology/machine-learning/ml-practice-projects-fifteen.md) | 信用卡詐欺偵測先 SMOTE 再切分=資料洩漏、準確率 99% 沒意義;LSTM 股價、偽鈔、地震預測等逐專案檢討 |
 | [LimiX:用「遮罩聯合分布」打造的結構化資料(表格)基礎模型](./knowledge/technology/machine-learning/limix-tabular-foundation-model.md) | 一個模型四任務(分類/迴歸/填補/生成);CCMM+axis-wise attention;in-context 免訓練;勝 XGBoost/TabPFN |
