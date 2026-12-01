@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-492_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-493_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -333,6 +333,7 @@ flowchart LR
 | [Agentic AI 面試必知十概念地圖(Anjana 輪播 PDF)](./knowledge/technology/ai-agents/foundations/agentic-ai-ten-concepts-interview-map.md) | Harness/Loop/Context/Tool/Memory/Orchestration/Guardrails/Evals/HITL/Observability 十概念分四組;無文字層輪播逐頁轉寫,附 6 張流程圖與原稿用語的修正 |
 | [12 種 AI 系統架構與實例(Anjana PDF)](./knowledge/technology/ai-agents/foundations/ai-architectures-twelve-patterns-practical-examples.md) | RAG/微調/Agent/事件驅動/邊緣/混合/人機協作 12 型;三層分組為整理者自訂,非標準分類 |
 | [AI 工程 20 個概念速查:推論、RAG、Agent 與上線維運(Anjana PDF)](./knowledge/technology/ai-agents/foundations/ai-engineering-twenty-concepts-serving-rag-ops.md) | 依模型推論/RAG/Agent/維運重新分組;指出 tokenization 範例對 cl100k_base 不成立等原稿錯誤 |
+| [AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) | ⭐ 修正順序:提示 → RAG → 最後才微調;微調改風格格式、不灌事實;Evals 從幾十個真實失敗起步、能用程式評分就用程式;✅ 單步 95% 連 10 步 = 59.9%;✅ 讀 LoRA/DPO/InstructGPT/HNSW/Lost in the Middle/MT-Bench 摘要與 Anthropic prompt caching 文件;⚠️ caching 讀取 0.1 倍但寫入 1.25–2 倍;⚠️ 量化「更快」看硬體;圖卡無署名無網址 |
 | [AI 名詞地圖:從 Token 到 Agent Skills 三種分層框架(白白说大模型)](./knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md) | 每個新名詞都是補上前一個名詞的致命缺陷;八概念演進鏈 / 四層技術全景 / 職場四層選型 |
 | [Claude Task Budgets:給模型整輪工作的軟性 token 倒數(YAHA學堂)](./knowledge/technology/ai-agents/foundations/claude-task-budgets-advisory-token-countdown.md) | 伺服器端把倒數注入模型視野,模型據此排優先順序並收尾;不是帳單硬上限 |
 | [什麼是 AI Harness?兩種 harness 的差別](./knowledge/technology/ai-agents/foundations/ai-harness-explained.md) | harness = 模型權重以外的一切 |

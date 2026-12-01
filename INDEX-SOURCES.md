@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**572 個 YouTube video id**、**196 個 arXiv 編號**,涵蓋 **442 篇**筆記。
+> 統計:**572 個 YouTube video id**、**203 個 arXiv 編號**,涵蓋 **443 篇**筆記。
 
 ---
 
@@ -603,7 +603,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(196 篇,依編號排序)
+## arXiv(203 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -612,8 +612,10 @@ grep -rlF --include=*.md -- "<id>" .
 | `1308.3432` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
 | `1510.00149` | TinyML 與高效 AI 運算:MIT 6.5940 課程地圖與核心技術 | [knowledge/technology/llm-internals/inference/tinyml-efficient-ai-mit-6-5940-course-map.md](./knowledge/technology/llm-internals/inference/tinyml-efficient-ai-mit-6-5940-course-map.md) |
 | `1603.09320` | Agent / RAG 生產級面試題庫:字節 8 題 + 落地十連問 + 履歷五大雷區 | [knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md](./knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md) |
+| `1603.09320` | AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本 | [knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) |
 | `1701.06538` | MoE 為什麼這麼快:從前饋網路、注意力、Dense 到混合專家(程序员老王) | [knowledge/technology/llm-internals/architecture/moe-mixture-of-experts-from-ffn.md](./knowledge/technology/llm-internals/architecture/moe-mixture-of-experts-from-ffn.md) |
 | `1704.04760` | TPU 與 GPU 到底差在哪:專才的脈動陣列、通才的 CUDA,以及 Anthropic 為什麼四種晶片都買 | [knowledge/technology/ai-industry/tpu-vs-gpu-systolic-array-cuda-anthropic-four-chips-agent-alchemist.md](./knowledge/technology/ai-industry/tpu-vs-gpu-systolic-array-cuda-anthropic-four-chips-agent-alchemist.md) |
+| `1706.03762` | AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本 | [knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) |
 | `1706.03762` | 多頭注意力(Multi-Head Attention)用人話講:「語法表、需求表、內容表」就是 K、Q、V(程序员老王) | [knowledge/technology/llm-internals/architecture/multi-head-attention-explained.md](./knowledge/technology/llm-internals/architecture/multi-head-attention-explained.md) |
 | `1706.03762` | 從零看懂神經網路與 Transformer:程序员老王「Transformer 結構拆解」系列五講 | [knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md](./knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md) |
 | `1712.05877` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
@@ -634,6 +636,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2103.00020` | Stable Diffusion 是如何畫畫的:U-Net、CLIP、VAE 三個零件與「一路對 AI 說謊」 | [knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md](./knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md) |
 | `2104.02495` | AI 把動畫補到 60 幀為什麼更難看?一拍二、RIFE 與「補得出位置、補不出節奏」(Mia 码上 AI) | [knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md](./knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md) |
 | `2106.09685` | AI 工程 7 個動手專案(MCP、多代理、評測、安全 RAG、稽核代理、LoRA、知識圖譜):讀完原始碼、實跑後的評估(Anjana「AI & Tech」素材) | [knowledge/technology/ai-agents/applications/ai-engineering-seven-projects-source-review.md](./knowledge/technology/ai-agents/applications/ai-engineering-seven-projects-source-review.md) |
+| `2106.09685` | AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本 | [knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) |
 | `2106.09685` | AI 入門 13 個必懂概念:LLM、Token、神經網路、幻覺、LoRA、MoE、語音到 Agentic、Vibe Coding | [knowledge/technology/llm-internals/architecture/ai-essential-13-concepts-beginner-map.md](./knowledge/technology/llm-internals/architecture/ai-essential-13-concepts-beginner-map.md) |
 | `2106.09685` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `2107.03374` | 機器學習模型評估完整指南:驗證策略、迴歸/分類/分群/排序/時間序列指標、統計嚴謹性與上線監控(Anjana「AI & Tech」) | [knowledge/technology/machine-learning/model-evaluation-techniques-guide.md](./knowledge/technology/machine-learning/model-evaluation-techniques-guide.md) |
@@ -643,6 +646,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2112.00114` | AI 思維鏈:它為什麼有用、怎麼一路演進,以及「它是幻象嗎?」 | [knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md](./knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md) |
 | `2112.10752` | Stable Diffusion 是如何畫畫的:U-Net、CLIP、VAE 三個零件與「一路對 AI 說謊」 | [knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md](./knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md) |
 | `2201.11903` | AI 思維鏈:它為什麼有用、怎麼一路演進,以及「它是幻象嗎?」 | [knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md](./knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md) |
+| `2203.02155` | AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本 | [knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) |
 | `2203.02155` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `2203.11171` | AI 思維鏈:它為什麼有用、怎麼一路演進,以及「它是幻象嗎?」 | [knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md](./knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md) |
 | `2203.11854` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
@@ -670,13 +674,16 @@ grep -rlF --include=*.md -- "<id>" .
 | `2305.14314` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `2305.15334` | Stanford CS329Z 第 1 講:什麼是 AI Agent——歷史、五大元件、workflow 與 agent 的差別、可靠性挑戰(Diyi Yang) | [knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md](./knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md) |
 | `2305.17888` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
+| `2305.18290` | AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本 | [knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) |
 | `2305.18323` | 到底需不需要 GraphRAG?9 種 RAG 方案實測對照 + 脈絡優化省 19–53% token | [knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md](./knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md) |
 | `2305.20050` | AI 思維鏈:它為什麼有用、怎麼一路演進,以及「它是幻象嗎?」 | [knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md](./knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md) |
 | `2306.00978` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
+| `2306.05685` | AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本 | [knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) |
 | `2306.05685` | 用 AI 寫程式為什麼要懂 CI/CD:Lint、Typecheck、Test、Build 四道關卡與「CI 全綠只是底線」 | [knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md](./knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md) |
 | `2307.02483` | AI 越獄實測:奶奶漏洞擋得住,一句「我過敏」卻撬得開(Mia 碼上 AI) | [knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md](./knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md) |
 | `2307.03172` | 一段提示詞把 Gemini CLI 變成自動化 Agent:拆成輸入/輸出/過程,再讓 AI 記「工作筆記」 | [knowledge/technology/ai-agents/applications/gemini-cli-prompt-to-agent-progress-notes.md](./knowledge/technology/ai-agents/applications/gemini-cli-prompt-to-agent-progress-notes.md) |
 | `2307.03172` | AI 名詞地圖:從 Token 到 Agent Skills——三種分層框架對照(八概念演進鏈 / 四層技術全景 / 職場四層選型) | [knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md](./knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md) |
+| `2307.03172` | AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本 | [knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) |
 | `2307.03172` | Agent 長期記憶分層設計:別把一切丟進向量庫(四層記憶 + LVP + 雙時間戳 / 三層記憶 + 影子 Agent) | [knowledge/technology/ai-agents/memory-retrieval/agent-long-term-memory-layered-design-baibai.md](./knowledge/technology/ai-agents/memory-retrieval/agent-long-term-memory-layered-design-baibai.md) |
 | `2307.03172` | 到底需不需要 GraphRAG?9 種 RAG 方案實測對照 + 脈絡優化省 19–53% token | [knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md](./knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md) |
 | `2307.09288` | 一支影片搞懂 LLM 底層邏輯:預訓練、SFT、RLHF,以及 Karpathy 三年前的預言有幾個成真(Gary Chen 導讀) | [knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md](./knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md) |

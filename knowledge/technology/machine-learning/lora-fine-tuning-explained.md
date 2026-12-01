@@ -152,3 +152,4 @@ model.save_pretrained("lora-wenyan")       # 只存 LoRA 權重,檔案只有幾 
 
 - [[weight-space-programming-llm-edits-weights]] — 同主題:權重空間編程(Weight-Space Programming):讓 LLM 直
 - [[gemma-4-fine-tuning-overview-official-guide]] — Gemma 4 官方微調總覽:方法選擇與顯存表
+- [[ai-engineering-five-cards-llm-rag-agents-evals-finetune]] — 同主題:AI Engineering 五頁速查卡(提示→RAG→微調順序、Evals、Agent 錯誤累積、推論成本)

@@ -117,3 +117,4 @@ flowchart LR
 ## 相關筆記
 
 - [[harness-loop-graph-troubleshooting-map]] — 同主題:Harness / Loop / Graph 三層排障地圖:把「Agent 又抽
+- [[ai-engineering-five-cards-llm-rag-agents-evals-finetune]] — 同主題:AI Engineering 五頁速查卡(提示→RAG→微調順序、Evals、Agent 錯誤累積、推論成本)
