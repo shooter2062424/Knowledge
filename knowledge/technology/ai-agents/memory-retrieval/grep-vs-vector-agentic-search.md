@@ -195,3 +195,4 @@ flowchart BT
 
 - [[deepseek-search-fetch-api-agent-evidence]] — 同主題:DeepSeek 開賣搜尋:Search / Fetch API 每千次 0.7
 - [[issue-111]] — 同主題:GitHub Weekly 第 111 期:Karpathy 經驗的 Claud
+- [[hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval]] — 本庫實測:BM25 + NIM 向量(70/30)+ 重排,困難題庫 R@1 0.96 → 1.00

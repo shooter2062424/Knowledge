@@ -109,3 +109,4 @@ flowchart LR
 - [[ai-agent-beginner-course-five-elements-knowledge-base]] — 同主題:AI Agent 入門課:五大核心要素、知識庫(RAG)與 Cherry Stu
 - [[ai-system-design-guide]] — 同主題:AI System Design Guide(ombharatiya):生產級 
 - [[ai-engineering-five-cards-llm-rag-agents-evals-finetune]] — 同主題:AI Engineering 五頁速查卡(提示→RAG→微調順序、Evals、Agent 錯誤累積、推論成本)
+- [[hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval]] — 本庫實測:BM25 + NIM 向量(70/30)+ 重排,困難題庫 R@1 0.96 → 1.00

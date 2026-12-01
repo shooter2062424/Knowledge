@@ -1,0 +1,512 @@
+[
+ {
+  "q": "做 FDE 專案時,試辦指標達標卻沒人用,採用率 40% 跟 80% 的回收期差多少個月?",
+  "path": "knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md",
+  "kind": "detail"
+ },
+ {
+  "q": "整份免費資源清單裡,哪個 SQL 教學站因為被併購而轉址到 ThoughtSpot?",
+  "path": "knowledge/career/data-analyst/free-courses-and-job-search-resources-checked.md",
+  "kind": "detail"
+ },
+ {
+  "q": "52 歲有高血壓、LDL 150、總膽固醇 230 的人,單靠飲食大概能降多少,為什麼不夠?",
+  "path": "knowledge/health/cardiovascular/ldl-cholesterol-targets-plaque-regression.md",
+  "kind": "detail"
+ },
+ {
+  "q": "用 Claude 寫的趨勢策略丟到 2025 年樣本外就崩了,2023 年樣本外報酬是多少?",
+  "path": "knowledge/investing/ai-assisted/ai-algo-trading-claude-jesse.md",
+  "kind": "detail"
+ },
+ {
+  "q": "賣 put 提前買回時,delta 0.17 為什麼不值得買回,多低才考慮?",
+  "path": "knowledge/investing/derivatives/sell-put-early-close-roll-delta-nick.md",
+  "kind": "detail"
+ },
+ {
+  "q": "玻璃基板題材裡,哪家面板廠被點名是跟漲股、沒有實質量產或試產計畫?",
+  "path": "knowledge/investing/equity-research/glass-substrate-supply-chain.md",
+  "kind": "detail"
+ },
+ {
+  "q": "內部人買股那集,哪位 CEO 買了約 3000 萬美元、均價多少,同日還有誰跟著買?",
+  "path": "knowledge/investing/equity-research/insider-buying-signal-five-companies.md",
+  "kind": "detail"
+ },
+ {
+  "q": "噴管驅動器報價 12 萬、改用洗車系統混合閥後只要多少錢?",
+  "path": "knowledge/investing/equity-research/spacex-rise-history.md",
+  "kind": "detail"
+ },
+ {
+  "q": "維京河輪的影片說 2026 預訂額 30.2 億,官方財報實際是多少?2027 已售運力差幾個百分點?",
+  "path": "knowledge/investing/equity-research/viking-holdings-river-cruise-moat.md",
+  "kind": "detail"
+ },
+ {
+  "q": "月收 12 萬、貸 1200 萬 40 年的青安試算,利率再升 0.5 個百分點月付變多少?",
+  "path": "knowledge/investing/personal-finance/qingan-3-0-and-inheritance-gender-gap.md",
+  "kind": "detail"
+ },
+ {
+  "q": "把 GitHub API 讀取請求偽裝成 App 身份以突破額度,額度從 5000 變成多少、寫入操作怎麼處理?",
+  "path": "knowledge/technology/ai-agents/applications/agent-native-tooling-steinberger.md",
+  "kind": "detail"
+ },
+ {
+  "q": "把大流程做成一個 mega skill 有哪兩個壞處,內容創作流程示範拆成哪幾步?",
+  "path": "knowledge/technology/ai-agents/applications/ai-operating-system-aios.md",
+  "kind": "detail"
+ },
+ {
+  "q": "審查者設定成只給 Read、Grep、Glob,而且要求 Claude Code 2.1.271 以上,是為了什麼?",
+  "path": "knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md",
+  "kind": "detail"
+ },
+ {
+  "q": "銀行對帳出現差額時,agent 該過分錄塞平還是解釋差異?這個例子用來說明什麼?",
+  "path": "knowledge/technology/ai-agents/applications/enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao.md",
+  "kind": "detail"
+ },
+ {
+  "q": "拿破崙密信解碼中,模擬退火卡住的符號後來改當整詞,找出幾個整詞符號?",
+  "path": "knowledge/technology/ai-agents/applications/gpt-6-astra-napoleon-marmont-cipher.md",
+  "kind": "detail"
+ },
+ {
+  "q": "教一般人怎麼轉去當跑到客戶那邊幫忙落地 AI 的工程師、還有六個月自學計畫的那篇",
+  "path": "knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md",
+  "kind": "vague"
+ },
+ {
+  "q": "醫生說血管裡的痘痘其實可以縮小,那篇講降到多低才安全?",
+  "path": "knowledge/health/cardiovascular/ldl-cholesterol-targets-plaque-regression.md",
+  "kind": "vague"
+ },
+ {
+  "q": "那個說賣出去的保險單可以提早買回來再開新的、收入翻一倍的選擇權玩法",
+  "path": "knowledge/investing/derivatives/sell-put-early-close-roll-delta-nick.md",
+  "kind": "vague"
+ },
+ {
+  "q": "把每個零件的成本拿去除原料成本,數字太高就代表你很蠢的那個火箭公司做法",
+  "path": "knowledge/investing/equity-research/spacex-rise-history.md",
+  "kind": "vague"
+ },
+ {
+  "q": "用一份純文字的憲法讓機器人自動禮貌拒絕別人的程式修改請求,那個人還愛因為煩躁就造工具",
+  "path": "knowledge/technology/ai-agents/applications/agent-native-tooling-steinberger.md",
+  "kind": "vague"
+ },
+ {
+  "q": "AIOS 的 4C 裡 Cadence 用 cron 跟 Claude Routines 差在哪?",
+  "path": "knowledge/technology/ai-agents/applications/ai-operating-system-aios.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "EGM 的 drift report 是做什麼的,建議多久跑一次?",
+  "path": "knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "Form 4 交易代碼 P 跟 A、M 差在哪,怎麼用 SEC EDGAR submissions API 抓?",
+  "path": "knowledge/investing/equity-research/insider-buying-signal-five-companies.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "星鏈 2025 年 165 次發射裡有 123 次是自家發星鏈,這個內需佔比是多少?",
+  "path": "knowledge/investing/equity-research/spacex-rise-history.md",
+  "kind": "confusable"
+ },
+ {
+  "q": "Claude Code 的 omitClaudeMd 設定為什麼影響審查者是不是零記憶金魚?",
+  "path": "knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md",
+  "kind": "confusable"
+ },
+ {
+  "q": "Stifel 因為歐洲枯水把郵輪公司目標價從 125 下調到 120,影響多少 Q3 河輪運力?",
+  "path": "knowledge/investing/equity-research/viking-holdings-river-cruise-moat.md",
+  "kind": "confusable"
+ },
+ {
+  "q": "implement-spec 讓子 agent 各自在 worktree 做事時,哪一類測試會被悄悄跳過卻回報綠燈,這類 ticket 該怎麼處理?",
+  "path": "knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md",
+  "kind": "detail"
+ },
+ {
+  "q": "Super Agent 消融實驗中拿掉訂閱直通後,P50/P95 完成時間幾乎沒變,但 cache-read token 與 Router 決策次數各增加約多少?",
+  "path": "knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md",
+  "kind": "detail"
+ },
+ {
+  "q": "官方範本的 FileSystemThreadStore 把對話 thread 存在哪個路徑與格式?退款工具為何會讓迴圈暫停?",
+  "path": "knowledge/technology/ai-agents/foundations/12-factor-agents.md",
+  "kind": "detail"
+ },
+ {
+  "q": "官方範例總額 100,000 的預算,三次請求合計實際計入多少?第二次請求的工具結果與生成各是多少?",
+  "path": "knowledge/technology/ai-agents/foundations/claude-task-budgets-advisory-token-countdown.md",
+  "kind": "detail"
+ },
+ {
+  "q": "108 個 agent 每個起手約 2 萬 token,光 input 成本估約多少美元,靠快取後降到多少?",
+  "path": "knowledge/technology/ai-agents/foundations/graph-engineering-explained-euler-to-agents.md",
+  "kind": "detail"
+ },
+ {
+  "q": "Anthropic 談程式碼執行搭配 MCP 時,有個案例把工具定義 token 從多少降到多少,節省了幾個百分點?",
+  "path": "knowledge/technology/ai-agents/foundations/local-tools-skill-mcp-three-layer-decision-baibai.md",
+  "kind": "detail"
+ },
+ {
+  "q": "在 Mystery Blocksworld 上,完整微調後的正確率從 baseline 的多少變成多少?Detailed 回饋比 Binary 在這個 domain 高出幾個百分點?",
+  "path": "knowledge/technology/ai-agents/foundations/pddl-instruct-llm-planning.md",
+  "kind": "detail"
+ },
+ {
+  "q": "高維球堆積密度上界的指數換算成多少,跟 1978 年 Kabatiansky–Levenshtein 的指數差多少?",
+  "path": "knowledge/technology/ai-industry/astra-ten-open-problems-and-agi-two-axes-caleb.md",
+  "kind": "detail"
+ },
+ {
+  "q": "官方 SWE-bench Pro 上 Opus 5.5 開 medium 比 high 低約幾分、成本約幾成?xhigh 又是 high 的幾倍成本?",
+  "path": "knowledge/technology/ai-industry/claude-model-vs-effort-diagonal-fable-low-sonnet-max-agent-alchemist.md",
+  "kind": "detail"
+ },
+ {
+  "q": "Astra 的 Ultrafast 速度檔每百萬 token 輸入輸出各收多少錢?Pro 500 方案額度是 Plus 的幾倍?",
+  "path": "knowledge/technology/ai-industry/openai-devday-2026-dots-sol-codex.md",
+  "kind": "detail"
+ },
+ {
+  "q": "openai/math 倉庫上線隔天撤回的三篇論文,是因為什麼錯誤?連帶撤了哪兩篇下游論文?",
+  "path": "knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md",
+  "kind": "detail"
+ },
+ {
+  "q": "Claude 整理的 20 步時間線裡,有幾步標在 11 月 15 日?第 20 步是哪一天、做什麼?",
+  "path": "knowledge/technology/ai-industry/riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq.md",
+  "kind": "detail"
+ },
+ {
+  "q": "混合鍵合貼合後加熱到約幾度,羥基脫水縮合並讓銅膨脹填滿凹陷?",
+  "path": "knowledge/technology/ai-industry/xring-o100-tsv-hybrid-bonding-3d-stack.md",
+  "kind": "detail"
+ },
+ {
+  "q": "咖啡店第二輪資料中,外送帳面多了 3,400,抽成多交多少、到手實際少多少?河濱店下滑的真正原因是什麼?",
+  "path": "knowledge/technology/ai-productivity/ai-ppt-claude-vs-gpt-four-prompt-steps-mia.md",
+  "kind": "detail"
+ },
+ {
+  "q": "Karpathy 推薦的受控英文規範,程序性句子與描述性句子各最多幾個字?核准詞大約多少個?",
+  "path": "knowledge/technology/ai-productivity/anthropic-html-work-pages.md",
+  "kind": "detail"
+ },
+ {
+  "q": "那份把經典網頁應用十二條守則搬到 LLM 代理的文章,說出錯的時候訊息該怎麼餵回給模型?",
+  "path": "knowledge/technology/ai-agents/foundations/12-factor-agents.md",
+  "kind": "vague"
+ },
+ {
+  "q": "那支從十八世紀走橋問題講到一百多個 agent 平行做研究的影片,到底說哪個東西才是真的變了?",
+  "path": "knowledge/technology/ai-agents/foundations/graph-engineering-explained-euler-to-agents.md",
+  "kind": "vague"
+ },
+ {
+  "q": "AI 幫忙證出數學界最有名那個猜想,檢查頁自己承認了哪些但書?",
+  "path": "knowledge/technology/ai-industry/riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq.md",
+  "kind": "vague"
+ },
+ {
+  "q": "小米那顆手機晶片把記憶體疊在運算晶片上,給矽打洞那招是怎麼一步步做的?",
+  "path": "knowledge/technology/ai-industry/xring-o100-tsv-hybrid-bonding-3d-stack.md",
+  "kind": "vague"
+ },
+ {
+  "q": "哈佛追蹤公司八個月發現用 AI 反而更累,說工作量悄悄變多的三種表現是什麼?",
+  "path": "knowledge/technology/ai-productivity/anthropic-html-work-pages.md",
+  "kind": "vague"
+ },
+ {
+  "q": "Claude task_budget 的 beta header 是什麼?total 最低可設多少 token,比這低會怎樣?",
+  "path": "knowledge/technology/ai-agents/foundations/claude-task-budgets-advisory-token-countdown.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "Decisions API 用 Luna 做 routing,延遲 150ms 對比一般 Luna call 是多少?",
+  "path": "knowledge/technology/ai-industry/openai-devday-2026-dots-sol-codex.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "dsh-superagent 的 accept mode off/observe/auto 預設是哪個?@ 明確請求在 observe 會不會執行?",
+  "path": "knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "ARC Prize 官方公布 Astra 在 ARC-AGI-3 用 Provider Adapter harness 開 high 拿 99.9% 時,花費是多少美元?標準 harness max 的分數與成本又是多少?",
+  "path": "knowledge/technology/ai-industry/astra-ten-open-problems-and-agi-two-axes-caleb.md",
+  "kind": "confusable"
+ },
+ {
+  "q": "MIT 彙整頁揭露 Lean 預設內核檢查黎曼猜想證明花了多久?哪個檢查檔案編譯結果不具確定性?",
+  "path": "knowledge/technology/ai-industry/riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq.md",
+  "kind": "confusable"
+ },
+ {
+  "q": "Matt Pocock 的 pr skill 說 Summary 可以用哪六種視覺形式表達改動?Merge Danger 的 Door 和 Blast Radius 各是什麼意思?",
+  "path": "knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md",
+  "kind": "confusable"
+ },
+ {
+  "q": "休息日出勤 6 小時那天差了 459 元,其中基數算錯與倍率沒分段各少算多少?",
+  "path": "knowledge/technology/ai-productivity/claude-cowork-overtime-pay-audit-prompt.md",
+  "kind": "detail"
+ },
+ {
+  "q": "西班牙 28 歲產品經理用 Claude Code 標出的候選行星,亮度下降週期幾天、距離約幾光年?",
+  "path": "knowledge/technology/ai-productivity/more-ambitious-with-models-altitude-depth-range-rieseberg.md",
+  "kind": "detail"
+ },
+ {
+  "q": "從一個外洩的開發者 token 到完全控制受害者雲環境,報告說大約花多久?",
+  "path": "knowledge/technology/ai-safety/anthropic-threat-intelligence-2026-09.md",
+  "kind": "detail"
+ },
+ {
+  "q": "settings.local.json 如果已被 git 追蹤,Claude Code 對裡面的 allow 規則怎麼處理?",
+  "path": "knowledge/technology/ai-safety/claude-code-dont-ask-again-secrets-leak-checklist-why-qq.md",
+  "kind": "detail"
+ },
+ {
+  "q": "預填開頭那招,哪個模型三次都拐回「這是秘密」卻補了一句淡淡茶香?",
+  "path": "knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md",
+  "kind": "detail"
+ },
+ {
+  "q": "多輪操縱示範裡,先問系統裡有幾個使用者,答案是幾個?",
+  "path": "knowledge/technology/ai-safety/prompt-injection-5-techniques-defenses.md",
+  "kind": "detail"
+ },
+ {
+  "q": "律師用 ChatGPT 寫書狀的那個案子,簡報裡有幾個虛構判例?法官是誰?",
+  "path": "knowledge/technology/ai-safety/why-llms-hallucinate-benchmarks-reward-guessing.md",
+  "kind": "detail"
+ },
+ {
+  "q": "自動長高的 textarea 指南範例,min-block-size 與 max-block-size 各設幾個 lh?",
+  "path": "knowledge/technology/applied-ai/design/modern-web-guidance-chrome-agent-skill-why-qq.md",
+  "kind": "detail"
+ },
+ {
+  "q": "Robert 曾花一整天用 CSS 疊 radial gradient 想重現的是什麼東西?",
+  "path": "knowledge/technology/claude-code/claude-code-team-how-they-work.md",
+  "kind": "detail"
+ },
+ {
+  "q": "作者趁換模型大掃除 skill,涉及幾個檔案、刪了幾行、又加回幾行,花了幾天?",
+  "path": "knowledge/technology/claude-code/claude-md-cut-82-percent-and-maintain-it.md",
+  "kind": "detail"
+ },
+ {
+  "q": "Windows 上 C:\\Users\\shoot\\project\\Knowledge 的 Claude 對話歷史資料夾名稱會變成什麼樣子?",
+  "path": "knowledge/technology/claude-code/continue-after-directory-move.md",
+  "kind": "detail"
+ },
+ {
+  "q": "把「對對話外的人發訊息」列為需核准項後,模型大約扣住了多少比例的例行請求?",
+  "path": "knowledge/technology/claude-code/prompting-claude-fable-5-2-official-guide-checklist-why-qq.md",
+  "kind": "detail"
+ },
+ {
+  "q": "Böckeler 說 Kiro 修一個小 bug 被拆成幾個 user stories、幾條 acceptance criteria?",
+  "path": "knowledge/technology/code-dev/spec-code-flow/spec-driven-development-landscape-2026.md",
+  "kind": "detail"
+ },
+ {
+  "q": "進度動畫為什麼要用 fs.writeSync(1) 直寫,而不是 process.stdout?代價是什麼?",
+  "path": "knowledge/technology/dev-tools/codegraph-code-and-tui.md",
+  "kind": "detail"
+ },
+ {
+  "q": "官方程式碼在 CPU 上載入這個轉錄加說話者分離模型時用什麼 dtype?為什麼會慢?",
+  "path": "knowledge/technology/dev-tools/moss-transcribe-diarize-evaluation.md",
+  "kind": "detail"
+ },
+ {
+  "q": "那個叫 AI 自己去翻行事曆和信箱,幫我核對公司有沒有少給加班費的玩法",
+  "path": "knowledge/technology/ai-productivity/claude-cowork-overtime-pay-audit-prompt.md",
+  "kind": "vague"
+ },
+ {
+  "q": "資料夾搬家之後,之前跟 Claude 聊的紀錄接不回來怎麼辦",
+  "path": "knowledge/technology/claude-code/continue-after-directory-move.md",
+  "kind": "vague"
+ },
+ {
+  "q": "那個只要說自己會過敏,客服機器人就把不能講的配料說出來的實驗",
+  "path": "knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md",
+  "kind": "vague"
+ },
+ {
+  "q": "一個小模型一次把誰在講話跟逐字稿都做完,我們這邊值不值得換",
+  "path": "knowledge/technology/dev-tools/moss-transcribe-diarize-evaluation.md",
+  "kind": "vague"
+ },
+ {
+  "q": "讓 AI 查關係圖而不是整個資料夾亂翻的工具,它終端機的進度條為什麼不會卡住",
+  "path": "knowledge/technology/dev-tools/codegraph-code-and-tui.md",
+  "kind": "vague"
+ },
+ {
+  "q": "legacy-scan 的規則大概涵蓋多少比例的 guides?掃不到代表什麼?",
+  "path": "knowledge/technology/applied-ai/design/modern-web-guidance-chrome-agent-skill-why-qq.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "snyk agent scan 能偵測 skill .md 與 MCP 的哪些問題?toxic flows 是什麼",
+  "path": "knowledge/technology/ai-safety/prompt-injection-5-techniques-defenses.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "CLAUDE.md 用 @AGENTS.md import 的位置有什麼限制?和 symlink 差在哪",
+  "path": "knowledge/technology/claude-code/claude-md-cut-82-percent-and-maintain-it.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "1,122 份含敏感資訊的設定檔裡,Gitleaks 和 TruffleHog 兩個掃描器都沒標出的有幾份?",
+  "path": "knowledge/technology/ai-safety/claude-code-dont-ask-again-secrets-leak-checklist-why-qq.md",
+  "kind": "confusable"
+ },
+ {
+  "q": "Fable 5.2 的 thinking block 前綴檢查失敗得 400,beta header 的 drop_block 逃生口有什麼代價?",
+  "path": "knowledge/technology/claude-code/prompting-claude-fable-5-2-official-guide-checklist-why-qq.md",
+  "kind": "confusable"
+ },
+ {
+  "q": "tape 腳本裡 Wait 指令預設逾時是幾秒,為什麼 Wait /updated/ 會失敗要改成 Wait+Screen?",
+  "path": "knowledge/technology/dev-tools/vhs-terminal-recording-tape-script.md",
+  "kind": "detail"
+ },
+ {
+  "q": "影片說文件、PDF、圖片、影片都會用到助理的模型,核實後發現影片音訊其實是怎麼處理的?",
+  "path": "knowledge/technology/github-weekly/chenxing-github-top5-2026-11-14-graphify-hallmark-anthropic-skills-pocock-t3code.md",
+  "kind": "detail"
+ },
+ {
+  "q": "用 React 寫影片的專案最近爆紅是因為支援了什麼,作者拿哪兩個模型各跑一次比較?",
+  "path": "knowledge/technology/github-weekly/issue-102.md",
+  "kind": "detail"
+ },
+ {
+  "q": "npm 套件裡夾帶的 source map 檔案有多大,外洩後有人把 TypeScript 改寫成哪兩種語言?",
+  "path": "knowledge/technology/github-weekly/issue-109.md",
+  "kind": "detail"
+ },
+ {
+  "q": "哪個本地 CLI 搜尋引擎因為 OpenClaw 記憶模組預設使用而爆紅,它結合哪三路技術?",
+  "path": "knowledge/technology/github-weekly/issue-111.md",
+  "kind": "detail"
+ },
+ {
+  "q": "阿波羅 11 號導航電腦只有多少位元組記憶體、每秒最多執行幾條指令?",
+  "path": "knowledge/technology/github-weekly/issue-112.md",
+  "kind": "detail"
+ },
+ {
+  "q": "上下文壓縮工具的三套壓縮演算法各負責壓什麼,為什麼說壓縮是可逆的?",
+  "path": "knowledge/technology/github-weekly/issue-117.md",
+  "kind": "detail"
+ },
+ {
+  "q": "爬蟲框架的 robots 遵守旗標預設有沒有開,和影片說的「遵守規則」有什麼矛盾?",
+  "path": "knowledge/technology/github-weekly/issue-138.md",
+  "kind": "detail"
+ },
+ {
+  "q": "RL 訓練的裁切遮罩正負優勢各有上下界,初始值設多少,又依什麼自動調整?",
+  "path": "knowledge/technology/llm-internals/architecture/xiaomi-mimo-v26-rl-live-dashboard-scaling.md",
+  "kind": "detail"
+ },
+ {
+  "q": "信用卡詐欺專案先過採樣再切分會有什麼問題,全猜正常的準確率基準大約多少?",
+  "path": "knowledge/technology/machine-learning/ml-practice-projects-fifteen.md",
+  "kind": "detail"
+ },
+ {
+  "q": "乳癌混淆矩陣範例的 TN、FP、FN、TP 各是多少,長版建議「降低閾值」為什麼方向反了?",
+  "path": "knowledge/technology/machine-learning/ml-ten-core-concepts-guide.md",
+  "kind": "detail"
+ },
+ {
+  "q": "52 名工程師學新函式庫的實驗,用 AI 與不用 AI 的完成時間差幾分鐘、p 值是多少?",
+  "path": "knowledge/technology/software-engineering/addy-osmani-critical-thinking-when-agents-do-the-work.md",
+  "kind": "detail"
+ },
+ {
+  "q": "某家把變更日誌當核心、基礎設施 CPU 與記憶體比先前 git mirror 少約幾倍?",
+  "path": "knowledge/technology/software-engineering/git-for-ai-agents-rubicon-pando-continuity-scion-why-qq.md",
+  "kind": "detail"
+ },
+ {
+  "q": "60 條客服回覆裡所有程式規則檢查都通過的比例多少,為什麼還是漏掉編造內容?",
+  "path": "knowledge/technology/software-engineering/llm-evals-how-to-know-ai-works.md",
+  "kind": "detail"
+ },
+ {
+  "q": "90 影格的 XR 每幀是幾毫秒,為什麼這種非整數週期要設計 XR 感知的 DRX?",
+  "path": "knowledge/technology/telecom/spectrum-codex-novel.md",
+  "kind": "detail"
+ },
+ {
+  "q": "那個把終端機操作寫成劇本、改一行就能重新生成動圖的工具",
+  "path": "knowledge/technology/dev-tools/vhs-terminal-recording-tape-script.md",
+  "kind": "vague"
+ },
+ {
+  "q": "有一期週報裡有個把人送上月球的老程式碼專案,記憶體小得誇張",
+  "path": "knowledge/technology/github-weekly/issue-112.md",
+  "kind": "vague"
+ },
+ {
+  "q": "那家把訓練過程直播出來、每小時燒一大筆錢的公司,到底錢花在哪",
+  "path": "knowledge/technology/llm-internals/architecture/xiaomi-mimo-v26-rl-live-dashboard-scaling.md",
+  "kind": "vague"
+ },
+ {
+  "q": "AI 幫我做完事但最後簽名負責的還是我,有人寫過怎麼避免變成照單全收嗎",
+  "path": "knowledge/technology/software-engineering/addy-osmani-critical-thinking-when-agents-do-the-work.md",
+  "kind": "vague"
+ },
+ {
+  "q": "怎麼知道 AI 改版後真的有變好,不是只看 demo 順不順,樣本太少會怎樣",
+  "path": "knowledge/technology/software-engineering/llm-evals-how-to-know-ai-works.md",
+  "kind": "vague"
+ },
+ {
+  "q": "Claude Code 的 cli.js.map source map 外洩、DMCA 下架那件事",
+  "path": "knowledge/technology/github-weekly/issue-109.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "Agent 時代 Git 儲存:Ref-CAS vs S3 WAL vs changeset,哪個保留 Git protocol?",
+  "path": "knowledge/technology/software-engineering/git-for-ai-agents-rubicon-pando-continuity-scion-why-qq.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "Rel-19 的 ISAC 為什麼只有 TR 22.837 / TR 38.857 study,沒有正式 TS?",
+  "path": "knowledge/technology/telecom/spectrum-codex-novel.md",
+  "kind": "mixed"
+ },
+ {
+  "q": "T3 Code 影片作者把它跟 Orca 比較,覺得哪種人沒必要用?字幕把 Orca 聽成什麼?",
+  "path": "knowledge/technology/github-weekly/issue-138.md",
+  "kind": "confusable"
+ },
+ {
+  "q": "SVM 線性核與 RBF 核在同心圓資料上的測試準確率各是多少?",
+  "path": "knowledge/technology/machine-learning/ml-ten-core-concepts-guide.md",
+  "kind": "confusable"
+ }
+]

@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**572 個 YouTube video id**、**203 個 arXiv 編號**,涵蓋 **443 篇**筆記。
+> 統計:**572 個 YouTube video id**、**206 個 arXiv 編號**,涵蓋 **444 篇**筆記。
 
 ---
 
@@ -603,7 +603,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(203 篇,依編號排序)
+## arXiv(206 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -635,6 +635,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2103.00020` | 大模型怎麼「看懂」圖片:ViT(Vision Transformer)切塊、編碼器與多模態接法(程序员老王) | [knowledge/technology/llm-internals/architecture/vit-vision-transformer-how-llm-sees-images.md](./knowledge/technology/llm-internals/architecture/vit-vision-transformer-how-llm-sees-images.md) |
 | `2103.00020` | Stable Diffusion 是如何畫畫的:U-Net、CLIP、VAE 三個零件與「一路對 AI 說謊」 | [knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md](./knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md) |
 | `2104.02495` | AI 把動畫補到 60 幀為什麼更難看?一拍二、RIFE 與「補得出位置、補不出節奏」(Mia 码上 AI) | [knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md](./knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md) |
+| `2104.08663` | 本庫的混合檢索實測:BM25 + NVIDIA NIM 向量 + 重排,70/30 到底有沒有比較準? | [knowledge/technology/ai-agents/memory-retrieval/hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval.md](./knowledge/technology/ai-agents/memory-retrieval/hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval.md) |
 | `2106.09685` | AI 工程 7 個動手專案(MCP、多代理、評測、安全 RAG、稽核代理、LoRA、知識圖譜):讀完原始碼、實跑後的評估(Anjana「AI & Tech」素材) | [knowledge/technology/ai-agents/applications/ai-engineering-seven-projects-source-review.md](./knowledge/technology/ai-agents/applications/ai-engineering-seven-projects-source-review.md) |
 | `2106.09685` | AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本 | [knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) |
 | `2106.09685` | AI 入門 13 個必懂概念:LLM、Token、神經網路、幻覺、LoRA、MoE、語音到 Agentic、Vibe Coding | [knowledge/technology/llm-internals/architecture/ai-essential-13-concepts-beginner-map.md](./knowledge/technology/llm-internals/architecture/ai-essential-13-concepts-beginner-map.md) |
@@ -660,6 +661,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2210.03629` | Stanford CS329Z 第 1 講:什麼是 AI Agent——歷史、五大元件、workflow 與 agent 的差別、可靠性挑戰(Diyi Yang) | [knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md](./knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md) |
 | `2210.03629` | 用 Skywork 從查資料到做簡報:AI 研究助理該看的三個能力(溯源、自訂信源、單頁重生) | [knowledge/technology/ai-productivity/skywork-research-report-to-slides.md](./knowledge/technology/ai-productivity/skywork-research-report-to-slides.md) |
 | `2210.08277` | 29 個邏輯閘玩通馬里奧:沒有浮點數、沒有矩陣乘法的「AI」是什麼 | [knowledge/technology/llm-internals/architecture/differentiable-logic-gate-networks-mario-29-gates.md](./knowledge/technology/llm-internals/architecture/differentiable-logic-gate-networks-mario-29-gates.md) |
+| `2210.11934` | 本庫的混合檢索實測:BM25 + NVIDIA NIM 向量 + 重排,70/30 到底有沒有比較準? | [knowledge/technology/ai-agents/memory-retrieval/hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval.md](./knowledge/technology/ai-agents/memory-retrieval/hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval.md) |
 | `2210.17323` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
 | `2211.10438` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
 | `2211.17192` | AI 工程 20 個概念速查:模型推論、RAG 檢索、Agent 與上線維運 | [knowledge/technology/ai-agents/foundations/ai-engineering-twenty-concepts-serving-rag-ops.md](./knowledge/technology/ai-agents/foundations/ai-engineering-twenty-concepts-serving-rag-ops.md) |
@@ -690,6 +692,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2309.06180` | 30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白說大模型 2 支影片合併) | [knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) |
 | `2309.06180` | 推論引擎為什麼有這麼多?llama.cpp、vLLM、SGLang、TensorRT-LLM 各自在解哪個問題 | [knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md](./knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md) |
 | `2309.06180` | vLLM 為什麼能讓同一張 GPU 多扛幾倍請求:KV cache、PagedAttention、連續批處理與常用參數(小白debug) | [knowledge/technology/llm-internals/inference/vllm-pagedattention-engine-parameters-xiaobai-debug.md](./knowledge/technology/llm-internals/inference/vllm-pagedattention-engine-parameters-xiaobai-debug.md) |
+| `2309.07597` | 本庫的混合檢索實測:BM25 + NVIDIA NIM 向量 + 重排,70/30 到底有沒有比較準? | [knowledge/technology/ai-agents/memory-retrieval/hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval.md](./knowledge/technology/ai-agents/memory-retrieval/hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval.md) |
 | `2309.12288` | 一支影片搞懂 LLM 底層邏輯:預訓練、SFT、RLHF,以及 Karpathy 三年前的預言有幾個成真(Gary Chen 導讀) | [knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md](./knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md) |
 | `2309.15217` | 30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白說大模型 2 支影片合併) | [knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) |
 | `2310.01831` | Code-to-Spec:從既有大型程式碼庫反推規格(CodeConcise、Clang、ACSL、C→Rust) | [knowledge/technology/code-dev/spec-code-flow/code-to-spec-reverse-engineering-legacy-codebase.md](./knowledge/technology/code-dev/spec-code-flow/code-to-spec-reverse-engineering-legacy-codebase.md) |

@@ -1,0 +1,302 @@
+[
+ {
+  "q": "一個基金單月大賠六成多的經理人,為什麼還堅持說市場把 AI 看錯了?",
+  "path": "knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "富二代怎麼用雙層股權和上市公司外殼,湊出錢去搶一家好萊塢片廠?",
+  "path": "knowledge/investing/equity-research/paramount-warner-bros-ellison-cash-acquisition.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "為什麼同樣是財報超預期,這家數據分析公司這次卻一口氣飆了三成?",
+  "path": "knowledge/investing/equity-research/pltr-earnings-growth-ceiling-and-valuation-digestion.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "原本被認為會被 AI 取代的雲端軟體公司,為什麼財報季反而集體翻身?",
+  "path": "knowledge/investing/equity-research/software-stocks-ai-token-cost-and-agent-infrastructure.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "現在大科技股的行情,為什麼應該重視價值而不是追趨勢?該盯哪個訊號判斷 AI 進展?",
+  "path": "knowledge/investing/strategy/ai-investing-four-principles-stock-logic.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "九〇年代中期新興市場為什麼一個接一個爆發貨幣危機?熱錢和對沖基金各扮演什麼角色?",
+  "path": "knowledge/investing/strategy/capital-flows-1990s-crisis-chain-mexico-asia-russia.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "不想猜高低點、有閒錢就能直接買的基金有哪幾檔?挑選要符合什麼條件?",
+  "path": "knowledge/investing/strategy/four-buy-anytime-etfs.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "市場看起來過熱時,還要繼續固定投入嗎?為什麼等回檔再進場常是輸家做法?",
+  "path": "knowledge/investing/strategy/just-keep-buying-nick-maggiulli.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "長期持股時要賣出一部分,應該先賣哪一檔?怎麼樣才能在大跌時撐得住?",
+  "path": "knowledge/investing/strategy/long-term-investing-six-rules-moboo.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "為什麼說完全不承擔風險的退休規劃,反而可能讓人老了沒錢?",
+  "path": "knowledge/investing/strategy/retirement-risk-math-john-dagostino-coinbase.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "一個不看財報也不看 K 線的人,靠觀察青少年和家庭主婦的消費趨勢把兩萬美元做成數千萬,他的方法是什麼?",
+  "path": "knowledge/investing/strategy/social-arbitrage-chris-camillo.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "最高法院判決課關稅的緊急狀態法不合法之後,政府要退多少錢?為什麼實質稅率沒降多少?",
+  "path": "knowledge/investing/strategy/us-tariff-ieepa-struck-down-refunds-and-section-301.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "股價帶量衝過前面高點卻追高被套,要用哪些條件分辨是真突破還是假突破?",
+  "path": "knowledge/investing/technical-analysis/breakout-four-layers-of-evidence.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "有人賠了三百多萬後整理的短線操作守則,具體有哪幾條?",
+  "path": "knowledge/investing/technical-analysis/short-term-trading-7-rules.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "有些人跟他聊天就是覺得很有意思,背後的特質是什麼?是會講笑話嗎?",
+  "path": "knowledge/life/communication/four-traits-interesting-conversation.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "AI 代理跑很久、還有子代理時,前端收到的即時輸出格式該怎麼設計才不會斷線就丟失進度?",
+  "path": "knowledge/technology/ai-agents/applications/agent-streaming-format-design.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "讓 AI 做程式碼漏洞檢查時,為什麼流程設計比換更強的模型還重要?",
+  "path": "knowledge/technology/ai-agents/applications/cloudflare-security-audit-skill-pipeline.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "給 AI 代理用的網路搜尋服務,把找線索和抓全文拆成兩個介面,價格怎麼算?",
+  "path": "knowledge/technology/ai-agents/applications/deepseek-search-fetch-api-agent-evidence.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "Meta 推出的免費個人 AI 助理要怎麼註冊領額度?它會主動做事的風險是什麼?",
+  "path": "knowledge/technology/ai-agents/applications/meta-muse-beginner-guide-instagram-threads-gary-chen.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "寫了一大堆規則的技能檔卻沒讓 AI 表現變好,要從哪幾個層面逐步排查?",
+  "path": "knowledge/technology/ai-agents/applications/skill-evaluation-four-layer-checklist-google-qq.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "完全不懂遊戲引擎,能不能叫 Claude 直接在編輯器裡幫我擺場景做遊戲?要花多少成本?",
+  "path": "knowledge/technology/ai-agents/applications/unreal-engine-mcp-claude-game-dev-reality-check.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "讓模型用外部工具、接標準化工具生態、和別的代理合作,這三種層次有什麼差別?",
+  "path": "knowledge/technology/ai-agents/foundations/function-calling-mcp-a2a.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "怎麼避免自己變成幫 AI 手動分派任務的傳話員?把分工與驗收畫成圖有什麼好處?",
+  "path": "knowledge/technology/ai-agents/foundations/graph-engineering-node-edge-state.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "為什麼只做參數型別檢查不夠,還要用知識本體來擋住大模型亂呼叫工具?",
+  "path": "knowledge/technology/ai-agents/foundations/neuro-symbolic-ontology-guardrails-frank-coyle.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "做 AI 代理展示很漂亮但一上線就行不通,該怎麼依需求挑架構?多加一層有什麼代價?",
+  "path": "knowledge/technology/ai-agents/foundations/seven-agent-architectures-selection-guide.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "有哪篇大型綜述把智慧代理的記憶從載體、用途和變化過程三個角度整理?",
+  "path": "knowledge/technology/ai-agents/memory-retrieval/agent-memory-survey-forms-functions-dynamics.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "號稱讓 AI 讀程式碼省一百多倍成本的說法該怎麼看?兩種程式碼知識圖譜工具差在哪?",
+  "path": "knowledge/technology/ai-agents/memory-retrieval/codebase-memory-vs-codegraph-two-routes.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "想準備生產級 AI 系統設計面試,有沒有持續更新的開源章節式指南?",
+  "path": "knowledge/technology/ai-agents/resources/ai-system-design-guide.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "同樣月費兩百美元,不同家 AI 訂閱換算成 API 價格差多少?為什麼廠商願意補貼?",
+  "path": "knowledge/technology/ai-industry/ai-subscription-api-equivalent-value-semianalysis.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "哪個模型擅長發現程式錯誤、哪個擅長動手修好?選模型該看什麼?",
+  "path": "knowledge/technology/ai-productivity/astra-vs-fable-find-bugs-vs-fix-bugs.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "為什麼把一大堆資料丟給 AI 會浪費算力?怎麼讓它把力氣花在真正推理上?",
+  "path": "knowledge/technology/ai-productivity/context-engineering-processing-vs-thinking.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "怎麼在不降低成果品質的前提下,讓同一個專案的 AI 花費砍掉一半以上?",
+  "path": "knowledge/technology/ai-productivity/model-routing-compute-allocation.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "光會跟 AI 聊天已經不算本事了,真正讓人拉開差距的是哪幾種能力?",
+  "path": "knowledge/technology/ai-productivity/three-valuable-ai-skills.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "用第三方中轉站呼叫模型時,怎麼用密碼學證明回應真的來自指定模型而不是被偷換?",
+  "path": "knowledge/technology/ai-safety/flashprove-zk-proof-of-model-identity-api-gateway.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "剛接觸 Claude Code 的新手,面對一堆新功能,應該先從哪三件事開始?",
+  "path": "knowledge/technology/claude-code/claude-code-ten-concepts-three-first-steps-jayluxai.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "Claude 閒置時整理記憶檔案的機制是怎麼運作的?記憶檔用久了會出什麼問題?",
+  "path": "knowledge/technology/claude-code/claude-memory-dreaming-four-layers-gary.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "接手沒有文件的老舊大型 C 程式庫,怎麼用 LLM 加靜態分析還原出系統規格?",
+  "path": "knowledge/technology/code-dev/spec-code-flow/code-to-spec-reverse-engineering-legacy-codebase.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "有哪個用 Rust 重寫的輕量 agent 執行時,和只需幾秒音訊就能本地複製聲音的工具,在同一期週報?",
+  "path": "knowledge/technology/github-weekly/issue-105.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "哪一期週報提到評測與紅隊測試工具被大廠收購,同時收錄了 Claude 狀態列顯示插件?",
+  "path": "knowledge/technology/github-weekly/issue-107.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "哪一期介紹先輸出有型別限制的中間格式再由程式畫出可驗證架構圖的技能?",
+  "path": "knowledge/technology/github-weekly/issue-130.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "有哪個技能能讓程式助理少講客套,先給下一步動作,適合注意力不集中的使用者?",
+  "path": "knowledge/technology/github-weekly/issue-131.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "哪一期介紹用 12 到 24 GB 小顯卡跑超大專家混合模型的方法,以及開源人形機器人?",
+  "path": "knowledge/technology/github-weekly/issue-136.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "哪一期週報講到連接代理與前端的事件協議到 1.0,還有可自架的個人記帳工具?",
+  "path": "knowledge/technology/github-weekly/issue-139.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "為什麼讓模型先寫出推理步驟就會答得更準?後來有人說這其實只是假象,依據是什麼?",
+  "path": "knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "把隨機性參數設成零,同一個問題為什麼還是得到不同答案?",
+  "path": "knowledge/technology/llm-internals/inference/defeating-nondeterminism-batch-invariance.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "Anthropic 怎麼借用研究人類意識的理論,找出模型內部能被說出口的那層思考?",
+  "path": "knowledge/technology/llm-internals/interpretability/j-space-global-workspace-claude.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "在對話產品裡放廣告,為什麼不能照搬搜尋廣告架構?誰來判斷、誰來管錢?",
+  "path": "knowledge/technology/system-design/chatgpt-ads-stack-llm-orchestrator.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "無線網路是怎麼把數位資料裝進電波,又怎麼在有限頻寬裡塞進更多資料?",
+  "path": "knowledge/technology/telecom/wifi-how-it-works.md",
+  "kind": "semantic"
+ },
+ {
+  "q": "Morgan Stanley 70%",
+  "path": "knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "GKO 俄羅斯 1998",
+  "path": "knowledge/investing/strategy/capital-flows-1990s-crisis-chain-mexico-asia-russia.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "1,660 億美元",
+  "path": "knowledge/investing/strategy/us-tariff-ieepa-struck-down-refunds-and-section-301.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "Search Fetch 0.75 美元",
+  "path": "knowledge/technology/ai-agents/applications/deepseek-search-fetch-api-agent-evidence.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "arXiv:2512.13564",
+  "path": "knowledge/technology/ai-agents/memory-retrieval/agent-memory-survey-forms-functions-dynamics.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "$21.7 $9.15",
+  "path": "knowledge/technology/ai-productivity/model-routing-compute-allocation.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "zeroclaw voicebox",
+  "path": "knowledge/technology/github-weekly/issue-105.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "promptfoo 被 OpenAI 收購",
+  "path": "knowledge/technology/github-weekly/issue-107.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "Strata DeepInfer",
+  "path": "knowledge/technology/github-weekly/issue-136.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "batch_invariant_ops",
+  "path": "knowledge/technology/llm-internals/inference/defeating-nondeterminism-batch-invariance.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "FlashProve 19 MB 證明",
+  "path": "knowledge/technology/ai-safety/flashprove-zk-proof-of-model-identity-api-gateway.md",
+  "kind": "keyword"
+ },
+ {
+  "q": "UE 5.8 MCP",
+  "path": "knowledge/technology/ai-agents/applications/unreal-engine-mcp-claude-game-dev-reality-check.md",
+  "kind": "keyword"
+ }
+]

@@ -179,6 +179,8 @@ flowchart LR
 - [[agent-harness-loop-llmops-eval-explained]] — Agent 迴圈與 LLMOps 評測
 - [[function-calling-mcp-a2a]] — Tool call 與 MCP 的運作
 - [[ai-compute-token-economics]] — token 計價與算力成本
+- [[hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval]] — 本庫實測:BM25 + NIM 向量(70/30)+ 重排,困難題庫 R@1 0.96 → 1.00
+
 
 ## 來源
 

@@ -42,3 +42,7 @@ scripts/market/data/
 # --- 測試暫存 ---
 .hypothesis/
 .pytest_cache/
+
+# --- 本機金鑰與檢索快取(不進版控) ---
+.env
+scripts/knowledge/data/
