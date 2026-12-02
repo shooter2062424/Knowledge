@@ -42,6 +42,24 @@ flowchart TD
     E --> L2
 ```
 
+### 官方兩張圖:起司模型與一個變更的一生(2026-12-02 增補)
+
+> 以下兩張是 Anthropic 部落格的原圖(經 Addy Osmani 的 X 貼文流傳),屬流程與結構圖,不是文字頁面截圖。
+
+![Layers, not one gate:六層檢查加底下的快速回滾,像瑞士起司的洞](assets/claude-code-team-code-review-seven-layers/layers-not-one-gate.jpg)
+
+怎麼讀這張:
+- 每層是一片有洞的板子(verification、required CI、AI review、security review、human approval、merge queue + flags);**紅點是問題,掉進洞就漏到下一層,撞到實心板面就被擋下**。
+- 每層的洞開在**不同位置**,所以多數問題會被某一層攔住;只有正中間那條紅色虛線穿過每一層的洞,代表「前六層全漏」的少數變更,最後落到底部的 **fast rollback**。
+- 圖說寫「六層檢查,回滾墊在底下」,所以「六層」與「七層」是同一套東西的兩種數法(見第七節)。重點不是層數,而是**沒有單一關卡、也不奢望任何一層完美**。
+
+![The life of a change:從作者機器到使用者的九個步驟,分提交前、每個 PR、合併、合併後四段](assets/claude-code-team-code-review-seven-layers/life-of-a-change.jpg)
+
+怎麼讀這張:
+- 圖例三種符號:**打勾圈 = 自動化**、**橘色菱形 = 人決定,依風險調整**、**回轉箭頭 = 復原**。九個步驟裡只有「Risk-based approval」是菱形,即全流程只有這一步需要人,而且人數由分類器按風險決定(0 / 1 / 2 人,部分路徑一定要人)。
+- 分段:提交前(驗證)→ 每個 PR(CI、Claude code review、安全審查、風險批准)→ 合併(merge queue)→ 合併後(flag 內部先用、灰度發布、觀察後前修或回滾)。
+- ⚠️ 圖裡 Required CI 排在 Claude code review 之前,正文清單則把 AI 審查排在第 2 層、CI 第 4 層。**這是呈現順序不同,不是執行順序**:兩者都在 PR 上自動跑,任一紅燈或未結案發現都擋合併。
+
 ### ① 提交前驗證
 
 - 派任務給 Claude 時,附上**可執行的驗證手段**(測試、建置、可比對的截圖)。Claude 必須展示執行結果,不能只說「做完了」。
@@ -198,14 +216,46 @@ flowchart TD
 
 ---
 
+## 八、增補:2026-12-02 貼文對照(Addy Osmani X 貼文的繁中導讀)
+
+來源是一則繁中社群貼文(附上述兩張圖,原出處為 [Addy Osmani 的 X 貼文](https://x.com/addyosmani/status/2114604912520921136)),標題〈人工 Code Review 撐不住了:七層防線〉。已逐項對照 Anthropic 原文:
+
+| 貼文說法 | 原文 | 判定 |
+|---|---|---|
+| 90% 程式碼是 Claude 寫的 | 約 90%(僅指 Claude Code 這個產品) | ✅ |
+| monorepo 每天變更 5 月約 2,500、9 月超過 30,000 | 同 | ✅ |
+| 6 到 9 月 PR 翻倍以上、需 revert 比例降 40% 以上 | 同 | ✅ |
+| Boris Cherny 估計驗證讓品質好 2 到 3 倍 | 原文是「final result two to three times better」(最終結果好兩到三倍),是他的**個人估計**,不是實測 | ✅ 但要標明是估計 |
+| 一個 PR 的 agent 作者與審查者一夜來回 50 多輪,約 59% 是第一輪就存在的程式碼 | 同(原文說是一個 CLI PR) | ✅ |
+| 三輪後要求作者重想、之後只審新 diff、指出一類 bug、不重複回報 | 同 | ✅ |
+| 風險看變更不看作者;計費、自動更新、CI 一定要人審;agent 核准不算數 | 原文列的敏感例子是快取、自動更新器、系統提示詞;**任何 CI workflow 檔一定要人**。「計費」是原文「人還要審的風險程式碼」那段的例子(billing、auto-updater、CI workflows) | ✅ 兩處皆有出處,貼文把兩段合併 |
+| 把造成事故的 PR 收集成評測集,每天考審查機器人 | 同,且須經熟悉程式碼的工程師確認每個 bug | ✅ |
+| 「每層都會漏,但很少有 bug 能連過七層」 | 原文沒有這個量化說法,是貼文作者(借起司模型圖)的**修辭**,沒有「連過幾層的機率」這種數據 | ⚠️ 修辭,非原文數字 |
+
+貼文漏掉、值得補的三點(原文有,前面章節已涵蓋大半,這裡只標新增):
+- ⭐ **「誰下指令誰算必要審查者」**:agent 寫的 PR,**叫 agent 做事的那個人**算一個必要審查者;這是避免「agent 寫、agent 審、沒人負責」的設計。
+- ⭐ **批准綁定特定 commit**:新 commit 進來,系統無法擔保的變更要重新批准(前面「硬約束」已有,這裡補「為什麼」:批准的是當時那份 diff,不是整個 PR)。
+- **兩個分類器**:一個決定檔位,另一個判斷「這個變更是否無論檔位都需要人」;後者讓敏感路徑不會被低檔位偷渡。
+
+應用案例(對照本圖在小團隊落地,屬我的整理,**不是原文做法**):
+- 圖二的「打勾圈」多半可以直接用現成工具:必過 CI 用 GitHub 的 required status checks;合併佇列用 merge queue;「新 commit 讓批准作廢」用 dismiss stale approvals;「敏感路徑一定要人」用 CODEOWNERS。
+- 圖二唯一的菱形,就是你自己要決定的:**哪些路徑算高風險**。先列三條(認證、計費、CI 設定)就夠,再逐步調。
+- 最後一格「觀察、前修或回滾」要先有東西可回:至少做到新功能藏 flag、部署可一鍵還原,再談放寬人工審批。
+
+---
+
 ## 來源
 
 - Why QQ〈AI 写了九成代码,回滚率反降四成〉:https://www.youtube.com/watch?v=-snid-l-rOA(官方 zh-Hans 字幕)
 - Anthropic(claude.dev 部落格)〈How the Claude Code team does code review〉,2026-10-15:https://claude.dev/blog/solving-code-review-at-anthropic/
+- Addy Osmani X 貼文(兩張原圖出處):https://x.com/addyosmani/status/2114604912520921136
+- 繁中貼文導讀〈人工 Code Review 撐不住了〉(2026-12-02 貼入,對照原文見第八節)
+- InfoQ 報導:https://infoq.com/news/2026/11/claude-code-review(65→78%、8.9→1.5% 與原文一致)
 
 ## 相關筆記
 
 - [[ub-mode-uncle-bob-quality-gate-skill-crapper-dryer-mutator]] — 同主題:ub-mode:Bob 大叔給 coding agent 的「工程質量門禁」技能
 - [[ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq]] — AI 寫太快:Merz 脆弱代碼庫與 Needle in the Repo、DORA 核實
-- [[ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq]] — AI 寫太快:Merz 脆弱代碼庫與 Needle in the Repo、DORA 核實
 - [[linus-llm-kernel-patch-vs-gcc-ai-policy]] — 同主題:Linus 用 Claude Code 寫內核補丁、GCC 劃下 15 行紅線:
+- [[claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil]] — 同主題:人是爛審核員、「收得回來嗎」與檢查點
+- [[ai-native-sdlc-landing-checklist]] — 同主題:AI 原生 SDLC 落地清單(評審從逐行朗讀改成證據判斷)
