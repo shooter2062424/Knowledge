@@ -259,3 +259,4 @@ flowchart TD
 - [[linus-llm-kernel-patch-vs-gcc-ai-policy]] — 同主題:Linus 用 Claude Code 寫內核補丁、GCC 劃下 15 行紅線:
 - [[claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil]] — 同主題:人是爛審核員、「收得回來嗎」與檢查點
 - [[ai-native-sdlc-landing-checklist]] — 同主題:AI 原生 SDLC 落地清單(評審從逐行朗讀改成證據判斷)
+- [[claude-code-2-1-335-seven-features-pitfalls-yaha]] — 2.1.333–335 七項功能實測(REVIEW.md 子目錄、Interrupt hook 等)對照官方日誌
