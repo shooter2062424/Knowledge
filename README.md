@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-494_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-495_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -898,6 +898,7 @@ flowchart LR
 | 主題 | 一句話 |
 |---|---|
 | [你以為健康,其實天天慢性發炎:四個敵人與四個對策](./knowledge/health/wellness/chronic-inflammation-four-enemies.md) | 超加工食品/久坐/內臟脂肪/睡眠不足走四條路徑;只改一個或吞薑黃素沒用;驗 HS-CRP |
+| [對學習有益的 10 種食物、該避免的 7 種:書中清單逐項對照研究](./knowledge/health/wellness/learning-foods-to-eat-and-avoid-zero-pressure-learning-book-ch4.md) | 《零壓力學習法》ch4 轉寫+對照 Cochrane/COSMOS-Mind/WHO/FDA:Omega-3、可可、花青素多為相關或混雜;綠茶咖啡因專注力有支持;400 mg 咖啡因上限;高 GI 與炸物嗜睡未核實;⚠️ 非醫療建議 |
 | [晚吃、少睡、節食:三項研究怎麼說(三立新聞網,核對哈佛/芝大/UCLA 摘要)](./knowledge/health/wellness/late-eating-sleep-dieting-hunger-leptin-three-studies-setn.md) | 晚吃增加飢餓並降低能量消耗(哈佛 Cell Metab 2022)、多睡 1.2 小時少吃 270 大卡(芝大 JAMA IM 2022)、節食者 1/3–2/3 復胖超過減掉的(UCLA 2007);⚠️ 16%、2 倍、31 項等數字摘要未寫,未能核實;巧克力建議無實驗佐證 |
 
 ### ❤️ cardiovascular(心血管)

@@ -118,3 +118,4 @@ flowchart TD
 - [[ldl-cholesterol-targets-plaque-regression]] — 慢性發炎與血管斑塊的同一條主線
 - [[hidden-money-draining-habits]] — 小習慣慢性累積造成的長期損失
 - [[late-eating-sleep-dieting-hunger-leptin-three-studies-setn]] — 晚吃、少睡與節食的三項研究
+- [[learning-foods-to-eat-and-avoid-zero-pressure-learning-book-ch4]] — 學習用的食物清單逐項對照研究(Omega-3、咖啡因、代糖、GI)

@@ -43,6 +43,7 @@
 
 - [[chronic-inflammation-four-enemies]]:同為睡眠不足與代謝的健康保健筆記
 - [[ldl-cholesterol-targets-plaque-regression]]:代謝與心血管風險的醫師衛教整理
+- [[learning-foods-to-eat-and-avoid-zero-pressure-learning-book-ch4]] — 學習用的食物清單逐項對照研究(Omega-3、咖啡因、代糖、GI)
 
 ## 來源
 
