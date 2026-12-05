@@ -125,6 +125,7 @@ flowchart LR
 - [[model-evaluation-techniques-guide]] — 同主題:模型評估與統計嚴謹性,會用到信賴區間與 Chi-square 檢定
 - [[supervised-ml-algorithms-guide]] — 貝氏分類與邏輯迴歸背後的機率假設
 - [[trading-math-expectancy-variance-risk]] — 期望值、變異數與連虧機率的交易數學版
+- [[monte-carlo-method-curse-of-dimensionality-mcmc-holomorphiclabs]] — 蒙特卡羅:抽樣估期望、重要性採樣、MCMC,附模擬核實
 
 ## 來源
 

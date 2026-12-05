@@ -160,6 +160,84 @@ flowchart TD
 | 質譜 / 智谱的 5.4 | 智譜某模型版本 | 畫面未顯示,**未能核實** |
 | 面堂 | 面談或面試 | 字幕不清,推定 |
 
+## 十一、補充(2026-12-06):三少科技的「無人值守夜班」實測
+
+> 影片:三少科技〈[Orca bot 完整上手教程,全程实操!保姆级新手教程](https://www.youtube.com/watch?v=wqBD2nnevPM)〉(2026-11-30,約 21 分 4 秒)。
+> ⚠️ 該片 YouTube 字幕被 429 擋掉,**逐字稿以 CPU 版 Whisper(`large-v3-turbo`)轉錄,非官方字幕**;模型名、設定畫面已用截圖校正。說明欄含多個 AI 訂閱與 API 中轉站連結(屬頻道自家推廣),**本筆記不採用、不推薦**。
+
+**和上面 AI随风那支的差別**:AI随风講「該建幾個 Bot、怎麼分類」;這支把三個 Bot(開發、審查、總管)拉進群組,**實際排了一次凌晨的夜班**,第二天驗收,並誠實記下踩坑。單一專案、5 個明確的 GitHub issue(3 個 bug、2 個新功能)、小型網頁記帳本,**樣本只有一次**。
+
+### 一、架構與設定([1:05](https://www.youtube.com/watch?v=wqBD2nnevPM&t=55s))
+
+| Bot | 模板 / 模型(畫面確認) | 職責 |
+|---|---|---|
+| 開發 | Bug 調查模板;Codex `GPT-6.2-Sol`、XHigh | 查原因 → 你同意才動手 → 開獨立工作者改 → 提 PR |
+| 審查 | PR 評審模板;Codex `GPT-6.2-Astra` | 審 PR,打回或放行;刻意換模型避免「自己審自己」盲區 |
+| 總管 | 空白建立 | **只派活與回報**,不寫碼、不合併 PR |
+
+- 權限三個全開「完全訪問」([3:28](https://www.youtube.com/watch?v=wqBD2nnevPM&t=198s)),理由是夜班沒人點批准。這與本篇 §八第 3 點相同:**預設就很寬,作者自己也建議只在獨立專案這樣開**,有讀信件或別人能找 Bot 說話的,改回「請求批准」([18:52](https://www.youtube.com/watch?v=wqBD2nnevPM&t=1122s))。
+- 審查原想用 Google 的 Antigravity CLI,沒裝好、也沒登入,**建群組時會報 `Orca can't run this agent in a chat here`**,換成 Codex 才成功([8:27](https://www.youtube.com/watch?v=wqBD2nnevPM&t=497s))。
+
+### 二、三個最容易踩的坑(影片親身遇到)
+
+1. **總管沒被要求「用 @名字點名」,就自己開工作者把碼寫了**,另外兩個 Bot 乾等([7:30](https://www.youtube.com/watch?v=wqBD2nnevPM&t=440s))。職責描述一定要寫「派活時在回覆裡 @ 對象」。
+2. **群組輸入框的「回覆對象」要手動選總管,而且你自己別打 @**:你一打 `@開發`,開發就被直接喚醒、越級,總管被架空([8:27](https://www.youtube.com/watch?v=wqBD2nnevPM&t=497s))。
+3. **電腦休眠設定要選「開啟」而不是「代理」**:「代理」只在 Bot 正在工作時才擋休眠,但夜班開工前沒人在工作,電腦可能前半夜就睡了([10:03](https://www.youtube.com/watch?v=wqBD2nnevPM&t=593s))。
+
+### 三、夜班結果(凌晨 1:30–2:19,共 49 分鐘,[11:26](https://www.youtube.com/watch?v=wqBD2nnevPM&t=676s))
+
+總管的夜班指令([10:31](https://www.youtube.com/watch?v=wqBD2nnevPM&t=621s)):1:30 開工,依序做 issue 3–5,一次一個,審查過了就派下一個、不等人合併;每天 7:45 發晨報。畫面中總管自己把規則寫得更嚴:**每次只點名一位、返工最多兩次、不開工作者、不擅自合併**([11:20](https://www.youtube.com/watch?v=wqBD2nnevPM&t=670s))。
+
+| PR | 內容 | 審查 |
+|---|---|---|
+| 8 | 網頁刷新後記錄就消失 | 打回 1 次後通過 |
+| 9 | 按類別統計花費 | 一次放行 |
+| 10 | 每筆帳單加刪除鈕 | 打回 **2 次**:①與 PR 8 並用可能誤刪、localStorage 讀取失敗時刪除鈕悄悄失效;②雙分頁交叉刪除會刪錯 |
+
+審查打回的理由,作者說「換我自己手動審大概想不到多分頁這個極端情況」([12:55](https://www.youtube.com/watch?v=wqBD2nnevPM&t=765s));這是作者的主觀感受,**不是對照實驗**。
+
+### 四、隔天驗收:測試全過,仍然有問題
+
+- 手動合併 PR 8 後,PR 9 因三個 PR 改同一批檔案而**衝突**;同步到最新 main 後,審查又抓出**精度問題**(兩類各記 0.5 分,四捨五入後小計各 1 分、總計只有 1 分),連續返工到「兩次」上限,總管**照規則停下來找人**([14:24](https://www.youtube.com/watch?v=wqBD2nnevPM&t=854s))。作者出手定方向:**金額底層改成以「分」為單位的整數**,審查隨後通過 24 項測試與 2,550 個精度用例([14:36](https://www.youtube.com/watch?v=wqBD2nnevPM&t=866s))。
+- PR 10 與最新 main 同步後,總管說可以合,但**同步後的新提交審查根本還沒看過**;要求再審,又抓出兩個 bug(舊記錄編號重複導致刪不掉、雙頁交替刪除後重開網頁記錄「詐屍」),([15:07](https://www.youtube.com/watch?v=wqBD2nnevPM&t=897s))。
+- 全部合併、5 個 issue 自動關閉後,作者**自己打開網頁**才發現:**刷新按鈕被擠成直排、撐破卡片**([16:20](https://www.youtube.com/watch?v=wqBD2nnevPM&t=970s))。35 項測試連跨分頁 bug 都抓到,卻沒人發現按鈕歪了,原因是**作者第一天自己立的規則「測試只用 Node 跑、不要開瀏覽器」**([4:15](https://www.youtube.com/watch?v=wqBD2nnevPM&t=245s)),Bot 全程只在程式層面盲測。
+
+### 五、用量與額度([17:17](https://www.youtube.com/watch?v=wqBD2nnevPM&t=1027s))
+
+| 數字 | 作者說法 | 核實 |
+|---|---|---|
+| 夜班總量 | 約 2,800 萬 token,其中 **94% 命中快取**,實際輸出約 17 萬 | ❓ 作者查 Codex 日誌,畫面未顯示出處,**未能核實**;「94%」指快取命中,不是省下的比例 |
+| 先前建三個 Bot 加修兩個 bug | 約 400 萬 | ❓ 同上 |
+| 巡視(預設開) | 工作日 8:00–20:00 每 4 小時醒一次,每次每個 Bot 約 14–21 萬 token;3 個 Bot 一天 4 次約 220 萬 | ✅ 設定畫面確有「巡視 4 小時」與「記憶維護」開關([17:55](https://www.youtube.com/watch?v=wqBD2nnevPM&t=1065s)),repo 搜尋 `patrol` 無對應字眼,**頻率只能以畫面為準**;220 萬與 14–21 萬×12 次的範圍(約 168–252 萬)**算術一致**,但單次用量是作者實測 |
+| 記憶維護 | 每天凌晨 3 點後,一次約 2 萬 | ✅ repo(`src/shared/bots/bot-tidy-up.ts`):每晚 3 點後、預設開、每週選項;主機睡過了會在 3–8 點補跑到下一晚前;約 2 萬 token 是作者數字 |
+| 「錯過排程 12 小時內醒來會補跑」 | 作者用命令列查設定 | ❓ **未能核實**:我只在 repo 找到記憶維護的補跑邏輯,自動化排程的 12 小時視窗沒查到 |
+
+隔天 8:53 作者的 Codex 額度用完,三個 Bot 同時停擺,**儲值後**才合併最後的修按鈕 PR 11([17:55](https://www.youtube.com/watch?v=wqBD2nnevPM&t=1065s)附近)。
+
+### 六、三條作者的鐵律與我的補充([20:25](https://www.youtube.com/watch?v=wqBD2nnevPM&t=1215s))
+
+1. **測試全過 ≠ 真的能用**:UI 一定要自己打開看一遍。補充:這次漏掉是因為**自己下的「不開瀏覽器」規則**,不是 Bot 能力問題;要審 UI 就得給審查 Bot 瀏覽器或截圖能力。
+2. **合併前確認審查看的是最新提交**:這次兩度出現「同步 main 後的新提交沒人審」。補充:規則可寫進總管提示詞:「任何新提交都要重新點名審查才算通過」。
+3. **最後的合併永遠自己按**。
+
+作者自己也承認的限制([20:01](https://www.youtube.com/watch?v=wqBD2nnevPM&t=1191s)):專案很小、需求明確;**幾十萬行的大專案或模糊需求能不能跑通沒測**,電腦必須整晚開著。
+
+### 七、應用案例
+
+- **個人專案想試「夜班」**:先用 3 個 issue、每次只派一個、返工上限 2,隔天早上只做驗收;不要第一次就掛一整週。
+- **多分支同檔案**:作者的衝突不是 Bot 問題,是任務切得相互依賴。夜班指令改成「一個 PR 合併後才開下一個」,或把相依任務合成一個。
+- **預算有限**:先關巡視(預設工作日每 4 小時一次,3 個 Bot 一天就約 220 萬 token),需要時手動叫醒。
+
+### 八、字幕還原(Whisper 誤聽,依畫面)
+
+| 轉錄寫法 | 校正為 | 依據 |
+|---|---|---|
+| Oka、奥卡、Orca | **Orca** | 畫面、說明欄標題 |
+| Grogbot、Glockbot | **Grok Bot** | 與上一支同頻道說法;本片畫面未直接顯示 |
+| GPT6.2Soul / Astra | **GPT-6.2-Sol / GPT-6.2-Astra** | 畫面截圖([3:26](https://www.youtube.com/watch?v=wqBD2nnevPM&t=196s)、[6:14](https://www.youtube.com/watch?v=wqBD2nnevPM&t=364s)) |
+| 反攻、漏的跑 | 返工、Node 跑 | 語意 |
+| 夜半開工 | 夜班開工 | 語意 |
+
 ## 相關筆記
 
 - [[ai-orchestrators-32-tools-seven-dimensions]] — 32 款編排器七個維度比較,Orca 在其中
@@ -170,6 +248,8 @@ flowchart TD
 
 ## 來源
 
+- [三少科技〈Orca bot 完整上手教程,全程实操!保姆级新手教程〉](https://www.youtube.com/watch?v=wqBD2nnevPM)(2026-11-30,§十一;Whisper 轉錄,非官方字幕)
+- Orca repo `src/shared/bots/bot-tidy-up.ts`(記憶維護:每晚 3 點後、補跑視窗 3–8 點;經 GitHub code search 讀取,**未 clone 全 repo**)
 - [AI随风〈Grok Bot、Claude Duet 用不了?Orca 免费上手 AI 员工Bot〉](https://youtu.be/CsyDVkVUp9E)(2026-11-25)
 - [stablyai/orca](https://github.com/stablyai/orca) —— 已 clone 核實:`README.md`、`src/shared/connector-bot-github-contract.ts`、`src/shared/bot-soul.ts`、`src/shared/bot-memory-lines.ts`、`src/shared/bots/bot-template-catalog/`
 - [Orca 官網](https://orca.dev)、[Orca Bots](https://orca.dev/bots)(影片畫面;官方文件頁本次**未讀**)

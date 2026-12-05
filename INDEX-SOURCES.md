@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**573 個 YouTube video id**、**206 個 arXiv 編號**,涵蓋 **445 篇**筆記。
+> 統計:**576 個 YouTube video id**、**206 個 arXiv 編號**,涵蓋 **446 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(573 部,依 video id 排序)
+## YouTube(576 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -462,6 +462,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `SQMbCZH_5YY` | 先找規則,再判斷哪個選擇更有利:正期望值、手割分析,與「技術問題被講成心態問題」 | [knowledge/investing/strategy/positive-expectancy-rule-hunting-mark-yang.md](./knowledge/investing/strategy/positive-expectancy-rule-hunting-mark-yang.md) |
 | `sr3y1-iQ1vI` | CoreWeave 跌 50%:Neocloud「十倍股」的債務壓力測試(2026-10) | [knowledge/investing/equity-research/coreweave-neocloud-debt-stress.md](./knowledge/investing/equity-research/coreweave-neocloud-debt-stress.md) |
 | `SSfMy4Is9I8` | Looped Transformer:把同一組層重複跑,真的省顯存也更會推理嗎?從 Universal Transformer 到中間層循環(Caleb Writes Code) | [knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md](./knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md) |
+| `SWQdituZLD8` | 蒙特卡羅方法:用隨機性征服確定性——維數災難、重要性採樣、MCMC 到 VAE 與強化學習(HolomorphicLabs,附模擬核實) | [knowledge/technology/machine-learning/monte-carlo-method-curse-of-dimensionality-mcmc-holomorphiclabs.md](./knowledge/technology/machine-learning/monte-carlo-method-curse-of-dimensionality-mcmc-holomorphiclabs.md) |
 | `sX6n9lL_9F8` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `t0ZWNh-UXDs` | 一兆筆紀錄的即時搜尋:從 36 小時延遲砍到 5 分鐘的去重管線 | [knowledge/technology/system-design/trillion-record-realtime-search-kafka-dedup.md](./knowledge/technology/system-design/trillion-record-realtime-search-kafka-dedup.md) |
 | `T1k0MCmO-SA` | 《會想的人,先有錢》(Jonathan Clements):一整天看盤的人,沒有賺比較多 | [knowledge/investing/strategy/thinkers-get-rich-jonathan-clements.md](./knowledge/investing/strategy/thinkers-get-rich-jonathan-clements.md) |
@@ -528,6 +529,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `WP_uW6HiiFg` | 「肯定 → 否定 → 否定之否定」:一場即興辯論拆出的辯證思考法,與它的對照工具箱 | [knowledge/career/mindset/dialectical-negation-thinking-layered-cognition.md](./knowledge/career/mindset/dialectical-negation-thinking-layered-cognition.md) |
 | `wpb-DrbhEiY` | SpaceX 為什麼這時間點上市?Musk 在 JP Morgan 投資人訪談說了什麼 | [knowledge/investing/equity-research/spacex-ipo-musk-jpmorgan.md](./knowledge/investing/equity-research/spacex-ipo-musk-jpmorgan.md) |
 | `Wq1icAZYr4E` | Claude 訂閱的 9 個「付了錢卻沒打開」的設定:記憶搬家、Skill、連接器、Chrome、Cowork 排程與 Dispatch | [knowledge/technology/ai-productivity/claude-app-nine-hidden-settings-memory-skills-dispatch.md](./knowledge/technology/ai-productivity/claude-app-nine-hidden-settings-memory-skills-dispatch.md) |
+| `wqBD2nnevPM` | Orca Bots 怎麼建、該建幾個:先分類 12 件事,再切成三個 Bot(AI随风) | [knowledge/technology/ai-agents/applications/orca-bots-how-many-bots-to-build-ai-suifeng.md](./knowledge/technology/ai-agents/applications/orca-bots-how-many-bots-to-build-ai-suifeng.md) |
 | `wt2kiCU6sA0` | 普通人的 AI 入局點:FDE(前線部署工程師)與應用層落地(白白說大模型 2 支影片 + Anjana FDE 路線圖 PDF 合併) | [knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md](./knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md) |
 | `wTO77RICB1U` | 轉做 AI 應用開發的學習路線:從零基礎到 40K 架構的四個階段(白白說大模型 4 支影片合併) | [knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md](./knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md) |
 | `wu0zS1AuI_E` | 派拉蒙全現金收購華納兄弟:艾里森父子的「AB 股 + 上市殼」資本操作 | [knowledge/investing/equity-research/paramount-warner-bros-ellison-cash-acquisition.md](./knowledge/investing/equity-research/paramount-warner-bros-ellison-cash-acquisition.md) |
@@ -567,6 +569,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `ydxlle8MNu4` | Agent 長期記憶分層設計:別把一切丟進向量庫(四層記憶 + LVP + 雙時間戳 / 三層記憶 + 影子 Agent) | [knowledge/technology/ai-agents/memory-retrieval/agent-long-term-memory-layered-design-baibai.md](./knowledge/technology/ai-agents/memory-retrieval/agent-long-term-memory-layered-design-baibai.md) |
 | `yEQfbuFT3B0` | 第 126 期:MiniMax H3 全模態影音模型、PDF 解析分流、團隊級 Agent 記憶、低顯存跑大模型與逆向工程 Skill | [knowledge/technology/github-weekly/issue-126.md](./knowledge/technology/github-weekly/issue-126.md) |
 | `yF2BY8kQfyo` | HBM 高頻寬記憶體原理:矽中介層、TSV、堆疊鍵合一次看懂 | [knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md](./knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md) |
+| `YFu_EjlTk_w` | 所有程式碼都是垃圾,除了我的:Lauren Tan 把每次糾正變成確定性檢查(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
 | `yHNp_rT6uEo` | Jalapeño 首批跑分:推理晶片的評判標準換了,以及怎麼讀廠商自己給的數字 | [knowledge/technology/llm-internals/inference/jalapeno-inference-benchmark-boundaries.md](./knowledge/technology/llm-internals/inference/jalapeno-inference-benchmark-boundaries.md) |
 | `yLOtgJwjhZ8` | 打造「0 人 AI 公司」:用 Hermes Agent + Paperclip 讓 AI 互相協作 | [knowledge/technology/ai-agents/applications/zero-person-ai-company.md](./knowledge/technology/ai-agents/applications/zero-person-ai-company.md) |
 | `YM-6-QhGHgI` | 從零搞懂 RAG:用「巴菲特分身」走完 R、A、G 三步,以及答錯時的排查順序 | [knowledge/technology/ai-agents/memory-retrieval/rag-from-scratch-buffett-clone-gary.md](./knowledge/technology/ai-agents/memory-retrieval/rag-from-scratch-buffett-clone-gary.md) |

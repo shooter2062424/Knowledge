@@ -211,3 +211,4 @@ flowchart TD
 - [[ml-practice-projects-fifteen]] — 同類型的實戰專案與程式碼問題
 - [[unsupervised-ml-algorithms-guide]] — 同主題:非監督式機器學習演算法完整指南:K-Means、階層式、DBSCAN、PCA、t
 - [[probability-distribution-transformation-map-chihua]] — 機率分布轉換地圖:從 Uniform 一路串到 Chi-square,每條轉換用模擬核實
+- [[monte-carlo-method-curse-of-dimensionality-mcmc-holomorphiclabs]] — 蒙特卡羅:抽樣估期望、重要性採樣、MCMC,附模擬核實
