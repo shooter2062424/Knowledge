@@ -239,6 +239,7 @@ DSA 的新問題:為了從 100 萬個 token 挑 top-k,indexer 自己面對的候
 ---
 - [[issue-104]] — 同主題:GitHub Weekly 第 104 期:智譜 GLM-5 旗艦模型、AI 編
 - [[issue-112]] — 同主題:GitHub Weekly 第 112 期:DeepSeek V4 開源、GPT
+- [[open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind]] — 2026 開源模型注意力演化:SWA / Linear / Sparse / Compressed 四條省法與 MiniMax 退回 Full 的教訓
 
 ## 來源
 

@@ -118,6 +118,7 @@ Why QQ 的影片把 GLM-5.4 的循環機制和證據拆開講;我讀了**智譜�
 - [[pre-norm-vs-post-norm-transformer]] — Transformer 層結構與深度的相關背景
 - [[weight-space-programming-llm-edits-weights]] — 同頻道的另一篇架構題材
 - [[system-one-models-jev-calibrated-decisions]] — Why QQ 另一篇以「架構決定能力邊界」為主題的筆記
+- [[open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind]] — 2026 開源模型注意力演化:SWA / Linear / Sparse / Compressed 四條省法與 MiniMax 退回 Full 的教訓
 
 ## 來源
 

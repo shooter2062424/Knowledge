@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-499_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-500_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -195,6 +195,7 @@ flowchart LR
 | **三颗门牙X** — AI 工具實戰全流程教學 | 1 | [新版 Codex 全流程實戰](./knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md) |
 | **Claude Code 官方文件 + Anthropic 官方部落格** | 1 | [Claude Code 2026 功能演進時間軸](./knowledge/technology/claude-code/claude-code-2026-feature-timeline.md) |
 | **程序员老王** — 電腦科學基礎概念白話拆解 | 1 | [哈夫曼編碼與前綴碼](./knowledge/technology/system-design/huffman-coding-prefix-free-tree.md) |
+| **gdymind** — 大模型推理優化視角的架構盤點 | 1 | [2026 開源模型注意力演化](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) |
 | **一隻羊聊AI** — 從零理解作業系統系列 | 1 | [開機四棒接力與 27 秒實測(EP05)](./knowledge/technology/system-design/os-boot-process-firmware-bootloader-kernel-first-process-ep05.md) |
 | **ARC Prize Foundation(論文)** | 1 | [ARC-AGI-3 agentic 基準](./knowledge/technology/ai-safety/arc-agi-3-agentic-benchmark.md) |
 | **復旦大學 / 北京大學 / 上海啟迪智風(論文)** | 1 | [Agentic Harness Engineering](./knowledge/technology/ai-agents/foundations/agentic-harness-engineering-observability-evolution.md) |
@@ -506,6 +507,7 @@ flowchart LR
 ### 🧬 llm-internals(模型架構與推論)
 | 主題 | 一句話 |
 |---|---|
+| [2026 開源大模型注意力演化:為何沒人每層用 Full Attention?SWA / Linear / Sparse / Compressed 四條省法(gdymind 年終盤點)](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) | Full 的兩筆帳(平方計算、線性 KV 吃頻寬);Linear→DeltaNet→Gated DeltaNet→KDA 四步演進;MiniMax 走三條路後退回 Full 的官方理由已核實;⚠️MoE「3–6%」口徑混用、多項數字未能核實(標示) |
 | [AI 入門 13 個必懂概念(Anjana 輪播 PDF)](./knowledge/technology/llm-internals/architecture/ai-essential-13-concepts-beginner-map.md) | LLM/Token/神經網路/幻覺/LoRA/MoE/語音/Agentic/Vibe Coding;逐頁轉寫並指出幻覺投影片自相矛盾 |
 | [LLM、SLM、LRM、VLM 四種模型怎麼分、什麼時候用(企業 AI 路由法則)](./knowledge/technology/llm-internals/architecture/llm-slm-lrm-vlm-model-routing-guide.md) | 依任務選模型的路由表;來源為使用者提供的資訊圖,作者不明,僅作整理依據 |
 | [權重空間編程:讓 LLM 直接讀寫神經網路權重(Caleb Writes Code)](./knowledge/technology/llm-internals/architecture/weight-space-programming-llm-edits-weights.md) | 不訓練、由強 LLM 輸出數字改寫權重;Astra 改 Qwen3.5-0.8B 約 0.016% 權重,MATH-500 由 7.9% 升至 48.1% |
