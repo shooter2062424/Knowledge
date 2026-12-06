@@ -275,6 +275,7 @@ M1 用 7:1 Linear 混搭 → M2 退回純 Full Attention 並寫了一篇文章�
 - [[looped-transformers-universal-transformer-latent-reasoning-caleb]] — 循環層共享權重的來龍去脈
 - [[attention-residuals]] — K3 的殘差連接改造
 - [[vllm-pagedattention-engine-parameters-xiaobai-debug]] — 推理引擎層的 KV cache 管理
+- [[parallel-reconsideration-looped-drafter-speculative-decoding-gdymind]] — 同主題:Parallel Reconsideration:把 Looping 用在 speculative decoding 的 drafter
 
 ## 來源
 

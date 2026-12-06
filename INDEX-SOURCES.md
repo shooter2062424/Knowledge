@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**581 個 YouTube video id**、**210 個 arXiv 編號**,涵蓋 **450 篇**筆記。
+> 統計:**582 個 YouTube video id**、**211 個 arXiv 編號**,涵蓋 **451 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(581 部,依 video id 排序)
+## YouTube(582 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -453,6 +453,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `rQR_0WZzjV4` | SSD 怎麼存資料:從量子穿隧到 3D NAND 陣列 | [knowledge/technology/hardware/ssd-nand-flash-floating-gate-engineering.md](./knowledge/technology/hardware/ssd-nand-flash-floating-gate-engineering.md) |
 | `Ru_YVdveirY` | 30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白說大模型 2 支影片合併) | [knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) |
 | `rv9aZRdtxsU` | MCP 無狀態化怎麼遷移:十分鐘自查、三個真正危險的點,與「狀態在哪裡,責任就在哪裡」 | [knowledge/technology/ai-agents/foundations/mcp-stateless-migration-guide.md](./knowledge/technology/ai-agents/foundations/mcp-stateless-migration-guide.md) |
+| `RXaEtSieZU0` | 給草稿模型「再猜一次」的機會:Parallel Reconsideration——把 Looping 用在 speculative decoding 的 drafter(gdymind × Google 論文) | [knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
 | `rXFV1ivDe6c` | Grep 就夠了嗎?Agent Harness 如何左右「代理式檢索」 | [knowledge/technology/ai-agents/memory-retrieval/grep-vs-vector-agentic-search.md](./knowledge/technology/ai-agents/memory-retrieval/grep-vs-vector-agentic-search.md) |
 | `S-sYlFiGFv8` | Claude Code 團隊自己怎麼用 Claude Code:從盯 tool call 到只給目標 | [knowledge/technology/claude-code/claude-code-team-how-they-work.md](./knowledge/technology/claude-code/claude-code-team-how-they-work.md) |
 | `s3yiXTxueoI` | Harness / Loop / Graph 三層排障地圖:把「Agent 又抽風了」翻譯成可執行的排查工單 | [knowledge/technology/ai-agents/foundations/harness-loop-graph-troubleshooting-map.md](./knowledge/technology/ai-agents/foundations/harness-loop-graph-troubleshooting-map.md) |
@@ -612,7 +613,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(210 篇,依編號排序)
+## arXiv(211 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -824,6 +825,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2610.14224` | Harness²:不換模型、不訓練,讓 agent 遞迴改自己的配置檔,弱模型反超強模型 | [knowledge/technology/ai-agents/foundations/harness2-recursive-agent-harnessing-google.md](./knowledge/technology/ai-agents/foundations/harness2-recursive-agent-harnessing-google.md) |
 | `2610.30054` | OpenAI 稱矩陣乘法指數恰為 9/4(2.25):上界、下界、Lean 範圍,與對訓練、推理、晶片的真實影響(Why QQ + 一手來源核實) | [knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md](./knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md) |
 | `2610.35138` | AI 日報 2026-11-09:Claude Code「不要再問」外流密碼、純 CPU 跑 284B、寫碼全對只有 26.4%(維維 AI 技術工坊) | [knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md](./knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md) |
+| `2611.05724` | 給草稿模型「再猜一次」的機會:Parallel Reconsideration——把 Looping 用在 speculative decoding 的 drafter(gdymind × Google 論文) | [knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
 | `2611.26358` | 2026 開源大模型注意力演化:為何沒人每層都用 Full Attention?SWA、Linear、Sparse、Compressed 四條省法(gdymind 年終盤點) | [knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) |
 | `2611.30350` | RepoClean:AI 會寫程式卻不會刪程式,最強 Agent 只解決 23%(Why QQ) | [knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md](./knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md) |
 

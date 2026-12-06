@@ -429,3 +429,4 @@ flowchart LR
 - [[issue-116]] — 同主題:GitHub Weekly 第 116 期:Agent 記憶 OS、超省錢 De
 - [[diffusion-gemma]] — 同主題:DiffusionGemma:把「擴散」搬進語言模型,並行生成、可自我修正
 - [[open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind]] — 2026 開源模型注意力演化:SWA / Linear / Sparse / Compressed 四條省法與 MiniMax 退回 Full 的教訓
+- [[parallel-reconsideration-looped-drafter-speculative-decoding-gdymind]] — 同主題:Parallel Reconsideration:把 Looping 用在 speculative decoding 的 drafter

@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-502_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-503_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -195,7 +195,7 @@ flowchart LR
 | **三颗门牙X** — AI 工具實戰全流程教學 | 1 | [新版 Codex 全流程實戰](./knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md) |
 | **Claude Code 官方文件 + Anthropic 官方部落格** | 1 | [Claude Code 2026 功能演進時間軸](./knowledge/technology/claude-code/claude-code-2026-feature-timeline.md) |
 | **程序员老王** — 電腦科學基礎概念白話拆解 | 1 | [哈夫曼編碼與前綴碼](./knowledge/technology/system-design/huffman-coding-prefix-free-tree.md) |
-| **gdymind** — 大模型推理優化視角的架構盤點 | 1 | [2026 開源模型注意力演化](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) |
+| **gdymind** — 大模型推理優化視角的架構盤點 | 2 | [2026 開源模型注意力演化](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) · [Parallel Reconsideration:Looping 用在 drafter](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
 | **一隻羊聊AI** — 從零理解作業系統系列 | 1 | [開機四棒接力與 27 秒實測(EP05)](./knowledge/technology/system-design/os-boot-process-firmware-bootloader-kernel-first-process-ep05.md) |
 | **AI風向標** — AI 訪談剪輯與中英字幕解讀(⚠️ AI 配音、含推薦連結) | 1 | [Thariq 的 /human 資料夾:AI 寫的程式人看得懂](./knowledge/technology/ai-productivity/thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane.md) |
 | **ARC Prize Foundation(論文)** | 1 | [ARC-AGI-3 agentic 基準](./knowledge/technology/ai-safety/arc-agi-3-agentic-benchmark.md) |
@@ -508,6 +508,7 @@ flowchart LR
 ### 🧬 llm-internals(模型架構與推論)
 | 主題 | 一句話 |
 |---|---|
+| [給 drafter「再猜一次」:Parallel Reconsideration 把 Looping 用在 speculative decoding(gdymind × Google 論文)](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) | ⭐ 被拒 token 多是 drafter 沒把握處 → gate+bid 選位、原地重過同一層、與前進步同 batch(co-forward 只多 1.5–2.2%);接受長度 +5.3–10.2%、加速 +3.5–9.2%、仍無損;✅ 論文全文核對、⚠️ Whisper 把 28.5% 聽成 25.8%(畫面與論文更正);❓ Astra 傳聞未找到一手來源;限 ≤12B、單卡 H200、大 batch 增益縮水 |
 | [2026 開源大模型注意力演化:為何沒人每層用 Full Attention?SWA / Linear / Sparse / Compressed 四條省法(gdymind 年終盤點)](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) | Full 的兩筆帳(平方計算、線性 KV 吃頻寬);Linear→DeltaNet→Gated DeltaNet→KDA 四步演進;MiniMax 走三條路後退回 Full 的官方理由已核實;⚠️MoE「3–6%」口徑混用、多項數字未能核實(標示) |
 | [AI 入門 13 個必懂概念(Anjana 輪播 PDF)](./knowledge/technology/llm-internals/architecture/ai-essential-13-concepts-beginner-map.md) | LLM/Token/神經網路/幻覺/LoRA/MoE/語音/Agentic/Vibe Coding;逐頁轉寫並指出幻覺投影片自相矛盾 |
 | [LLM、SLM、LRM、VLM 四種模型怎麼分、什麼時候用(企業 AI 路由法則)](./knowledge/technology/llm-internals/architecture/llm-slm-lrm-vlm-model-routing-guide.md) | 依任務選模型的路由表;來源為使用者提供的資訊圖,作者不明,僅作整理依據 |
