@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-497_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-498_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -194,6 +194,7 @@ flowchart LR
 | **三颗门牙X** — AI 工具實戰全流程教學 | 1 | [新版 Codex 全流程實戰](./knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md) |
 | **Claude Code 官方文件 + Anthropic 官方部落格** | 1 | [Claude Code 2026 功能演進時間軸](./knowledge/technology/claude-code/claude-code-2026-feature-timeline.md) |
 | **程序员老王** — 電腦科學基礎概念白話拆解 | 1 | [哈夫曼編碼與前綴碼](./knowledge/technology/system-design/huffman-coding-prefix-free-tree.md) |
+| **一隻羊聊AI** — 從零理解作業系統系列 | 1 | [開機四棒接力與 27 秒實測(EP05)](./knowledge/technology/system-design/os-boot-process-firmware-bootloader-kernel-first-process-ep05.md) |
 | **ARC Prize Foundation(論文)** | 1 | [ARC-AGI-3 agentic 基準](./knowledge/technology/ai-safety/arc-agi-3-agentic-benchmark.md) |
 | **復旦大學 / 北京大學 / 上海啟迪智風(論文)** | 1 | [Agentic Harness Engineering](./knowledge/technology/ai-agents/foundations/agentic-harness-engineering-observability-evolution.md) |
 | **PricewaterhouseCoopers(論文)** | 1 | [Recursive Agent Harness](./knowledge/technology/ai-agents/foundations/recursive-agent-harness-harness-recursion.md) |
@@ -687,6 +688,7 @@ flowchart LR
 | [為什麼 AI 寫的網站一上線就掛?用手搖飲店看懂架構擴展](./knowledge/technology/system-design/scaling-web-architecture-bubble-tea.md) | 快取/Docker/CI-CD/負載平衡/Replica/微服務/CDN/Queue 是被問題逼出來的 |
 | [Milvus 架構拆解:從「Segment 不可變」到存算分離,以及 2.6 已經改掉的三件事(白白说大模型)](./knowledge/technology/system-design/milvus-architecture-vector-database.md) | ⭐⭐⭐ **最重要的一條規矩:資料檔案一旦生成就不可變** —— Growing Segment(記憶體、可查、無索引)→ flush → Sealed Segment(封存後才建索引),**舊資料只讀、新資料只寫,讀寫徹底解開**;⭐⭐ **三層組織 Collection → Partition → Segment**,Partition 的價值是**分區裁剪**;⭐⭐ **存算分離**(向量檢索讀多寫少,綁一起等於為了算力被迫買高配磁碟);⚠️⚠️⚠️ **本文三處補正:影片講的是 2.5 及更早的架構** —— **IndexNode 已在 2.6 移除**、**Woodpecker 零磁碟 WAL 取代 Pulsar/Kafka 外部相依**、**新增 StreamingNode 而 QueryNode 只剩歷史段批次查詢**;⭐ 另補 2.6 成本特性(RaBitQ 記憶體降 72%、分層儲存降 50%);⚠️ **純主鍵點查別用它,交給 Redis/Memcached**;⭐⭐⭐ **可帶走的通用手法:「可變的小窗口 + 不可變的大檔案」** |
 | [現在正在主導的 5 個程式設計概念](./knowledge/technology/system-design/dominating-programming-concepts.md) | 反應式/邊緣運算/資料導向設計/LLM 應用架構/本地優先;都是心智模型的轉變 |
+| [按下電源後電腦做了什麼?開機四棒接力與 27 秒實測(一隻羊聊AI 作業系統 EP05)](./knowledge/technology/system-design/os-boot-process-firmware-bootloader-kernel-first-process-ep05.md) | 韌體→開機載入程式→核心→第一個程式;實測 27 秒中前 12.6 秒是韌體、Windows 核心尚未起跑;核實快速啟動(關機≠重啟)與 iPhone 簽章鏈 |
 | [一兆筆紀錄的即時搜尋:從 36 小時延遲砍到 5 分鐘的去重管線](./knowledge/technology/system-design/trillion-record-realtime-search-kafka-dedup.md) | ReversingLabs 實戰:ScyllaDB 真相來源 + Kafka 觸發 + Solr 索引;dict 當 FIFO buffer、**逐出時才處理**(加入時處理會 stale)、只 ack 觸發那則 offset;backlog 讓服務不 poll 觸發 Kafka health check 死亡迴圈 → 每輪處理設上限;10 萬/秒壓到 2 千/秒 |
 | [RSA-260 被分解:一條推文、一次除法,全世界同時確認](./knowledge/technology/system-design/rsa-260-factored-verifiability-as-design.md) | ⭐⭐⭐ **證明短到能塞進一條推文、驗證短到三行 ⇒ 「可驗證性是一種設計」**(Merkle tree / CT 日誌 / 可重現建置同一思路);找答案幾千核心年 vs 檢查答案毫秒級的**單向函數不對稱**;⭐ **算法比晶片值錢**:RSA-240 比 RSA-768 更大卻只花一半,演算法貢獻 3–4× 而硬體僅 1.25–1.67×;⚠️ **該焦慮的不是 2048(約 900 億倍),是還在跑 1024 的老系統**;⚠️ **一則同事的玩笑推文被 Scientific American 當成事實寫進報導** |
 | [ChatGPT 廣告栈拆解:LLM 當編排者、確定性系統管錢、超時就丟(Why QQ + OpenAI 工程文原文)](./knowledge/technology/system-design/chatgpt-ads-stack-llm-orchestrator.md) | 有狀態廣告會話 + 後訓練 orchestrator 在 agentic loop 呼叫檢索/評分/競價工具;⭐⭐⭐ **orchestrator 只提名、不定價**,錢交給確定性競價系統;改寫查詢 → ANN 寬召回 → 七類資格過濾 → 評分 → 相關性加權二價拍賣;⭐⭐ **回答先生成完、廣告沒趕到就作廢**,「不回廣告是成功結果」;⭐ 原文補:模型生成的中立 preamble 與素材分開;⚠️ 架構隔離 ≠ 長期中立;⚠️ 89 國、30 天保留等不在工程文中,未核實 |

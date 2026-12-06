@@ -333,3 +333,4 @@ DeepSeek 的結論:**沒有任何單一機制擋得住**。組合拳是 **AppArm
 
 - [[issue-104]] — 同主題:GitHub Weekly 第 104 期:智譜 GLM-5 旗艦模型、AI 編
 - [[issue-119]] — 同主題:GitHub Weekly 第 119 期:生產級 Agent 技能包、蘋果官方
+- [[os-boot-process-firmware-bootloader-kernel-first-process-ep05]] — 快速啟動與快照:開機接力的另一種省法
