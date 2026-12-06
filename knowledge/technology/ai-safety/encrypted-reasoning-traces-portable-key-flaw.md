@@ -438,3 +438,5 @@ ciphertext, tag = AEAD_encrypt(key, payload, associated_data=aad, nonce=csprng(2
 
 - [[flashprove-zk-proof-of-model-identity-api-gateway]] — 同主題:FlashProve:用零知識證明驗「你調用的真的是那個模型」——能證明什麼、不
 - [[rsa-260-factored-verifiability-as-design]] — 同主題:RSA-260 被分解:一條推文、一次除法,全世界同時確認 —— 以及「可驗證性
+- [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]] — AI 與密碼學:格密碼論文與聯合聲明的對照
+

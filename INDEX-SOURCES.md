@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**586 個 YouTube video id**、**211 個 arXiv 編號**,涵蓋 **454 篇**筆記。
+> 統計:**587 個 YouTube video id**、**211 個 arXiv 編號**,涵蓋 **455 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(586 部,依 video id 排序)
+## YouTube(587 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -515,6 +515,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Uz7K757psEU` | 到底需不需要 GraphRAG?9 種 RAG 方案實測對照 + 脈絡優化省 19–53% token | [knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md](./knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md) |
 | `v0tNOeirrO0` | FlashProve:用零知識證明驗「你調用的真的是那個模型」——能證明什麼、不能證明什麼、貴在哪 | [knowledge/technology/ai-safety/flashprove-zk-proof-of-model-identity-api-gateway.md](./knowledge/technology/ai-safety/flashprove-zk-proof-of-model-identity-api-gateway.md) |
 | `v_2Q_rdJPf0` | 美股自由落體:Fed Put 會先到,AI 需求才決定能不能續漲(美投君 11/22) | [knowledge/investing/strategy/us-stocks-freefall-fed-put-ai-demand-meitoujun-20261122.md](./knowledge/investing/strategy/us-stocks-freefall-fed-put-ai-demand-meitoujun-20261122.md) |
+| `VCFqlgm5kZQ` | AI 開始破解加密了嗎?Anthropic 格密碼論文與 Anthropic×OpenAI 聯合聲明是兩件事(Why QQ、橘鴉) | [knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
 | `VD9zEKQEJxo` | Sutton 的「行動認知 AI(enactive AI)」:一張自相矛盾的反大模型藍圖 | [knowledge/technology/llm-internals/world-models/sutton-enactive-ai.md](./knowledge/technology/llm-internals/world-models/sutton-enactive-ai.md) |
 | `vDjW_dRyKXY` | DHH 的 16 條並行 Agent:當寫程式幾乎免費,瓶頸遷移到哪裡去了 | [knowledge/technology/ai-agents/autonomy/dhh-16-threads-bottleneck-migration.md](./knowledge/technology/ai-agents/autonomy/dhh-16-threads-bottleneck-migration.md) |
 | `viQjQ3mgeOc` | 存儲還能漲嗎?用 1995、2018 兩輪暴漲對照 AI 這一輪的記憶體週期 | [knowledge/investing/equity-research/memory-cycle-history-1995-2018-vs-ai.md](./knowledge/investing/equity-research/memory-cycle-history-1995-2018-vs-ai.md) |

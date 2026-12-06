@@ -76,3 +76,5 @@ flowchart LR
 - [[claude-text-watermark-remover-repo-check-yaha]] — 用原始碼與證據驗證說法的方法
 - [[encrypted-reasoning-traces-portable-key-flaw]] — 可攜載體與金鑰架構的安全教訓
 - [[rsa-260-factored-verifiability-as-design]] — 同主題:RSA-260 被分解:一條推文、一次除法,全世界同時確認 —— 以及「可驗證性
+- [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]] — AI 與密碼學:格密碼論文與聯合聲明的對照
+
