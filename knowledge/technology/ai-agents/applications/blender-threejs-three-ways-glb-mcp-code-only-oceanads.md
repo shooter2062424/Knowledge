@@ -161,6 +161,8 @@ flowchart TD
 - [[claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq]]:一句提示做網頁遊戲的成本與限制
 - [[ai-orchestrators-32-tools-seven-dimensions]]:Claude Code 與周邊工具的選型
 - [[claude-code-mods-explained]]:Claude Code 擴充機制
+- [[code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq]] — 為什麼用程式畫圖:SVG、Blender 腳本與圖像模型的分工(Why QQ × Simon Willison)
+
 
 ## 來源
 
