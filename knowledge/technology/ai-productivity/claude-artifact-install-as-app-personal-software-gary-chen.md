@@ -107,6 +107,10 @@ Felix 的「影片編輯器、桌面寵物」合集:說明欄給了 claude.ai �
 - [[claude-code-2026-feature-timeline]] — Claude 近期功能時間軸
 - [[thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane]] — 同主題:Thariq 的 /human 資料夾:讓 AI 寫的程式人看得懂、改得動,與遊戲平衡、個人軟體
 
+## 相關筆記
+
+- [[eleven-ai-life-cases-bitcoin-hospital-bill-audit-gary-chen]] — 同作者的 11 個 AI 生活案例(個人化應用)
+
 ## 來源
 
 - [YouTube:Major Claude Artifacts Update: Anthropic Strikes SaaS Again(Gary Chen,2026-11-26)](https://youtu.be/tE-ahWIDFIs)(僅自動字幕,非官方字幕、非逐字稿)

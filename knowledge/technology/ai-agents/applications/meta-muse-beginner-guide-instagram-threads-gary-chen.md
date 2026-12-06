@@ -98,6 +98,7 @@ flowchart LR
 - [[agent-paid-api-cost-guardrails-mcp]] — 讓 Agent 花錢/代發之前要設的護欄
 - [[chatgpt-browser-extension-agent]] — 借用已登入瀏覽器做事的權限與 prompt injection 風險
 - [[hermes-agent-self-hosted-beginner-guide-gary-chen]] — 同作者的 Hermes 自架教學:記憶、Skills、排程、Kanban
+- [[eleven-ai-life-cases-bitcoin-hospital-bill-audit-gary-chen]] — 同作者的 11 個 AI 生活案例
 
 
 ## 來源
