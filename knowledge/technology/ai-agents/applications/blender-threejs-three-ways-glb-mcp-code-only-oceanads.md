@@ -1,6 +1,6 @@
 # Blender + Three.js 三種玩法:GLB 管線、AI + Blender MCP、AI 直接寫 Three.js(愛文芒果 / oceanads_dev)
 
-> 影片:[最近爆火的 Blender + Three.js 是什麼?互動網站、3D 遊戲、3D 影片全都能做!三大玩法一次講透](https://youtu.be/LTSHPjxuwlw)|頻道:oceanads_dev(主持人「愛文芒果」)|2026-11-27|6:28(官方字幕,帶時間)
+> 影片:[最近爆火的 Blender + Three.js 是什麼?互動網站、3D 遊戲、3D 影片全都能做!三大玩法一次講透](https://youtu.be/LTSHPjxuwlw)|頻道:oceanads_dev(主持人「愛文芒果」)|2026-11-27|6:28(官方字幕,帶時間)。**2026-12-07 補入三少科技同主題影片,見〈補充〉一節**
 >
 > ⚠️ **自我推廣**:影片後段以作者自己的 3D 網頁麻將《這局不對勁R》作實戰案例(免費試玩,說明欄附網址)。我沒有開啟試玩頁,案例內容皆為作者自述。
 >
@@ -42,7 +42,7 @@ Blender 建模 → 把光影「烘焙」進貼圖 → 用 Draco 或 Blender 5.2 
 
 | 項目 | 影片 | 核實 |
 |---|---|---|
-| 星數 | 約三萬六千 | ✅ GitHub 當下 36,189 星,MIT |
+| 星數 | 約三萬六千 | ✅ 整理當時 36,189 星(2026-12-07 已 37,567);⚠️ 授權原為 MIT,**2026-11-29 起改 GPL-3.0**(見補充) |
 | 指令 | `claude mcp add blender uvx mcp-for-blender` | ✅ README 的 Claude Code 區塊完全相同 |
 | 專案名 | MCP for Blender | ✅ README:**前身叫 `blender-mcp`**,套件改名 `mcp-for-blender`,舊設定仍可用;README 聲明「第三方整合,非 Blender 官方」 |
 | 能力 | 建模、打燈、運鏡、算圖 | ✅ 九個工具:`execute_blender_code`(在 Blender 內跑 Python)、`look`(視口/相機/多視角截圖)、`get_scene_info`、`generate_3d`(Tripo、Hunyuan3D、Hyper3D Rodin、Meshy)、`generate_gaussian_world`(World Labs,需 Blender 5.3+)、`search_assets`/`import_asset`(Poly Haven、Sketchfab、Poly Pizza)、`get_addon_status`、遙測控制 |
@@ -80,11 +80,79 @@ Blender 建模 → 把光影「烘焙」進貼圖 → 用 Draco 或 Blender 5.2 
 - ②的瓶頸在 AI 能不能把 Blender 操作做對並**看見結果**:README 的 `look` 工具(多視角截圖)正是回饋迴圈,與 [[unreal-engine-mcp-claude-game-dev-reality-check]] 的結論一致:小而明確的任務快,大而模糊的需求會悶聲偷工。
 - 影片以展示為主,**沒有給失敗率、耗時與成本數字**;「零基礎也能做」的觀感來自挑出的成功案例。
 
+## 補充:三少科技 — 用「畫面在哪算」切成三種(2026-12-06)
+
+> 影片:[AI + Blender、Three.js 爆火,各种玩法一期看懂](https://youtu.be/EDYSEqb5YeE)|頻道:三少科技|2026-12-06|10:31。官方只有機器翻成繁中的自動字幕,**改用 Whisper(`large-v3-turbo`)轉錄**,關鍵畫面截圖核對。說明欄含置入式廣告連結(AI 訂閱、API 轉售等),影片本身無業配聲明。
+> ⚠️ 內容幾乎全是轉述 X 上的貼文與數字(觀看數、耗時、個數),**我沒有逐一開啟貼文**,這類數字一律標「作者轉述」。
+
+### 核心主張:AI 不畫圖,它寫程式([0:39 起](https://youtu.be/EDYSEqb5YeE?t=29))
+
+與上面愛文芒果那支講「三條路」不同,這支的切法是**算圖發生在誰的機器上**:
+
+```mermaid
+flowchart TD
+    Q["做的東西是給人看,還是給人玩?"] --> V["只給人看:廣告、短片"]
+    Q --> P["給人玩:小遊戲、互動頁"]
+    Q --> B["既要好看又要能玩"]
+    V --> A["①算在你這邊<br/>AI 寫 Python 操縱 Blender"]
+    P --> C["②算在觀眾那邊<br/>AI 直接寫 Three.js 網頁"]
+    B --> D["③兩邊分工<br/>你這邊做模型 GLB 觀眾端跑互動"]
+```
+
+| 路線 | 畫面在哪算 | 優點 | 代價 | 影片時間 |
+|---|---|---|---|---|
+| ①Blender(本機渲染) | 你的電腦,逐幀 | 每幀由程式碼決定,角色不走樣、可改任一行 | 要等、要好顯卡 | [1:25 起](https://youtu.be/EDYSEqb5YeE?t=75)、[5:00 起](https://youtu.be/EDYSEqb5YeE?t=290) |
+| ②Three.js(觀眾端渲染) | 觀眾手機,約 60 幀/秒 | 只送連結,免渲染免等待 | 越精細手機越吃力;軟形體弱 | [1:35 起](https://youtu.be/EDYSEqb5YeE?t=85)、[5:41 起](https://youtu.be/EDYSEqb5YeE?t=331) |
+| ③分工 | 模型在你這做,互動在觀眾端 | 效果最完整 | 要多一道**減面**工序 | [6:20 起](https://youtu.be/EDYSEqb5YeE?t=370)、[7:28 起](https://youtu.be/EDYSEqb5YeE?t=438) |
+
+### ①本機渲染:MCP 與官方/社群版([2:20 起](https://youtu.be/EDYSEqb5YeE?t=130))
+
+- **兩種 Blender MCP**([2:30 起](https://youtu.be/EDYSEqb5YeE?t=140)):官方連接器是 Anthropic 2026-04-28 推出的創意軟體連接器之一([2:34 起](https://youtu.be/EDYSEqb5YeE?t=144)),社群版叫 MCP for Blender([2:51 起](https://youtu.be/EDYSEqb5YeE?t=161)),說明寫與 Blender 基金會無關。
+- **社群版 2.4.0 起 MIT→GPL、加付費 Premium**([3:11 起](https://youtu.be/EDYSEqb5YeE?t=181)):✅ 我查 GitHub:該專案 `LICENSE` 檔最近一次更動是 2026-11-29,現為 GPL-3.0,README 有 Premium 區塊(免自備金鑰生成模型/圖/影片);⚠️ 「2.4.0」這個版號我沒對到 tag,**未能核實**;另我先前整理的上一節寫「MIT」,那是舊狀態,**已過時**。
+- ❗**官方版本需求:影片說 Blender 5.1 以上**([2:47 起](https://youtu.be/EDYSEqb5YeE?t=157),畫面也寫 5.1,引 lab.blender.org/mcp-server),但 **Anthropic 官方教學頁寫「Blender 4.2 或更新」**。兩者衝突,lab.blender.org 我被擋(Cloudflare)讀不到,**未能裁定**;安裝前以 Blender Lab 頁面為準。(自動字幕寫 4.1,是第三個版本,明顯是錯譯。)
+- ✅ 官方連接器存在且為 Blender 開發者所做:Anthropic〈Claude for Creative Work〉與官方教學頁都寫「The connector was built by the Blender developers」。
+- ❓「Anthropic 官方教學教的是社群版」這個傳言影片說不對([3:00 起](https://youtu.be/EDYSEqb5YeE?t=170)):官方教學頁教的是 Blender Lab 的版本與 `lab` 擴充庫,**與影片一致**。
+- **安全警告**([3:24 起](https://youtu.be/EDYSEqb5YeE?t=194)):「會直接執行 AI 寫的程式碼、沒有任何防護,建議裝虛擬機或沒重要資料的電腦」——畫面標為 lab.blender.org 頁面原話,但我讀不到該頁,**未能核實原文**;邏輯上成立(連接器經 Blender Python API 執行程式),與上節對 `execute_blender_code` 的警告一致。
+- **案例(作者轉述,未核實)**:汽車廣告,RTX 4070 渲 600 幀約 1 小時 7 分、平均每幀 6–7 秒([3:38 起](https://youtu.be/EDYSEqb5YeE?t=208)、[3:50 起](https://youtu.be/EDYSEqb5YeE?t=220));13 階段分段建、每段從參考角度渲圖自我比對、自寫檢查抓出 45 處穿模([4:06 起](https://youtu.be/EDYSEqb5YeE?t=236)、[4:22 起](https://youtu.be/EDYSEqb5YeE?t=252));**不接 MCP 讓 Blender 後台跑也行**:1 小時 22 分(接 MCP)對 1 小時 34 分(後台),都只用掉約 2% 套餐額度,差別是 MCP 一次只占一個 Blender 視窗、後台可多開([4:27 起](https://youtu.be/EDYSEqb5YeE?t=257)、[4:40 起](https://youtu.be/EDYSEqb5YeE?t=270))。
+  - 影片說「開頭那只小鸡」,Whisper 與字幕不一致;自動字幕與開場內容是「小機器人」,**推定 Whisper 誤聽**,未改動結論。
+
+### ②觀眾端渲染:純程式碼世界([5:02 起](https://youtu.be/EDYSEqb5YeE?t=292))
+
+純 JavaScript 寫燈光與動畫,觀眾點連結由瀏覽器現場算([5:08 起](https://youtu.be/EDYSEqb5YeE?t=298))。案例(作者轉述):除聲音外零素材的小城市([5:15 起](https://youtu.be/EDYSEqb5YeE?t=305));不用現成引擎、讓 Claude 先在 Three.js 上寫一個網頁 3D 引擎再做 40 分鐘沉浸體驗([5:21 起](https://youtu.be/EDYSEqb5YeE?t=311));12/1–24 每天開一個新工坊的 1–4 人合作聖誕遊戲([5:32 起](https://youtu.be/EDYSEqb5YeE?t=322))。
+
+**短板數據**([5:47 起](https://youtu.be/EDYSEqb5YeE?t=337)):同樣 25 個遊戲道具,Claude 寫程式 vs Tripo(圖生 3D),**程式贏 8、Tripo 贏 12**;程式贏在方盒、圓柱、球,輸在臉、刀刃、花紋。轉發者補一句「城市大多是盒子」([6:07 起](https://youtu.be/EDYSEqb5YeE?t=357)),解釋為何純程式爆款多是城市、機器、建築,人與動物少。(作者轉述,未核實原貼文。)
+
+### ③分工:GLB 與「減面」才是關鍵([6:20 起](https://youtu.be/EDYSEqb5YeE?t=370))
+
+- 中間傳 GLB 檔([6:28 起](https://youtu.be/EDYSEqb5YeE?t=378));有人用法拉利發布照 → Tripo 生模型 → Claude Code 寫腳本在 Blender 處理 → 當天進網頁遊戲,整車 3 萬多面、檔案 3.5 MB([6:37 起](https://youtu.be/EDYSEqb5YeE?t=387))。
+- 獨立開發者兩個月做出 3v3 修仙 MOBA、電腦手機同場([6:53 起](https://youtu.be/EDYSEqb5YeE?t=403));設計工作室網站,3D 頭像下落、可玩 404 頁,**與 Claude Code 來回 1,284 則訊息**([7:11 起](https://youtu.be/EDYSEqb5YeE?t=421))。
+- ✅ 邏輯重點:電腦上漂亮不等於手機跑得動。該車原始 **478 萬面、115 MB**,靠 Claude 寫 **369 行 Python** 在 Blender 減到 3.5 MB([7:34 起](https://youtu.be/EDYSEqb5YeE?t=444))。這與上節「面數壓 5–10 萬、Meshopt/Draco 壓縮」的建議互相印證,但**兩處數字都是作者轉述**。
+- 「混元」:Whisper 寫「火源」,依上下文(騰訊、3D 生成)**推定為騰訊混元 3D**,與上一節 README 的 Hunyuan3D 一致。
+
+### 共同天花板:硬東西行,軟東西不行([7:49 起](https://youtu.be/EDYSEqb5YeE?t=459))
+
+| 說法(作者轉述) | 時間 |
+|---|---|
+| 程式擅長規矩的東西:牆直、輪圓、樓層對齊;臉、手、動物難用程式寫 | [7:53 起](https://youtu.be/EDYSEqb5YeE?t=463) |
+| 7 分鐘做的自由女神像,網格亂、細節糊,不會放進正式鏡頭 | [8:09 起](https://youtu.be/EDYSEqb5YeE?t=479) |
+| 「光靠 AI + Blender 做不出能綁骨骼的角色」;宣稱做到的多半先用 Meshy、Tripo 這類付費工具生成再修 | [8:18 起](https://youtu.be/EDYSEqb5YeE?t=488) |
+| AI 生成角色碎成 211 塊,AI 寫 1,959 行程式 36 分鐘拼好、綁骨架、配劍盾、做兩段動作——起點仍是別的工具生成的模型 | [8:33 起](https://youtu.be/EDYSEqb5YeE?t=503) |
+| 13 個開源工具清單涵蓋生成到重拓撲、綁定、蒙皮、貼圖,但轉發者承認還串不成全自動流水線,複雜角色仍需人工檢查 | [8:48 起](https://youtu.be/EDYSEqb5YeE?t=518) |
+| 部分爆款只是腳本排好的演示,作者自己有寫 | [9:06 起](https://youtu.be/EDYSEqb5YeE?t=536) |
+| 五小時做完一個場景,初階 3D 美術約三天;但前提是你本來就懂 | [9:25 起](https://youtu.be/EDYSEqb5YeE?t=555) |
+
+- Whisper 把 Meshy 聽成「Mesh Triple」、Tripo 聽成「Triple」、Blender 聽成「Brander」、Three.js 聽成「3JS」、Claude 聽成「Claw / Cloud」、Anthropic 聽成「Anthopic」。人名產品名依上下文**推定**,不影響論點。
+
+### 這支影片的選擇口訣([9:36 起](https://youtu.be/EDYSEqb5YeE?t=566))
+
+只給人看 → ①(認準官方連接器、裝在沒重要資料的電腦);給人玩 → ②;又要美又要玩 → ③([10:03 起](https://youtu.be/EDYSEqb5YeE?t=593))。**我的判斷**:口訣好記,但「②最適合規矩的硬東西」與「③最完整但最費工」都沒有失敗率與成本的統計,仍是轉述案例的歸納;與上一支一樣屬展示型內容。
+
 ## 應用案例
 
 - **產品展示頁**:Blender 建產品、烘焙光影、Meshopt 壓縮成 GLB,Three.js 做可旋轉頁面;先量手機載入時間再上線。
 - **3D 動畫短片**:用 Blender MCP 讓 AI 擺鏡頭與燈光並算圖,鏡頭完全可控,和 AI 生影片不同,可改參數重算。
 - **互動說明頁**:讓 AI 用純 Three.js 寫「爆炸圖」示意零件,無模型檔,首次載入小。
+- **選路口訣**:先問「給人看還是給人玩」;給人玩的互動頁,模型先在 Blender 減面成 GLB 再上網,實測手機載入時間。
 - **預防事故**:對 MCP 先存檔,不確定的 prompt 不要讓 `execute_blender_code` 直接跑;不想上傳使用統計就設 `DISABLE_TELEMETRY=true`。
 
 ## 相關筆記
@@ -102,3 +170,6 @@ Blender 建模 → 把光影「烘焙」進貼圖 → 用 Draco 或 Blender 5.2 
 - Three.js:https://github.com/mrdoob/three.js 、官方範例 https://threejs.org/examples/
 - 說明欄另列(未讀):Codrops〈Blender to Three.js and Back: 10 Tips〉https://tympanus.net/codrops/2026/08/24/blender-to-three-js-and-back-10-tips-for-a-better-workflow ;X 貼文清單 @DDJCXX、@0xKense1、@DVLPLONDON、@scottstts 等
 - 無業配聲明;作者推廣自家免費遊戲。
+- 補充段影片:[https://youtu.be/EDYSEqb5YeE](https://youtu.be/EDYSEqb5YeE)(三少科技,2026-12-06,Whisper `large-v3-turbo` 轉錄+畫面截圖;說明欄有置入廣告連結)
+- Anthropic:[Claude for Creative Work](https://www.anthropic.com/news/claude-for-creative-work)、[Claude 更新日誌 2026-04-28](https://claude.com/changelog/creative-tool-connectors)、[官方教學:Using the Blender Connector in Claude](https://claude.com/resources/tutorials/using-the-blender-connector-in-claude)(Blender 4.2 或更新)
+- GitHub API 查 ahujasid/mcp-for-blender:LICENSE 2026-11-29 更動、現為 GPL-3.0、37,567 星(2026-12-07);README Premium 區塊

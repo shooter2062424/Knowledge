@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**582 個 YouTube video id**、**211 個 arXiv 編號**,涵蓋 **451 篇**筆記。
+> 統計:**583 個 YouTube video id**、**211 個 arXiv 編號**,涵蓋 **451 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(582 部,依 video id 排序)
+## YouTube(583 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -205,6 +205,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `E8Mju53VB00` | 一張餐巾紙算完 LLM 訓練成本:Stanford CS336 前六講的三個判斷 | [knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md](./knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md) |
 | `Ea1XvVD7GTY` | DeepSeek V4 的瘋狂工程:用「不夠的資源」做出頂尖模型 | [knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md](./knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md) |
 | `Ec1jRVQ_YZU` | 別再相信目標價:前外資分析師拆解法人到底在看什麼 | [knowledge/investing/strategy/target-prices-institutional-secrets.md](./knowledge/investing/strategy/target-prices-institutional-secrets.md) |
+| `EDYSEqb5YeE` | Blender + Three.js 三種玩法:GLB 管線、AI + Blender MCP、AI 直接寫 Three.js(愛文芒果 / oceanads_dev) | [knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md](./knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md) |
 | `EhcRX53sUJk` | DHH 的 16 條並行 Agent:當寫程式幾乎免費,瓶頸遷移到哪裡去了 | [knowledge/technology/ai-agents/autonomy/dhh-16-threads-bottleneck-migration.md](./knowledge/technology/ai-agents/autonomy/dhh-16-threads-bottleneck-migration.md) |
 | `EhMKfG1dvnI` | Obsidian + Claude Code 跨專案知識庫:讓 AI 讀、寫、連結,庫自己長大(AgentCrew Academy) | [knowledge/technology/ai-agents/memory-retrieval/obsidian-claude-code-cross-project-vault-agentcrew.md](./knowledge/technology/ai-agents/memory-retrieval/obsidian-claude-code-cross-project-vault-agentcrew.md) |
 | `eiisw5N2U6w` | 用需求逼出 Agent 的五臟六腑:工作流 vs 智能體的分界,與 LangGraph 只做的三件事 | [knowledge/technology/ai-agents/foundations/agent-five-cores-langgraph-trading-agent.md](./knowledge/technology/ai-agents/foundations/agent-five-cores-langgraph-trading-agent.md) |
