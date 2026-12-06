@@ -144,6 +144,10 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[hermes-agent-self-hosted-beginner-guide-gary-chen]] — Hermes 的新手完整教學(部署、記憶、排程、Kanban、/goal)
+
 ## 來源
 
 - YouTube:[把 Hermes 爆改成超強主 Agent:無縫調度 SubAgent、Claude、Gemini 與 Codex(科技新征程)](https://www.youtube.com/watch?v=QAhJRYua62k)

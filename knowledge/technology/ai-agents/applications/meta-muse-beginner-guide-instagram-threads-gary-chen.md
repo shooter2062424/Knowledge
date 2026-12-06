@@ -97,6 +97,8 @@ flowchart LR
 - [[always-on-agent-grok-bot-lee-robinson]] — 同類常駐 Agent Grok Bot 的運作與新手教學
 - [[agent-paid-api-cost-guardrails-mcp]] — 讓 Agent 花錢/代發之前要設的護欄
 - [[chatgpt-browser-extension-agent]] — 借用已登入瀏覽器做事的權限與 prompt injection 風險
+- [[hermes-agent-self-hosted-beginner-guide-gary-chen]] — 同作者的 Hermes 自架教學:記憶、Skills、排程、Kanban
+
 
 ## 來源
 
