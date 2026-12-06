@@ -370,3 +370,7 @@ flowchart LR
 📎 相關筆記:[[breakout-four-layers-of-evidence]]、[[double-top-bottom-momentum]]、[[short-term-trading-7-rules]]
 
 **Whisper 專有名詞還原對照:** 波浆/波浩/剝浪/波浠 → 波浪;艾瑞特 → 艾略特(Elliott);運大同僱/孕達頭顧/韻達投顧 → 運達投顧;黃培說 → 黃培碩;金光波浪/經貿波浆 → 進化波浪;一是不重疊/依視不重疖/醫師不重疊/意識不重疣 → 一四不重疊;鐵率/鐵綠/鐵濾 → 鐵律;兩長加一矿/送分體 → 兩長夾一短/送分題;擴研/擴炎/擴圓 → 延伸;回測刺激式/次儀式/吃醫生/赤銀商 → 回測次級四浪;交曆/交曹原則 → 交替原則;褏式/副市/富士整理 → 複式整理;極速/楽速 → 級數;量是因駕駛果 → 量是因、價是果;咪坡/西坡 → B 波/C 波;Tigertool → Ticker 圖(逐筆成交)。
+
+## 相關筆記
+
+- [[swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi]] — 回檔 2/3 公式 (B−A)÷3＋A 的拆解與回測規格
