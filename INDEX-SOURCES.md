@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**589 個 YouTube video id**、**211 個 arXiv 編號**,涵蓋 **456 篇**筆記。
+> 統計:**590 個 YouTube video id**、**211 個 arXiv 編號**,涵蓋 **457 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(589 部,依 video id 排序)
+## YouTube(590 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -291,6 +291,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `IDGXr9VFyQw` | 編譯通過 ≠ 記憶體安全:Rust issue #164250——借用檢查器裡住了約 11 年的 soundness 洞(Why QQ + issue 原文) | [knowledge/technology/software-engineering/rust-issue-164250-borrow-checker-soundness-hole.md](./knowledge/technology/software-engineering/rust-issue-164250-borrow-checker-soundness-hole.md) |
 | `IE6TXR86WjQ` | Claude Fable 5.2 用三行提示詞做遊戲:Saltline、Gears 風格關卡、SNES 遊戲的帳單與長時間 Agent 成本結構(Why QQ) | [knowledge/technology/ai-industry/claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq.md](./knowledge/technology/ai-industry/claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq.md) |
 | `iHVpk9IM1Uk` | Windows 原生安裝 Claude Code:一行指令,與五個報錯的官方修法 | [knowledge/technology/claude-code/claude-code-windows-native-install-troubleshooting.md](./knowledge/technology/claude-code/claude-code-windows-native-install-troubleshooting.md) |
+| `ikI8Yx7BYj0` | 5 筆投資看懂巴菲特的一生:煙蒂股、關合夥公司、喜詩糖果、能力圈、2008 抄底(美投君悼念篇) | [knowledge/investing/strategy/buffett-five-key-investments-life-lessons-meitoujun-tribute.md](./knowledge/investing/strategy/buffett-five-key-investments-life-lessons-meitoujun-tribute.md) |
 | `ILcymvyOPBw` | 按下電源後,電腦做了什麼?韌體、開機載入程式、核心、第一個程式的四棒接力(實測 27 秒花在哪) | [knowledge/technology/system-design/os-boot-process-firmware-bootloader-kernel-first-process-ep05.md](./knowledge/technology/system-design/os-boot-process-firmware-bootloader-kernel-first-process-ep05.md) |
 | `IMSYKloMFrE` | 別再為每個任務做新 Agent:模型是晶片、Agent 是作業系統、Skill 是 App,以及 Skills 的六個層級(Andy Lin 林玉堂整理 RoboNuggets) | [knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md](./knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md) |
 | `imvTUmRoqK8` | OpenAI DevDay 2026:主角不是模型,是常駐 agent「dots」——以及 Sol、Ultrafast、Decisions API 與 Codex 上雲 | [knowledge/technology/ai-industry/openai-devday-2026-dots-sol-codex.md](./knowledge/technology/ai-industry/openai-devday-2026-dots-sol-codex.md) |

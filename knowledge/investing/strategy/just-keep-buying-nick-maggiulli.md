@@ -226,3 +226,5 @@ flowchart TD
 - [[when-to-add-reason-not-percent-fico-nick]] — 下跌時加碼看理由而非幅度
 - [[long-term-investing-six-rules-moboo]] — 長期持有的六條心法:資金期限、賣最差、大船理論
 - [[ai-proof-five-moat-stocks-nick]] — 同主題:不靠 AI 也能穩的五家公司:愛馬仕、Costco、Cheesecake Fac
+- [[buffett-five-key-investments-life-lessons-meitoujun-tribute]] — 巴菲特五筆關鍵投資與「簡單但不容易」(美投君悼念篇)
+

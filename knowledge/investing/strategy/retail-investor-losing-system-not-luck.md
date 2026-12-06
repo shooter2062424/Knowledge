@@ -176,3 +176,5 @@ flowchart LR
 - [[peter-tuchman-day-trading]] — 情緒與 FOMO 是散戶虧損的主因
 - [[just-keep-buying-nick-maggiulli]] — 有紀律的長期買入作為對照
 - [[long-term-investing-six-rules-moboo]] — 不擇時、不槓桿的長期持有心法
+- [[buffett-five-key-investments-life-lessons-meitoujun-tribute]] — 巴菲特怎麼處理貪婪與恐懼:價格紀律與能力圈
+
