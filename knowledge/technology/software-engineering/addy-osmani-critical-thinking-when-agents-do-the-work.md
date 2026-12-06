@@ -180,12 +180,51 @@ flowchart TD
 - 截圖(影片畫面,已讀,於逐字稿查得的時間):片頭字卡「測試全綠,也可能沒人懂代碼」;[2:47] 起的字幕「讓52名工程師學習一個不熟悉的庫」(<https://www.youtube.com/watch?v=CghXuvlAhD0&t=157s>)同段字卡為「速度沒有換來理解」與「理解差距 17 個百分點」(截圖取自 2:46 畫面);[2:56] 「兩組成績是50%對67%」(<https://www.youtube.com/watch?v=CghXuvlAhD0&t=166s>);[7:27] 意圖債字卡(見上)。
 - 逐字稿中的錯字(Whisper):「Adios Money」「奧斯馬尼」「Cloud Code」等已在前文處理;本次另見「認之投降」「代研」「設計理由」等,皆為同音/近音誤寫,已依畫面與上下文改為「認知投降」「代碼」「設計理由」。
 
+## 12. 補充:Agent 煉金術士版(2026-12-07)——Shaw & Nave 實驗數字、監督悖論與兩步練習
+
+> 影片:[Claude Code 工程師 Addy Osmani:AI 越準你越不檢查](https://youtu.be/PvwqwnDAA0U)|頻道:Agent 煉金術士|2026-12-02|10:56(官方 zh-Hant 字幕,帶時間;說明欄附 Addy 原貼文與 SSRN 連結)。這支補上先前筆記缺的**實驗數字與具體例子**。
+
+### 12.1 核實總表(僅新增項目)
+
+| 影片說法 | 判定 | 依據 |
+|---|---|---|
+| Wharton 的 Shaw 與 Nave 實驗:三個實驗共約 1,300 多人,AI 給錯答案時受試者正確率比完全不用 AI 還低 | ✅ 方向與規模屬實 | SSRN 摘要與 PsyPost:三項預先註冊實驗、改編認知反射測驗、**N = 1,372、9,593 題次**、AI 正確率由隱藏提示隨機設定;相對無 AI 基準,AI 正確時約 +25、AI 出錯時約 −15 個百分點 |
+| 第一個實驗:自己作答 45.8%、AI 給對約七成、AI 給錯 31.5%(少對約 14 題/百題) | ⚠️ 與 +25/−15 一致,**個別小數我讀不到論文全文**(SSRN 回 HTTP 403) | 由 45.8 推算 +25 約 70.8%、−15 約 30.8%,影片的 31.5% 與「約少 14 題」在合理範圍,但我沒對到原表 |
+| 「AI 給錯答案且受試者去問了 AI 的題目中,73.2% 照著錯答案寫」 | ❓ 未能核實 | PsyPost 報導 Study 1 中,受試者**有使用聊天時**約 80% 採納錯誤建議;影片的 73.2% 是三實驗合併、口徑不同,我沒對到一手數字。**不要把 73% 或 80% 當成上班時的失誤率**,影片自己也說了這點 |
+| 影片說的限制:未經同儕審查的工作論文、每人測一次、AI 的錯答案是刻意挑的直覺錯答案 | ✅ | 論文確為 SSRN 預印本;影片在 [5:41 起](https://youtu.be/PvwqwnDAA0U?t=331)–[6:08 起](https://youtu.be/PvwqwnDAA0U?t=358) 自己交代這些條件 |
+| 能用 AI 的組別即使 AI 約一半答錯,信心仍較高 | ✅ | 多家報導同樣提到信心在 AI 出錯時仍上升 |
+| Anthropic 一月的對照實驗:52 位工程師學沒用過的 Python 函式庫,用 AI 組測驗平均 50 分、自寫組 67 分 | ✅ | Anthropic 研究頁〈AI assistance coding skills〉:52 位(多數資淺)工程師、受試者先前至少一年每週用 Python、不熟 Trio 函式庫;**AI 組平均 50%、手寫組 67%,約差近兩個字母等級(低 17%)**;差距最大的是除錯題 |
+| 「用 AI 但會要 AI 解釋、追問概念的人,分數與自寫組差不多」 | ✅ | 同頁:測驗分數 65% 以上的使用型態都是「用 AI 同時寫程式與問概念」;低於 40% 的是把工作全部委派、認知卸載較多的型態 |
+| 「Anthropic 問了一百多位工程師,稱之為監督悖論」 | ⚠️ 沿用 §核實紀錄 | 先前筆記已指出「監督悖論」一詞我在 Anthropic 原文沒找到;此處不重複背書 |
+
+### 12.2 影片補充的具體內容
+
+- **開場公式**([0:19 起](https://youtu.be/PvwqwnDAA0U?t=9)–[0:26 起](https://youtu.be/PvwqwnDAA0U?t=16)):AI 越準 → 你越少停下來看 → 它真錯的那一次你已抓不到。Addy 在 Google 待十四年以上、今年九月加入 Anthropic 做 Claude Code([0:28 起](https://youtu.be/PvwqwnDAA0U?t=18)),11 月 3 日的 X 長文超過 700 萬次觀看([0:44 起](https://youtu.be/PvwqwnDAA0U?t=34)–[0:47 起](https://youtu.be/PvwqwnDAA0U?t=37))。
+- **調度稅**([1:58 起](https://youtu.be/PvwqwnDAA0U?t=108)–[2:10 起](https://youtu.be/PvwqwnDAA0U?t=120)):agent 做出來的量,與你敢簽名負責的量之間的差距;產出多過你能負責的量,你就不是在審查。
+- **三層與非程式例子**([2:24 起](https://youtu.be/PvwqwnDAA0U?t=134)–[3:47 起](https://youtu.be/PvwqwnDAA0U?t=217)):卸載(你負責、會推翻,例:逐句讀道歉信、刪掉做不到的交期)→ 順從(AI 答案直接當起點,例:沒看怎麼估就把市場規模放進提案)→ 投降(答案悄悄變成你的,例:每週會議週報,第一週逐句對照、第三週只看標題、第六週主管問數字來源答不出來)。**滑落不是一個決定,而是每週少看一點**([3:44 起](https://youtu.be/PvwqwnDAA0U?t=214)–[3:47 起](https://youtu.be/PvwqwnDAA0U?t=217))。
+- **認知反射測驗例題**([4:05 起](https://youtu.be/PvwqwnDAA0U?t=235)–[4:25 起](https://youtu.be/PvwqwnDAA0U?t=255)):球拍加球 1.10 美元、球拍貴 1 美元,球多少?直覺答 0.10,正確是 0.05。
+- **理解債與認知債**([6:53 起](https://youtu.be/PvwqwnDAA0U?t=403)–[7:07 起](https://youtu.be/PvwqwnDAA0U?t=417)):程式越寫越多、真正看懂的越少是理解債,放大到團隊是認知債;容易還,條件是你知道自己哪裡不懂,但這又要求你本來懂一些([7:07 起](https://youtu.be/PvwqwnDAA0U?t=417))。
+- **三個做法**([8:04 起](https://youtu.be/PvwqwnDAA0U?t=474)–[9:06 起](https://youtu.be/PvwqwnDAA0U?t=536)):①**綠燈只證明它測到的那件事**(先問證明了什麼、沒證明什麼;非程式例:50 通客戶電話整理,抽幾份原始記錄對照、找出結論最靠哪個數字並追到算法);②**agent 說做完時先別看摘要,先看實際步驟與每步結果**(指令與輸出);③**解釋不出來就不送出**(不願署名就不送;程式隨機挑幾行問自己在做什麼、文件則關掉憑記憶寫出主要論點)。
+- **什麼可以整個交出去**([9:24 起](https://youtu.be/PvwqwnDAA0U?t=554)–[10:05 起](https://youtu.be/PvwqwnDAA0U?t=595)):判準只有一個:**錯了,誰承擔?** Addy 把三間評分相近飯店的選擇整個交給 AI(代價小);但自己的投資、給孩子的職涯建議、工作上要做什麼與能不能上線不交。結論:工作可以交、大部分檢查也可以交,**責任不行**。
+- **兩步練習**([10:11 起](https://youtu.be/PvwqwnDAA0U?t=601)–[10:34 起](https://youtu.be/PvwqwnDAA0U?t=624)):①問 AI 之前先寫下你自己覺得答案是什麼,一句話、猜錯沒關係(讀過漂亮答案後很難再想到別的可能);②AI 做完後,寫下一件**它沒有檢查的事**。
+
+### 12.3 我的補充
+
+| 觀點 | 說明 |
+|---|---|
+| 這支影片最可用的是「兩步練習」 | 成本一分鐘,先寫猜測可以防錨定,事後寫「它沒檢查什麼」逼你想漏洞 |
+| 實驗不能直接套到工作 | CRT 題只有一個對答案、有誘人的錯答案;真實工作的錯誤常更隱晦。實驗證明的是「像直覺又有把握的錯答案很容易被接受」 |
+| Anthropic 研究反而是更好的證據 | 該研究顯示**用法比有沒有用 AI 重要**:邊做邊問概念的人沒有掉分,對應 Addy 的「陪我想 vs. 替我想」 |
+
 ## 來源
 
 - Addy Osmani(X 貼文,本機譯文由使用者提供;原貼文無法抓取):https://x.com/addyosmani/status/2117512471930167377
 - Addy Osmani 部落格(用於核對概念):[Cognitive Surrender](https://addyosmani.com/blog/cognitive-surrender/) ;[The Intent Debt](https://addyosmani.com/blog/intent-debt/) ;[The Orchestration Tax](https://addyosmani.com/blog/orchestration-tax/)
 - Why QQ〈600行PR〉(2026-11-05,影片版改寫;該片原有官方簡中字幕但被 YouTube 限流取不到,逐字稿以 CPU 版 Whisper 轉錄,可能有同音字誤差):https://www.youtube.com/watch?v=CghXuvlAhD0
 - Shaw & Nave〈Thinking—Fast, Slow, and Artificial〉:https://papers.ssrn.com/abstract=6097646
+- 補充段影片:[https://youtu.be/PvwqwnDAA0U](https://youtu.be/PvwqwnDAA0U)(Agent 煉金術士,2026-12-02,官方 zh-Hant 字幕)
+- Anthropic 研究〈AI assistance coding skills〉(2026-01-29):https://www.anthropic.com/research/AI-assistance-coding-skills(讀全文:52 位工程師、AI 組 50% vs 手寫組 67%)
+- 二手報導(Shaw & Nave 數字):PsyPost https://www.psypost.org/high-trust-in-ai-leaves-individuals-vulnerable-to-cognitive-surrender-study-finds/ 、Wharton Knowledge https://knowledge.wharton.upenn.edu/podcast/ripple-effect/how-ai-is-reshaping-human-intuition-and-reasoning-gideon-nave-and-steven-shaw/
 - 加入 Anthropic 的報導(二手):https://runtimewire.com/article/addy-osmani-joins-anthropic-claude-code-developer-experience
 - Anthropic〈How AI assistance impacts the formation of coding skills〉(2026-01-29,arXiv 2601.20245):https://www.anthropic.com/research/AI-assistance-coding-skills
 - Storey〈From Technical Debt to Cognitive and Intent Debt〉(arXiv 2603.22106):https://arxiv.org/abs/2603.22106
