@@ -105,6 +105,7 @@ Felix 的「影片編輯器、桌面寵物」合集:說明欄給了 claude.ai �
 - [[claude-cowork-vs-chat-four-questions]] — Cowork 與 Chat 的分工,對照 Artifact 的定位
 - [[claude-app-nine-hidden-settings-memory-skills-dispatch]] — Claude 訂閱裡其他沒打開的設定
 - [[claude-code-2026-feature-timeline]] — Claude 近期功能時間軸
+- [[thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane]] — 同主題:Thariq 的 /human 資料夾:讓 AI 寫的程式人看得懂、改得動,與遊戲平衡、個人軟體
 
 ## 來源
 

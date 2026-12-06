@@ -199,3 +199,4 @@ flowchart TD
 - [[enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao]] — 同主題:個人用 AI 快 100 倍、公司卻沒感覺:能力落差與流程落差,以及原演講沒被摘
 - [[issue-119]] — 同主題:GitHub Weekly 第 119 期:生產級 Agent 技能包、蘋果官方
 - [[fowler-llm-voice-ai-writing-uncanny-valley]] — 同主題:Martin Fowler〈LLM Voice〉:AI 文字的恐怖谷,與工程師該
+- [[thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane]] — 同主題:Thariq 的 /human 資料夾:讓 AI 寫的程式人看得懂、改得動,與遊戲平衡、個人軟體

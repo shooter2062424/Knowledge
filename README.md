@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-500_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-501_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -197,6 +197,7 @@ flowchart LR
 | **程序员老王** — 電腦科學基礎概念白話拆解 | 1 | [哈夫曼編碼與前綴碼](./knowledge/technology/system-design/huffman-coding-prefix-free-tree.md) |
 | **gdymind** — 大模型推理優化視角的架構盤點 | 1 | [2026 開源模型注意力演化](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) |
 | **一隻羊聊AI** — 從零理解作業系統系列 | 1 | [開機四棒接力與 27 秒實測(EP05)](./knowledge/technology/system-design/os-boot-process-firmware-bootloader-kernel-first-process-ep05.md) |
+| **AI風向標** — AI 訪談剪輯與中英字幕解讀(⚠️ AI 配音、含推薦連結) | 1 | [Thariq 的 /human 資料夾:AI 寫的程式人看得懂](./knowledge/technology/ai-productivity/thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane.md) |
 | **ARC Prize Foundation(論文)** | 1 | [ARC-AGI-3 agentic 基準](./knowledge/technology/ai-safety/arc-agi-3-agentic-benchmark.md) |
 | **復旦大學 / 北京大學 / 上海啟迪智風(論文)** | 1 | [Agentic Harness Engineering](./knowledge/technology/ai-agents/foundations/agentic-harness-engineering-observability-evolution.md) |
 | **PricewaterhouseCoopers(論文)** | 1 | [Recursive Agent Harness](./knowledge/technology/ai-agents/foundations/recursive-agent-harness-harness-recursion.md) |
@@ -570,6 +571,7 @@ flowchart LR
 ### 🚀 ai-productivity(AI 生產力)
 | 主題 | 一句話 |
 |---|---|
+| [別讓 AI 寫到你看不懂:Thariq 的 /human 資料夾、遊戲平衡與做了卻不用的個人軟體(AI風向標)](./knowledge/technology/ai-productivity/thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane.md) | ⚠️ 二手剪輯(原訪談未讀全文、AI 配音);⭐ 卡住的是合作方式不是 token:/human = 寫得像規格書的真程式碼,模型做底層、人玩與改;平衡=AI 找問題、人有看法;個人軟體先丟著跑一晚才知道自己要什麼;✅ 轉職 OpenAI/長度/量產與精修;❓ /human 規則、swyx 桌遊與 Whoop 細節未能核實 |
 | [Claude Artifact「Install as app」:小工具一鍵裝成桌面 App(Gary Chen)](./knowledge/technology/ai-productivity/claude-artifact-install-as-app-personal-software-gary-chen.md) | 2026-11-24 起 Mac/Windows beta;⭐ 對官方公告與教學全文核實:五個示範 App、三級權限、更新後重問、**Anthropic 不審查**、須上線登入;補影片沒講的 Team/Enterprise 預設、外站程式碼可變、計入用量;Felix 合集、PWA 2015、「半年內成預設」未能核實;⚠️ 作者推廣 Skool |
 | [Claude 訂閱的 9 個「付了錢卻沒打開」的設定(YAHA學堂)](./knowledge/technology/ai-productivity/claude-app-nine-hidden-settings-memory-skills-dispatch.md) | 記憶搬家 → 模型額度 → Skill → 連接器 → Chrome → Cowork 排程與 Dispatch,由內而外一條鏈 |
 | [Claude Cowork 與 Chat 怎麼選:四個問題、一句話判準、三個坑(YAHA學堂)](./knowledge/technology/ai-productivity/claude-cowork-vs-chat-four-questions.md) | 想法和文字聊(Chat)、文件和動作交(Cowork);Cowork 不是更強的模型,差別在你的角色 |

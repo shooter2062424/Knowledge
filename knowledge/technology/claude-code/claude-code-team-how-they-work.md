@@ -335,6 +335,12 @@ Robert 的收尾很好:
 
 ---
 
+## 相關筆記
+
+- [[thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane]] — 同主題:Thariq 的 /human 資料夾:讓 AI 寫的程式人看得懂、改得動,與遊戲平衡、個人軟體
+
+---
+
 ## 來源
 
 - [How the Claude Code team uses Claude Code — Anthropic 官方 YouTube](https://www.youtube.com/watch?v=S-sYlFiGFv8)(2026-09-02,約 22.4 分鐘,官方英文字幕)
