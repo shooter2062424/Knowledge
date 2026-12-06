@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**583 個 YouTube video id**、**211 個 arXiv 編號**,涵蓋 **451 篇**筆記。
+> 統計:**584 個 YouTube video id**、**211 個 arXiv 編號**,涵蓋 **452 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(583 部,依 video id 排序)
+## YouTube(584 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -132,6 +132,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `a4IoNavG8jI` | Skill 實戰:從製作到維護一份「agent 會自動觸發、產出穩定、人類維護得了」的 skill | [knowledge/technology/ai-agents/applications/building-claude-skills.md](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
 | `aCvEYczBVSY` | 用 AI 寫程式為什麼要懂 CI/CD:Lint、Typecheck、Test、Build 四道關卡與「CI 全綠只是底線」 | [knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md](./knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md) |
 | `acvK103404s` | Skill 實戰:從製作到維護一份「agent 會自動觸發、產出穩定、人類維護得了」的 skill | [knowledge/technology/ai-agents/applications/building-claude-skills.md](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
+| `agL7gb_aFEQ` | 自己人原理(Unity):讓人信任你的五個方法與「圈子詐騙」陷阱(維思維〈人性盲點〉EP8) | [knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md](./knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md) |
 | `aHAmg_1q41M` | 用 Hugging Face Transformers 在本機跑 DeepSeek-R1 蒸餾模型:載入、tokenizer、padding、chat template 一次講清(程序员老王) | [knowledge/technology/llm-internals/inference/transformers-local-deepseek-r1-distill.md](./knowledge/technology/llm-internals/inference/transformers-local-deepseek-r1-distill.md) |
 | `ahb8kfsZmIk` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `ajtCT6jl1Nw` | Viking Holdings(VIK):碼頭權 × 高齡高淨值客群的雙層護城河,與那場被低估的歐洲枯水 | [knowledge/investing/equity-research/viking-holdings-river-cruise-moat.md](./knowledge/investing/equity-research/viking-holdings-river-cruise-moat.md) |

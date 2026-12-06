@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-503_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-504_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -109,6 +109,7 @@ flowchart LR
 | **Thinking Machines Lab** — LLM 系統與推論工程 | 1 | [擊敗推論不確定性(batch invariance)](./knowledge/technology/llm-internals/inference/defeating-nondeterminism-batch-invariance.md) |
 | **EZ.Encoder Academy** — 大模型面試題與論文精讀 | 1 | [Pre-norm vs Post-norm](./knowledge/technology/llm-internals/architecture/pre-norm-vs-post-norm-transformer.md) |
 | **西索 Celso** — 業務力與職場談判訪談 | 1 | [談判別說「我幫你爭取」:業務力八情境](./knowledge/career/workplace/sales-power-negotiation-eight-scenarios-boice-celso.md) |
+| **維思維 WeisWay(阿偉)** — 《影響力》人性盲點系列 | 1 | [自己人原理五個方法與圈子詐騙](./knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md) |
 | **Ellen 李** — 社交心理與對話魅力 | 1 | [聊天有趣的四個特質](./knowledge/life/communication/four-traits-interesting-conversation.md) |
 | **程序員老王** — LLM 架構原理動畫解說 | 1 | [1M 上下文的秘密:GQA / Sparse Attention(併入 KV Cache 筆記)](./knowledge/technology/llm-internals/inference/kv-cache.md) |
 | **Deno(Denoise AI)** — AI 影片製作工作流(韓文) | 1 | [Blender 預覽當 AI 影片參考(MCP)](./knowledge/technology/applied-ai/design/blender-previz-mcp-ai-video.md) |
@@ -900,6 +901,7 @@ flowchart LR
 ### 💬 communication(溝通與人際連結)
 | 主題 | 一句話 |
 |---|---|
+| [自己人原理(Unity):讓人信任你的五個方法與「圈子詐騙」陷阱(維思維〈人性盲點〉EP8)](./knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md) | 席爾迪尼《影響力》第七原理;好感=你像我、自己人=你跟我同一國;五法:共同身份、一起行動、請他給建議、連到他在乎的人、共同受苦;✅ 核對節奏同步(69 人、49% 對 18%)、徵詢建議(Liu & Gal 2011)、共同受苦(Bastian 2014)、麥道夫與喬克托數字;❓ 波蘭信件實驗、家長問卷、2020 納瓦霍捐款未能核實;⭐ 席爾迪尼自己的防線:寫下底線;我補:身份信任與報酬異常是兩個獨立紅旗 |
 | [為什麼跟有些人聊天特別有趣:四個特質,而且都不是話術](./knowledge/life/communication/four-traits-interesting-conversation.md) | 認識自己(**self-concept clarity 高則社交焦慮低**)、講得清楚(**寫下來才會發現自己沒想清楚**)、同理與坦率**不是二選一**、自在分享脆弱;**⭐ 講者刻意排除幽默感——問的是「我們的幽默有多少是逃避脆弱的防衛機制」** |
 
 ---

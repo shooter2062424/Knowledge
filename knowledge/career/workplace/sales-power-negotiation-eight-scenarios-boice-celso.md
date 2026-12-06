@@ -208,3 +208,5 @@ flowchart LR
 - [[personality-question-trait-behaviour-evidence]] — 用行為與證據把能力講具體
 - [[four-traits-interesting-conversation]] — 同主題:為什麼跟有些人聊天特別有趣:四個特質,而且都不是話術
 - [[presentation-three-biases-curse-of-knowledge-primacy-spotlight]] — 報告前三個認知偏誤:知識詛咒、首因、聚光燈
+- [[unity-principle-five-ways-affinity-fraud-influence-weisway]] — 席爾迪尼《影響力》第七原理「自己人」:請教建議、共同身份
+

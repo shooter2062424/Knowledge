@@ -259,3 +259,5 @@ flowchart TB
 - [[personality-question-trait-behaviour-evidence]] — 把特質轉成具體行為與例子
 - [[dialectical-negation-thinking-layered-cognition]] — 思考結構與表達清晰度的延伸
 - [[sales-power-negotiation-eight-scenarios-boice-celso]] — 溝通與說服中的情緒價值
+- [[unity-principle-five-ways-affinity-fraud-influence-weisway]] — 《影響力》自己人原理:怎麼讓人信任你,與被圈子利用的風險
+
