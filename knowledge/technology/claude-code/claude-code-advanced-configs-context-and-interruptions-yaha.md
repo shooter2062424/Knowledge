@@ -117,6 +117,12 @@ flowchart TD
 - `autoMode.classifyAllShell`:有 [GitHub issue](https://claudeissues.com/issue/71456-docs-auto-mode-settings-docs-omit-automode-classifyallshell) 指官方文件曾遺漏此鍵,而官方索引現已列出;版本細節以該 issue 為準,**未核實**。
 - 連接器全域停用的優先規則:[第三方指南](https://dev.to/rulestack/claude-code-settings-precedence-which-of-your-five-settings-files-actually-wins-5133) 與 [claudeissues #81660](https://claudeissues.com/issue/81660-feature-disable-individual-claude-ai-connectors-at-user-scope-not-just-per-proje) 提及,**未核實**。
 
+## 相關筆記
+
+- [[ai-quota-management-five-stage-reading-map-agentcrew]] — 同主題:AgentCrew 額度管理五關地圖(買對方案、止血、瘦身、分工、調度)
+
+---
+
 ## 來源
 
 - [14 分鐘掌握Claude Code最新的14個進階配置 — YAHA学堂](https://www.youtube.com/watch?v=qZOtyc6gWWI)(2026-10-21;使用自動字幕,可能有同音字誤差)

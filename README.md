@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-501_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-502_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -138,7 +138,7 @@ flowchart LR
 | **Systems Made Better** — Claude 工作流與知識系統 | 1 | [用 Claude 蓋會自我改進的知識庫](./knowledge/technology/ai-agents/memory-retrieval/self-improving-knowledge-base-claude-cowork.md) |
 | **Jerry's Productivity Tech Channel(簡睿學堂)** — 跨平台工具與生產力 | 1 | [dbx 資料庫客戶端 + MCP](./knowledge/technology/dev-tools/dbx-rust-database-client-mcp.md) |
 | **Blink 的 AI 筆記** — AI × 知識管理實踐 | 1 | [Project Cairn:經驗知識化 Skill](./knowledge/technology/ai-agents/memory-retrieval/project-cairn-experience-to-knowledge-skill.md) |
-| **AgentCrew Academy(Dustin)** — Claude Code 工作流教學 | 1 | [Obsidian + Claude Code 跨專案知識庫](./knowledge/technology/ai-agents/memory-retrieval/obsidian-claude-code-cross-project-vault-agentcrew.md) |
+| **AgentCrew Academy(Dustin)** — Claude Code 工作流教學 | 2 | [Obsidian + Claude Code 跨專案知識庫](./knowledge/technology/ai-agents/memory-retrieval/obsidian-claude-code-cross-project-vault-agentcrew.md) | · [額度管理五關地圖(買對方案到全局調度)](./knowledge/technology/ai-productivity/ai-quota-management-five-stage-reading-map-agentcrew.md)
 | **智用 AI** — AI 底層技術與成本拆解 | 1 | [GPT-5.6 Sol 自優化 kernel 與 Luna 定價](./knowledge/technology/ai-industry/gpt-5-6-sol-kernel-self-optimization-luna-pricing.md) |
 | **ADAM LIL** — AI 工作與 Claude Code 導讀 | 1 | [Claude Code 新做法:收得回來嗎、門禁卡與檢查點(導讀 Lydia Hallie)](./knowledge/technology/claude-code/claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil.md) |
 | **維維 AI 技術工坊** — AI 日報速報 | 1 | [AI 日報 11/09(10 則逐則核實)](./knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md) |
@@ -571,6 +571,7 @@ flowchart LR
 ### 🚀 ai-productivity(AI 生產力)
 | 主題 | 一句話 |
 |---|---|
+| [AI 額度管理完全指南:五關地圖(AgentCrew)](./knowledge/technology/ai-productivity/ai-quota-management-five-stage-reading-map-agentcrew.md) | ⚠️ 目錄型文章、子文章未逐篇讀;買對方案→止血→設定瘦身→多模型分工→全局調度;✅ 整包重讀與 1 小時/5 分鐘快取、方案價格;❓ 5x→20x 週額度「只多 2 倍」官方不公布、各項實測數字為作者自述 |
 | [別讓 AI 寫到你看不懂:Thariq 的 /human 資料夾、遊戲平衡與做了卻不用的個人軟體(AI風向標)](./knowledge/technology/ai-productivity/thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane.md) | ⚠️ 二手剪輯(原訪談未讀全文、AI 配音);⭐ 卡住的是合作方式不是 token:/human = 寫得像規格書的真程式碼,模型做底層、人玩與改;平衡=AI 找問題、人有看法;個人軟體先丟著跑一晚才知道自己要什麼;✅ 轉職 OpenAI/長度/量產與精修;❓ /human 規則、swyx 桌遊與 Whoop 細節未能核實 |
 | [Claude Artifact「Install as app」:小工具一鍵裝成桌面 App(Gary Chen)](./knowledge/technology/ai-productivity/claude-artifact-install-as-app-personal-software-gary-chen.md) | 2026-11-24 起 Mac/Windows beta;⭐ 對官方公告與教學全文核實:五個示範 App、三級權限、更新後重問、**Anthropic 不審查**、須上線登入;補影片沒講的 Team/Enterprise 預設、外站程式碼可變、計入用量;Felix 合集、PWA 2015、「半年內成預設」未能核實;⚠️ 作者推廣 Skool |
 | [Claude 訂閱的 9 個「付了錢卻沒打開」的設定(YAHA學堂)](./knowledge/technology/ai-productivity/claude-app-nine-hidden-settings-memory-skills-dispatch.md) | 記憶搬家 → 模型額度 → Skill → 連接器 → Chrome → Cowork 排程與 Dispatch,由內而外一條鏈 |
