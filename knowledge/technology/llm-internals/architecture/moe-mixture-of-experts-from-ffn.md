@@ -159,6 +159,10 @@ print(y.shape)  # torch.Size([10, 64])
 
 ---
 
+## 相關筆記
+
+- [[qwen4-ngram-table-editable-memory-write-delete-mubit]] — Qwen4 的 N-Gram 查表:可寫入、可刪除的參數化記憶(Mubit 實驗核實)
+
 ## 來源
 
 - [YouTube:MoE为什么这么快 —— 从小学数学到MoE 大模型进化史(程序员老王,2026-02-19)](https://www.youtube.com/watch?v=nySTPhneEjw)(無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕)

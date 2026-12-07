@@ -276,6 +276,8 @@ M1 用 7:1 Linear 混搭 → M2 退回純 Full Attention 並寫了一篇文章�
 - [[attention-residuals]] — K3 的殘差連接改造
 - [[vllm-pagedattention-engine-parameters-xiaobai-debug]] — 推理引擎層的 KV cache 管理
 - [[parallel-reconsideration-looped-drafter-speculative-decoding-gdymind]] — 同主題:Parallel Reconsideration:把 Looping 用在 speculative decoding 的 drafter
+- [[qwen4-ngram-table-editable-memory-write-delete-mubit]] — Qwen4 的 N-Gram 查表與可編輯記憶
+
 
 ## 來源
 
