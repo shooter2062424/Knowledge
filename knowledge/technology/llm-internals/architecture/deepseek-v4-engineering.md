@@ -755,5 +755,6 @@ V16 處理的是昇騰 Cube/Vector 分離架構的 DMA 與佇列同步;兩者是
 
 ## 相關筆記
 
+- [[axel-labs-deepseek-v4-1-flash-748b-single-rtx-4090-host-ram-why-qq]] — DeepSeek-V4.1-Flash 單機 4090 分層存儲演示與規格核實
 - [[issue-112]] — 同主題:GitHub Weekly 第 112 期:DeepSeek V4 開源、GPT
 - [[issue-114]] — 同主題:GitHub Weekly 第 114 期:DeepSeek V4 終端編程 A

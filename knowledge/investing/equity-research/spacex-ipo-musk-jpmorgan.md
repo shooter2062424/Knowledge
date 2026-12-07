@@ -207,6 +207,10 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[nvidia-kyber-galaxy-space-gpu-rack-radiation-cooling-fcc-starmind-agent-alchemist]] — NVIDIA Kyber Galaxy:太空資料中心的重量、輻射、散熱與 FCC 里程碑核實
+
 ## 來源
 
 - ⭐ [SpaceX 上市,背後在玩什麼資本遊戲? — 小Lin说](https://www.youtube.com/watch?v=wpb-DrbhEiY)(2026-06-12,約 22.1 分鐘,官方中文字幕)—— 最後一節的招股書數字、債務鏈、控制權結構與激勵計畫皆來自此片

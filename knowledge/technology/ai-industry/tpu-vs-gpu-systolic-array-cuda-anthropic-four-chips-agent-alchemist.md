@@ -87,6 +87,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[nvidia-kyber-galaxy-space-gpu-rack-radiation-cooling-fcc-starmind-agent-alchemist]] — 同頻道的 NVIDIA 太空 GPU 機櫃整理
 - [[nvidia-moat-memory-bandwidth-cuda-software]] — NVIDIA 護城河:記憶體頻寬與 CUDA 軟體生態
 - [[anthropic-s1-ipo-claude-code-unit-economics]] — Anthropic S-1 的單位經濟
 - [[anthropic-ipo-compute-bill-vs-growth-424b4-agent-alchemist]] — 同頻道:Anthropic 上市的算力帳單與成長

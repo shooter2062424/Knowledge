@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**590 個 YouTube video id**、**217 個 arXiv 編號**,涵蓋 **459 篇**筆記。
+> 統計:**592 個 YouTube video id**、**217 個 arXiv 編號**,涵蓋 **461 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(590 部,依 video id 排序)
+## YouTube(592 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -84,6 +84,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `51z1s4rrkdg` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `5bs405BZ7J4` | RepoClean:AI 會寫程式卻不會刪程式,最強 Agent 只解決 23%(Why QQ) | [knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md](./knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md) |
 | `5gHSazZA2OU` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
+| `5oRyRPP49EE` | NVIDIA Kyber Galaxy:把 72 顆 GPU 的機櫃送上太空,重量、輻射、散熱三題各解到哪(Agent 煉金術士) | [knowledge/technology/ai-industry/nvidia-kyber-galaxy-space-gpu-rack-radiation-cooling-fcc-starmind-agent-alchemist.md](./knowledge/technology/ai-industry/nvidia-kyber-galaxy-space-gpu-rack-radiation-cooling-fcc-starmind-agent-alchemist.md) |
 | `5XeVLt9WejM` | AI 時代最被低估的技能:語音輸入,以及「把世界看成一場 context 轉換遊戲」 | [knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md](./knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md) |
 | `63_Y_8Cw7_U` | 別再叫 Claude「做專業一點」:把設計規則寫成 Skill,25 個技巧串成工作流 | [knowledge/technology/applied-ai/design/claude-design-25-tricks-design-rules-skill.md](./knowledge/technology/applied-ai/design/claude-design-25-tricks-design-rules-skill.md) |
 | `68sqg_knJqk` | Bill Gates〈AI 動盪時代〉長文導讀：工作、機器人稅、雙面刃、陪伴與「Human Reserved」 | [knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md](./knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md) |
@@ -377,6 +378,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `nScMXSWz9aE` | Vercel vgpu:讓 Agent 寫的 Shader「畫對了」能被機器驗收(Golden Image 與三道關卡) | [knowledge/technology/ai-agents/applications/vercel-vgpu-agent-shader-verification-golden-image.md](./knowledge/technology/ai-agents/applications/vercel-vgpu-agent-shader-verification-golden-image.md) |
 | `nuEYDFfDnOI` | MCP、Skill、本地 Tools 到底有什麼區別:三層分工與選型決策樹 | [knowledge/technology/ai-agents/foundations/local-tools-skill-mcp-three-layer-decision-baibai.md](./knowledge/technology/ai-agents/foundations/local-tools-skill-mcp-three-layer-decision-baibai.md) |
 | `nwI-Lg8Lk4w` | DeepSeek V4 的瘋狂工程:用「不夠的資源」做出頂尖模型 | [knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md](./knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md) |
+| `nWowfXJ_Djw` | 一張 RTX 4090 跑 7480 億參數 DeepSeek?其實是「分層存儲」:Axel Labs 單機演示與 DeepSeek-V4.1-Flash 規格核實(Why QQ) | [knowledge/technology/llm-internals/inference/axel-labs-deepseek-v4-1-flash-748b-single-rtx-4090-host-ram-why-qq.md](./knowledge/technology/llm-internals/inference/axel-labs-deepseek-v4-1-flash-748b-single-rtx-4090-host-ram-why-qq.md) |
 | `nXs-PMjU7KY` | 用最低成本做好 Agent 意圖識別:規則層、上下文層、工具層的三層漏斗 | [knowledge/technology/ai-agents/foundations/agent-intent-recognition-three-layer-funnel.md](./knowledge/technology/ai-agents/foundations/agent-intent-recognition-three-layer-funnel.md) |
 | `NYFGCESmikA` | DHH 的 16 條並行 Agent:當寫程式幾乎免費,瓶頸遷移到哪裡去了 | [knowledge/technology/ai-agents/autonomy/dhh-16-threads-bottleneck-migration.md](./knowledge/technology/ai-agents/autonomy/dhh-16-threads-bottleneck-migration.md) |
 | `nySTPhneEjw` | MoE 為什麼這麼快:從前饋網路、注意力、Dense 到混合專家(程序员老王) | [knowledge/technology/llm-internals/architecture/moe-mixture-of-experts-from-ffn.md](./knowledge/technology/llm-internals/architecture/moe-mixture-of-experts-from-ffn.md) |
