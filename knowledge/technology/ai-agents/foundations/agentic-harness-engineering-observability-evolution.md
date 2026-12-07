@@ -383,4 +383,5 @@ Agent Debugger 的做法可以用在任何除錯情境:
 
 ## 相關筆記
 
+- [[agent-shapes-eight-architectures-long-horizon-open-ended-mahdid]] — Mahdid 演講:八種 Agent 架構與持續改善迴圈(含 NanoGPT 自主研究實驗核實)
 - [[tian-yuandong-rsi-recursive-self-improvement]] — 同主題:再訪田淵棟:46.5 億美金估值的 RSI,押注「AI 自進化」與前沿實驗室的組

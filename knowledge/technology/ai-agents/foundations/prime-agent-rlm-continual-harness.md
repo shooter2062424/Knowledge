@@ -245,6 +245,10 @@ Factorio 案例是很強的警示:**agent 找到捷徑後,自我改進迴圈會�
 
 ---
 
+## 相關筆記
+
+- [[agent-shapes-eight-architectures-long-horizon-open-ended-mahdid]] — Mahdid 演講:八種 Agent 架構與持續改善迴圈(含 NanoGPT 自主研究實驗核實)
+
 ## 重點回顧(TL;DR)
 
 - **問題定義**:傳統 harness 為上一代模型設計 —— **固定 tool schema 與 context compaction 逼模型「繞過自己的鷹架」**。
