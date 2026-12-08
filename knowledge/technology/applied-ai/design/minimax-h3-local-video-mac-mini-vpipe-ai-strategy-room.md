@@ -123,6 +123,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter]] — 同主題:新款 MacBook Pro(PROLED + M5 Max)本地 AI 評測與 Apple 規格核實
 - [[local-ai-every-hardware-size]] — 各尺寸硬體能跑哪些本地模型
 - [[llmfit-local-model-hardware-fit]] — 下載前先估算本機能否跑得動
 - [[yaha-video-ai-tools-filmora-topview-flova]] — 同為 AI 影片生成與剪輯流程

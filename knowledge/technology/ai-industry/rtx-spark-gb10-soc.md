@@ -87,6 +87,10 @@ NVIDIA 對 RTX Spark 筆電設下嚴格門檻(可見其生態控制力):
 
 ---
 
+## 相關筆記
+
+- [[macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter]] — 同主題:新款 MacBook Pro(PROLED + M5 Max)本地 AI 評測與 Apple 規格核實
+
 ## 來源
 
 - 极客湾 Geekerwan,〈可能是最 AI 的 AI PC 平台?NVIDIA RTX Spark PC 技术解析!〉,YouTube:<https://www.youtube.com/watch?v=wexH7AueOeA>(2026-06-07)

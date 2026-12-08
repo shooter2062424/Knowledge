@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**592 個 YouTube video id**、**217 個 arXiv 編號**,涵蓋 **461 篇**筆記。
+> 統計:**593 個 YouTube video id**、**217 個 arXiv 編號**,涵蓋 **462 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(592 部,依 video id 排序)
+## YouTube(593 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -113,6 +113,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `8tmDJ9ZuFc8` | Always-on Agent 怎麼運作:Lee Robinson 在史丹佛 CS146S 拆解 Grok Bot | [knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md](./knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md) |
 | `8unONuKIaPs` | 給非技術人員的部署:為什麼 localhost 傳給朋友打不開,以及三個問題選平台 | [knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md](./knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md) |
 | `91yRxsdc0gA` | 這次半導體狂歡是 2000 泡沫重演嗎?五個相同、四個不同、兩個要盯的信號 | [knowledge/investing/strategy/semiconductor-2000-bubble-vs-2026-ai.md](./knowledge/investing/strategy/semiconductor-2000-bubble-vs-2026-ai.md) |
+| `95m4T_oe42o` | 觸摸屏不是重點:M5 Max 新款 MacBook Pro 是「最適合 Agent 的筆電」嗎?(Luv Letter 評測 × Apple 官方規格核實) | [knowledge/technology/ai-industry/macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter.md](./knowledge/technology/ai-industry/macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter.md) |
 | `98Mz0a1wJag` | AI 時代最被低估的技能:語音輸入,以及「把世界看成一場 context 轉換遊戲」 | [knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md](./knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md) |
 | `9Be7ALZBv0Q` | 「Token 省 120 倍」該怎麼讀?Codebase-Memory-MCP vs CodeGraph:同一個痛點的兩條路線 | [knowledge/technology/ai-agents/memory-retrieval/codebase-memory-vs-codegraph-two-routes.md](./knowledge/technology/ai-agents/memory-retrieval/codebase-memory-vs-codegraph-two-routes.md) |
 | `9BvovCrgmnI` | 同樣 200 美元，Claude 訂閱值 OpenAI 的五倍？SemiAnalysis 訂閱額度實測與「補貼算力」的生意 | [knowledge/technology/ai-industry/ai-subscription-api-equivalent-value-semianalysis.md](./knowledge/technology/ai-industry/ai-subscription-api-equivalent-value-semianalysis.md) |
