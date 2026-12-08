@@ -225,6 +225,7 @@ text = ' '.join(s.text.strip() for s in m.transcribe('audio.wav'))
 
 ## 相關筆記
 
+- [[cohere-transcribe-2-nano-vs-whisper-turbo-evaluation]] — 同主題:Cohere Transcribe 2 Nano 對 large-v3-turbo 的中英夾雜實測
 - [[moss-transcribe-diarize-evaluation]] — 同為語音轉錄模型的評估與選型
 - [[local-ai-every-hardware-size]] — 本機 CPU 與本地推理的硬體條件
 - [[llmfit-local-model-hardware-fit]] — 本機跑模型前的硬體估算

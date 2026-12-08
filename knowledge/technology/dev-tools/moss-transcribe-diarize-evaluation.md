@@ -112,6 +112,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[cohere-transcribe-2-nano-vs-whisper-turbo-evaluation]] — 同主題:Cohere Transcribe 2 Nano 對 large-v3-turbo 的中英夾雜實測
 - [[five-open-source-english-learning-tools]] — 同主題:五個開源英語學習專案:從聽力訓練流程到「把每天看的英文網頁變成教材」
 - [[voxcpm-report]] — 同主題:VoxCPM:無分詞器、可「用文字描述設計聲音」的開源 TTS
 - [[issue-122]] — 同主題:第 122 期:AI 求職助手、Photoshop 版 GIMP、Agent 省

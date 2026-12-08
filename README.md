@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-515_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-516_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -103,6 +103,7 @@ flowchart LR
 | 來源 | 篇數 | 筆記 |
 |---|---|---|
 | [代碼驅動的 AI 繪圖:讓模型直接寫 SVG、HTML、Blender 腳本,與圖像模型怎麼分工(Why QQ × Simon Willison)](./knowledge/technology/applied-ai/design/code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq.md) | 圖像模型給位圖、寫碼模型給「能繼續生產畫面的程式」;四優勢:精確控制、真字型排版、批量、可動;✅ 讀 Simon 原文(數字他有核對、AI Studio 不能渲染 SVG 要截圖)與 HN 串;⭐ 前 Figma 員工反駁「能改不等於好看」;補:Ideogram 4.0 宣稱已有版面控制;❓ Reddit/X 案例與 7,788 個模型站未能核實 |
+| [Cohere Transcribe 2 Nano 能取代 faster-whisper large-v3-turbo 嗎?官方數字核實與中英夾雜實測](./knowledge/technology/dev-tools/cohere-transcribe-2-nano-vs-whisper-turbo-evaluation.md) | 目前用 large-v3-turbo(CPU int8);Nano 實測中英夾雜 CER 5.2% 對 6.4%(差距主因 turbo 一段尾端幻覺迴圈),CPU 約快 5 倍;⚠️ 官方中文 CER 8.83 差於 turbo 7.96、夾雜語言錯誤為 2B 版兩倍;不支援 prompt、需 torch 與 transformers 主幹版;建議當第二意見、不取代預設;樣本僅 15 分鐘 |
 | [Google AI Pro 送的 96GB 大顯卡:Colab G4 出圖出影片全流程與成本核實(見新科技)](./knowledge/technology/applied-ai/design/google-ai-pro-colab-g4-96gb-rtx-pro-6000-image-video-jianxin.md) | ✅ AI Pro 每月 200 單元、Colab CLI 支援 Linux/macOS(**不支援 Windows**)、Qwen-Image 1664×928、RunPod 2.69;⚠️ G4 費率作者 12.35 對他人實測 8.90、RunPod 另有 1.69 社群價;❓ 503 不扣單元、90 天效期、16000 美元標價未能核實;⚠️ LTX-2.x 年營收千萬美元門檻;Whisper 轉錄 |
 | [新款 MacBook Pro(PROLED + M5 Max)是「最適合 Agent 的筆電」嗎?(Luv Letter,核實 Apple 新聞稿與規格頁)](./knowledge/technology/ai-industry/macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter.md) | ✅ OLED 內建觸控、2000 nits、Adobe RGB、動態島、六揚聲器;⚠️ 14 吋 3 磅(約 1.36 kg);❌ 16 吋實減 0.7 磅(約 320 g)非影片的 200 克;❓ 2TB 起步、14 吋 Max 標配 140W 與美版資料不符;跑分與功耗為作者自測;結論:作者最推 14 吋 M5 Pro;Whisper 轉錄 |
 | [NVIDIA Kyber Galaxy:72 顆 GPU 機櫃上太空,重量、輻射、散熱三題各解到哪(Agent 煉金術士)⚠️非投資建議](./knowledge/technology/ai-industry/nvidia-kyber-galaxy-space-gpu-rack-radiation-cooling-fcc-starmind-agent-alchemist.md) | 讀 NVIDIA 新聞稿、SpacePolicyOnline:✅ 72 Rubin+36 Vera、三分之一「尺寸」、FCC 里程碑 2033/2035 10%/2038/2040;❓ 4,000 磅、5,200 條線、九百倍 H100、Amazon/Viasat 駁回未能核實;網球場面積為影片自估 |
@@ -759,6 +760,7 @@ flowchart LR
 ### 🌲 dev-tools(開發者工具)
 | 主題 | 一句話 |
 |---|---|
+| [Cohere Transcribe 2 Nano 能取代 faster-whisper large-v3-turbo 嗎?官方數字核實與中英夾雜實測](./knowledge/technology/dev-tools/cohere-transcribe-2-nano-vs-whisper-turbo-evaluation.md) | 目前用 large-v3-turbo(CPU int8);Nano 實測中英夾雜 CER 5.2% 對 6.4%(差距主因 turbo 一段尾端幻覺迴圈),CPU 約快 5 倍;⚠️ 官方中文 CER 8.83 差於 turbo 7.96、夾雜語言錯誤為 2B 版兩倍;不支援 prompt、需 torch 與 transformers 主幹版;建議當第二意見、不取代預設;樣本僅 15 分鐘 |
 | [dbx:單一執行檔的跨平台資料庫客戶端(Rust)+ MCP Server](./knowledge/technology/dev-tools/dbx-rust-database-client-mcp.md) | 70+ 資料庫約 20MB、免 Java、可攜模式;MCP 獨立發布且**權限只能收緊**(白名單 + read_only/safe_write/high_risk_write);**DuckDB 直接 SELECT 查大型 CSV/JSON** |
 | [VHS:把終端機操作寫成腳本,改一行就重新生成 GIF 和 MP4(YAHA學堂 + 原始碼)](./knowledge/technology/dev-tools/vhs-terminal-recording-tape-script.md) | `.tape` 腳本:Output/Require/Set/Type/Sleep/Enter;⭐⭐ **`Sleep` 是死等、`Wait` 等輸出**,但預設只看最後一行、樣式 `/>$/`、逾時 15 秒 ⇒ 用 `Wait+Screen`、`Set WaitPattern`;Hide/Show 藏準備動作;348 個主題;`vhs record` 錄出來要自己補 Output;可放 CI 自動更新 README 動圖 |
 | [Tree-sitter:給程式工具用的「增量解析」引擎](./knowledge/technology/dev-tools/tree-sitter.md) | 把原始碼變成可查詢、改一字不必重剖的語法樹;編輯器/GitHub/AI agent 的底層 |
