@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**595 個 YouTube video id**、**217 個 arXiv 編號**,涵蓋 **464 篇**筆記。
+> 統計:**598 個 YouTube video id**、**218 個 arXiv 編號**,涵蓋 **466 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(595 部,依 video id 排序)
+## YouTube(598 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -141,6 +141,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `ajtCT6jl1Nw` | Viking Holdings(VIK):碼頭權 × 高齡高淨值客群的雙層護城河,與那場被低估的歐洲枯水 | [knowledge/investing/equity-research/viking-holdings-river-cruise-moat.md](./knowledge/investing/equity-research/viking-holdings-river-cruise-moat.md) |
 | `amRPTgPhkaM` | 代碼驅動的 AI 繪圖:讓模型直接寫 SVG、HTML、Blender 腳本,與圖像模型怎麼分工(Why QQ × Simon Willison) | [knowledge/technology/applied-ai/design/code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq.md](./knowledge/technology/applied-ai/design/code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq.md) |
 | `Ane0wdhb4wo` | Looped Transformer:把同一組層重複跑,真的省顯存也更會推理嗎?從 Universal Transformer 到中間層循環(Caleb Writes Code) | [knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md](./knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md) |
+| `aPprnmM1f7g` | 黃仁勳 12/3 參議院聽證會:一顆輝達晶片賣出後的四站,與 Megaspeed、走私、租算力新規(Why QQ × Agent 煉金術士,核實版) | [knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md](./knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md) |
 | `aR97E7aKEgg` | Matt Pocock 的 AI 開發 skills 全拆解:最紅的 skill 只有五行字,強在哪? | [knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md](./knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md) |
 | `atqcAb7MFAM` | 給非技術人員的 Git / GitHub:Vibe Coding 必學的基礎技能 | [knowledge/technology/ai-productivity/git-github-for-vibe-coders.md](./knowledge/technology/ai-productivity/git-github-for-vibe-coders.md) |
 | `auolAJmicpg` | 一萬個 agent 破解千禧年難題:Navier-Stokes、抄襲指控,與「誰該被署名」 | [knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md](./knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md) |
@@ -304,6 +305,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `ITniwzQy9uc` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `iw1VF8HOCrk` | Attention Residuals:把注意力「轉 90 度」用在網路深度上 | [knowledge/technology/llm-internals/architecture/attention-residuals.md](./knowledge/technology/llm-internals/architecture/attention-residuals.md) |
 | `iy9-ab999VA` | 轉做 AI 應用開發的學習路線:從零基礎到 40K 架構的四個階段(白白說大模型 4 支影片合併) | [knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md](./knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md) |
+| `iYtjUFH8xB0` | 黃仁勳 12/3 參議院聽證會:一顆輝達晶片賣出後的四站,與 Megaspeed、走私、租算力新規(Why QQ × Agent 煉金術士,核實版) | [knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md](./knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md) |
 | `j2I2TIvhs0c` | Jalapeño 首批跑分:推理晶片的評判標準換了,以及怎麼讀廠商自己給的數字 | [knowledge/technology/llm-internals/inference/jalapeno-inference-benchmark-boundaries.md](./knowledge/technology/llm-internals/inference/jalapeno-inference-benchmark-boundaries.md) |
 | `J5EbL1UaqG8` | 「Claude 2.0」是什麼:一個對話管所有對話——巢狀對話、Projects、側聊與三個省額度的指令(Andy Lin 林玉堂整理 RoboNuggets × Ben AI) | [knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md](./knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md) |
 | `j7nu_6cprMI` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
@@ -373,6 +375,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `n86Np5hjXg4` | AI 寫代碼太快,Git 先扛不住?GitHub Rubicon、OpenAI Pando、Cursor Continuity 與 Origin、Anthropic Scion 四條路線(Why QQ) | [knowledge/technology/software-engineering/git-for-ai-agents-rubicon-pando-continuity-scion-why-qq.md](./knowledge/technology/software-engineering/git-for-ai-agents-rubicon-pando-continuity-scion-why-qq.md) |
 | `n8jL89H5d-c` | 第 135 期:藝術家的 AI IDE(ArtCraft)、互動式技術圖解 Skill(Anatomy)、組織多個 Agent 的工具(OpenRig)、生成原生 PPT 的工作流(PPT Master)與復刻 QQ 寵物(QQPet) | [knowledge/technology/github-weekly/issue-135.md](./knowledge/technology/github-weekly/issue-135.md) |
 | `n9o9Tv2s0HQ` | AI 早報週報(2026-11-12 至 11-17):Gemini Decision 1、Gemini 4 Hydrogen、DeepSeek 應用 API、llama.cpp v1.0、Kitesurf、Cursor 資安事件(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md) |
+| `NkmnP1uJDuU` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
 | `nlNDzop6tBw` | Claude 不是變笨,是講話方式跟你對不上:用 output style 治好 AI 的囉嗦 | [knowledge/technology/claude-code/output-style-communication-not-intelligence.md](./knowledge/technology/claude-code/output-style-communication-not-intelligence.md) |
 | `nLZ-C7bbZzs` | PLTR 財報後大漲 30%:市場真正在交易的不是業績,是「增速見頂」風險的釋放 | [knowledge/investing/equity-research/pltr-earnings-growth-ceiling-and-valuation-digestion.md](./knowledge/investing/equity-research/pltr-earnings-growth-ceiling-and-valuation-digestion.md) |
 | `nnTqbMhKr3E` | Always-on Agent 怎麼運作:Lee Robinson 在史丹佛 CS146S 拆解 Grok Bot | [knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md](./knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md) |
@@ -626,7 +629,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(217 篇,依編號排序)
+## arXiv(218 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -847,6 +850,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2611.05724` | 給草稿模型「再猜一次」的機會:Parallel Reconsideration——把 Looping 用在 speculative decoding 的 drafter(gdymind × Google 論文) | [knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
 | `2611.26358` | 2026 開源大模型注意力演化:為何沒人每層都用 Full Attention?SWA、Linear、Sparse、Compressed 四條省法(gdymind 年終盤點) | [knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) |
 | `2611.30350` | RepoClean:AI 會寫程式卻不會刪程式,最強 Agent 只解決 23%(Why QQ) | [knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md](./knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md) |
+| `2612.02442` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
 
 ---
 

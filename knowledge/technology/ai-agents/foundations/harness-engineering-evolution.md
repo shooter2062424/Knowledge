@@ -91,6 +91,10 @@ Harness 的三個要素:**更好的 orchestration 層 + 更好的執行環境 + 
 
 ---
 
+## 相關筆記
+
+- [[freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq]] — 同主題:極簡 harness(200 字加 Bash)對照傳統框架的實驗
+
 ## 來源
 
 - YouTube:[Agent Harness explained in 8min..(Caleb Writes Code)](https://youtu.be/1a1VXDdIyrk)
