@@ -132,3 +132,4 @@ flowchart LR
 - [[ai-live2d-vtuber-see-through-anime25drig-pipeline-mia]] — 同主題:一張圖變成會動的 VTuber:See-through 拆層 + Anime2.
 - [[issue-120]] — 同主題:GitHub Weekly 第 120 期:Agent 影片生產系統、用戶名情報
 - [[issue-126]] — 同主題:第 126 期:MiniMax H3 全模態影音模型、PDF 解析分流、團隊級 
+- [[tela-cpp-cuda-minimax-h3-6gb-vram-ai-future]] — 同主題:Tela 用 C++/CUDA 重寫 H3 推論,顯存 23GB→15GB、最低 6GB 的數字核實(AI未來式)

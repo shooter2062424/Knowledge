@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**594 個 YouTube video id**、**217 個 arXiv 編號**,涵蓋 **463 篇**筆記。
+> 統計:**595 個 YouTube video id**、**217 個 arXiv 編號**,涵蓋 **464 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(594 部,依 video id 排序)
+## YouTube(595 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -123,6 +123,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `9tREtYASGbs` | 微軟財報大漲 15% 的真正原因:三大質疑逐一拆解,以及 AI 價值鏈的位移 | [knowledge/investing/equity-research/microsoft-fy26q1-three-doubts-resolved.md](./knowledge/investing/equity-research/microsoft-fy26q1-three-doubts-resolved.md) |
 | `9uq4FRJ0oEE` | 一萬個 agent 破解千禧年難題:Navier-Stokes、抄襲指控,與「誰該被署名」 | [knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md](./knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md) |
 | `9v_-p8Z3nC4` | Google、Amazon 財報後大跌:Nick 的「加碼 15 股」邏輯與我的核實 | [knowledge/investing/equity-research/google-amazon-q3-2026-selloff-nick.md](./knowledge/investing/equity-research/google-amazon-q3-2026-selloff-nick.md) |
+| `_1let7Nm0zQ` | Tela:把 MiniMax H3 用 C++/CUDA 重寫,顯存從 23GB 壓到 15GB、最低 6GB?數字逐項核實(AI未來式) | [knowledge/technology/applied-ai/design/tela-cpp-cuda-minimax-h3-6gb-vram-ai-future.md](./knowledge/technology/applied-ai/design/tela-cpp-cuda-minimax-h3-6gb-vram-ai-future.md) |
 | `_KRb_qV9P4g` | AI 把動畫補到 60 幀為什麼更難看?一拍二、RIFE 與「補得出位置、補不出節奏」(Mia 码上 AI) | [knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md](./knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md) |
 | `_oDISo3B3xw` | 美債史詩級拋售:真正的變量不是 40 兆債務,是新任聯準會主席的「溝通方式」 | [knowledge/investing/strategy/us-treasury-selloff-warsh-communication-shift.md](./knowledge/investing/strategy/us-treasury-selloff-warsh-communication-shift.md) |
 | `_RD3iFDhuzs` | Karpathy 訪談:Software 3.0、Jagged Intelligence 與 Agentic Engineering | [knowledge/technology/ai-agents/foundations/karpathy-software-3-0.md](./knowledge/technology/ai-agents/foundations/karpathy-software-3-0.md) |

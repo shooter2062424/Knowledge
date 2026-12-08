@@ -154,3 +154,4 @@ flowchart LR
 - [[issue-109]] — 同主題:GitHub Weekly 第 109 期:被開源的 Claude Code、J
 - [[issue-118]] — 同主題:GitHub Weekly 第 118 期:自託管 AI 工作空間、AI 求職系
 - [[issue-126]] — 同主題:第 126 期:MiniMax H3 全模態影音模型、PDF 解析分流、團隊級 
+- [[tela-cpp-cuda-minimax-h3-6gb-vram-ai-future]] — 同主題:Tela 用 C++/CUDA 重寫 H3 推論,顯存 23GB→15GB、最低 6GB 的數字核實(AI未來式)
