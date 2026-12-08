@@ -145,6 +145,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[google-ai-pro-colab-g4-96gb-rtx-pro-6000-image-video-jianxin]] — 同主題:Google AI Pro 的 Colab 96GB G4 出圖出影片流程與成本
 - [[macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter]] — 同主題:新款 MacBook Pro(PROLED + M5 Max)本地 AI 評測與 Apple 規格核實
 - [[tinyml-efficient-ai-mit-6-5940-course-map]] — TinyML 與 MIT 6.5940:把量化、剪枝推到只有幾百 KB 記憶體的 MCU
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 同主題:在 Mac mini 上免費跑 MiniMax H3 影片生成:vpipe 實測
