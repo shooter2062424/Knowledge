@@ -105,3 +105,7 @@ flowchart LR
 
 - YouTube Short:[如果你想靠股票養家,這 7 條核心法則請死記一輩子!(零股研究所轉貼)](https://www.youtube.com/shorts/HjPwVpSHQXA) — 原始作者自報「熊貓有財」。
 - **該片無字幕**,逐字稿以 CPU 版 faster-whisper(zh, small 模型)轉錄取得,非官方字幕。
+
+## 相關筆記
+
+- [[three-timeframe-liquidity-sweep-order-block-ig-reel]] — 同主題:日線掃流動性、1H、5M 訂單塊三步策略(未驗證)

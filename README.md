@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-516_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-517_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -103,6 +103,7 @@ flowchart LR
 | 來源 | 篇數 | 筆記 |
 |---|---|---|
 | [代碼驅動的 AI 繪圖:讓模型直接寫 SVG、HTML、Blender 腳本,與圖像模型怎麼分工(Why QQ × Simon Willison)](./knowledge/technology/applied-ai/design/code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq.md) | 圖像模型給位圖、寫碼模型給「能繼續生產畫面的程式」;四優勢:精確控制、真字型排版、批量、可動;✅ 讀 Simon 原文(數字他有核對、AI Studio 不能渲染 SVG 要截圖)與 HN 串;⭐ 前 Figma 員工反駁「能改不等於好看」;補:Ideogram 4.0 宣稱已有版面控制;❓ Reddit/X 案例與 7,788 個模型站未能核實 |
+| [三根 K 線的三步策略:日線定方向、1 小時找機會、5 分鐘進場(掃流動性 + 訂單塊,IG 短片整理)](./knowledge/investing/technical-analysis/three-timeframe-liquidity-sweep-order-block-ig-reel.md) | ⚠️非投資建議、影片無回測與標的;日線掃低點失敗→隔天偏多、1H 掃低收回、5M 回測訂單塊進場,停損 OB 下緣、目標 5M 高與 1H 區間高;列出 7 項影片未定義的規則缺口與前視偏誤;已轉 Money-in-My-Pocket 驗證,結果待回填 |
 | [Cohere Transcribe 2 Nano 能取代 faster-whisper large-v3-turbo 嗎?官方數字核實與中英夾雜實測](./knowledge/technology/dev-tools/cohere-transcribe-2-nano-vs-whisper-turbo-evaluation.md) | 目前用 large-v3-turbo(CPU int8);短片 Nano 持平,但 5 段 20 分鐘長片:台灣腔中文 turbo CER 6.8% 勝 Cohere 2B 8.4%、Nano 10.1%;英文長片 Cohere clean 約 9% 略勝 turbo 10.7%(僅 1 支);速度 Nano 0.09、2B 0.31、turbo 0.5;⚠️ 官方中文 CER 8.83 差於 turbo;結論:不取代預設,做成雙模型比對標可疑處(dual_transcribe.py)|
 | [Google AI Pro 送的 96GB 大顯卡:Colab G4 出圖出影片全流程與成本核實(見新科技)](./knowledge/technology/applied-ai/design/google-ai-pro-colab-g4-96gb-rtx-pro-6000-image-video-jianxin.md) | ✅ AI Pro 每月 200 單元、Colab CLI 支援 Linux/macOS(**不支援 Windows**)、Qwen-Image 1664×928、RunPod 2.69;⚠️ G4 費率作者 12.35 對他人實測 8.90、RunPod 另有 1.69 社群價;❓ 503 不扣單元、90 天效期、16000 美元標價未能核實;⚠️ LTX-2.x 年營收千萬美元門檻;Whisper 轉錄 |
 | [新款 MacBook Pro(PROLED + M5 Max)是「最適合 Agent 的筆電」嗎?(Luv Letter,核實 Apple 新聞稿與規格頁)](./knowledge/technology/ai-industry/macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter.md) | ✅ OLED 內建觸控、2000 nits、Adobe RGB、動態島、六揚聲器;⚠️ 14 吋 3 磅(約 1.36 kg);❌ 16 吋實減 0.7 磅(約 320 g)非影片的 200 克;❓ 2TB 起步、14 吋 Max 標配 140W 與美版資料不符;跑分與功耗為作者自測;結論:作者最推 14 吋 M5 Pro;Whisper 轉錄 |
@@ -295,6 +296,7 @@ flowchart LR
 ### 📉 technical-analysis(技術分析)
 | 主題 | 一句話 |
 |---|---|
+| [三根 K 線的三步策略:日線定方向、1 小時找機會、5 分鐘進場(掃流動性 + 訂單塊,IG 短片整理)](./knowledge/investing/technical-analysis/three-timeframe-liquidity-sweep-order-block-ig-reel.md) | ⚠️非投資建議、影片無回測與標的;日線掃低點失敗→隔天偏多、1H 掃低收回、5M 回測訂單塊進場,停損 OB 下緣、目標 5M 高與 1H 區間高;列出 7 項影片未定義的規則缺口與前視偏誤;已轉 Money-in-My-Pocket 驗證,結果待回填 |
 | [波段回踩支撐公式 (B−A)÷3＋A 拆解:等於 2/3 回檔位、與道氏 1/3〜2/3 及斐波那契對照,附回測規格(股痴老姨 Shorts)](./knowledge/investing/technical-analysis/swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi.md) | ⚠️非投資建議;公式算術核實(案例 10.3967),但僅單一事後案例、無命中率統計,說的「籌碼成本」公式裡沒有;給驗證者的規則定義、對照組與統計要點 |
 | [「高位陰後陽、低位陽後陰」口訣的邏輯與限制](./knowledge/investing/technical-analysis/high-yin-then-yang-low-yang-then-yin.md) | 兩邊共用同一機制=**量能確認**(反抽縮量=動能耗盡;回踩縮量=賣壓退場);⚠️ 無量化定義、無回測、**完全沒講停損**,要用得先寫成有數字的條件 |
 | [雙底雙頂:看的不是形態,而是動能衰減](./knowledge/investing/technical-analysis/double-top-bottom-momentum.md) | 真假反轉的關鍵是第二隻腳/頭的動能有沒有衰減 |
