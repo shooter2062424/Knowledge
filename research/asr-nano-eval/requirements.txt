@@ -1,0 +1,12 @@
+# Dedicated venv for Cohere Transcribe 2 (nano_worker.py) and the benchmark scripts.
+# Python 3.11+. Install torch from the CPU index first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers[audio] @ git+https://github.com/huggingface/transformers
+accelerate
+librosa
+soundfile
+jiwer
+faster-whisper
+av
+opencc-python-reimplemented
+cn2an

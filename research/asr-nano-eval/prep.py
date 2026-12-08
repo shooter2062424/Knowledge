@@ -1,4 +1,5 @@
-"""Cut 16 kHz mono wav clips and matching reference text from audio + manual VTT.
+"""
+Cut 16 kHz mono wav clips and matching reference text from audio + manual VTT.
 
 Usage: place <id>.webm audio and manual subtitle VTT beside this script, then run
 ``python prep.py``. Raw audio, subtitles and outputs are third-party content and are
@@ -13,7 +14,15 @@ import numpy as np
 
 
 def parse_vtt(path: str) -> list[tuple[float, float, str]]:
-    """Parse a WebVTT file into (start, end, text) cues."""
+    """
+    Parse a WebVTT file into cues.
+
+    Args:
+        path: Path to the VTT file.
+
+    Returns:
+        A list of ``(start, end, text)`` tuples in seconds.
+    """
     cues = []
     text = open(path, encoding="utf-8").read().replace("\r", "")
     for blk in text.split("\n\n"):
@@ -31,7 +40,15 @@ def parse_vtt(path: str) -> list[tuple[float, float, str]]:
 
 
 def cut(audio: str, start: float, end: float, out: str) -> None:
-    """Decode audio, resample to 16 kHz mono and write [start, end] seconds as wav."""
+    """
+    Decode audio, resample to 16 kHz mono and write a time window as wav.
+
+    Args:
+        audio: Input audio file.
+        start: Window start in seconds.
+        end: Window end in seconds.
+        out: Output wav path.
+    """
     c = av.open(audio)
     rs = av.AudioResampler(format="s16", layout="mono", rate=16000)
     buf = []

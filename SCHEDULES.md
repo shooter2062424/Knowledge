@@ -76,6 +76,19 @@
 
 ## 共通踩坑備忘(所有排程適用)
 
+### 🔀 雙模型比對(選用;2026-12-09 新增)
+
+轉錄**重要影片**(數字多、英文專名多、台灣腔、字幕品質可疑)時,不取代預設,而是用第二個引擎找「可疑處」:
+
+```bash
+python scripts/media/dual_transcribe.py <影片ID或檔案> --language zh --outdir <輸出資料夾>     --nano-python <Cohere venv 的 python.exe>
+```
+
+- 同時跑預設的 turbo 與 Cohere Transcribe 2(預設 Nano、`--model 2b` 較準但慢約 3 倍),輸出 `diff.md`:**兩個模型不一致的位置**(時間 `[m:ss]` 連結已提前 10 秒、兩邊寫法)。**一致的文字不列出**,錯誤機率低很多。
+- 處理 `diff.md`:每一列用截圖、說明欄、官方文件核對;核對不出來的依 CLAUDE.md 流程問使用者或記 `TRANSCRIPT-PENDING.md`。逐字稿仍以 turbo 為準(長片實測 turbo 對台灣腔中文最準)。
+- Cohere 模型需要獨立 venv(torch 與 transformers 主幹版),安裝見 `research/asr-nano-eval/requirements.txt`;主環境要有 `opencc-python-reimplemented`、`cn2an`(簡繁與數字格式正規化,否則比對雜訊很多)。
+- 評估依據與實測數字見 `knowledge/technology/dev-tools/cohere-transcribe-2-nano-vs-whisper-turbo-evaluation.md`。
+
 ### ⚠️ 去重指令(最重要,踩過兩次)
 
 > ⚠️⚠️⚠️ **2026-09-03 新增、而且是最陰險的一次:去重範圍必須限定 `knowledge/`。**
