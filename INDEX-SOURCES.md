@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**598 個 YouTube video id**、**218 個 arXiv 編號**,涵蓋 **466 篇**筆記。
+> 統計:**599 個 YouTube video id**、**218 個 arXiv 編號**,涵蓋 **466 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(598 部,依 video id 排序)
+## YouTube(599 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -440,6 +440,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `QHHTcYBEIEo` | 別追「最強 AI」:用一張分工地圖建立你的多工具工作流 | [knowledge/technology/ai-productivity/multi-tool-ai-workflow.md](./knowledge/technology/ai-productivity/multi-tool-ai-workflow.md) |
 | `Qire06L93oM` | AI 早報週報(2026-11-05 至 11-10):Gemini Omni 1.2 Flash、GPT-6 Cyber、METR 的 2 倍加速、Claude Dreams、OpenAI Control Room、TPU 8tx(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
 | `qL6ca-mIeMI` | 從零看懂神經網路與 Transformer:程序员老王「Transformer 結構拆解」系列五講 | [knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md](./knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md) |
+| `QMtY2ZVLyUY` | Agent Shapes:從長時間任務到開放式研究的八種 Agent 架構與「持續改善迴圈」(Yacine Mahdid,AI Engineer 2026-12-05) | [knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md](./knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md) |
 | `qMYLjyqJzDU` | 32 個 AI 編排器怎麼挑:星數第一的不是編排器,七個維度與四類場景選型清單(Why QQ) | [knowledge/technology/ai-agents/resources/ai-orchestrators-32-tools-seven-dimensions.md](./knowledge/technology/ai-agents/resources/ai-orchestrators-32-tools-seven-dimensions.md) |
 | `qnIlKvW00Sk` | AI Agent 最大的缺陷:它沒有「世界地圖」——用本體論給大模型套上邏輯護欄 | [knowledge/technology/ai-agents/foundations/neuro-symbolic-ontology-guardrails-frank-coyle.md](./knowledge/technology/ai-agents/foundations/neuro-symbolic-ontology-guardrails-frank-coyle.md) |
 | `QqhyqMvdx5Q` | Matt Pocock 的 AI 開發 skills 全拆解:最紅的 skill 只有五行字,強在哪? | [knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md](./knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md) |

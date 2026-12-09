@@ -1,6 +1,6 @@
 # Agent Shapes:從長時間任務到開放式研究的八種 Agent 架構與「持續改善迴圈」(Yacine Mahdid,AI Engineer 2026-12-05)
 
-> 整理自使用者貼入的演講文字稿摘要(〈Agent Shapes: From Long-Horizon to Open-Ended〉,Yacine Mahdid,AI Engineer,2026-12-05)。**我找不到該場演講的官方頁面,無法對照原影片**;下列「已核實/未能核實」是我另外去讀 Google Research、arXiv、Prime Intellect 一手頁面的結果。演講中的製造業客戶案例(報價、時間序列診斷)與講者自己的剪輯流程皆為**講者自述,無法外部核實**。⚠️ 無業配。
+> 整理自使用者貼入的演講文字稿摘要(〈Agent Shapes: From Long-Horizon to Open-Ended〉,Yacine Mahdid,AI Engineer,2026-12-05)。**2026-12-09 使用者補了影片連結([QMtY2ZVLyUY](https://www.youtube.com/watch?v=QMtY2ZVLyUY)),我已用英文自動字幕(帶時間)對照過,見下方「影片對照」**;下列「已核實/未能核實」是我另外去讀 Google Research、arXiv、Prime Intellect 一手頁面的結果。演講中的製造業客戶案例(報價、時間序列診斷)與講者自己的剪輯流程皆為**講者自述,無法外部核實**。⚠️ 無業配。
 
 ## 一句話
 
@@ -109,6 +109,22 @@ flowchart TD
 ### 案例 4|定義成功再做改善迴圈
 - 以「報價被客戶接受」而非「報價產出」當成功;延遲回饋就設定自動回收,否則迴圈會優化錯的東西。
 
+## 影片對照(2026-12-09 補,英文自動字幕帶時間)
+
+使用者補上原影片後,我逐項對了講者實際說的話。**結論:貼文摘要忠實,但講者自己多處帶「I think」,這些數字仍是他的口述,沒有出處。**
+
+| 貼文摘要的說法 | 影片實際 | 時間 |
+|---|---|---|
+| 改善壓縮,成本降 27% | 講者說「27% lower cost」,指著投影片上的某個研究例子,沒講研究名稱 | [4:54](https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=284s) |
+| RLM 後續研究 200 萬 token、為原生視窗 8–32 倍 | 講者說「up to 2 million token length」「8 to 32 times the context window」,沒給論文名 | [7:37](https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=447s) |
+| 約 95% 的 Agent 偽造紀錄、互相接受工作 | 講者說「80 I think 95%」,**自己都不確定數字**,只說「from Stanford」 | [19:59](https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1189s) |
+| 費馬定理、1,000 個 Agent、約 32 小時、Fable 5.2 | 講者說「yesterday … I think it was Fable 5.2 proved the Fermat theorem in 32 hours with the thousand agent」,一個協調者加 999 個幫手;**「I think」是講者的措辭** | [20:41](https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1231s) |
+| 153 次、18 模型、最長 9 天 | 講者說「153 run」「18 model」「9 days」;與 Prime Intellect 頁面的「最長 8 天」差一天,以頁面為準 | [22:52](https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1362s)、[23:17](https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1387s) |
+| 最好版本約達最高分 80%、沒有新方法 | 「got like to 80% of the top score」「zero new method」 | [23:29](https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1399s) |
+| Herman 縮短約 80%、用罕見文字查找表 | 講者說 Herman 把紀錄砍到「3:39 然後 6 秒」,約 80%;6.7 秒那版「I think」是查找表 | [24:16](https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1446s)、[24:44](https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1474s) |
+
+⚠️ 所以先前標 ❓ 的項目,**現在知道出處就是講者口述,而且他本人用了猶豫語氣**:95% 與費馬定理引用時應附「講者自述、未提供出處」。影片時間來自自動字幕,字詞可能有誤,時間為字幕片段起點。
+
 ## 相關筆記
 
 - [[prime-agent-rlm-continual-harness]]:RLM 與 Continual Harness 的一手整理,本演講的概念來源之一
@@ -120,7 +136,8 @@ flowchart TD
 
 ## 來源
 
-- 貼文:使用者貼入的演講文字稿摘要(Yacine Mahdid,〈Agent Shapes: From Long-Horizon to Open-Ended〉,AI Engineer,2026-12-05;我找不到官方頁面)
+- 貼文:使用者貼入的演講文字稿摘要(Yacine Mahdid,〈Agent Shapes: From Long-Horizon to Open-Ended〉,AI Engineer,2026-12-05)
+- [原影片(YouTube)](https://www.youtube.com/watch?v=QMtY2ZVLyUY)(英文自動字幕,2026-12-09 對照,見「影片對照」)
 - [Google Research:Towards a science of scaling agent systems](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)、[arXiv 2512.08296](https://arxiv.org/abs/2512.08296)(僅讀摘要與部落格,數字取自搜尋結果顯示的摘要)
 - [arXiv 2512.24601:Recursive Language Models](https://arxiv.org/abs/2512.24601)(僅讀摘要層級資訊)
 - [Prime Intellect:Measuring Autonomous Research](https://primeintellect.ai/blog/measuring-autonomous-research)(讀頁面原文:153 次、18 模型、最長八天、Fable 5 81.7%、無新方法)

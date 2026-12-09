@@ -156,3 +156,4 @@ df["Strategy"] = df["Signal"].shift(1) * df["Return"]   # shift(1) 避免偷看�
 - [[ai-engineering-seven-projects-source-review]] — 同類讀碼實跑後的專案評估方法
 - [[model-evaluation-techniques-guide]] — 訓練集內評估會高估,評估方法的正解
 - [[unsupervised-ml-algorithms-guide]] — 同作者系列的 ML 演算法補充
+- [[immigrant-share-vs-safety-map-numbeo-un-japan-inside]]:用四象限圖核實「群體比例 vs 治安感受」的相關與因果陷阱

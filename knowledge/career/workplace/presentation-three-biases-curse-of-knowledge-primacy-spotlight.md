@@ -74,6 +74,7 @@ flowchart TD
 
 - [[sales-power-negotiation-eight-scenarios-boice-celso]]:開場靠「認知差」,與結論先行互補。
 - [[ten-toxic-manager-traits]]:向上溝通的職場脈絡。
+- [[immigrant-share-vs-safety-map-numbeo-un-japan-inside]]:用四象限圖核實「群體比例 vs 治安感受」的相關與因果陷阱
 
 ## 來源
 

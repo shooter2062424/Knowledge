@@ -129,6 +129,7 @@ flowchart TD
 - [[sales-power-negotiation-eight-scenarios-boice-celso]] — 說服與談判的情緒價值
 - [[hidden-money-draining-habits]] — 詐騙與被引導消費的常見模式
 - [[not-maximizing-income-social-assets-nick]] — 社會資產與圈子
+- [[immigrant-share-vs-safety-map-numbeo-un-japan-inside]]:用四象限圖核實「群體比例 vs 治安感受」的相關與因果陷阱
 
 ## 來源
 

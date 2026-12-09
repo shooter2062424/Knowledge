@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-520_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-521_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -102,6 +102,7 @@ flowchart LR
 
 | 來源 | 篇數 | 筆記 |
 |---|---|---|
+| 使用者貼圖(Japan Inside) | 1 | [「移民去哪、街頭就安全?」四象限圖核實:日本 2.8%、安全 77.2,控制所得後相關約 0](./knowledge/life/society/immigrant-share-vs-safety-map-numbeo-un-japan-inside.md) |
 | [黃仁勳 12/3 參議院聽證會:一顆輝達晶片的四站、Megaspeed、走私與租算力新規(Why QQ × Agent 煉金術士,核實版)](./knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md) | ✅ 「相信有電腦被走私」逐字稿、Megaspeed 2025/6 停賣、11/23 實體清單、DOJ 3/19 起訴 5.1 億與吹風機、Fleet Intelligence 10 萬顆(二手);⚠️ 辭呈 8-K 為 11/11 且未寫原因、基隆起訴 8 或 9 人、新規 11/16 發布;❓ 23 位參議員、商務部 2024 調查、新規 11/19 生效、12/1 與 12/2 行程;指控未證實;聯邦公報與聽證頁沒能打開 |
 | [Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ,讀論文全文與 repo)](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) | ✅ 約 200 字提示詞(202 字)、單一 bash、+5.1 分、成本 −49%(README 寫 45%)、前綴 15.1K 對 0.35K token、次級模型反轉 5.1–6.7 分;❌ 「50 行讀取限制」「3 秒超時」論文找不到(實為 mini-swe-agent 30 秒、Claude Code 120 秒);⚠️ 11 是 5 基準×模型設定;❓ HN 500 贊貼文未找到;作者自測、無沙箱 |
 | [Tela:把 MiniMax H3 用 C++/CUDA 重寫,顯存 23GB→15GB、最低 6GB?(AI未來式,逐項核實)](./knowledge/technology/applied-ai/design/tela-cpp-cuda-minimax-h3-6gb-vram-ai-future.md) | ✅ 載入 4.41→1.37 s、峰值 23→15GB、串流 6GB/PSNR 21.5 dB、551 萬下載、33B+32B+54B 規格、BSL 1.1 授權(年營收/募資/預算取最高低於 100 萬美元,2030-12-07 轉 Apache-2.0);❓ 48.5/38.7、34.5 秒與「快 81%」現版 README 找不到;⚠️ 全為作者自測、6GB 是在 4090 上設上限非實體小卡、H3 權重授權排除美歐英韓;已讀 Tela repo |
@@ -933,6 +934,11 @@ flowchart LR
 |---|---|
 | [自己人原理(Unity):讓人信任你的五個方法與「圈子詐騙」陷阱(維思維〈人性盲點〉EP8)](./knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md) | 席爾迪尼《影響力》第七原理;好感=你像我、自己人=你跟我同一國;五法:共同身份、一起行動、請他給建議、連到他在乎的人、共同受苦;✅ 核對節奏同步(69 人、49% 對 18%)、徵詢建議(Liu & Gal 2011)、共同受苦(Bastian 2014)、麥道夫與喬克托數字;❓ 波蘭信件實驗、家長問卷、2020 納瓦霍捐款未能核實;⭐ 席爾迪尼自己的防線:寫下底線;我補:身份信任與報酬異常是兩個獨立紅旗 |
 | [為什麼跟有些人聊天特別有趣:四個特質,而且都不是話術](./knowledge/life/communication/four-traits-interesting-conversation.md) | 認識自己(**self-concept clarity 高則社交焦慮低**)、講得清楚(**寫下來才會發現自己沒想清楚**)、同理與坦率**不是二選一**、自在分享脆弱;**⭐ 講者刻意排除幽默感——問的是「我們的幽默有多少是逃避脆弱的防衛機制」** |
+
+### 🏛️ society(社會與公共議題資料核實)
+| 主題 | 一句話 |
+|---|---|
+| [「移民去哪、街頭就安全?」四象限圖核實:日本外國出生 2.8%、Numbeo 安全 77.2,但控制所得後相關幾乎為零(使用者貼圖)](./knowledge/life/society/immigrant-share-vs-safety-map-numbeo-un-japan-inside.md) | ✅ 日本 2.8%、77.2 與美英法德瑞典差距、十餘國位置;❓「143 國」口徑;⭐ 我自算 134 國:占比↔安全 +0.47,控制人均所得後 +0.08;感受指數 vs 凶殺率對照;非政策立場文 |
 
 ---
 
