@@ -86,6 +86,7 @@ flowchart LR
 - [[claude-design-review]]:另一條「AI 做設計」路線的評測
 - [[diagram-design-skill-rules-not-model-yaha]]:設計靠規則還是靠模型
 - [[ai-morning-news-weekly-2026-11-12-to-11-17-juya]]:同系列 Juya 早報週報;其中也提到 Gemini 4 Hydrogen
+- [[google-flow-omni-1-2-flash-360p-draft-upscale-credits-yaha]]:Flow 裡用 Nano Banana 出參考圖再交給 Omni 1.2 Flash 做影片,含官方點數表
 
 ## 來源
 

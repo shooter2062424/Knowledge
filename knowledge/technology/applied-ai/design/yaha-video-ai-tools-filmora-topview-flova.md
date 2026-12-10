@@ -141,6 +141,7 @@ flowchart TD
 ## 相關筆記
 
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 本地跑 AI 影片生成的實測
+- [[google-flow-omni-1-2-flash-360p-draft-upscale-credits-yaha]] — 同頻道:Google Flow 的打樣、對話改片與超分點數算法
 - [[ai-live2d-vtuber-see-through-anime25drig-pipeline-mia]] — AI 影片與動畫的拆層綁骨流程
 - [[stable-diffusion-how-it-draws]] — 影像生成模型的底層原理
 - [[issue-113]] — 同主題:GitHub Weekly 第 113 期:AI 終端機開源、駭客工具箱、Ski
