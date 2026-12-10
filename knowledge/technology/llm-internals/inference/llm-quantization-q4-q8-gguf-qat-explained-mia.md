@@ -266,6 +266,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia]] — 推理為何比訓練重要:解碼頻寬上限、批次、前綴快取實測與供應商差異(YC Paper Club 核實)
 - [[cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq]] — Cactus Mirage:21.6 MB 端側視覺模型,2 位元量化的實際位元數與一手來源核實
 - [[tinyml-efficient-ai-mit-6-5940-course-map]] — TinyML 與 MIT 6.5940:把量化、剪枝推到只有幾百 KB 記憶體的 MCU
 - [[transformers-local-deepseek-r1-distill]] — 同主題:用 Hugging Face Transformers 在本機跑 DeepSee
