@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**614 個 YouTube video id**、**220 個 arXiv 編號**,涵蓋 **472 篇**筆記。
+> 統計:**615 個 YouTube video id**、**222 個 arXiv 編號**,涵蓋 **473 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(614 部,依 video id 排序)
+## YouTube(615 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -596,6 +596,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `XUQo8M5NnAE` | 不靠 AI 也能穩的五家公司:愛馬仕、Costco、Cheesecake Factory、法拉利、Mastercard(Nick 清單與核實) | [knowledge/investing/equity-research/ai-proof-five-moat-stocks-nick.md](./knowledge/investing/equity-research/ai-proof-five-moat-stocks-nick.md) |
 | `XvmixEXPT3Q` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
 | `xxf6D9jynFw` | Elephant-Goldfish Model(EGM):大象寫規格,金魚在「零記憶」下挑毛病 | [knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md](./knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md) |
+| `xy1nrCxgeaU` | Cactus Mirage:21.6 MB 的端側視覺模型,一次輸出場景、框、遮罩、文字與關係的 JSON(Why QQ,讀官方文與 repo 核實) | [knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md](./knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md) |
 | `xzrvAERmvRk` | Cross-Model Review:用 stop hook + skill + marker 讓 Claude 跟 Codex 自動互審(自建 harness) | [knowledge/technology/ai-agents/applications/cross-model-review-claude-codex-harness.md](./knowledge/technology/ai-agents/applications/cross-model-review-claude-codex-harness.md) |
 | `Y2yElMkwH_A` | Claude Code Hooks 完全指南:CLAUDE.md 是提醒紙條,Hook 才是自動門 | [knowledge/technology/claude-code/claude-code-hooks-complete-guide.md](./knowledge/technology/claude-code/claude-code-hooks-complete-guide.md) |
 | `Y31OgSV-S8k` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
@@ -645,7 +646,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(220 篇,依編號排序)
+## arXiv(222 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -795,12 +796,14 @@ grep -rlF --include=*.md -- "<id>" .
 | `2505.09388` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `2505.16821` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
 | `2506.06326` | Agent 記憶實作八種策略:從全量記憶、滑動窗口到 MemoryOS | [knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md) |
+| `2506.08900` | Cactus Mirage:21.6 MB 的端側視覺模型,一次輸出場景、框、遮罩、文字與關係的 JSON(Why QQ,讀官方文與 repo 核實) | [knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md](./knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md) |
 | `2506.12605` | Bill Gates〈AI 動盪時代〉長文導讀：工作、機器人稅、雙面刃、陪伴與「Human Reserved」 | [knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md](./knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md) |
 | `2507.00788` | AI 寫代碼越快,系統越脆?Merz「脆弱代碼庫」與四項研究核實(Why QQ) | [knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md](./knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md) |
 | `2507.04214` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
 | `2507.18538` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
 | `2507.19457` | GRPO vs GEPA:同一條 rollout,兩種完全不同的「學習訊號」 | [knowledge/technology/ai-agents/foundations/grpo-vs-gepa.md](./knowledge/technology/ai-agents/foundations/grpo-vs-gepa.md) |
 | `2508.01191` | AI 思維鏈:它為什麼有用、怎麼一路演進,以及「它是幻象嗎?」 | [knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md](./knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md) |
+| `2508.13223` | Cactus Mirage:21.6 MB 的端側視覺模型,一次輸出場景、框、遮罩、文字與關係的 JSON(Why QQ,讀官方文與 repo 核實) | [knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md](./knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md) |
 | `2509.03505` | LimiX:用「遮罩聯合分布」打造的結構化資料(表格)基礎模型 | [knowledge/technology/machine-learning/limix-tabular-foundation-model.md](./knowledge/technology/machine-learning/limix-tabular-foundation-model.md) |
 | `2509.04664` | AI 為什麼會幻覺?「評分制度逼它硬猜」、四個高危場景與四句核查提示詞 | [knowledge/technology/ai-safety/why-llms-hallucinate-benchmarks-reward-guessing.md](./knowledge/technology/ai-safety/why-llms-hallucinate-benchmarks-reward-guessing.md) |
 | `2509.04664` | 一支影片搞懂 LLM 底層邏輯:預訓練、SFT、RLHF,以及 Karpathy 三年前的預言有幾個成真(Gary Chen 導讀) | [knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md](./knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md) |
