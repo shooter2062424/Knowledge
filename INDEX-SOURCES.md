@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**599 個 YouTube video id**、**218 個 arXiv 編號**,涵蓋 **466 篇**筆記。
+> 統計:**600 個 YouTube video id**、**218 個 arXiv 編號**,涵蓋 **466 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(599 部,依 video id 排序)
+## YouTube(600 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -342,6 +342,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `l5EBH6Y9AsE` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `L5LLzXrKFIY` | 史上最強 AI 模型只活了 72 小時:Claude Fable 事件與「別把流程綁死在單一模型」 | [knowledge/technology/ai-industry/claude-fable-72-hours-model-dependency.md](./knowledge/technology/ai-industry/claude-fable-72-hours-model-dependency.md) |
 | `l_xDqUm0MDQ` | pstack:Cursor 內部最火的 agent 工作流插件(poteto-mode、23 個劇本、24 條原則) | [knowledge/technology/ai-agents/applications/pstack-poteto-mode-cursor-plugin.md](./knowledge/technology/ai-agents/applications/pstack-poteto-mode-cursor-plugin.md) |
+| `lAeB3KZljss` | Alpöge 與 Claude 的黎曼猜想 Lean 證明:短文、1,737 萬行、驗證到哪一步(Agent 煉金術士 + Why QQ) | [knowledge/technology/ai-industry/riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq.md](./knowledge/technology/ai-industry/riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq.md) |
 | `LdPT6S6fcvQ` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `ll-OBB-iswM` | 「Loop Engineering」是名詞詐騙嗎?一個反方吐槽視角 | [knowledge/technology/ai-agents/foundations/loop-engineering-buzzword-critique.md](./knowledge/technology/ai-agents/foundations/loop-engineering-buzzword-critique.md) |
 | `LlQgkvNRS9s` | ChatGPT 廣告栈拆解:LLM 當編排者、確定性系統管錢、超時就丟 | [knowledge/technology/system-design/chatgpt-ads-stack-llm-orchestrator.md](./knowledge/technology/system-design/chatgpt-ads-stack-llm-orchestrator.md) |

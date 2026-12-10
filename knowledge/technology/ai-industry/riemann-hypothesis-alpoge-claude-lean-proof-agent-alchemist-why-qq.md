@@ -2,7 +2,8 @@
 
 > 兩支影片講同一件事,併成一篇:Agent 煉金術士〈菲爾茲獎得主估2050年,黎曼猜想提早24年〉([`q6SFeJqgkaQ`](https://www.youtube.com/watch?v=q6SFeJqgkaQ),2026-11-23,官方 zh-Hant 字幕)與 Why QQ〈Claude 帮数学家挑战黎曼猜想,陶哲轩也下场了〉([`o2U-s57RZso`](https://www.youtube.com/watch?v=o2U-s57RZso),2026-11-23,**無字幕,Whisper large-v3-turbo 轉錄 327 段**)。
 > **本篇做了什麼:** 讀了 Alpöge 本人的 4 頁短文(PDF 全文)、Lean FRO 與 Mathlib 的聯合聲明、MIT Sutherland 的檢查彙整頁、Aaronson 部落格、Scientific American 報導、Clay 頁面,逐項核對兩支影片。**沒讀到**:陶哲軒 11/20 部落格原文、Rubinstein 164 頁工作稿、Radziwiłł 與「數學家團體聲明」出處、Numberphile 原片(都標在表裡)。
-> 作者利益:兩支片都沒有業配;Agent 煉金術士片尾有頻道自我介紹,Why QQ 片尾要三連,無商品。
+> 2026-12-10 併入第三支:Gary Chen〈AI Has Cracked the Riemann Hypothesis: Where Should You Focus〉([`lAeB3KZljss`](https://www.youtube.com/watch?v=lAeB3KZljss)),見第八節;該片推廣自家付費「AI 實戰營」。
+> 作者利益:前兩支片都沒有業配;Agent 煉金術士片尾有頻道自我介紹,Why QQ 片尾要三連,無商品。
 
 ---
 
@@ -130,15 +131,65 @@ flowchart LR
 - **評估他人報導**:兩支影片重疊度高,但只有逐項對照短文與 MIT 頁才發現「GRH 只限 Dirichlet L 函數」「Comparator 用了 stub」這類細節——面對「已驗證」的標題,去讀驗證頁的限制欄。
 - **形式化小練習**:想體會 Lean 的嚴格,可在 Lean 4 + Mathlib 試寫「n>5040 的 Robin 不等式」的陳述(只寫陳述、不證),再對照 MIT 頁的 `robin_inequality`,看陳述如何一字不差地被比對。
 
+## 八、第三支影片:Gary Chen〈AI Has Cracked the Riemann Hypothesis: Where Should You Focus〉(2026-12-10 併入)
+
+> 影片 [`lAeB3KZljss`](https://www.youtube.com/watch?v=lAeB3KZljss),約 20 分鐘,中文字幕(`transcript_tools.py fetch` 取得,時間來自字幕)。⚠️ **作者立場:片尾推廣自己的付費「AI 實戰營」社群與深度文章([19:58](https://www.youtube.com/watch?v=lAeB3KZljss&t=1188s)、[16:20](https://www.youtube.com/watch?v=lAeB3KZljss&t=970s)),本篇不轉述付費內容。** 這支只有前 7 分鐘在講黎曼猜想事件,後 13 分鐘是職涯建議(Steerability),性質是個人觀點。
+
+### 8.1 事件部分:對照上面已核實的一手來源
+
+| 影片說法 | 時間 | 核對 |
+|---|---|---|
+| Alexandr Wang 稱「與黎曼猜想相比,原子彈只是回家作業」 | [0:02](https://www.youtube.com/watch?v=lAeB3KZljss&t=0s) | ✅ 有出處:Wang 在 X 發表的文章〈Superintelligence is Arriving〉;影片說「文章裡這樣寫」。我只讀到評論站的轉述(explainx.ai 等),沒讀到原文,措辭與「很多物理學家會同意」的細節標 ❓ |
+| 九月 OpenAI 宣稱解開 Navier–Stokes、三個月上百題被攻破 | [0:46](https://www.youtube.com/watch?v=lAeB3KZljss&t=36s) | 九月事件見 [[openai-navier-stokes-agent-swarm-and-attribution]];「上百題」是講者概述,❓ 未能核實數量 |
+| Nate Soares:三個月成果相當人類數學界五十年 | [0:54](https://www.youtube.com/watch?v=lAeB3KZljss&t=44s) | ❓ 未能核實:我搜尋找不到出處 |
+| 困擾人類 167 年 | [1:03](https://www.youtube.com/watch?v=lAeB3KZljss&t=53s) | ✅ 黎曼 1859 年提出,2026−1859=167 |
+| 11/20 Alpöge 發文說與 Claude 一起解開 | [1:07](https://www.youtube.com/watch?v=lAeB3KZljss&t=57s) | ✅ 與第二節一致(Quanta 也寫 11/20 上午) |
+| 電腦已驗證前十兆個零點 | [2:46](https://www.youtube.com/watch?v=lAeB3KZljss&t=156s) | ✅ Wikipedia 的零點驗證表:Gourdon 2004 驗證前 10¹³ 個;Platt & Trudgian(2021)則是高度 3×10¹² 內全驗 |
+| 一千多條定理以黎曼猜想為前提 | [3:12](https://www.youtube.com/watch?v=lAeB3KZljss&t=182s) | ❓ 未能核實「一千多」這個數字;「許多定理依賴黎曼猜想或 GRH」本身是通說(例:Hooley 證明 GRH ⟹ Artin 原根猜想) |
+| 跑了六個星期、產出 1,700 萬行 | [5:01](https://www.youtube.com/watch?v=lAeB3KZljss&t=291s)、[5:03](https://www.youtube.com/watch?v=lAeB3KZljss&t=293s) | ✅ 時間線 10/06 → 11/20 約 6.4 週;Quanta 與 MIT 頁都寫 17 million lines(精確 1,737 萬行見第二節) |
+| Lean 官方隔天驗證、MIT 數學家重跑結果一樣 | [5:10](https://www.youtube.com/watch?v=lAeB3KZljss&t=300s)、[5:14](https://www.youtube.com/watch?v=lAeB3KZljss&t=304s) | 部分 ✅:Lean FRO 聲明在 11/21(隔天);**MIT 頁當時仍有檢查在跑**,「結果一樣」說得比實況樂觀,見第五節第 2 點 |
+| Clay 主辦方要再等兩年 | [5:26](https://www.youtube.com/watch?v=lAeB3KZljss&t=316s) | ✅ 發表後等兩年的規則,見第一節 |
+| 陶哲軒 10/15 預測 2050 年,36 天後被粉碎 | [5:48](https://www.youtube.com/watch?v=lAeB3KZljss&t=338s) | 日期算術 ✅(10/15 + 36 天 = 11/20,與第三節「已走九天」互相吻合);**預測出處仍是 Numberphile 原片,我沒讀,❓** |
+| Stanford 博士後的 940 頁「廣義黎曼猜想」純人類證明,幾小時後發表 | [6:03](https://www.youtube.com/watch?v=lAeB3KZljss&t=353s) | ✅ **Quanta 與 IEEE Spectrum 內文都有**:Ravi Vakil(AMS 會長)上傳 Alessandro Masullo(Stanford 博士後)的 940 頁手稿,稱 "all human, with no AI";原計畫請他到 Stanford 一年潤稿後再發表,現在決定「先放出草稿」。**Brian Conrad 已看了數月**(影片沒提) |
+| 研究了約 12 年、致謝獻給「被氛圍弄得心灰意冷的數學家」 | [6:12](https://www.youtube.com/watch?v=lAeB3KZljss&t=362s)、[6:19](https://www.youtube.com/watch?v=lAeB3KZljss&t=369s) | ❓ 未能核實:Quanta 沒寫 12 年與致謝文字;影片這段可能來自 Vakil 貼文以外的來源 |
+| 幾小時後多位數學家用不同 AI 挑出草稿錯誤 | [6:30](https://www.youtube.com/watch?v=lAeB3KZljss&t=380s) | 部分:IEEE 寫「很快社群就回報問題」;「用不同 AI 模型挑錯」❓ 未能核實。⚠️ Quanta 另提 Masullo 幾年前的另一次證明嘗試最後**沒撐住**,所以許多數論學家保留判斷 |
+
+⭐ **補上第一節與第四節標 ❓ 的一項**:Quanta 內文引了 NYU 的 Maksym Radziwiłł:用 Lean 程式碼證明是「操作符號」,不回答「為什麼」(why),並說 Alpöge 的四頁短文有「nonsensical statements」。所以「Radziwiłł 批評」這條有出處,不是影片憑空說的;但完整引言以 Quanta 原文為準。
+
+### 8.2 職涯部分:Steerability 三支柱(講者個人觀點,不是研究結論)
+
+| 論點 | 時間 | 評註 |
+|---|---|---|
+| AI 先攻破「規則明確 + 低成本快速回饋」的領域(圍棋、數學+Lean、電競) | [7:00](https://www.youtube.com/watch?v=lAeB3KZljss&t=410s) | 這與本篇第六節「驗收器」的判讀一致,是同一個框架 |
+| 短期:往「定方向、扛責任」與「過程本身有價值」兩個位置移動 | [9:42](https://www.youtube.com/watch?v=lAeB3KZljss&t=572s) | 觀點;可證偽性低 |
+| 中期核心能力 = Steerability = 底層學科 + 思考框架 + 高密度詞彙 | [11:07](https://www.youtube.com/watch?v=lAeB3KZljss&t=657s) | 講者自創名詞 |
+| 舉例:Alpöge 有深厚數論底子才定得出方向 | [11:52](https://www.youtube.com/watch?v=lAeB3KZljss&t=702s) | ✅ 合理推論;短文本身也說他在尚未掌握周邊數學前就交出論證,所以「完全不懂也能做」不成立,「做得多深」仍待釐清 |
+| 框架例一:Amazon 逆向工作法(先寫上市新聞稿、再列質疑、再倒推功能) | [13:25](https://www.youtube.com/watch?v=lAeB3KZljss&t=795s) | ✅ 是 Amazon 公開的 Working Backwards / PR-FAQ 做法(通說,未另讀原文) |
+| 框架例二:Gary Klein 的事前驗屍(Pre-mortem) | [14:06](https://www.youtube.com/watch?v=lAeB3KZljss&t=836s) | ✅ Klein 提出的方法(通說,未另讀原文) |
+| 指引詞:Matt Pocock 的 Data Clumps 與 ZPD(近側發展區) | [15:17](https://www.youtube.com/watch?v=lAeB3KZljss&t=907s)、[15:29](https://www.youtube.com/watch?v=lAeB3KZljss&t=919s) | ✅ Data Clumps 見 [[matt-pocock-skills-teardown]];ZPD 是 Vygotsky 的教育心理學概念 |
+| Anthropic 工程師用 "blindspot pass" 與 "unknown unknowns" 叫 AI 先掃盲點 | [15:42](https://www.youtube.com/watch?v=lAeB3KZljss&t=932s) | ❓ 未能核實:找不到公開出處 |
+| 長期:健康、真人信任、線下體驗會變貴(糖與油脂的類比) | [16:35](https://www.youtube.com/watch?v=lAeB3KZljss&t=985s) | 預測與比喻,無法核實;屬於講者觀點 |
+
+**我的判讀**:事件段落大致站得住(主要數字對得上),但有三個要小心:①「MIT 重跑結果一樣」與「Lean 官方確認」會讓人以為檢查已結案,其實限制見第五節;②Wang 的「原子彈」是修辭,不是數學評估;③職涯建議是合理的觀點整理,但「三支柱」沒有證據支持它比別的框架更有效,屬個人經驗。
+
+### 8.3 應用案例
+
+- **看到「AI 解決了某問題」類影片時**:拆成「事件(可核實)」與「建議(觀點)」兩半分別處理,本片 7 分鐘事件 + 13 分鐘建議就是典型。
+- **練習 Pre-mortem**:把一個你正在做的計畫丟給 AI,指令寫「假設一年後徹底失敗,寫驗屍報告:三個主因、一個目前看不見的盲點、第一個月的警訊」,再對照 AI 預設的「好評式」回答,感受差異。
+- **逆向工作法**:規劃新功能前先叫 AI 寫「一年後上市新聞稿」與「最尖銳客戶質疑」,再倒推功能,不要先列功能。
+
 ## 相關筆記
 
 - [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]] — Claude 用 Lean 當驗收器做費馬大定理形式化
 - [[openai-navier-stokes-agent-swarm-and-attribution]] — 九月 Navier–Stokes 風波與 Alpöge、Buckmaster 的貢獻歸屬爭議
 - [[agent-verification-before-scale-lauren-tan-reaction]] — 先有確定性驗證再擴大 agent 規模
 - [[karpathy-ai-capability-funnel-perception-gap]] — AI 能力與外界認知落差的另一個視角
+- [[matt-pocock-skills-teardown]] — 影片提到的 Data Clumps 指引詞出處
 - [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 另一個 AI 數學成果:整數乘法低於 n log n 與「人類讀不懂、問 Claude」的 Harvey 案例
 ## 來源
 
+- 影片:[AI Has Cracked the Riemann Hypothesis: Where Should You Focus(Gary Chen,2026-12)](https://www.youtube.com/watch?v=lAeB3KZljss)(字幕,時間連結見第八節)
+- 第八節補充來源:[Quanta:Riemann hypothesis 即時更新頁](https://www.quantamagazine.org/update/169564/)(讀內文:Masullo 940 頁、Vakil 貼文、Radziwiłł 批評)、[IEEE Spectrum:riemann-ai-proof](https://spectrum.ieee.org/riemann-ai-proof)(讀內文)、[Wikipedia:Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis)(零點驗證表)、[explainx.ai 對 Wang 文章的轉述](https://explainx.ai/blog/alexandr-wang-superintelligence-arriving-riemann-hypothesis-essay-november-2026)(二手,未讀 Wang 原文)。TechCrunch 頁面抓取被擋,僅見搜尋摘要,未採為核實依據。
 - 影片:[菲爾茲獎得主估2050年,黎曼猜想提早24年(Agent 煉金術士,2026-11-23)](https://www.youtube.com/watch?v=q6SFeJqgkaQ);說明欄列出的資料來源即下列 Lean 聲明與短文。官方 zh-Hant 字幕。
 - 影片:[Claude 帮数学家挑战黎曼猜想,陶哲轩也下场了(为什么叫QQ,2026-11-23)](https://www.youtube.com/watch?v=o2U-s57RZso)。⚠️ 該片無官方字幕(僅有燒錄在畫面的少量字幕),逐字稿以 CPU 版 faster-whisper large-v3-turbo 轉錄取得,**非官方字幕**,專有名詞已依校正表處理。
 - 一手:[Alpöge 短文(PDF,4 頁)](https://alpo.ge/remark.pdf)、[Lean FRO 與 Mathlib 聯合聲明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)、[MIT Sutherland 的 Lean 檢查彙整頁](https://math.mit.edu/~drew/grh/)、[Clay 黎曼猜想頁](https://www.claymath.org/millennium/riemann-hypothesis/)
