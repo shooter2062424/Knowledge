@@ -158,6 +158,7 @@ done
 
 ## 相關筆記
 
+- [[mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis]] — 後續:Anthropic 12/8 起禁止用 Claude 研究破解廣泛使用的密碼,與 Grubbs 的反對文
 - [[encrypted-reasoning-traces-portable-key-flaw]]:另一個密碼學與 AI 安全的案例
 - [[flashprove-zk-proof-of-model-identity-api-gateway]]:密碼學技術用於驗證模型身分
 - [[gpt-6-astra-token-efficiency-and-harness]]:同期前沿模型與其安全取向的背景

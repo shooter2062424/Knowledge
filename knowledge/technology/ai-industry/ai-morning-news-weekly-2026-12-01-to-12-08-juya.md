@@ -198,6 +198,7 @@ Arena 發現 29.5% 的「拒絕」是在已經執行過工具之後。自己測 
 
 ## 相關筆記
 
+- [[openai-perplexity-intelligence-ruler-stop-line-mia]] — OpenAI 困惑度量尺的原理、圖表數值與換算(Mia,含自跑實驗)
 - [[ai-morning-news-weekly-2026-11-12-to-11-17-juya]] — 上一份早報週報
 - [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]] — 本週密碼學連鎖事件的專篇
 - [[riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq]] — Alpöge 與 Claude 的 Lean 證明,AI 數學主線

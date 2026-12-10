@@ -102,4 +102,5 @@ flowchart LR
 
 ## 相關筆記
 
+- [[mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis]] — 後續:〈Unhobbling agent harnesses〉的成本數字(+23%、+89%、+11%)與玩具基準的但書
 - [[context-engineering-processing-vs-thinking]] — 同主題:你可能用錯 AI 了:Processing vs Thinking 與三層 to

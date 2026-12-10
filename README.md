@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-525_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-527_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -102,6 +102,7 @@ flowchart LR
 
 | 來源 | 篇數 | 筆記 |
 |---|---|---|
+| Mia 码上 AI | 2 | [「猜下一個字」怎麼變成 AI 智力量尺:OpenAI 對數困惑度圖、問號那一格與停止線提議(讀原文與圖表資料;問號格不是停止線)](./knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md) · [碼上 AI 日報 12/9:Claude 禁研破解加密、矮行星候選、Knuth、NemesIIS](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis.md) |
 | Nick 美股咖啡館 | 1 | [Caterpillar:發電機變 AI 電力股與腰斬後估值(讀 8-K、10-K、法說與投資人日逐字稿;「36%/75%」是終端銷售,財報營收 +18%/+30%)](./knowledge/investing/equity-research/caterpillar-ai-power-generation-cyclical-valuation-nick.md) |
 | 橘鸦 Juya | 1 | [AI 早報週報 12/1–12/8:放慢前沿之爭、Amazon Ergo、MiniMax M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K(讀 15 個官方頁面)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) |
 | YAHA學堂 | 1 | [Google Flow × Omni 1.2 Flash:360p 打樣、720p 定稿、超分到 4K 的點數算法(對照官方說明頁;「降價 30%」是 API 價、15 秒 720p 單支 60 點)](./knowledge/technology/applied-ai/design/google-flow-omni-1-2-flash-360p-draft-upscale-credits-yaha.md) |
@@ -186,7 +187,7 @@ flowchart LR
 | **IBM Technology** — 官方技術科普(廠商內容) | 1 | [檢索金字塔:還需要向量資料庫嗎(併入 grep vs 向量筆記 §7,§7.8 為 Jerry_AI Shorts 節錄版核對)](./knowledge/technology/ai-agents/memory-retrieval/grep-vs-vector-agentic-search.md) |
 | **Google Cloud Tech** — 官方技術教學(廠商內容) | 1 | [Agent 長期記憶:事實進 SQL、理解進向量庫(含 Memory Bank 官方文件與示範碼核實)](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-facts-vs-understanding-google-cloud-tech.md) |
 | **P & H** — AI 工具實測(多選手同題橫評) | 1 | [Claude 做網頁該裝哪個 Skill?10 位選手兩輪實測](./knowledge/technology/applied-ai/design/claude-web-design-skills-benchmark-pnh.md) |
-| **Mia 码上 AI(@mia_ma_shang_ai)** — AI 入門科普(排程巡檢,內容要延伸到一手來源) | 6 | [量化完整地圖(Q4/Q8/QAT/三值)](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) · [讓 Claude 和 GPT 做 PPT:四步提示法](./knowledge/technology/ai-productivity/ai-ppt-claude-vs-gpt-four-prompt-steps-mia.md) · [一張圖變成會動的 VTuber(Live2D 流程)](./knowledge/technology/applied-ai/design/ai-live2d-vtuber-see-through-anime25drig-pipeline-mia.md) · [AI 老板 Luna 開除第一個真人(Andon Market)](./knowledge/technology/ai-agents/applications/ai-boss-luna-andon-market-fired-human-mia.md) · [AI 補幀把動畫補更難看(RIFE、一拍二)](./knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md) · [竖式是最慢的乘法:Karatsuba、FFT 到 OpenAI 低於 n log n](./knowledge/technology/ai-industry/openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia.md) |
+| **Mia 码上 AI(@mia_ma_shang_ai)** — AI 入門科普(排程巡檢,內容要延伸到一手來源) | 8 | [碼上 AI 日報 12/9:Claude 禁研破解加密、矮行星候選、Knuth、NemesIIS(七條讀原文)](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis.md) · [OpenAI 對數困惑度量尺與停止線提議(讀原文與圖表資料)](./knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md) · [量化完整地圖(Q4/Q8/QAT/三值)](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) · [讓 Claude 和 GPT 做 PPT:四步提示法](./knowledge/technology/ai-productivity/ai-ppt-claude-vs-gpt-four-prompt-steps-mia.md) · [一張圖變成會動的 VTuber(Live2D 流程)](./knowledge/technology/applied-ai/design/ai-live2d-vtuber-see-through-anime25drig-pipeline-mia.md) · [AI 老板 Luna 開除第一個真人(Andon Market)](./knowledge/technology/ai-agents/applications/ai-boss-luna-andon-market-fired-human-mia.md) · [AI 補幀把動畫補更難看(RIFE、一拍二)](./knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md) · [竖式是最慢的乘法:Karatsuba、FFT 到 OpenAI 低於 n log n](./knowledge/technology/ai-industry/openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia.md) |
 | **愛文芒果(oceanads_dev)** — Blender / Three.js / AI 3D 與網頁遊戲(⚠️ 推廣自家遊戲) | 1 | [Blender + Three.js 三種玩法](./knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md) |
 | **三立新聞網 / LINE TODAY** — 新聞轉載(健康生活,逐項核對原論文摘要) | 1 | [晚吃、少睡、節食:三項研究怎麼說](./knowledge/health/wellness/late-eating-sleep-dieting-hunger-leptin-three-studies-setn.md) |
 | **AI 策略室** — 本地 AI 實作(Mac / 影片生成) | 1 | [Mac mini 跑 MiniMax H3 本地影片生成](./knowledge/technology/applied-ai/design/minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room.md) |
@@ -674,6 +675,7 @@ flowchart LR
 ### 📊 ai-industry(AI 產業與算力經濟)
 | 主題 | 一句話 |
 |---|---|
+| [碼上 AI 日報 2026-12-09:Claude 禁止研究破解加密、5 小時找到矮行星候選、高德納被 AI 勘誤淹沒、NemesIIS 漏洞(Mia + 一手來源核實)](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis.md) | ✅ 密碼分析限制 12/8 生效、無豁免管道;矮行星候選另有 MIT 獨立發現;CVE-2026-142748 CVSS 9.8 且已遭利用;⚠️ 漏洞名是 NemesIIS、Knuth 暫停的是看勘誤來信、提示詞成本數字出自玩具基準;❓ Knuth 的 17/91/200 與三條 Reddit/X 消息未核實 |
 | [AI 早報週報(2026-12-01 至 12-08):放慢前沿之爭、Ergo、M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K(橘鸦 Juya,讀 15 個官方頁面)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) | ✅ Anthropic 延後預訓練六週與 14 天等待期、OpenAI 動態上限、Kaplan 回應三篇原文;Ergo 七項第一為 Amazon 自跑、授權自訂;⚠️ M4 權重尚未釋出;不變子空間反例無外部審查;❓ Claude Code「並行請求排隊」日誌查無此條;SemiAnalysis 數字付費牆未能核實 |
 | [黃仁勳 12/3 參議院聽證會:一顆輝達晶片的四站、Megaspeed、走私與租算力新規(Why QQ × Agent 煉金術士,核實版)](./knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md) | ✅ 「相信有電腦被走私」逐字稿、Megaspeed 2025/6 停賣、11/23 實體清單、DOJ 3/19 起訴 5.1 億與吹風機、Fleet Intelligence 10 萬顆(二手);⚠️ 辭呈 8-K 為 11/11 且未寫原因、基隆起訴 8 或 9 人、新規 11/16 發布;❓ 23 位參議員、商務部 2024 調查、新規 11/19 生效、12/1 與 12/2 行程;指控未證實;聯邦公報與聽證頁沒能打開 |
 | [新款 MacBook Pro(PROLED + M5 Max)是「最適合 Agent 的筆電」嗎?(Luv Letter,核實 Apple 新聞稿與規格頁)](./knowledge/technology/ai-industry/macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter.md) | ✅ OLED 內建觸控、2000 nits、Adobe RGB、動態島、六揚聲器;⚠️ 14 吋 3 磅(約 1.36 kg);❌ 16 吋實減 0.7 磅(約 320 g)非影片的 200 克;❓ 2TB 起步、14 吋 Max 標配 140W 與美版資料不符;跑分與功耗為作者自測;結論:作者最推 14 吋 M5 Pro;Whisper 轉錄 |
@@ -800,6 +802,7 @@ flowchart LR
 ### 🛡️ ai-safety(AI 安全與評測)
 | 主題 | 一句話 |
 |---|---|
+| [「猜下一個字」怎麼變成 AI 的智力量尺:OpenAI 對數困惑度圖、問號那一格與停止線提議(Mia 码上 AI + 原文核實)](./knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md) | 驚訝值、困惑度、位元三者換算;✅ 圖表 14 個模型數值(GPT-3.5 0.986 → 內部模型 0.732)、0.69 ≈ ln 2 且原文未提;⚠️ 原文沒寫對數的底、問號格不是 OpenAI 提的停止線、Suleyman 的「特例」指拿得到評測資料、Anthropic 已回應;附自量 loss 的程式碼 |
 | [Claude 文字水印與「1.8 萬星去水印工具」:用原始碼驗證影片的說法(YAHA學堂)](./knowledge/technology/ai-safety/claude-text-watermark-remover-repo-check-yaha.md) | clone 該 repo 讀原始碼,驗證影片「蹭流量沒用」的結論 |
 | [AI 學會裝傻和欺騙:為什麼 Safety Evaluation 跟不上大模型](./knowledge/technology/ai-safety/safety-evaluation-crisis.md) | 湧現/情境覺察/Sleeper Agents/Sandbagging,benchmark 永遠落後 |
 | [Anthropic 第四份威脅情報報告:自我改寫的惡意軟體、vibe hacking、API key 成為攻擊目標(Why QQ)](./knowledge/technology/ai-safety/anthropic-threat-intelligence-2026-09.md) | 154 頁、涵蓋 2025-12 至 2026-08;⭐⭐⭐ **GTG-20006 的自我改寫閉環反轉防禦經濟學**(被檢出就自動改碼重編到認不出來);**兩名本科生 + 13 個定時 agent = 一個月十幾個潛在 0-day**;⭐⭐⭐ **新詞 vibe hacking**(只給籠統目標,操作者往往不理解目標環境);ShinyHunters 掃 **180 萬個 APK** 找硬編碼密鑰、**一個開發者 token 到完全控制雲環境約三小時**;⭐⭐⭐ **暗線:AI API key 已成攻擊目標**(能賣錢、白嫖算力、出事算你頭上)—— **注入評估沙箱四天打 30 家**、假冒中轉站、換 key 後持續盯梢;⚠️ **非法蒸餾點名七家中國公司**(阿里 1.51 億次為測量過最大、月之暗面與 DeepSeek 被指靜默轉發用戶請求),**全為單方指控**;⭐⭐ **思維鏈被偷的最精巧手法:保存思考簽名另開會話重放還原**;⚠️⚠️ **本文補充影片未提、對台灣最相關的三案**:預載台灣 12 個軍事目標的電子戰系統、針對長老教會含「施壓點」的情蒐、全自主 FPV 自殺無人機蜂群 |
