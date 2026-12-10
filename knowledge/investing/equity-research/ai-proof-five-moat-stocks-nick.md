@@ -107,5 +107,6 @@ flowchart LR
 ## 相關筆記
 
 - [[when-to-add-reason-not-percent-fico-nick]] — 同作者,用護城河與市佔率判斷下跌理由
+- [[caterpillar-ai-power-generation-cyclical-valuation-nick]] — 同作者,Caterpillar 的發電機 AI 題材與腰斬後估值(含財報核實)
 - [[mcdonalds-traffic-decline-franchisee-turnaround]] — 護城河受侵蝕時如何檢查客流
 - [[just-keep-buying-nick-maggiulli]] — 長期持續買入與不靠預測的紀律
