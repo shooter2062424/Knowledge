@@ -86,6 +86,7 @@ flowchart TD
 - [[anthropic-html-work-pages]]:用 HTML 取代 Markdown 的另一種「代碼即版面」思路
 - [[claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq]]:一句提示做網頁遊戲的成本與限制
 - [[unreal-engine-mcp-claude-game-dev-reality-check]]:讓 Claude 操作 3D 引擎的實測水位
+- [[nano-banana-3-layers-transparent-svg-model-card-juya]]:Nano Banana 3 的圖層拆分與可編輯 SVG,對照寫 SVG 路線
 
 ## 來源
 

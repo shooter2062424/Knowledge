@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**602 個 YouTube video id**、**218 個 arXiv 編號**,涵蓋 **466 篇**筆記。
+> 統計:**603 個 YouTube video id**、**218 個 arXiv 編號**,涵蓋 **467 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(602 部,依 video id 排序)
+## YouTube(603 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -307,6 +307,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `iy9-ab999VA` | 轉做 AI 應用開發的學習路線:從零基礎到 40K 架構的四個階段(白白說大模型 4 支影片合併) | [knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md](./knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md) |
 | `iYtjUFH8xB0` | 黃仁勳 12/3 參議院聽證會:一顆輝達晶片賣出後的四站,與 Megaspeed、走私、租算力新規(Why QQ × Agent 煉金術士,核實版) | [knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md](./knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md) |
 | `j2I2TIvhs0c` | Jalapeño 首批跑分:推理晶片的評判標準換了,以及怎麼讀廠商自己給的數字 | [knowledge/technology/llm-internals/inference/jalapeno-inference-benchmark-boundaries.md](./knowledge/technology/llm-internals/inference/jalapeno-inference-benchmark-boundaries.md) |
+| `j550N9Qug6I` | Nano Banana 3:圖層拆分、透明背景、可編輯 SVG——對照 Google 官方部落格與模型卡(橘鸦 Juya 早報 12/9) | [knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) |
 | `J5EbL1UaqG8` | 「Claude 2.0」是什麼:一個對話管所有對話——巢狀對話、Projects、側聊與三個省額度的指令(Andy Lin 林玉堂整理 RoboNuggets × Ben AI) | [knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md](./knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md) |
 | `j7nu_6cprMI` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `JEQmOjb80A8` | 重新思考 Claude Code 最佳實踐:人是爛審核員、「收得回來嗎」、門禁卡與檢查點(Lydia Hallie 演講導讀,ADAM LIL) | [knowledge/technology/claude-code/claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil.md](./knowledge/technology/claude-code/claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil.md) |

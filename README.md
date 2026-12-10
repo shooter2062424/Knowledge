@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-521_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-522_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -102,6 +102,7 @@ flowchart LR
 
 | 來源 | 篇數 | 筆記 |
 |---|---|---|
+| 橘鸦 Juya | 1 | [Nano Banana 3:圖層拆分、透明背景、可編輯 SVG(讀 Google 部落格與模型卡全文;顏色/字型控制輸 GPT-Image-2.5、風格化比上代退步)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) |
 | Why QQ / Caleb(增補) | 2 | [換鎖時間表:Cloudflare 2027、Chrome 2027-03-15、Google CA,更正「90 天」,併入格密碼筆記 §4](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
 | Gary Chen(增補) | 1 | [黎曼猜想被 AI 攻破與 Steerability 三支柱(併入 Alpöge 黎曼筆記 §八;核實 Masullo 940 頁、零點驗證,Soares 五十年等未能核實;標付費社群推廣)](./knowledge/technology/ai-industry/riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq.md) |
 | 使用者貼圖(Japan Inside) | 1 | [「移民去哪、街頭就安全?」四象限圖核實:日本 2.8%、安全 77.2,控制所得後相關約 0](./knowledge/life/society/immigrant-share-vs-safety-map-numbeo-un-japan-inside.md) |
@@ -227,7 +228,7 @@ flowchart LR
 | **Microsoft / 復旦 / 浙大 / 愛丁堡(論文)** | 1 | [Harnessed Agentic RL(Agent Lightning v1.0)](./knowledge/technology/llm-internals/training/harnessed-agentic-rl-agent-lightning.md) |
 | **JayLuxAI | AI 系統導入**(⚠️ 推廣免費 Skool 社群與一對一諮詢) | 1 | [Claude 近期十個更新怎麼分:新手先做三件事](./knowledge/technology/claude-code/claude-code-ten-concepts-three-first-steps-jayluxai.md) |
 | **Stanford Online** — 公開課(Diyi Yang) | 1 | [CS329Z 第 1 講:什麼是 AI Agent](./knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md) |
-| **橘鸦 Juya** — 每日 AI 早報(短影片) | 2 | [AI 早報週報 11/12–11/17:Gemini Decision 1、Hydrogen、DeepSeek 應用 API、llama.cpp v1.0、Kitesurf、Cursor 事件](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md) · [AI 早報週報 11/05–11/10:Omni 1.2 Flash、GPT-6 Cyber、METR 2 倍、Dreams、Control Room、TPU 8tx](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
+| **橘鸦 Juya** — 每日 AI 早報(短影片) | 3 | [Nano Banana 3:圖層拆分、透明背景、可編輯 SVG(讀 Google 部落格與模型卡全文;顏色/字型控制輸 GPT-Image-2.5、風格化比上代退步)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) · [AI 早報週報 11/12–11/17:Gemini Decision 1、Hydrogen、DeepSeek 應用 API、llama.cpp v1.0、Kitesurf、Cursor 事件](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md) · [AI 早報週報 11/05–11/10:Omni 1.2 Flash、GPT-6 Cyber、METR 2 倍、Dreams、Control Room、TPU 8tx](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
 | **howie和小能熊** — Claude Code 新功能速解 | 1 | [Claude Code Mods](./knowledge/technology/claude-code/claude-code-mods-explained.md) |
 | **黃培碩(運達證券投顧)** — 進化波浪理論(⚠️ 推廣 LINE 粉絲團與投顧服務) | 1 | [進化波浪分析方式](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
 
@@ -643,6 +644,7 @@ flowchart LR
 ### 🎨 applied-ai(應用)
 | 主題 | 一句話 |
 |---|---|
+| [Nano Banana 3:圖層拆分、透明背景、可編輯 SVG(讀 Google 部落格與模型卡全文;顏色/字型控制輸 GPT-Image-2.5、風格化比上代退步)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) | Google 官方部落格 + 模型卡逐項核對:⭐ 模型卡表顯示顏色控制 1033 vs GPT-Image-2.5 的 1146、風格化 1040 vs 前代 1098;透明背景 0.93 vs 0.922 幾乎打平;評測為 Google 自跑 |
 | [Tela:把 MiniMax H3 用 C++/CUDA 重寫,顯存 23GB→15GB、最低 6GB?(AI未來式,逐項核實)](./knowledge/technology/applied-ai/design/tela-cpp-cuda-minimax-h3-6gb-vram-ai-future.md) | ✅ 載入 4.41→1.37 s、峰值 23→15GB、串流 6GB/PSNR 21.5 dB、551 萬下載、33B+32B+54B 規格、BSL 1.1 授權(年營收/募資/預算取最高低於 100 萬美元,2030-12-07 轉 Apache-2.0);❓ 48.5/38.7、34.5 秒與「快 81%」現版 README 找不到;⚠️ 全為作者自測、6GB 是在 4090 上設上限非實體小卡、H3 權重授權排除美歐英韓;已讀 Tela repo |
 | [Google AI Pro 送的 96GB 大顯卡:Colab G4 出圖出影片全流程與成本核實(見新科技)](./knowledge/technology/applied-ai/design/google-ai-pro-colab-g4-96gb-rtx-pro-6000-image-video-jianxin.md) | ✅ AI Pro 每月 200 單元、Colab CLI 支援 Linux/macOS(**不支援 Windows**)、Qwen-Image 1664×928、RunPod 2.69;⚠️ G4 費率作者 12.35 對他人實測 8.90、RunPod 另有 1.69 社群價;❓ 503 不扣單元、90 天效期、16000 美元標價未能核實;⚠️ LTX-2.x 年營收千萬美元門檻;Whisper 轉錄 |
 | [用 shadcn registry 做「假的 Claude Code」:brainless(YAHA學堂)](./knowledge/technology/applied-ai/design/brainless-shadcn-registry-fake-claude-code-ui.md) | 一行 shadcn add 把終端機介面以原始碼形式複製進 Next.js 專案,不是 npm 套件、可自行改 |
