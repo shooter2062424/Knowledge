@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**600 個 YouTube video id**、**218 個 arXiv 編號**,涵蓋 **466 篇**筆記。
+> 統計:**602 個 YouTube video id**、**218 個 arXiv 編號**,涵蓋 **466 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(600 部,依 video id 排序)
+## YouTube(602 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -467,6 +467,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `rq4EHbqaaAk` | diagram-design:Claude Code 畫圖 Skill 為什麼沒有「AI 味」——答案在規則,不在模型 | [knowledge/technology/applied-ai/design/diagram-design-skill-rules-not-model-yaha.md](./knowledge/technology/applied-ai/design/diagram-design-skill-rules-not-model-yaha.md) |
 | `rQR_0WZzjV4` | SSD 怎麼存資料:從量子穿隧到 3D NAND 陣列 | [knowledge/technology/hardware/ssd-nand-flash-floating-gate-engineering.md](./knowledge/technology/hardware/ssd-nand-flash-floating-gate-engineering.md) |
 | `Ru_YVdveirY` | 30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白說大模型 2 支影片合併) | [knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) |
+| `rUmQxcWlpBk` | AI 開始破解加密了嗎?Anthropic 格密碼論文與 Anthropic×OpenAI 聯合聲明是兩件事(Why QQ、橘鴉) | [knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
 | `rv9aZRdtxsU` | MCP 無狀態化怎麼遷移:十分鐘自查、三個真正危險的點,與「狀態在哪裡,責任就在哪裡」 | [knowledge/technology/ai-agents/foundations/mcp-stateless-migration-guide.md](./knowledge/technology/ai-agents/foundations/mcp-stateless-migration-guide.md) |
 | `RXaEtSieZU0` | 給草稿模型「再猜一次」的機會:Parallel Reconsideration——把 Looping 用在 speculative decoding 的 drafter(gdymind × Google 論文) | [knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
 | `rXFV1ivDe6c` | Grep 就夠了嗎?Agent Harness 如何左右「代理式檢索」 | [knowledge/technology/ai-agents/memory-retrieval/grep-vs-vector-agentic-search.md](./knowledge/technology/ai-agents/memory-retrieval/grep-vs-vector-agentic-search.md) |
@@ -579,6 +580,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Xtc4JFO8jPA` | 「不冒險才是最大的風險」?華爾街老將的退休數學、穩定幣收益,與「散戶打不贏機構」的事實 | [knowledge/investing/strategy/retirement-risk-math-john-dagostino-coinbase.md](./knowledge/investing/strategy/retirement-risk-math-john-dagostino-coinbase.md) |
 | `XTCP1qoa3cc` | Google Agentic Engineering 課程 Day 2+3:MCP、A2A、AP2 三協定,與 Skill 上線的四地雷四防線 | [knowledge/technology/ai-agents/foundations/google-agentic-engineering-day2-3.md](./knowledge/technology/ai-agents/foundations/google-agentic-engineering-day2-3.md) |
 | `xu8g7ZhavUc` | 高油價會不會讓通膨失控?油價傳導四步檢查法(2026-10 美股大跌) | [knowledge/investing/strategy/oil-price-pass-through-inflation-checklist.md](./knowledge/investing/strategy/oil-price-pass-through-inflation-checklist.md) |
+| `xUqhgG2zflE` | AI 開始破解加密了嗎?Anthropic 格密碼論文與 Anthropic×OpenAI 聯合聲明是兩件事(Why QQ、橘鴉) | [knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
 | `XUQo8M5NnAE` | 不靠 AI 也能穩的五家公司:愛馬仕、Costco、Cheesecake Factory、法拉利、Mastercard(Nick 清單與核實) | [knowledge/investing/equity-research/ai-proof-five-moat-stocks-nick.md](./knowledge/investing/equity-research/ai-proof-five-moat-stocks-nick.md) |
 | `XvmixEXPT3Q` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
 | `xxf6D9jynFw` | Elephant-Goldfish Model(EGM):大象寫規格,金魚在「零記憶」下挑毛病 | [knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md](./knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md) |

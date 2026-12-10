@@ -3,6 +3,7 @@
 > 影片:[AI开始破解加密?Anthropic挑战后量子密码,RSA并未被破解](https://youtu.be/VCFqlgm5kZQ)|頻道:Why QQ|2026-12-02|7:50(官方 zh-Hans 字幕,帶時間)
 > 同日新聞對照:橘鴉 Juya〈Anthropic 与 OpenAI 发布联合声明称发现密码学底层数学弱点【AI 早报 2026-12-06】〉(`-Ikh1jXZz-s`,3 分鐘;**該片字幕下載遇 HTTP 429 沒取到,本筆記只用說明欄與一手聲明,不引用其逐字稿**)
 >
+> 2026-12-10 增補第 4 節:第二波工程動作(Cloudflare 2027、Chrome 2027-03-15、Google CA、NSA),併入 Why QQ `xUqhgG2zflE`(Whisper)與 Caleb Writes Code `rUmQxcWlpBk`(自動字幕;含 Micro Center 贊助段)。
 > ⚠️ **最重要的一點:這是兩件不同的事,新聞與傳言常把它們混在一起。**
 > ①**11 月 30 日 Anthropic 的四篇格密碼論文**(Why QQ 這支影片講的)——對**結構化格**(Ring-LWE、Module-LWE)提出量子準多項式時間演算法,**漸近結果、對 NIST 標準參數不實用**。
 > ②**12 月 5 日 Anthropic 與 OpenAI 聯合聲明**——兩家**各自**在測試未發布模型時發現「網際網路所用部分密碼學」的**其他**弱點,**聲明明寫:與 Anthropic 近期格密碼論文無關、不影響 NIST 後量子標準、對大眾不構成立即威脅**,方法與時間表都不公開。
@@ -69,6 +70,81 @@ flowchart TD
 | 形式化驗證的價值與限制 | Lean 保證「證明對」,不保證「這個攻擊能不能在真實硬體上跑」;反之,「對標準不實用」也不等於永遠安全,因為漸近結果可能被後續研究壓低 |
 | 開發者能做的 | 盤點公鑰演算法、設計可替換的加密層、關注混合方案,別等標準被打破才動 |
 
+## 4. 2026-12-10 增補:第二波「工程動作」——Cloudflare、Chrome、Google CA 與 NSA(Why QQ 第二支 + Caleb Writes Code)
+
+> 兩支新片:Why QQ〈AI还没破解密码,Google和Cloudflare为什么急着换锁?〉([`xUqhgG2zflE`](https://www.youtube.com/watch?v=xUqhgG2zflE),10:39,**無字幕,Whisper large-v3-turbo 轉錄 270 段,非官方字幕**)與 Caleb Writes Code〈AI is coming after RSA, ECC, PQC..?〉([`rUmQxcWlpBk`](https://www.youtube.com/watch?v=rUmQxcWlpBk),約 8:40,YouTube 自動英文字幕)。⚠️ **Caleb 片中 [4:24](https://www.youtube.com/watch?v=rUmQxcWlpBk&t=254s) 起約 1 分鐘是 Micro Center 贊助段(推 DGX Spark、RTX 5000),與主題無關。**
+> 這兩支講的是上面「兩件事」之後的**第三層:各家的遷移時間表**。我讀了 Cloudflare 官方部落格、Google Trust Services(GTS)12/3 公告頁、Chrome 計畫的報導內文與 CSO Online 對 NSA 公告的整理。**沒讀到**:NSA/CISA/ONCD 聯合聲明與 NSA 公告「Immediate Actions to Push Toward Post-Quantum」原文、Reuters 原文(只見多家轉述)、Chrome Root Program 原始公告(只讀二手內文)。
+
+### 4.1 時間順序(依我讀到的來源)
+
+| 日期 | 事件 | 依據 |
+|---|---|---|
+| 12/2 | NSA、CISA、ONCD 聯合聲明:新發現「影響部分現用密碼學」,但「不構成立即且廣泛的威脅」;NSA 另發公告要求加速遷移 | CSO Online 內文與 Cloudflare 引文 ✅(二手轉述,未讀原文) |
+| 12/2 之隔日 | Cloudflare〈Project Quantum Leap〉:全面後量子由 2029 提前到 2027 | Cloudflare 官方部落格 ✅ |
+| 12/3 | GTS 公告(12/7 更新)、Chrome 宣布 P-256 CA 金鑰 2027-03-15 起不再信任 | Google 開發者頁 ✅、HelpNetSecurity 內文 ✅ |
+| 12/5 | Anthropic × OpenAI 聯合聲明(見第 2 節) | 官方 ✅ |
+| 12/6 | Reuters:NSA 考慮對 AI 密碼學研究加管制(許可證等) | 多家轉述,**未讀原文** |
+
+### 4.2 逐項核對 Why QQ 第二支
+
+| 影片說法 | 時間 | 判定 | 依據 |
+|---|---|---|---|
+| 官方文字沒點名是哪種演算法 | [1:16](https://www.youtube.com/watch?v=xUqhgG2zflE&t=66s) | ✅ | CSO Online:NSA 未點名公司與演算法 |
+| P-256 是手機、金融閘道與網站憑證大量使用的曲線 | [1:29](https://www.youtube.com/watch?v=xUqhgG2zflE&t=79s) | ✅ 通說 | 本篇未另讀 NIST |
+| 兩家聲明「沒有宣布 P-256 已被攻破」 | [2:05](https://www.youtube.com/watch?v=xUqhgG2zflE&t=115s) | ✅ | 聯合聲明也沒點名;⚠️ 但見 4.4 的 Valsorda 推測 |
+| 美國聯邦標準機構的抗量子標準不受影響 | [2:35](https://www.youtube.com/watch?v=xUqhgG2zflE&t=145s) | ✅ | 第 0 節:聯合聲明寫與格論文無關、不影響後量子標準 |
+| 某大型網路服務商把全面抗量子由 2029 提前到 2027 | [2:42](https://www.youtube.com/watch?v=xUqhgG2zflE&t=152s) | ✅ | 影片沒說名字;**就是 Cloudflare**:部落格寫「earlier this year we announced fully post-quantum by 2029,accelerating to 2027」,並稱瀏覽器產生的連線 73% 已是後量子加密 |
+| Google 憑證機構暫停簽發橢圓曲線憑證,**「未來 90 天內」吊銷全部 P-256 中間憑證** | [2:49](https://www.youtube.com/watch?v=xUqhgG2zflE&t=159s) | ⚠️ **需修正** | GTS 公告原文:「may **temporarily** stop ECDSA issuance」(是「可能暫停」,不是已停)、「revoke all P-256 intermediates **on or before March 15, 2027**」。12/3→3/15 共 102 天,**一手來源沒有「90 天」** |
+| Chrome 2027-03-15 起不信任 CA 金鑰為 P-256 的憑證鏈 | [2:58](https://www.youtube.com/watch?v=xUqhgG2zflE&t=168s) | ✅ | HelpNetSecurity 內文:3/15 起顯示整頁警告;條件在**鏈上的 CA 金鑰**,網站自己的葉憑證用 P-256 不受影響([3:07](https://www.youtube.com/watch?v=xUqhgG2zflE&t=177s) 影片也講對了) |
+| 先囤積、後解密(harvest now, decrypt later) | [4:57](https://www.youtube.com/watch?v=xUqhgG2zflE&t=287s) | ✅ 通說 | 影片用的是概念性說明 |
+| Reuters:情報機構考慮對 AI 密碼學研究更嚴限制、可能要安全許可 | [7:09](https://www.youtube.com/watch?v=xUqhgG2zflE&t=419s) | ⚠️ 部分核實 | 多家轉述一致,但**消息來源匿名、NSA 未證實**,且 Reuters 自己說不清怎麼執行 |
+| 聯合聲明引 Goldwasser:放慢合法研究擋不住對手 | [7:23](https://www.youtube.com/watch?v=xUqhgG2zflE&t=433s) | ✅ | 第 2 節已核實 |
+| 1990 年代密碼戰爭、把加密原始碼印成書 | [7:42](https://www.youtube.com/watch?v=xUqhgG2zflE&t=452s) | ✅ 通說 | 指 PGP 原始碼出版事件,未另讀 |
+| 格密碼金鑰與簽章動輒上千位元組,握手變大 | [6:21](https://www.youtube.com/watch?v=xUqhgG2zflE&t=371s) | ✅ 合理 | 方向正確;本篇未量測具體大小 |
+| 三件事:加密資產盤點、密碼敏捷性、開混合抗量子金鑰交換 | [9:34](https://www.youtube.com/watch?v=xUqhgG2zflE&t=564s) | ✅ 建議合理 | 見 4.5 |
+
+**Whisper 校正(推定,依上下文與畫面常識):**「PR56」→ P-256([2:05](https://www.youtube.com/watch?v=xUqhgG2zflE&t=115s));「椭圆区线」→ 橢圓曲線;「正折算」疑為「正向計算」([1:38](https://www.youtube.com/watch?v=xUqhgG2zflE&t=88s));「数学股价」→ 數學架構([5:51](https://www.youtube.com/watch?v=xUqhgG2zflE&t=341s));「压策」→ 壓測([10:02](https://www.youtube.com/watch?v=xUqhgG2zflE&t=592s));「教验」→ 校驗([4:33](https://www.youtube.com/watch?v=xUqhgG2zflE&t=263s));「哥德瓦瑟」→ Goldwasser。
+
+### 4.3 Caleb 那支新增的點
+
+| 說法 | 時間 | 判定 |
+|---|---|---|
+| 安全來自「公開的方法、受限的算力」,不是靠隱藏演算法 | [2:01](https://www.youtube.com/watch?v=rUmQxcWlpBk&t=111s) | ✅ Kerckhoffs 原則的白話 |
+| 「RSA 2048 被破解」是謠言,連 Elon Musk 都在放大恐慌 | [3:36](https://www.youtube.com/watch?v=rUmQxcWlpBk&t=206s) | RSA 謠言 ✅ 已在第 0 節駁斥;Musk 是否發言 ❓ 我沒查證 |
+| NSA 發公告,稱前沿 AI 公司揭露了影響部分系統的發現 | [5:46](https://www.youtube.com/watch?v=rUmQxcWlpBk&t=336s) | ✅ CSO Online 內文 |
+| NSA 據報要求前沿實驗室暫停密碼學研究 | [6:18](https://www.youtube.com/watch?v=rUmQxcWlpBk&t=368s) | ⚠️ 轉述 Reuters;各家對「哪幾家實驗室」說法不一 |
+| 兩家回報政府,並因此成立獨立小組 CIRG | [7:56](https://www.youtube.com/watch?v=rUmQxcWlpBk&t=466s) | ❓ 與第 0 節相同,**CIRG 原文未讀到**;我這次搜尋也沒找到獨立來源 |
+| 結論:RSA 2048「目前」沒事,但該加速遷移、做敏捷系統 | [8:12](https://www.youtube.com/watch?v=rUmQxcWlpBk&t=482s) | ✅ 與官方措辭一致 |
+
+### 4.4 兩支片都沒講、但值得知道的一個推測(⚠️ 非官方)
+
+CSO Online 內文:NSA 的公告〈Immediate Actions to Push Toward Post-Quantum〉要求清查「**P-384 或 P-521 以外的橢圓曲線**(ECDH、ECDSA、EdDSA)」。密碼學家 **Filippo Valsorda** 在部落格解讀:這等於把 P-256、X25519、Ed25519 這些 256 位元曲線全列進去,並推測 AI 公司揭露的可能是**不需量子電腦、在傳統電腦上就能做的攻擊**。**NSA 沒有證實這個解讀**;我也沒讀到 Valsorda 原文,只是轉述。它與 Chrome 只針對「P-256 CA 金鑰」、GTS 要把中間憑證換成 P-384 以上的動作**方向一致**,但**一致不等於證實**:改動也可能只是保守的風險管理。
+
+### 4.5 應用案例:盤點自己網站的憑證鏈有沒有 P-256 的 CA
+
+Chrome 規則看的是**鏈上的 CA 金鑰**。我用本機 OpenSSL 3.2.1 實測(2026-12-10):
+
+```bash
+openssl s_client -connect cloudflare.com:443 -servername cloudflare.com -showcerts </dev/null \
+  | awk '/BEGIN CERT/{n++} n{print > "cert" n ".pem"}'
+for f in cert*.pem; do
+  openssl x509 -in "$f" -noout -subject -text | grep -E "subject=|Public-Key"
+done
+```
+
+實測結果(兩個站):
+
+| 站台 | 葉憑證 | 中間 CA | 根 |
+|---|---|---|---|
+| cloudflare.com | EC 256 bit | **Google Trust Services WE1,EC 256 bit** | GTS Root R4,EC 384 bit |
+| www.google.com | EC 256 bit | **GTS WE2,EC 256 bit** | GTS Root R4,EC 384 bit |
+
+所以這兩條鏈在 2027-03-15 前都會有「中間 CA 為 P-256」的狀況,**要靠 CA 換發新中間憑證**,站長自己沒有動作空間,但要確保:①不要把中間憑證**釘死**(GTS 公告也建議不要 pin 中間憑證);②用 ACME 自動換證;③老舊客戶端、韌體要能接受 P-384 或 RSA 鏈。⚠️ 這是我的實測與解讀,**不代表兩個網站會出問題**——CA 會在期限前換發。
+
+- **企業資安盤點**:把「憑證鏈 CA 金鑰類型」加入資產清單,而非只看網站葉憑證。
+- **看到「X 天內全部作廢」類消息**:去讀 CA 官方公告原文(本例影片的「90 天」在原文是「3/15 以前」),日期差 12 天就可能決定換證排程。
+- **對外溝通**:分開說「官方已證實(時間表、日期)」與「社群推測(哪條曲線被打)」,避免把 Valsorda 的推測說成事實。
+
 ## 應用案例
 
 ### 案例 1|盤點自家系統用了哪些公鑰演算法
@@ -88,6 +164,9 @@ flowchart TD
 
 ## 來源
 
+- 第 4 節影片:[AI还没破解密码,Google和Cloudflare为什么急着换锁?(Why QQ,2026-12,Whisper 轉錄)](https://www.youtube.com/watch?v=xUqhgG2zflE)、[AI is coming after RSA, ECC, PQC..?(Caleb Writes Code,2026-12,自動英文字幕)](https://www.youtube.com/watch?v=rUmQxcWlpBk)
+- 第 4 節一手與內文來源:[Cloudflare:Project Quantum Leap](https://blog.cloudflare.com/project-quantum-leap/)(讀內文)、[Google Trust Services:December 2026 Issuing CA Defaults](https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults)(讀內文)、[Help Net Security:Chrome 2027 年 3 月憑證變更](https://helpnetsecurity.com/2026/12/04/google-chrome-ca-trust-changes)(讀內文)、[CSO Online:NSA urges immediate post-quantum shift](https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html)(讀內文,含 Valsorda 解讀)
+- 第 4 節未讀原文:NSA/CISA/ONCD 聯合聲明與 NSA 公告、Reuters 12/6 報導(僅見多家轉述,如 [The Next Web](https://thenextweb.com/news/nsa-ai-cryptography-security-clearances-reuters))、Valsorda 部落格、Chrome Root Program 原始公告
 - 影片:[https://youtu.be/VCFqlgm5kZQ](https://youtu.be/VCFqlgm5kZQ)(Why QQ,2026-12-02,官方 zh-Hans 字幕;說明欄附 `anthropics/formal-math/tree/main/lattices`)
 - 對照新聞:橘鴉 Juya 早報 `-Ikh1jXZz-s`(2026-12-06),說明欄列出該聯合聲明的 Anthropic 與 OpenAI 官方連結
 - [Anthropic:Joint statement from Anthropic and OpenAI on recent advances in cryptography(2026-12-05)](https://anthropic.com/news/joint-statement-cryptography)
