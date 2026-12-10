@@ -90,6 +90,7 @@
 - [[claude-code-team-code-review-seven-layers]] — REVIEW.md 在 Anthropic 自家審查流程中的角色
 - [[claude-code-hooks-complete-guide]] — hooks 完全指南(`Interrupt` 是新增事件)
 - [[claude-code-2026-feature-timeline]] — Claude Code 2026 功能時間線
+- [[ai-morning-news-weekly-2026-12-01-to-12-08-juya]] — 400K 自動壓縮在更新日誌的原文,以及「並行請求排隊」查無條目的紀錄
 - [[claude-code-advanced-configs-context-and-interruptions-yaha]] — 同頻道:進階設定、context 與中斷
 - [[claude-code-team-how-they-work]] — harness 會過期的維護觀
 

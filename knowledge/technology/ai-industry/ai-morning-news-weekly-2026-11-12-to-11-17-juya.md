@@ -157,6 +157,7 @@
 ## 相關筆記
 
 - [[ai-morning-news-weekly-2026-11-05-to-11-10-juya]] — 上一份早報週報(含 Fireworks 事件的前半)
+- [[ai-morning-news-weekly-2026-12-01-to-12-08-juya]] — 下一份早報週報(12/1–12/8:放慢前沿之爭、Ergo、M4、不變子空間反例)
 - [[system-one-models-jev-calibrated-decisions]] — Jev 的 noul / choice / score,與 Gemini Decision 1 同型
 - [[gemini-4-argon-release-benchmarks-pricing]] — Gemini 4 Argon,與 Hydrogen 同代
 - [[deepseek-search-fetch-api-agent-evidence]] — DeepSeek 搜尋與抓取 API

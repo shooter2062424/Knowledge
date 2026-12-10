@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-523_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-524_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -102,6 +102,7 @@ flowchart LR
 
 | 來源 | 篇數 | 筆記 |
 |---|---|---|
+| 橘鸦 Juya | 1 | [AI 早報週報 12/1–12/8:放慢前沿之爭、Amazon Ergo、MiniMax M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K(讀 15 個官方頁面)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) |
 | YAHA學堂 | 1 | [Google Flow × Omni 1.2 Flash:360p 打樣、720p 定稿、超分到 4K 的點數算法(對照官方說明頁;「降價 30%」是 API 價、15 秒 720p 單支 60 點)](./knowledge/technology/applied-ai/design/google-flow-omni-1-2-flash-360p-draft-upscale-credits-yaha.md) |
 | 橘鸦 Juya | 1 | [Nano Banana 3:圖層拆分、透明背景、可編輯 SVG(讀 Google 部落格與模型卡全文;顏色/字型控制輸 GPT-Image-2.5、風格化比上代退步)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) |
 | Why QQ / Caleb(增補) | 2 | [換鎖時間表:Cloudflare 2027、Chrome 2027-03-15、Google CA,更正「90 天」,併入格密碼筆記 §4](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
@@ -229,7 +230,7 @@ flowchart LR
 | **Microsoft / 復旦 / 浙大 / 愛丁堡(論文)** | 1 | [Harnessed Agentic RL(Agent Lightning v1.0)](./knowledge/technology/llm-internals/training/harnessed-agentic-rl-agent-lightning.md) |
 | **JayLuxAI | AI 系統導入**(⚠️ 推廣免費 Skool 社群與一對一諮詢) | 1 | [Claude 近期十個更新怎麼分:新手先做三件事](./knowledge/technology/claude-code/claude-code-ten-concepts-three-first-steps-jayluxai.md) |
 | **Stanford Online** — 公開課(Diyi Yang) | 1 | [CS329Z 第 1 講:什麼是 AI Agent](./knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md) |
-| **橘鸦 Juya** — 每日 AI 早報(短影片) | 3 | [Nano Banana 3:圖層拆分、透明背景、可編輯 SVG(讀 Google 部落格與模型卡全文;顏色/字型控制輸 GPT-Image-2.5、風格化比上代退步)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) · [AI 早報週報 11/12–11/17:Gemini Decision 1、Hydrogen、DeepSeek 應用 API、llama.cpp v1.0、Kitesurf、Cursor 事件](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md) · [AI 早報週報 11/05–11/10:Omni 1.2 Flash、GPT-6 Cyber、METR 2 倍、Dreams、Control Room、TPU 8tx](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
+| **橘鸦 Juya** — 每日 AI 早報(短影片) | 4 | [AI 早報週報 12/1–12/8:放慢前沿之爭、Ergo、M4、SubQ Savant、不變子空間反例、Claude Code 400K](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) · [Nano Banana 3:圖層拆分、透明背景、可編輯 SVG(讀 Google 部落格與模型卡全文;顏色/字型控制輸 GPT-Image-2.5、風格化比上代退步)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) · [AI 早報週報 11/12–11/17:Gemini Decision 1、Hydrogen、DeepSeek 應用 API、llama.cpp v1.0、Kitesurf、Cursor 事件](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md) · [AI 早報週報 11/05–11/10:Omni 1.2 Flash、GPT-6 Cyber、METR 2 倍、Dreams、Control Room、TPU 8tx](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
 | **howie和小能熊** — Claude Code 新功能速解 | 1 | [Claude Code Mods](./knowledge/technology/claude-code/claude-code-mods-explained.md) |
 | **黃培碩(運達證券投顧)** — 進化波浪理論(⚠️ 推廣 LINE 粉絲團與投顧服務) | 1 | [進化波浪分析方式](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
 
@@ -671,6 +672,7 @@ flowchart LR
 ### 📊 ai-industry(AI 產業與算力經濟)
 | 主題 | 一句話 |
 |---|---|
+| [AI 早報週報(2026-12-01 至 12-08):放慢前沿之爭、Ergo、M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K(橘鸦 Juya,讀 15 個官方頁面)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) | ✅ Anthropic 延後預訓練六週與 14 天等待期、OpenAI 動態上限、Kaplan 回應三篇原文;Ergo 七項第一為 Amazon 自跑、授權自訂;⚠️ M4 權重尚未釋出;不變子空間反例無外部審查;❓ Claude Code「並行請求排隊」日誌查無此條;SemiAnalysis 數字付費牆未能核實 |
 | [黃仁勳 12/3 參議院聽證會:一顆輝達晶片的四站、Megaspeed、走私與租算力新規(Why QQ × Agent 煉金術士,核實版)](./knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md) | ✅ 「相信有電腦被走私」逐字稿、Megaspeed 2025/6 停賣、11/23 實體清單、DOJ 3/19 起訴 5.1 億與吹風機、Fleet Intelligence 10 萬顆(二手);⚠️ 辭呈 8-K 為 11/11 且未寫原因、基隆起訴 8 或 9 人、新規 11/16 發布;❓ 23 位參議員、商務部 2024 調查、新規 11/19 生效、12/1 與 12/2 行程;指控未證實;聯邦公報與聽證頁沒能打開 |
 | [新款 MacBook Pro(PROLED + M5 Max)是「最適合 Agent 的筆電」嗎?(Luv Letter,核實 Apple 新聞稿與規格頁)](./knowledge/technology/ai-industry/macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter.md) | ✅ OLED 內建觸控、2000 nits、Adobe RGB、動態島、六揚聲器;⚠️ 14 吋 3 磅(約 1.36 kg);❌ 16 吋實減 0.7 磅(約 320 g)非影片的 200 克;❓ 2TB 起步、14 吋 Max 標配 140W 與美版資料不符;跑分與功耗為作者自測;結論:作者最推 14 吋 M5 Pro;Whisper 轉錄 |
 | [Fable 開 low 跟 Sonnet 開 max 差不多?模型與推理強度斜著走(Agent 煉金術士,讀 model-config 與兩篇官方選模型文核實)](./knowledge/technology/ai-industry/claude-model-vs-effort-diagonal-fable-low-sonnet-max-agent-alchemist.md) | 五檔位、預設 medium、官方三步、SWE-bench Pro 的 medium/high/xhigh 成本比都 ✅;Artificial Analysis 20 格、員工個人設定、200→139 美元等未能核實 |
