@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**615 個 YouTube video id**、**222 個 arXiv 編號**,涵蓋 **473 篇**筆記。
+> 統計:**616 個 YouTube video id**、**222 個 arXiv 編號**,涵蓋 **473 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(615 部,依 video id 排序)
+## YouTube(616 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -573,6 +573,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `wVO1NBnBFqM` | GPT-6.2 Astra / Sol 翻車了嗎:Theo 長信、Artificial Analysis 與 OpenAI System Card 自承的「漏報障礙」退步(Why QQ) | [knowledge/technology/ai-industry/gpt-6-2-astra-sol-reliability-regression-theo-system-card-why-qq.md](./knowledge/technology/ai-industry/gpt-6-2-astra-sol-reliability-regression-theo-system-card-why-qq.md) |
 | `wxxzXI9bigM` | 為什麼沙箱成了 AI 圈最捲的新基建:microVM、快照,與「快照要多快」這道題 | [knowledge/technology/system-design/agent-sandbox-microvm-snapshot-iaa.md](./knowledge/technology/system-design/agent-sandbox-microvm-snapshot-iaa.md) |
 | `x-s1Dbp4BE4` | Agent / RAG 生產級面試題庫:字節 8 題 + 落地十連問 + 履歷五大雷區 | [knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md](./knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md) |
+| `x1k0jfhkzkQ` | Meta Muse 新手教學:免費個人 Agent、Soul/Memory 檔案、Instagram 與 Threads 連接器,以及「很主動」的代價 | [knowledge/technology/ai-agents/applications/meta-muse-beginner-guide-instagram-threads-gary-chen.md](./knowledge/technology/ai-agents/applications/meta-muse-beginner-guide-instagram-threads-gary-chen.md) |
 | `X2A6fANij9Q` | 為什麼 Anthropic 工程師棄 Markdown 改用 HTML:當「理解」變成真正的瓶頸 | [knowledge/technology/ai-productivity/anthropic-html-work-pages.md](./knowledge/technology/ai-productivity/anthropic-html-work-pages.md) |
 | `x2meJPOn9ws` | SpaceX 崛起史:從被嘲笑的新創到航天巨頭,一套已跑起來的商業飛輪 | [knowledge/investing/equity-research/spacex-rise-history.md](./knowledge/investing/equity-research/spacex-rise-history.md) |
 | `x3QOpcGit4Q` | 當 PR 變成 Prompt Request:Peter Steinberger 用 Agent 自製工具維護開源項目 | [knowledge/technology/ai-agents/applications/agent-native-tooling-steinberger.md](./knowledge/technology/ai-agents/applications/agent-native-tooling-steinberger.md) |

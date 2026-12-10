@@ -114,6 +114,6 @@ print(clf("dog.jpg")[:3])   # 例:[{'label': 'golden retriever', 'score': 0.9...
 - 論文:[Learning Transferable Visual Models From Natural Language Supervision(CLIP)](https://arxiv.org/abs/2103.00020)、[Visual Instruction Tuning(LLaVA)](https://arxiv.org/abs/2304.08485)
 - 模型:[google/vit-base-patch16-224(Hugging Face)](https://huggingface.co/google/vit-base-patch16-224)
 
-📎 相關筆記:[[pytorch-from-zero-transformer-series]]、[[multi-head-attention-explained]]、[[stable-diffusion-how-it-draws]](同作者:AI 怎麼「畫」圖)、[[llm-explained-3blue1brown]]
+📎 相關筆記:[[pytorch-from-zero-transformer-series]]、[[multi-head-attention-explained]]、[[stable-diffusion-how-it-draws]](同作者:AI 怎麼「畫」圖)、[[llm-explained-3blue1brown]]、[[cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq]](21.6 MB 的端側視覺模型實例)
 
 **Whisper 專有名詞還原對照:** 多模太大模形 → 多模態大模型;词源 → 詞元(token);潜亏/潜溃神经网络 → 前饋神經網路;Cypher 数据集 → CIFAR;编马器/编码期 → 編碼器;结码器/解研器 → 解碼器;VIT → ViT;荷包之木生于豪末、取于雷土 → 合抱之木生於毫末、起於累土。

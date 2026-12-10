@@ -99,6 +99,7 @@ flowchart TD
 5. 監控每一路的錯誤率與成本,定期把穩定的 LLM 流量下放給 SLM,這就是「cheap-first、按需升級」。
 
 ## 相關筆記
+- [[cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq]]:極小 VLM 的能力邊界(一手來源核實)
 - [[ai-concepts-layered-map-baibai]]:Token 到 Agent 的概念地圖與職場選型(另一種切法)
 - [[claude-haiku-5-5-cheap-model-computer-use]]:便宜小模型能做到什麼
 - [[qwen38-27b-local-economics-and-august-checkpoint-wave]]:本地小模型的成本算術
