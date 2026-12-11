@@ -99,3 +99,4 @@ flowchart LR
 
 - [[claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq]] — 同主題:Claude Fable 5.2 用三行提示詞做遊戲:Saltline、Gear
 - [[issue-137]] — 同主題:第 137 期:DeepSeek Super Agent 原型、讓 Agent 
+- [[sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq]] — 評估器與 agent 分離、30 輪搜尋的實例,含論文自承的隔離漏洞

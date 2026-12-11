@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**619 個 YouTube video id**、**225 個 arXiv 編號**,涵蓋 **475 篇**筆記。
+> 統計:**620 個 YouTube video id**、**226 個 arXiv 編號**,涵蓋 **476 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(619 部,依 video id 排序)
+## YouTube(620 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -412,6 +412,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `OPAdcgNb4ts` | 所有程式碼都是垃圾,除了我的:Lauren Tan 把每次糾正變成確定性檢查(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
 | `OrNE5vMFD2k` | DeepSeek「Super Agent」是什麼:從 ReAct 單會話,到 Router / Walker 的五個模組 | [knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md](./knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md) |
 | `ou9SC0Z_CtI` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
+| `oUyv-K09vhw` | Sakana AutoSim:讓編程 agent 從觀測資料寫出可讀的物理模擬器(程式化回歸;Why QQ + 論文與原始碼核實) | [knowledge/technology/ai-agents/autonomy/sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq.md](./knowledge/technology/ai-agents/autonomy/sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq.md) |
 | `OVl3fFSHxqY` | herdr:讓 Agent 互相指揮的終端 runtime —— 用 Claude Code 做計畫、Codex 審核、便宜模型執行 | [knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md](./knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md) |
 | `oW4hgB1vIoY` | 用 Python 做強化學習交易機器人:在 EUR/USD 外匯訓練 AI Agent | [knowledge/investing/ai-assisted/rl-trading-bot-forex.md](./knowledge/investing/ai-assisted/rl-trading-bot-forex.md) |
 | `oW6MHjzxHpU` | 賣財報波動率:把 $1 萬變 $100 萬的選擇權策略(以及它真正的風險) | [knowledge/investing/derivatives/selling-earnings-volatility.md](./knowledge/investing/derivatives/selling-earnings-volatility.md) |
@@ -650,7 +651,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(225 篇,依編號排序)
+## arXiv(226 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -879,6 +880,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2611.26358` | 2026 開源大模型注意力演化:為何沒人每層都用 Full Attention?SWA、Linear、Sparse、Compressed 四條省法(gdymind 年終盤點) | [knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) |
 | `2611.30350` | RepoClean:AI 會寫程式卻不會刪程式,最強 Agent 只解決 23%(Why QQ) | [knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md](./knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md) |
 | `2612.02442` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
+| `2612.11280` | Sakana AutoSim:讓編程 agent 從觀測資料寫出可讀的物理模擬器(程式化回歸;Why QQ + 論文與原始碼核實) | [knowledge/technology/ai-agents/autonomy/sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq.md](./knowledge/technology/ai-agents/autonomy/sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq.md) |
 
 ---
 
