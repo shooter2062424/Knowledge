@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**622 個 YouTube video id**、**226 個 arXiv 編號**,涵蓋 **476 篇**筆記。
+> 統計:**624 個 YouTube video id**、**226 個 arXiv 編號**,涵蓋 **476 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(622 部,依 video id 排序)
+## YouTube(624 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -53,6 +53,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `0SVpmARc90o` | 為什麼強化學習這麼難:探索與利用、資料要自己生、獎勵難設計,堆 GPU 也救不了 | [knowledge/technology/llm-internals/training/why-reinforcement-learning-is-hard-caleb.md](./knowledge/technology/llm-internals/training/why-reinforcement-learning-is-hard-caleb.md) |
 | `18QEjrwaNVM` | Opus 5 系統提示詞公開之後:五條可直接抄的工程模式,與「提示詞債務」 | [knowledge/technology/ai-agents/foundations/opus5-system-prompt-engineering-patterns.md](./knowledge/technology/ai-agents/foundations/opus5-system-prompt-engineering-patterns.md) |
 | `1a1VXDdIyrk` | Harness Engineering 的演進:從 Prompt → Context → Harness(與 loop 架構) | [knowledge/technology/ai-agents/foundations/harness-engineering-evolution.md](./knowledge/technology/ai-agents/foundations/harness-engineering-evolution.md) |
+| `1g9xwnGZ9iE` | Nano Banana 3:圖層拆分、透明背景、可編輯 SVG——對照 Google 官方部落格與模型卡(橘鸦 Juya 早報 12/9) | [knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) |
 | `1QpE9zu-MFI` | 第 136 期:消費級顯卡跑 DeepSeek(Strata)、DeepSeek 推理框架(DeepInfer)、OpenCode 2.x、開源人形機器人平台(RP1)與 AI 姿勢參考圖庫中文版 | [knowledge/technology/github-weekly/issue-136.md](./knowledge/technology/github-weekly/issue-136.md) |
 | `1SLbe0k6x4I` | 用 Claude Code + Jesse 做 AI 演算法交易:重點是「驗證流程」,不是那支策略 | [knowledge/investing/ai-assisted/ai-algo-trading-claude-jesse.md](./knowledge/investing/ai-assisted/ai-algo-trading-claude-jesse.md) |
 | `1VqKUrxR2C8` | AI 編程的三個致命錯覺(OpenCode 創辦人 Dax Raad) | [knowledge/technology/ai-productivity/ai-coding-three-illusions-opencode.md](./knowledge/technology/ai-productivity/ai-coding-three-illusions-opencode.md) |
@@ -626,6 +627,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Ysn-gNHi5o8` | Stable Diffusion 是如何畫畫的:U-Net、CLIP、VAE 三個零件與「一路對 AI 說謊」 | [knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md](./knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md) |
 | `ytT4-lGEf6A` | Vibe Coding 全解:模型、Agent、工作流三層,以及「需求 → 設計 → 任務 → 子 Agent」實戰流程(程序员老王) | [knowledge/technology/ai-productivity/vibe-coding-stack-model-agent-workflow.md](./knowledge/technology/ai-productivity/vibe-coding-stack-model-agent-workflow.md) |
 | `yVvW0NaWe40` | 現在正在主導的 5 個程式設計概念 | [knowledge/technology/system-design/dominating-programming-concepts.md](./knowledge/technology/system-design/dominating-programming-concepts.md) |
+| `YWUq-yBD_3s` | Nano Banana 3:圖層拆分、透明背景、可編輯 SVG——對照 Google 官方部落格與模型卡(橘鸦 Juya 早報 12/9) | [knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) |
 | `Yzpx4Xaigms` | Task Decomposition:把「給人看的 SOP」拆成「agent 跑得動的工作流」 | [knowledge/technology/ai-agents/foundations/task-decomposition-agentic-workflow.md](./knowledge/technology/ai-agents/foundations/task-decomposition-agentic-workflow.md) |
 | `Z-4AsgTYv2c` | CLAUDE.md 砍掉 82% 反而更聽話:三個篩選問題、五項該留的、以及一個減號的坑 | [knowledge/technology/claude-code/claude-md-cut-82-percent-and-maintain-it.md](./knowledge/technology/claude-code/claude-md-cut-82-percent-and-maintain-it.md) |
 | `Z-Fy1DghUvI` | pstack:Cursor 內部最火的 agent 工作流插件(poteto-mode、23 個劇本、24 條原則) | [knowledge/technology/ai-agents/applications/pstack-poteto-mode-cursor-plugin.md](./knowledge/technology/ai-agents/applications/pstack-poteto-mode-cursor-plugin.md) |
