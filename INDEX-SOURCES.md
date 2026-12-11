@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**618 個 YouTube video id**、**223 個 arXiv 編號**,涵蓋 **474 篇**筆記。
+> 統計:**619 個 YouTube video id**、**225 個 arXiv 編號**,涵蓋 **475 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(618 部,依 video id 排序)
+## YouTube(619 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -239,6 +239,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `F7oNfszczVc` | 再訪田淵棟:46.5 億美金估值的 RSI,押注「AI 自進化」與前沿實驗室的組織架構之爭 | [knowledge/technology/ai-industry/tian-yuandong-rsi-recursive-self-improvement.md](./knowledge/technology/ai-industry/tian-yuandong-rsi-recursive-self-improvement.md) |
 | `fA7gNVUkkc8` | whisper.cpp vs faster-whisper:本機 CPU 轉錄 Benchmark(中英文速度與準確度) | [knowledge/technology/dev-tools/whisper-cpp-vs-faster-whisper-benchmark.md](./knowledge/technology/dev-tools/whisper-cpp-vs-faster-whisper-benchmark.md) |
 | `FESIfabbzy8` | 為什麼 Anthropic 工程師棄 Markdown 改用 HTML:當「理解」變成真正的瓶頸 | [knowledge/technology/ai-productivity/anthropic-html-work-pages.md](./knowledge/technology/ai-productivity/anthropic-html-work-pages.md) |
+| `fHh0y240SMw` | 幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(gdymind,核實版) | [knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) |
 | `FJxgz5pN4wU` | Pi Agent:用「留白」的極簡 harness,對沖 agent 框架的易變 | [knowledge/technology/ai-agents/foundations/pi-agent-minimal-harness.md](./knowledge/technology/ai-agents/foundations/pi-agent-minimal-harness.md) |
 | `fKoWrF49Qo8` | 川普第二任期的賺錢秘笈:從地產 IP 到加密貨幣 | [knowledge/investing/strategy/trump-second-term-income-sources-2025.md](./knowledge/investing/strategy/trump-second-term-income-sources-2025.md) |
 | `FmIUUT-TXHs` | 別跟單一模型「結婚」:Model Agnostic 才是槓桿位置 | [knowledge/technology/ai-productivity/model-agnostic-ai-workflow.md](./knowledge/technology/ai-productivity/model-agnostic-ai-workflow.md) |
@@ -649,7 +650,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(223 篇,依編號排序)
+## arXiv(225 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -799,6 +800,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2504.21061` | Code-to-Spec:從既有大型程式碼庫反推規格(CodeConcise、Clang、ACSL、C→Rust) | [knowledge/technology/code-dev/spec-code-flow/code-to-spec-reverse-engineering-legacy-codebase.md](./knowledge/technology/code-dev/spec-code-flow/code-to-spec-reverse-engineering-legacy-codebase.md) |
 | `2505.09388` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `2505.16821` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
+| `2505.22954` | 幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(gdymind,核實版) | [knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) |
 | `2506.06326` | Agent 記憶實作八種策略:從全量記憶、滑動窗口到 MemoryOS | [knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md) |
 | `2506.08900` | Cactus Mirage:21.6 MB 的端側視覺模型,一次輸出場景、框、遮罩、文字與關係的 JSON(Why QQ,讀官方文與 repo 核實) | [knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md](./knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md) |
 | `2506.12605` | Bill Gates〈AI 動盪時代〉長文導讀：工作、機器人稅、雙面刃、陪伴與「Human Reserved」 | [knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md](./knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md) |
@@ -872,6 +874,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2610.30054` | OpenAI 稱矩陣乘法指數恰為 9/4(2.25):上界、下界、Lean 範圍,與對訓練、推理、晶片的真實影響(Why QQ + 一手來源核實) | [knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md](./knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md) |
 | `2610.31125` | Qwen4 的 N-Gram 表不只是「肥」:拿來寫入與刪除記憶(Mubit Labs 實驗核實) | [knowledge/technology/llm-internals/architecture/qwen4-ngram-table-editable-memory-write-delete-mubit.md](./knowledge/technology/llm-internals/architecture/qwen4-ngram-table-editable-memory-write-delete-mubit.md) |
 | `2610.35138` | AI 日報 2026-11-09:Claude Code「不要再問」外流密碼、純 CPU 跑 284B、寫碼全對只有 26.4%(維維 AI 技術工坊) | [knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md](./knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md) |
+| `2611.00624` | 幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(gdymind,核實版) | [knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) |
 | `2611.05724` | 給草稿模型「再猜一次」的機會:Parallel Reconsideration——把 Looping 用在 speculative decoding 的 drafter(gdymind × Google 論文) | [knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
 | `2611.26358` | 2026 開源大模型注意力演化:為何沒人每層都用 Full Attention?SWA、Linear、Sparse、Compressed 四條省法(gdymind 年終盤點) | [knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) |
 | `2611.30350` | RepoClean:AI 會寫程式卻不會刪程式,最強 Agent 只解決 23%(Why QQ) | [knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md](./knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md) |

@@ -136,4 +136,5 @@ Karpathy 建議:用低熵資料集(如 TinyStories)、降 `vocab_size`(8192→10
 ## 相關筆記
 
 - [[agent-shapes-eight-architectures-long-horizon-open-ended-mahdid]] — Mahdid 演講:八種 Agent 架構與持續改善迴圈(含 NanoGPT 自主研究實驗核實)
+- [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]] — hillclimbing 外迴圈、`/goal` 完成判定與防 reward hacking 六條守則
 - [[anthropic-art-enzyme-discovery-research-harness]] — 同主題:Anthropic 用 949 個 agent session 找到新酶系統 A

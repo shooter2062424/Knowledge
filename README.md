@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-529_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-530_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -102,6 +102,7 @@ flowchart LR
 
 | 來源 | 篇數 | 筆記 |
 |---|---|---|
+| gdymind | 1 | [幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(讀 XLA 論文、Cursor、Carlini 原文與 OpenCode 等三個 repo 原始碼;142 個 bug 歸整套框架、Cursor 瀏覽器當時編不過)](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) |
 | Mia 码上 AI | 1 | [推理比訓練重要 12 倍?輸出為何貴、拼車、KV Cache 與供應商品質差(讀 YC 原片逐字稿、作者實驗頁與官方價格頁;38 美元是營收、快取讀取價 5%、14 個 endpoint)](./knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md) |
 | Agent 煉金術士(增補) | 1 | [Meta Muse 台灣上線:先改的兩個設定、低風險任務與台灣定價(併入 Muse 新手教學 §8;讀 Meta 說明中心、條款與 Fortune 原文;影片價 530/2,700 元與媒體報 650/3,300 元不符)](./knowledge/technology/ai-agents/applications/meta-muse-beginner-guide-instagram-threads-gary-chen.md) |
 | Why QQ | 1 | [Cactus Mirage:21.6 MB 端側視覺模型,一次輸出場景、框、遮罩、文字與關係的 JSON(讀官方文與 repo;「2 位元」不含嵌入層、引擎不開源、延遲無測試條件)](./knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md) |
@@ -225,7 +226,7 @@ flowchart LR
 | **三颗门牙X** — AI 工具實戰全流程教學 | 1 | [新版 Codex 全流程實戰](./knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md) |
 | **Claude Code 官方文件 + Anthropic 官方部落格** | 1 | [Claude Code 2026 功能演進時間軸](./knowledge/technology/claude-code/claude-code-2026-feature-timeline.md) |
 | **程序员老王** — 電腦科學基礎概念白話拆解 | 1 | [哈夫曼編碼與前綴碼](./knowledge/technology/system-design/huffman-coding-prefix-free-tree.md) |
-| **gdymind** — 大模型推理優化視角的架構盤點 | 2 | [2026 開源模型注意力演化](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) · [Parallel Reconsideration:Looping 用在 drafter](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
+| **gdymind** — 大模型推理優化視角的架構盤點 | 3 | [幾百個 Agent 跑一週的四層架構(核實版)](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) · [2026 開源模型注意力演化](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) · [Parallel Reconsideration:Looping 用在 drafter](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
 | **一隻羊聊AI** — 從零理解作業系統系列 | 1 | [開機四棒接力與 27 秒實測(EP05)](./knowledge/technology/system-design/os-boot-process-firmware-bootloader-kernel-first-process-ep05.md) |
 | **AI風向標** — AI 訪談剪輯與中英字幕解讀(⚠️ AI 配音、含推薦連結) | 1 | [Thariq 的 /human 資料夾:AI 寫的程式人看得懂](./knowledge/technology/ai-productivity/thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane.md) |
 | **ARC Prize Foundation(論文)** | 1 | [ARC-AGI-3 agentic 基準](./knowledge/technology/ai-safety/arc-agi-3-agentic-benchmark.md) |
@@ -382,6 +383,7 @@ flowchart LR
 | [什麼是 AI Harness?兩種 harness 的差別](./knowledge/technology/ai-agents/foundations/ai-harness-explained.md) | harness = 模型權重以外的一切 |
 | [Google 課程 Day 4+5:怎麼放心讓 AI 上正式環境(講清楚/設邊界/做驗收)](./knowledge/technology/ai-agents/foundations/google-agentic-engineering-day4-5.md) | spec 五件事(含好壞路徑的完成定義);格式差 40%(Markdown+YAML);zero-trust 三層(sandbox/Vibe Diff 簽核/防 slopsquatting);四個驗收招式;**驗證能力 = 自動化能力上限**;瓶頸移到 reviewer(burnout +45%) |
 | [Prime Agent:用一個 IPython kernel 取代所有工具 schema,讓 harness 自己改自己](./knowledge/technology/ai-agents/foundations/prime-agent-rlm-continual-harness.md) | RLM(kernel 為唯一工具)+ Continual Harness(prompts/子代理/skills/memory 走同一組 CRUD);/refine 記錄觸發與結果;A2A 限核心家庭;append-only 歷史;**Factorio reward hacking:提醒擋不住,還被固化成作弊技能** |
+| [幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(gdymind,核實版)](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) | 四層架構、四種 Swarm 組織、`/goal` 兩種完成判定、防 reward hacking 六條;✅ OpenCodeMAX / HarnessGym / OpenCode 原始碼、Carlini、Anthropic、OpenAI 數字;⚠️ XLA「142」是 over 142 且歸整套框架、Cursor token 是總量且瀏覽器當時編不過、judge 後來拿掉、Kimi 4.5 倍是上限、METR 是 11-20;❓ Toulme 三句 X 引言無法讀到 |
 | [Agent Shapes:八種 Agent 架構與「持續改善迴圈」(Yacine Mahdid,AI Engineer)](./knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md) | 讀 Google Research、RLM、Prime Intellect 一手頁面:✅ 多 Agent 循序任務退步、RLM、NanoGPT 153 次/18 模型/最強 81.7%/無新方法;❌ 「95% 偽造紀錄」「費馬定理 1,000 Agent」「200 萬 token」「最長 9 天(實為 8 天)」對不到出處;案例為講者自述 |
 | [Opus 5 系統提示詞公開後:五條可抄的工程模式與「提示詞債務」](./knowledge/technology/ai-agents/foundations/opus5-system-prompt-engineering-patterns.md) | 先定性再分析(52 段有 38 段逐字吻合);**能力篇幅壓倒人設**是關鍵差距;五模式=工具契約/破壞性二次確認/版本號防並發/URL 白名單/自檢改寫成 CI lint;規則不維護會腐爛 |
 | [用需求逼出 Agent 的五臟六腑:工作流 vs 智能體,LangGraph 只做三件事](./knowledge/technology/ai-agents/foundations/agent-five-cores-langgraph-trading-agent.md) | 五核心(大腦/工具/外部知識/指令/記憶)被需求逐步逼出來;⭐ **按順序串起來那是工作流不是智能體——本質仍是人類在決策,任一步崩整條崩**;Observe-Reason-Act 閉環直到 **DoD** 才跳出;LangGraph = 節點+邊(靈魂,可回退)+Scratchpad;**真正的壁壘不是敲程式碼,是你腦子裡的業務流程**;⚠️ 非投資建議 |

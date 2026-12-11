@@ -133,6 +133,7 @@ flowchart TD
 - [[self-harness]]:Agent 改進操作自己的那層 harness
 - [[agent-runtime-deepseek-harness-cordis]]:自我演化 harness 的形式化背景
 - [[agentic-ai-ten-concepts-interview-map]]:Harness、Orchestration、Observability 等概念地圖
+- [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]]:幾百個 Agent 跑一週的四層架構(最小迴圈、Swarm、記憶、hillclimbing),含 Cursor、Carlini、XLA 論文核實
 
 ## 來源
 

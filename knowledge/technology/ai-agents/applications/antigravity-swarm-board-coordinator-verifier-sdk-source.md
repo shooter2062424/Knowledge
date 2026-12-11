@@ -221,6 +221,7 @@ def phase(name); def log(*values)
 - [[cross-model-review-claude-codex-harness]] — verifier 用不同模型審的同一思路
 - [[herdr-terminal-runtime-agent-to-agent]] — agent 之間的終端 runtime 溝通
 - [[gemini-4-argon-release-benchmarks-pricing]] — swarm 背後的 Gemini 4 系列模型與定價脈絡
+- [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]] — Swarm 的四種組織方式與長跑工程手段(隔離、oracle、斷點、免 token 等待)
 
 ## 來源
 
