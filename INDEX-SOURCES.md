@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**620 個 YouTube video id**、**226 個 arXiv 編號**,涵蓋 **476 篇**筆記。
+> 統計:**622 個 YouTube video id**、**226 個 arXiv 編號**,涵蓋 **476 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(620 部,依 video id 排序)
+## YouTube(622 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -364,6 +364,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `luN-yydHpYY` | Graphify 實戰壓測:10 萬 Star 的程式碼知識圖譜,打不贏 grep?「找」與「看」的分水嶺 | [knowledge/technology/ai-agents/memory-retrieval/graphify-code-knowledge-graph-real-world-test.md](./knowledge/technology/ai-agents/memory-retrieval/graphify-code-knowledge-graph-real-world-test.md) |
 | `LvyC-FTblTM` | 第 139 期:Sure 個人財務帳本、AG-UI 協議、大象金魚評審插件、Modern Web Guidance 與 NVIDIA Auto Ontology | [knowledge/technology/github-weekly/issue-139.md](./knowledge/technology/github-weekly/issue-139.md) |
 | `Lx22N9R_0As` | Claude Code 30 個藏得最深的快捷鍵與功能:暫存、插隊、回退與 Agent 視圖 | [knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md](./knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md) |
+| `m25Ovc0LZuE` | 「猜下一個字」怎麼變成 AI 的智力量尺:OpenAI 的對數困惑度圖、問號那一格與停止線提議(Mia 码上 AI + 原文核實) | [knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md](./knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md) |
 | `M6sOWI1QLEc` | 先給 Agent 驗證,再談規模:Lauren Tan 訪談的「人肉代理」、抽檢與自動合併 | [knowledge/technology/ai-agents/applications/agent-verification-before-scale-lauren-tan-reaction.md](./knowledge/technology/ai-agents/applications/agent-verification-before-scale-lauren-tan-reaction.md) |
 | `m6U_TGf9Z_M` | 新版 Codex 全流程實戰:從資料夾、辦公文件、生圖,到 Skill / Hook / Worktree / 一鍵部署 | [knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md](./knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md) |
 | `mAoXktiOhWY` | 找 Bug 第一名的模型,修 Bug 卻墊底:GPT-6 Astra 與 Claude Fable 5.1 的分工式選型 | [knowledge/technology/ai-productivity/astra-vs-fable-find-bugs-vs-fix-bugs.md](./knowledge/technology/ai-productivity/astra-vs-fable-find-bugs-vs-fix-bugs.md) |
@@ -416,6 +417,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `OVl3fFSHxqY` | herdr:讓 Agent 互相指揮的終端 runtime —— 用 Claude Code 做計畫、Codex 審核、便宜模型執行 | [knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md](./knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md) |
 | `oW4hgB1vIoY` | 用 Python 做強化學習交易機器人:在 EUR/USD 外匯訓練 AI Agent | [knowledge/investing/ai-assisted/rl-trading-bot-forex.md](./knowledge/investing/ai-assisted/rl-trading-bot-forex.md) |
 | `oW6MHjzxHpU` | 賣財報波動率:把 $1 萬變 $100 萬的選擇權策略(以及它真正的風險) | [knowledge/investing/derivatives/selling-earnings-volatility.md](./knowledge/investing/derivatives/selling-earnings-volatility.md) |
+| `oXqDllZfe5g` | 「猜下一個字」怎麼變成 AI 的智力量尺:OpenAI 的對數困惑度圖、問號那一格與停止線提議(Mia 码上 AI + 原文核實) | [knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md](./knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md) |
 | `oZC00ImTJt8` | 存量邏輯下的四條投資原則:把握價值而非趨勢,以及該盯的那個訊號 | [knowledge/investing/strategy/ai-investing-four-principles-stock-logic.md](./knowledge/investing/strategy/ai-investing-four-principles-stock-logic.md) |
 | `OzFszgfi5eI` | 第 131 期:讓 Agent 少說廢話的 Skill、飛書官方 CLI、消費級硬體跑兆級 MoE、CAD Agent 技能庫與原生 macOS 啟動器 | [knowledge/technology/github-weekly/issue-131.md](./knowledge/technology/github-weekly/issue-131.md) |
 | `P6UWIA_bvt8` | 大模型 API「中轉站」起底:0.5 折的 GPT/Claude 到底摻了多少水? | [knowledge/technology/ai-industry/llm-api-relay-stations.md](./knowledge/technology/ai-industry/llm-api-relay-stations.md) |

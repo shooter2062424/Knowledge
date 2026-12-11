@@ -5,6 +5,8 @@
 > **核實方式:** 讀了 OpenAI 原文〈Perplexity and Intelligence〉(圖表資料內嵌在網頁裡,可直接讀到三位小數)、Suleyman 與 Altman 的貼文、micjm 部落格、兩篇 arXiv 論文、Hacker News 討論串,以及作者自己的實驗結果頁與 `results.json`。MIT Technology Review 的訪談只透過摘要工具讀到片段。
 > **立場:** 說明欄只有頻道會員連結,沒有業配。作者的實驗是自己做的,結果頁公開。
 
+> **2026-12-12 增補第 7 節:** Agent 煉金術士〈OpenAI 執行長:為什麼要限制 AI 多聰明?〉(`m25Ovc0LZuE`),Altman 的「智力上限」與四種煞車方案,讀 a16z 訪談全文與十餘份原文核實。說明欄自揭 a16z 是 OpenAI 投資人。
+
 ## TL;DR
 
 1. **那張圖量的是什麼:** 基座模型(只做過預訓練)在 OpenAI 內部程式碼庫的一份固定保留資料上,猜下一個 token 的平均「驚訝值」,學名對數困惑度,也就是訓練時盯的 loss。GPT-3.5 是 0.986,GPT-6.2 Astra 是 0.761,未發布的內部模型 0.732;0.68–0.70 那一格標的是問號。
@@ -192,6 +194,69 @@ print(f"{loss / math.log(2):.3f} bits/token")
 
 想比較兩個開源基座模型誰更懂你公司的程式碼:拿一批**模型發布日之後才寫的**內部程式碼當考卷,兩個模型若 tokenizer 不同,就換算成每位元組位元數(總 nats ÷ ln 2 ÷ 總位元組數)再比。這比公開榜單更貼近你的資料,但只反映「底子」,不代表 agent 任務表現。
 
+## 7. 後續:Altman 主張「智力上限」,四種煞車方案怎麼比(Agent 煉金術士 12/11 + 原文核實)
+
+> **來源:** YouTube「Agent 煉金術士」〈OpenAI 執行長:為什麼要限制 AI 多聰明?〉(2026-12-11,10 分 1 秒,影片 ID `m25Ovc0LZuE`,**官方 zh-Hant 字幕**,帶時間)。影片整理 a16z 訪談〈OpenAI CEO on Where AI Takes Us Next〉(`oXqDllZfe5g`,Altman、Ben Horowitz、主持人 Erik Torenberg)與 OpenAI 11/30 文章。
+> **核實方式:** 派人讀 a16z 訪談英文字幕全文(1,489 段,字幕不標說話者,歸屬依對話輪替推定)、OpenAI 11/30 文章與 12/5 聯合聲明、CISA 三方聲明、NSA 新聞稿(nsa.gov 回 403,讀 web.archive.org 存檔)、Goldwasser 的 Fortune 投書、Amodei〈We Must Pace the Frontier, Part 2〉、Kaplan 回應、Dwarkesh 文章、NIST IR 8547 定稿 PDF、OpenAI 3/31 募資公告。
+> **立場:** 說明欄自己揭露「a16z 是 OpenAI 2026 年 3 月那一輪的共同領投方之一」(已核實:與軟銀等共同領投,募資 1,220 億美元)。Goldwasser 是 Duality Technologies 共同創辦人,投書裡提到該公司。
+
+**7.1 影片重點與核實**
+
+| 影片說法 | 判定 | 原文 |
+|---|---|---|
+| Altman 在訪談說社會需要一個上限,規定模型最多比人聰明多少([0:28](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=18)) | ✅ | 訪談 6:49「we will want a limit for society about how smart models can be relative to people … so that we can still understand what's happening」。他自稱天生加速派,說設上限是「a regretful conclusion for me」 |
+| OpenAI 11/30 把主張寫成官方文章,**Altman 署名**([1:00](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=50)) | ⚠️ 不完整 | 署名是「Sam Altman, Greg Brockman, and OpenAI」 |
+| 上限可隨時間調整,因為人也會變聰明,例如 AI 解釋得更清楚、生物學新發現、腦機介面 | ⚠️ 出處錯置 | 文章只寫「as human capabilities grow」;解釋、生物學、腦機介面三個例子出自訪談 7:11,不在文章裡 |
+| 寧可永遠不做遠比人聰明的 AI,如果代價是失去控制([1:31](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=81)) | ✅ | 「We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.」 |
+| 「就算 AI 完全照人的意思做事」問題也還在 | ⚠️ 用字 | 原文是 aligned:「Even if we succeed in building perfectly aligned AI, something vastly beyond our understanding may also be beyond our control.」 |
+| 機器用機器的時間、人用人的時間,落差很棘手([2:13](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=123)) | ✅ | 訪談 12:18「time compression … the mismatch there feels tricky」 |
+| 數學強的模型會在現行加密找到嚴重弱點,但不知道有立即危機([3:23](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=193)) | ✅ | 訪談 1:41、1:49 |
+| Horowitz:現行加密沒被證明安全,只是還沒人想出怎麼破;加密是礦坑裡的金絲雀 | ✅ | 訪談 11:32、11:48 |
+| 訪談上架前一天(12/5)兩家發了聯合聲明([4:03](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=233)) | ⚠️ 脈絡錯 | 上架日 12/6 正確,但訪談**錄於約 12/3**:主持人說 Dwarkesh 提案是「昨天」發的(該文 12/2),開場問的「OpenAI 剛和另外七家公司呼籲加速換後量子加密」是 **12/2 的多公司聲明**,不是 12/5 的 OpenAI 與 Anthropic 聲明。所以 Altman 訪談時說的加密話題早於 12/5 聲明 |
+| 12/5 聲明:測試未發布模型時找到部分現行加密的弱點、沒點名、後量子不受影響、先報政府、自家遷移提前到 2027 上半年 | ✅ | 細節見 [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]];聲明也引用了 Goldwasser |
+| 美國原定 2030 年後逐步停用舊加密、2035 年後禁用([4:38](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=268)) | ✅ 但不完整 | NIST IR 8547 定稿(2026 年 10 月)確有此句。**影片沒講**:聯邦高價值與高衝擊系統的期限更早,金鑰建立 2030-12-31、數位簽章 2031-12-31 前就得換(依據 EO 14412 與 OMB M-26-15) |
+| 12/2 NSA 等機關聲明要大家加快換 | ✅ | NSA:「immediately accelerate the transition」,並稱這與量子威脅並列構成「significant threat」;ONCD、NSA、CISA 三方聲明則說「not … an immediate and widespread threat」。兩份都把前沿模型稱為「SI」(超級智慧) |
+| perplexity 是「最接近模型 IQ 的指標」;GPT-3.5 約 0.99、GPT-4 約 0.91、現在低於 0.8,低於 0.8 後資安與數學出現新能力,預期 0.68–0.70 還會出現新能力([5:12](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=302)) | ✅ | 數字見第 2 節。「model IQ」一詞出自 11/30 文章,不在 Pachocki 那篇 |
+| 分好幾道門檻,第一道要證明看得住模型;門檻還沒有數字 | ✅ | 「the criteria for proceeding beyond the first threshold should focus on monitorability」 |
+| Anthropic 回應:強化學習讓模型變強很多,困惑度幾乎不動([6:09](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=359)) | ✅ | Kaplan 12/4 文,見 5.3 節 |
+| OpenAI 今年 9 月暫停最強模型的訓練與評估,付出真實競爭代價([6:35](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=385)) | ✅(年份推定) | 原文只寫「in September」,沒寫年份 |
+| Anthropic 建議立法訂 60–90 天等待期,自己先試 14 天([6:44](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=394)) | ✅;⚠️ 脈絡 | 出自 Amodei〈We Must Pace the Frontier, Part 2〉,是他的立法提案,**不是對 OpenAI 的回應**;回應是 Kaplan 那篇。原文還寫由「qualified agency」決定是否大幅延長 |
+| Dwarkesh 12/2:新模型先公開給大眾用滿 90 天才能拿來做下一代([6:57](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=407)) | ✅ | 「No model can be used to build its successor until it has been publicly deployed to users for at least 90 days.」 |
+| Altman 不確定這方法,但同意目標 | ✅ | 訪談 9:18。**影片沒講**:他接著說各家共同限制「比讓大家先用再拿去做自動研究更重要」,等於不支持這個方案 |
+| Hassabis 12/4 演講說不要走向沒人審核的 RSI([7:14](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=424)) | ❓ 未能核實 | 找不到這場演講。訪談裡唯一相關的是 Horowitz 轉述他和 Demis 的私下對話(12:57),影片可能把轉述當成演講 |
+| Horowitz:你沒辦法自己停,得是你、Anthropic 和全世界所有 AI 公司一起;Altman 相當樂觀能達成協議 | ✅ | 訪談 14:03、15:13 |
+| Goldwasser 12/4 Fortune:放慢合法研究擋不住對手,該謹慎的是公開方式([8:04](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=474)) | ✅ | 標題〈In the age of AI and quantum computing, we need more cryptography, not less〉 |
+| Altman 不要權力集中在單一模型、公司或個人;誰在什麼時候知道什麼弱點該由政府決定 | ✅ | 訪談 8:07、3:37 |
+| 「我們按下全面 RSI 的按鈕而且人都不會出事,這件事我把握沒有很高」([9:10](https://www.youtube.com/watch?v=m25Ovc0LZuE&t=540)) | ✅ | 訪談 10:14「my confidence interval on we pushed the button on full RSI and nothing goes wrong for people is not super high」 |
+
+**7.2 四種煞車方案並排**
+
+| 方案 | 提出者 | 煞的是什麼 | 怎麼量 | 狀態 |
+|---|---|---|---|---|
+| 智力上限(evolving limits) | OpenAI 11/30 | AI 比人聰明的差距 | 困惑度加其他評測;第一道門檻看可監控性 | 沒有數字;Altman 說正在擬更具體的提案 |
+| 等待期 | Amodei | 新前沿模型多久後才能拿來改進下一代 | 時間:立法 60–90 天,合格機構可延長 | Anthropic 自行試 14 天;另把下一代預訓練從 11 月延到 1 月,至少六週,且說明「不是因為任何安全事件」 |
+| 先公開 90 天 | Dwarkesh | 內部模型與公開模型的落差 | 時間:公開部署滿 90 天 | 只是提案;Altman 不支持方法 |
+| 先徹底測試再用於下一版 | (影片歸給 Hassabis) | 無人審核的 RSI | — | ❓ 出處未能核實 |
+
+四者共同點正如影片所說:在 AI 做出下一代之前,先留給人檢查的時間。差別在「用能力量還是用時間量」:用能力量(困惑度)會被 Kaplan 的批評打到,用時間量則不管模型多強都一樣長。
+
+**7.3 Kaplan 用 OpenAI 自己的數字說明困惑度的盲點(影片只講結論)**
+
+Kaplan 文中:GPT-4o 與 o1 的 loss 都約 0.904,o3 只略低到 0.902;但 Epoch 的能力指數從 GPT-4o 的 127、o1 的 142.5 升到 o3 的 149。他的結論是「以 loss 為準的上限,會先擋住 GPT-4.5,而不是 o3」。他也引 METR 估計:OpenAI 的 loss 自 2026 年初下降速度快了約 4 到 10 倍,能力指數卻沒有同等加速。
+
+**7.4 應用案例:讀「AI 安全政策」新聞時的三步檢查**
+
+1. **分清楚是誰的文件:** 這支影片把 Amodei 的立法提案說成 Anthropic「回應」OpenAI,把訪談裡的例子說成文章內容。看到「某公司回應」時,先找原文署名與日期。
+2. **對時間線:** 訪談上架日不等於錄製日。這次訪談錄於 12/3 左右,Altman 談加密時 12/5 聲明還沒發,影片卻排成「聲明後一天」。用文中提到的「昨天」「本週」反推錄製日。
+3. **把方案放進同一張表:** 像 7.2 那樣列出「煞的是什麼、怎麼量、誰執行、現在到哪」,就能看出哪些只是提案、哪些已經在做(OpenAI 9 月暫停、Anthropic 延後預訓練與 14 天試行)。
+
+**7.5 字幕與未能核實**
+
+- 官方字幕品質良好,沒有聽錯的專有名詞。
+- ❓ Hassabis 12/4 演講未找到。
+- ⚠️ a16z 訪談 14:46 Altman 說困惑度上限「we are not talking about that with other labs」,自動字幕可能把 now 聽成 not,未聽原音確認。
+- ⚠️ 12/2 多公司聲明的家數:訪談說 OpenAI 加入另外七家(共 8 家),Anthropic 頁面列 9 家(含 Meta)。
+
 ## 字幕還原
 
 | Whisper 寫法 | 推定 | 依據 |
@@ -215,6 +280,7 @@ print(f"{loss / math.log(2):.3f} bits/token")
 - [[llm-quantization-q4-q8-gguf-qat-explained-mia]] — 同頻道:量化會讓困惑度變差多少
 - [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 同頻道:OpenAI 數學結果的另一篇深度整理
 - [[riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq]] — AI 數學突破主線
+- [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]] — 第 7 節加密例子的 12/5 聯合聲明與格密碼論文細節
 
 ## 來源
 
@@ -229,3 +295,16 @@ print(f"{loss / math.log(2):.3f} bits/token")
 - Hacker News 討論:https://news.ycombinator.com/item?id=50601525
 - 作者的實驗結果頁:https://miaainow.com/openai-perplexity/ ;猜字遊戲:https://miaainow.com/lab/guess-next-token/
 - 未讀:Shannon 1951 年原論文(5.1 的背景數字出自既有知識)
+- 第 7 節:Agent 煉金術士〈OpenAI 執行長:為什麼要限制 AI 多聰明?〉:https://www.youtube.com/watch?v=m25Ovc0LZuE (官方 zh-Hant 字幕)
+- a16z〈OpenAI CEO on Where AI Takes Us Next〉:https://www.youtube.com/watch?v=oXqDllZfe5g
+- OpenAI〈People must remain in control of the future〉(2026-11-30):https://openai.com/index/people-must-remain-in-control-of-the-future/
+- OpenAI 與 Anthropic 加密聯合聲明(2026-12-05):https://openai.com/index/joint-statement-recent-advances-cryptography/
+- 多公司後量子遷移聲明(2026-12-02,Anthropic 版):https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+- CISA、NSA、ONCD 三方聲明:https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
+- NSA 新聞稿(nsa.gov 回 403,讀存檔):https://web.archive.org/web/2026/https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+- Goldwasser,Fortune(2026-12-04):https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/
+- Dario Amodei〈We Must Pace the Frontier, Part 2〉:https://darioamodei.com/post/we-must-pace-the-frontier-part-2
+- Jared Kaplan〈Measuring capabilities〉(2026-12-04):https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+- Dwarkesh〈No internal-external gap〉(2026-12-02):https://www.dwarkesh.com/no-internal-external-gap
+- NIST IR 8547 定稿:https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf
+- OpenAI 募資公告(2026-03-31):https://openai.com/index/accelerating-the-next-phase-ai/
