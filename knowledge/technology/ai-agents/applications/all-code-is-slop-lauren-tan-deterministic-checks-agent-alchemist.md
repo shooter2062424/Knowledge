@@ -34,6 +34,7 @@ flowchart TD
 - **禁 99% 註解**:註解會過期、沒人讀、也不能強制執行,還讓 agent 有地方寫「為什麼這次不照規矩」的藉口;改用錯誤訊息清楚、要求修根因的 lint 規則。
 - **人審改成看驗證產物**:影片、截圖、圖表、形式驗證。runtime 驗證用「feature map」(從使用者角度列出所有功能)和可重用的 CLI;TLA+ 檢查跨裝置通知流程,Lean 證明自製虛擬化清單不閃不抖,Bombadil 做 UI 屬性測試,都已抓到 bug。
 - **先別蓋工廠**:內層迴圈產出垃圾,自動化只會產出更多垃圾、燒更多 token。地基好了,才讓 Grok Bot 每次發版自動開 Cursor 專案把整個 App 像真人一樣 fuzz 一遍,找到 bug 就開修正 PR 並自動合併。
+- **工廠的定義很簡單**(12/9 直播,§八):工廠 = 自動觸發 + 一個信得過的迴圈。迴圈信不過就先修迴圈;工廠是改進產品的副產品,不是目標。
 
 **數字要分清楚**
 - 影片裡更精確的數字(個人十月 3,127 個 PR、團隊 10,926 個、撤回率 0.98%→0.47%、183 個計時器、檢查 7→167 條、註解 65,824→1,227、冷啟動 2.3→1.4 秒)**演講口頭沒說**,只出現在影片與二手文章轉述的投影片(未證實)。
@@ -120,6 +121,27 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 
 **判讀**:「禁 99% 註解」對人類讀者的代價影片只用一句「代碼對人類友好和對機器友好是兩回事」帶過([6:09](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=359s));需要長期交接的團隊要自己評估,不要讀成「所有人都該禁」。
 
+## 八、延伸:Lauren × Matt Palmer 直播「先別蓋工廠」(Semi AI Radar,2026-12-13)
+
+> 影片:Semi AI Radar〈[先別蓋工廠:AI agent 研發團隊該懂的 Software Factory|Lauren Tan × Matt Palmer](https://www.youtube.com/watch?v=1eIWOiI2JzY)〉(2026-12-12,11 分 19 秒)。整理 Matt Palmer 頻道 2026-12-09 的 90 多分鐘直播〈[Software factories, the future of engineering, and mindset with Lauren Tan](https://youtu.be/7_kbBlaCQ9k)〉。
+> 該片無字幕,以 Whisper(`large-v3-turbo`)轉錄;**直播原片有英文自動字幕,以下說法都已對回原片**(時間點標原片)。說明欄無業配。
+
+**這支多給了什麼**:演講講「怎麼讓 agent 寫得好」,直播講「那軟體工廠到底是什麼、什麼時候才該蓋」。五個想法:
+
+1. **工程師的槓桿往框架移動**:Lauren 從 xQc 直播自己做 Roblox 遊戲(效能交給 Roblox 引擎,他只管內容)想到,有品味的一般人和產品工程師的差距正在縮小;影響力會往框架、函式庫、程式語言這幾層移,等於替別人蓋平台(原片 [5:39](https://youtu.be/7_kbBlaCQ9k?t=329))。Grok Bot 的 Dune 框架把團隊的工程品味寫進去,讓很少寫程式的設計師或 PM 也能端到端交付正式功能(原片 [7:52](https://youtu.be/7_kbBlaCQ9k?t=462))。
+2. **工廠 = 觸發器 + 迴圈**:她畫三個迴圈:低信任(agent 寫差、人來驗、再叫它改,多數人卡在這)、高信任(agent 寫得好又能自驗),第三個才是「工廠」,就是在高信任迴圈前面加一個自動觸發。原話:「it's really just an automated trigger… that kicks off some kind of loop… if you don't have a good loop, you should fix that before you start automating it」(原片 [48:09](https://youtu.be/7_kbBlaCQ9k?t=2879))。觸發可以是 Sentry/Datadog 警報:剛上線發現一成使用者 App 當機,Grok Bot 派 agent 重現、修好,再交值班工程師審 PR(原片 [51:01](https://youtu.be/7_kbBlaCQ9k?t=3051))。
+3. **poteto 金字塔要往上推**:同演講的倒金字塔,直播補了「為什麼下層貴」:文字規則每次對話都塞進系統提示;要知道一條 skill 有沒有用得跑 eval(LLM-as-judge 照評分表打分),而且每換一次模型就要重跑;人審更貴,把工程師年薪除以工時、一個 PR 審一小時,通常遠高於一堆 token(原片 [43:43](https://youtu.be/7_kbBlaCQ9k?t=2613)、[45:16](https://youtu.be/7_kbBlaCQ9k?t=2706))。驗證層的實例:每次 client 發版前,bot 開一個 agent 專案在虛擬機上啟動正式 build 到處點、跑 fuzz,過了才放行(原片 [33:28](https://youtu.be/7_kbBlaCQ9k?t=1998))。Matt 把「given enough eyes, all bugs are shallow」改成「given enough tokens」(原片 [38:03](https://youtu.be/7_kbBlaCQ9k?t=2273))。
+4. **縮短回饋迴圈,人和 agent 都一樣**:Matt 把開發體驗三件事(flow state、feedback loops、cognitive load)套到 agent:給它和自己一樣的工具(Cloudflare log、資料庫洞察、測試、形式驗證),讓它不必停下來問人(原片 [54:16](https://youtu.be/7_kbBlaCQ9k?t=3246))。Lauren 用騎腳踏車(摔了立刻知道,幾天學會)對比大學課程(兩三個月後考試才發現沒學會)(原片 [56:33](https://youtu.be/7_kbBlaCQ9k?t=3383));品味是犯很多錯累積的,「想學會什麼就做一千次」(原片 [17:35](https://youtu.be/7_kbBlaCQ9k?t=1045));AI 讓查知識幾乎免費,拉開差距的是品味和詞彙,沒蓋過框架就說不出自己要什麼(原片 [14:13](https://youtu.be/7_kbBlaCQ9k?t=843))。
+5. **先別蓋工廠**:剛學網球就買五千美元球拍的朋友,聊天室叫他們「buy hards」;網球冠軍用十美元球拍也能贏你(原片 [1:06:36](https://youtu.be/7_kbBlaCQ9k?t=3986)、[1:08:24](https://youtu.be/7_kbBlaCQ9k?t=4094))。Matt:「軟體工廠是改進你在做的東西時的副產品,不是產品」(原片 [1:09:46](https://youtu.be/7_kbBlaCQ9k?t=4176))。
+
+**要小心的部分**:
+- 影片說 Lauren「直接把它叫做 weasel word」([0:38](https://www.youtube.com/watch?v=1eIWOiI2JzY&t=28s)),**需修正**:原片她說「I didn't call it a weasel word」,只是事後覺得那個說法太重,本意是這個詞太模糊、什麼都能套(原片 [0:37](https://youtu.be/7_kbBlaCQ9k?t=27))。
+- 影片寫「認知複合」([7:42](https://www.youtube.com/watch?v=1eIWOiI2JzY&t=452s)),原片是 cognitive load(認知負荷)。
+- 影片的金字塔列五層、把人審放最底;演講口頭只列四層,直播用年薪算式說明人審最貴,兩者一致。
+- 「等產品有人用、回饋多到忙不過來再自動化」([10:32](https://www.youtube.com/watch?v=1eIWOiI2JzY&t=622s))是影片的歸納,原片的說法是「自動化應該從做產品自然長出來」(原片 [1:10:22](https://youtu.be/7_kbBlaCQ9k?t=4212))。
+
+**可帶走的**:問自己「現在的迴圈信得過嗎」。信不過就修迴圈(上推檢查、補驗證),不要先買觸發器;信得過了,工廠只是「把觸發接上去」這一步。
+
 ## 附錄:查證紀錄
 
 **核實方式**:一手 = 原演講錄影英文自動字幕(1:00:19–1:18:30)與 [X 貼文](https://x.com/poteto/status/2109110547824378140);二手 = Webreactiva、ai-heartland、AI Engineer Guide 三份整理文章。2026-12-13 用一手重新逐條對過。
@@ -191,6 +213,8 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 - ai-heartland(撤回率口徑與 70% token 出處提醒):https://ai-heartland.com/agent/code-is-slop/
 - 可樂AI實驗室〈删掉注释!提升 Vibe Coding 效率…第3期〉(初版 Whisper,2026-12-13 改以官方簡中字幕校對):https://www.youtube.com/watch?v=YFu_EjlTk_w
 - 演講逐字稿(第三方自動轉錄,舊版核對用):https://sozai.app/transcript/all-code-is-slop-lauren-tan-spacexsi/
+- Semi AI Radar〈先別蓋工廠:AI agent 研發團隊該懂的 Software Factory〉(§八;無字幕,Whisper 轉錄):https://www.youtube.com/watch?v=1eIWOiI2JzY
+- Matt Palmer 直播原片〈Software factories, the future of engineering, and mindset with Lauren Tan〉(2026-12-09,英文自動字幕,§八逐條對照):https://youtu.be/7_kbBlaCQ9k
 - ESLint 設定文件(`noInlineConfig`、`reportUnusedDisableDirectives`):https://eslint.org/docs/latest/use/configure/rules
 - ruff 規則(`RUF100` / `unused-suppression-comment`):https://docs.astral.sh/ruff/rules/
 - Bombadil 專案(MIT):https://github.com/antithesishq/bombadil
