@@ -79,7 +79,7 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 ## 五之二、補充(2026-12-06):可樂AI實驗室把這套做成「一次性初始化 skill」
 
 > 影片:可樂AI實驗室〈[删掉注释!提升 Vibe Coding 效率,降低 token 消耗|十天学会 Vibe Coding 第3期](https://www.youtube.com/watch?v=YFu_EjlTk_w)〉(2026-11-24,約 13 分 23 秒)。
-> ⚠️ 該片 YouTube 字幕被 429 擋掉,**逐字稿以 CPU 版 Whisper(`large-v3-turbo`)轉錄,非官方字幕**;專有名詞已用影片截圖校正(見本節末)。作者自述是「看完整場演講後,發現和自己平時做法不謀而合」,屬**個人二創,不是演講本人**。
+> 2026-12-06 初版時 YouTube 字幕被 429 擋掉,先用 CPU 版 Whisper(`large-v3-turbo`)轉錄。**2026-12-13 重新取得官方簡中字幕(人工上傳,非自動),本節時間點與字眼已全部改用官方字幕重新對過**(差異見本節末「字幕還原」)。作者自述是「看完整場演講後,發現和自己平時做法不謀而合」,屬**個人二創,不是演講本人**。
 
 **這支影片多給了什麼**:前面兩篇是演講本身。這支影片在演講主旨上加了一個實作:作者寫了一份 `dune_init_skill.md`(畫面檔名,[2:58](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=168s)),新專案或舊專案整修時只跑一次,自動偵測語言與框架,把確定性的 lint 規則寫進程式碼庫;另一份 `grokbot_global_governance.md` 給 Grok Bot 當「總秘書」的治理規則,程式碼工作全派給 Cursor。兩份文件在評論區,我**讀不到內容**,下面只寫影片口述的部分。
 
@@ -87,19 +87,20 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 
 | 影片說法 | 時間 | 核實 |
 |---|---|---|
-| 團隊一個月合併 11,000+、本人單月 3,000+,回滾率 0.47% | [0:09](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=0s) | ✅ 演講逐字稿(sozai.app)原話:"our team shipped a ridiculous 11,000 pull requests to production""I shipped 3,000 pull requests"。⚠️ 影片說「分支」,原話是 pull request。⚠️ 回滾率原話是 "about half a percent"(稱「約 0.5%」),**0.47% 一手未能核實**(同 §二) |
+| 團隊一個月合併 11,000+、本人單月 3,000+,回滾率 0.47% | [0:05](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=0s) | ✅ 演講逐字稿(sozai.app)原話:"our team shipped a ridiculous 11,000 pull requests to production""I shipped 3,000 pull requests"。⚠️ 影片說「分支」,原話是 pull request。⚠️ 回滾率原話是 "about half a percent"(稱「約 0.5%」),**0.47% 一手未能核實**(同 §二) |
 | 刪掉程式碼庫 99% 註解 | [0:12](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=2s) | ✅ 原話 "we decided to just ban 99% of comments" |
-| 業務程式碼封殺 `useEffect`,只允許出現在少數底層工具 | [3:56](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=226s) | ✅ 原話 "just ban it in product code";「要博士學位才用得對」是影片的玩笑,摘錄中找不到 |
+| 業務程式碼封殺 `useEffect`,只允許出現在少數底層工具 | [3:56](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=226s) | ✅ 原話 "just ban it in product code";「你得有個博士學位才能夠把它用對」([4:07](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=237s))摘錄中找不到 |
 | 用頂層資料夾物理隔開不該混用的功能,再用檢查禁止互相引用 | [4:49](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=279s) | ⚠️ 方向一致,但演講的具體例子是 `electron-renderer` 與 `electron-main` 兩個頂層目錄(Cursor 是 Electron 應用,主程序引入渲染層曾造成卡頓);影片把它泛化成「Cursor 和 Grok Bot 團隊架構」 |
 | 註解的四個缺點:不能自動驗證、容易過期、人不讀、給 agent 留逃生口 | [7:11](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=421s) | ✅ 前三點與演講主旨相符;「逃生口」是作者自己的觀察(遇難就寫「已記錄、待後續」) |
 | 用工具把「繞過檢查的後門」也封掉:TS 開 no-inline-config | [9:07](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=537s) | ✅ ESLint 確有 `linterOptions.noInlineConfig: true`(CLI `--no-inline-config`),會讓 `eslint-disable` 類內嵌註解失效;另有 `reportUnusedDisableDirectives` 報告無用的 disable。演講逐字稿**找不到**這個設定名,屬作者補充 |
-| 「Python 也可以攔截」 | [9:10](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=540s) | ⚠️ 逐字稿聽成「帕森」,依語意與前後文推定 Python。ruff 文件確有 `RUF100`(清無用的 `noqa`);影片說的具體做法**未能核實** |
-| 演講批評「寫 loop」、對抗性測試多半浪費 token | [1:31](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=81s)、[12:44](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=754s) | ❓ 在演講逐字稿摘錄中**找不到**這兩句(摘錄由小模型整理,不是逐句比對,所以只能說「未能核實」)。演講談的是 fuzzing 與 property-based testing |
-| 「一次寫對」比打磨提示詞省 token(提示詞只省 5–10%) | [6:35](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=385s) | ❓ 作者經驗,沒有數據;標題與開場說的「省 80% token」影片後半**沒給出實測**,不能當結論 |
+| 「Python 也可以攔截」 | [9:10](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=540s) | ✅ 官方字幕即寫「Python可以拦截」(Whisper 初版聽成「帕森」)。ruff 文件確有 `RUF100`(清無用的 `noqa`);影片說的具體做法**未能核實** |
+| 批評「寫 loop」 | [1:32](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=82s) | ⚠️ **需修正(依官方字幕重讀)**:這句不是演講內容。影片作者在批評 Claude 官方工具「那幾個經常對外發言的工程師」說「自己平時最重要的是寫 Loop」,再接「我靠寫 loop,這不是誤人子弟嗎」——是作者對 Anthropic 工程師的意見,與 Lauren Tan 無關 |
+| 對抗性測試多半浪費 token | [12:44](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=754s) | ❓ 官方字幕明確說「正如這個勞潤探在原視頻中所講的那樣,其實對抗性測試大部分時間也都是浪費 TOKEN」,歸給演講;但演講逐字稿摘錄中**找不到**(摘錄由小模型整理,不是逐句比對,只能說「未能核實」)。演講談的是 fuzzing 與 property-based testing |
+| 「一次寫對」比打磨提示詞省 token(提示詞只省 5–10%) | [6:38](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=388s) | ❓ 作者經驗,沒有數據;標題與開場說的「省 80% token」影片後半**沒給出實測**,不能當結論 |
 
 ### 可帶走的三件事
 
-1. **反向驗證**:作者要求 skill 初始化後「故意寫違規樣本,看 lint 會不會擋」([10:37](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=627s)),確認規則真的有牙齒,而不是裝了沒效。這和本篇 §三「變成程式碼才可靠」同一精神,值得抄。
+1. **反向驗證**:作者要求 skill 初始化後「反向的驗證攔截」([10:40](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=630s)),確認規則真的有牙齒,而不是裝了沒效。這和本篇 §三「變成程式碼才可靠」同一精神,值得抄。
 2. **每次被 agent 惹毛,補一條規則而不是補一句提示詞**([11:05](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=655s)):這正是演講的「糾正 → 檢查」迴圈,影片把它做成指令。
 3. **舊程式碼要一起清**([11:42](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=692s)):舊的壞寫法留著當上下文,agent 下次照抄,可對照 [[repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq]]。
 
@@ -109,14 +110,14 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 - 「禁 99% 註解」對**人類讀者**的代價影片只用一句「代碼對人類友好和對機器友好是兩回事」帶過([6:09](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=359s)),沒討論;對需要長期交接的團隊要自己評估。
 - Grok Bot 部分只有口述,看不到治理文件的內容,所以不寫成可照做的步驟。
 
-### 字幕還原(Whisper 誤聽,依畫面與語意)
+### 字幕還原(Whisper 初版誤聽,2026-12-13 以官方字幕對照)
 
 | 轉錄寫法 | 校正為 | 依據 |
 |---|---|---|
-| downinit / 鎮地 | **`dune_init_skill.md`** | 畫面截圖([2:58](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=168s)) |
+| downinit / 鎮地 | **`dune_init_skill.md`**(官方字幕 [2:47](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=157s) 寫「dune init」) | 畫面截圖([2:58](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=168s)) |
 | grokbot / groveport | **Grok Bot**(`grokbot_global_governance.md`) | 畫面、說明欄 |
 | Laren Tan、Laurantan | Lauren Tan | 說明欄 |
-| 帕森 | Python(推定) | 前後文「純 JS 後來加入 Python」 |
+| 帕森 | Python(✅ 已核實) | 官方字幕 [9:10](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=540s) 寫「Python」;但 [7:54](https://www.youtube.com/watch?v=YFu_EjlTk_w&t=464s) 講作者量化系統「本來是纯购的,現在又加入了帕森」,官方字幕也照寫「帕森」,依語意仍是 Python(「纯购」推定為「純 Go」,未能確認) |
 | 科手 | Cursor(推定,語意) | 上下文 |
 | for code is slow | All Code Is Slop(推定) | 演講標題 |
 
@@ -137,7 +138,7 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 - AI Engineer Guide 摘要(僅主旨、AGENTS.md 與禁用規則、目錄分離):https://aiengineerguide.com/til/all-code-is-slop-except-mine-by-lauren-tan/
 - Webreactiva(數字最完整的二手整理):https://www.webreactiva.com/blog/all-code-is-slop-poteto
 - ai-heartland(撤回率口徑與 70% token 出處提醒):https://ai-heartland.com/agent/code-is-slop/
-- 可樂AI實驗室〈删掉注释!提升 Vibe Coding 效率…第3期〉(§五之二,Whisper 轉錄,非官方字幕):https://www.youtube.com/watch?v=YFu_EjlTk_w
+- 可樂AI實驗室〈删掉注释!提升 Vibe Coding 效率…第3期〉(§五之二;初版 Whisper 轉錄,2026-12-13 改以官方簡中字幕校對時間與字眼):https://www.youtube.com/watch?v=YFu_EjlTk_w
 - 演講逐字稿(第三方自動轉錄,§五之二用來核對 11,000 PR、3,000 PR、約 0.5%、禁 99% 註解、useEffect):https://sozai.app/transcript/all-code-is-slop-lauren-tan-spacexsi/
 - ESLint 設定文件(`noInlineConfig`、`reportUnusedDisableDirectives`):https://eslint.org/docs/latest/use/configure/rules
 - ruff 文件(`RUF100`):https://docs.astral.sh/ruff/linter/
