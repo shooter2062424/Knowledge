@@ -120,6 +120,7 @@ flowchart TD
 - [[agent-harness-launches-august-2026]] — 2026 年 8 月各家 Agent harness 發布對照
 - [[codex-as-a-platform-open-agent-harness]] — Codex 作為開放 harness 的設計
 - [[graph-engineering-node-edge-state]] — 與「固定工作流」相對的另一種 Agent 結構
+- [[issue-141]] — GitHub 週報第 141 期:Freehand runtime 原始碼對照,財報案例 OpenCode 實為 $13.09
 
 ## 來源
 
