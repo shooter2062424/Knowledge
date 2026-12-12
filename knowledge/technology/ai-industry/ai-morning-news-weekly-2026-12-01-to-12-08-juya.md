@@ -5,31 +5,25 @@
 > **立場:** 說明欄沒有業配或聯盟連結;資訊型頻道。
 > **銜接:** 上一份週報是 [[ai-morning-news-weekly-2026-11-12-to-11-17-juya]];11/18 至 11/30 的早報本庫沒有整理。12/9 的 Nano Banana 3 另有專篇 [[nano-banana-3-layers-transparent-svg-model-card-juya]]。
 
-## TL;DR
+## 重點整理
 
-1. **「放慢前沿」從口號變成具體動作,三家各說各話(12/1、12/5)。** Anthropic 把下一代模型預訓練延後至少六週,並試行 14 天等待期;OpenAI 主張對超級智能設「會演進的上限」,並提議用 perplexity 當共同量尺;Anthropic 首席科學官回應:loss 看不到強化學習帶來的能力,只限預訓練會把實驗室推向更難對齊的路。**三篇原文都讀到了。**
-2. **兩個超大開放權重模型(12/2、12/4)。** Amazon Ergo(1.1 兆參數、每 token 啟用 550 億)權重已上架,授權是 Amazon 自訂條款;MiniMax M4(2.74 兆、啟用 660 億)**權重還沒放**,倉庫只寫「很快」。兩家的領先說法都是自己跑的評測。
-3. **SubQ Savant 的 400 萬 token 上下文(12/3、12/7)屬實**,但官方自己承認幻覺增加,且 400 萬 token 時首個 token 要等 45 秒。
-4. **希爾伯特空間不變子空間問題的反例(12/3)屬實公布**:Anthropic 內部模型寫的論文加 Lean 4 形式化。⚠️ 倉庫自己寫明:Lean 檢查證明,但**沒有機器檢查「Lean 裡的敘述等於論文的敘述」**;人審只有 Anthropic 內部。
-5. **Claude Code 自動壓縮預設約 400K(12/3)屬實**,在 2.1.334,逐步推出。**更新日誌裡找不到「自動壓縮讓同時發出的請求排隊」這類條目**(見 1.6)。
-6. **Cohere Transcribe 2(12/8)屬實**,Apache 2.0;官方自報中文 WER 6.83%。本庫 12/9 的實測結論不變,見 [[cohere-transcribe-2-nano-vs-whisper-turbo-evaluation]]。
-7. **未能核實的兩條:** SemiAnalysis「訂閱按 API 價月值超一萬美元、ChatGPT Pro 折算降 25%–44%」(文章付費牆,可見部分的數字對不上);Kaplan 圖中「三款未發布模型、兩款 loss 低於 Fable 5.2」(數字只在圖裡,我沒看圖)。
+- 放慢前沿:Anthropic 將下一代模型預訓練延後至少六週,原文說明並非因安全事故;之後 14 天的等待期只限不用於提升未來模型**能力**的研究,且是實驗性質,遠短於他主張的 60 天以上。
+- OpenAI 主張設「會演進的上限」;Pachocki 提議以 perplexity 作共同量尺,但自列缺點(各家無法直接比較、與任務不直接對應、思維鏈的提升不會顯示)。Kaplan 指出 loss 幾乎看不到強化學習帶來的能力增益,只限預訓練可能把實驗室推向 RL,他稱為較危險的路徑,但自稱論據 preliminary。三家都要量尺,分歧在量什麼。
+- Amazon Ergo:總參數 1.1T、每 token 啟用 55B、上下文 1,048,576,純文字;授權是 Amazon 自訂條款而非 Apache 或 MIT;七項編碼第一為 Amazon 自跑,且限定「美國開放權重」。
+- MiniMax M4:規格(2.74 兆、啟用 660 億)與架構已核實,但 README 寫「很快」釋出權重,查證時尚無權重;API 價格(未證實)。看到「開源」先查授權與檔案是否真的在。
+- SubQ Savant 的 400 萬 token 上下文為官方自報;官方承認 400 萬 token 時首 token 要 45 秒、幻覺增加。便宜、裝得下,但慢且更會編。
+- 希爾伯特空間不變子空間反例由 Anthropic 內部模型發現、Lean 4 形式化;倉庫自己寫明沒有機器檢查「Lean 敘述等於論文敘述」,也未見外部審查,份量尚待外部數學家確認。
+- Claude Code 2.1.334 起自動壓縮預設約 400K(逐步推出);2.1.336 起狀態列百分比以壓縮視窗為分母。「自動壓縮讓並行請求排隊」查無此條。
+- Cohere Transcribe 2 為 Apache 2.0,官方自報中文 WER 6.83%(未註明資料集);本庫 12/9 實測仍維持 turbo。Arena 發現 29.5% 的「拒絕」發生在已呼叫工具之後,測 agent 時要記錄拒絕前的工具呼叫。
+- SemiAnalysis「一萬美元、25%–44%」與 Kaplan 圖中「三款未發布模型」(未證實);第 2 節條目只是頻道標題。
 
 ## 1. 核實過的條目
 
 ### 1.1 放慢前沿:三篇原文對照
 
-| 文件 | 早報說法 | 原文 | 判定 |
-|---|---|---|---|
-| Dario Amodei〈We must pace the frontier, part 2〉(12/1,[0:08](https://www.youtube.com/watch?v=D0JL8tR1xhA&t=0s)) | 預訓練延後至少 6 週 | 「delayed the pretraining of our next model by at least six weeks, from November to January」;若一月時對安全進展不滿意會再延 | ✅ |
-| 同上 | 試行 14 天等待期,期間新模型不用於提升後續模型 | 推進能力前沿的模型訓練完成後頭 14 天,不用於提升未來模型**能力**的研究;「as an experiment」 | ✅ |
-| 同上 | 5 項立法原則 | ①風險評估要求 ②測試與稽核 ③具員工等級權限的駐點評估者 ④防止完全遞迴自我改進的速度上限 ⑤為前沿定速 | ✅ |
-| OpenAI〈People must remain in control of the future〉(12/1,[0:26](https://www.youtube.com/watch?v=D0JL8tR1xhA&t=16s)) | Altman 與 Brockman 主張設動態上限 | 署名 Sam Altman、Greg Brockman「and OpenAI」;「evolving limits on how smart superintelligence becomes relative to people」 | ✅ |
-| 同上 | 跨能力門檻前須證明安全措施 | 「progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place」 | ✅ |
-| Jared Kaplan〈Measuring capabilities…〉(12/5,[0:09](https://www.youtube.com/watch?v=W6N8vH14riE&t=0s)) | 公開 pretraining loss 曲線,含內部模型 | 圖 1 即「Pretraining loss over time」,有 Internal models 圖例;loss 最低的是「目前內部部署中能力最強的模型」 | ✅ |
-| 同上 | 三款未發布模型,兩款低於 Fable 5.2 | 正文沒有這兩個數字,只在圖裡 | ❓ 未能核實(沒看圖) |
-| 同上 | 今年多數已發布 Claude 訓練算力低於 1e26 FLOPs | 原文一致,並說「In many cases they used considerably less」 | ✅ |
-| 同上 | loss 反映不了 RL;只限預訓練會推向 RL | 大規模 RL「brought large gains in capability」而 loss「almost no change」;「labs will scale up RL instead. That may be a more dangerous path.」 | ✅ |
+- **Dario Amodei〈We must pace the frontier, part 2〉**(12/1,[0:08](https://www.youtube.com/watch?v=D0JL8tR1xhA&t=0s)):下一代模型預訓練延後至少 6 週(從 11 月到 1 月),若一月時對安全進展不滿意會再延;另試行 14 天等待期,推進能力前沿的模型訓練完成後頭 14 天,不用於提升未來模型**能力**的研究,明說「as an experiment」;並提 5 項立法原則:風險評估要求、測試與稽核、具員工等級權限的駐點評估者、防止完全遞迴自我改進的速度上限、為前沿定速。
+- **OpenAI〈People must remain in control of the future〉**(12/1,[0:26](https://www.youtube.com/watch?v=D0JL8tR1xhA&t=16s)):署名 Sam Altman、Greg Brockman「and OpenAI」,主張對超級智慧相對於人的聰明程度設「evolving limits」,且跨越連續能力門檻前應證明已有足夠安全措施。
+- **Jared Kaplan〈Measuring capabilities…〉**(12/5,[0:09](https://www.youtube.com/watch?v=W6N8vH14riE&t=0s)):圖 1 公開含內部模型的 pretraining loss 曲線,loss 最低的是目前內部部署中能力最強的模型;今年多數已發布 Claude 訓練算力低於 1e26 FLOPs(多數用得更少);大規模 RL 帶來大幅能力提升,但 loss「almost no change」,所以只限預訓練會把實驗室推向 RL,他稱那「可能是更危險的路徑」。早報說的「三款未發布模型、兩款 loss 低於 Fable 5.2」只在圖裡,(未證實,沒看圖)。
 
 早報沒講、原文有寫的:
 
@@ -42,25 +36,19 @@
 
 ### 1.2 Amazon Ergo(12/2,[0:08](https://www.youtube.com/watch?v=Jg0X7QUwRK8&t=0s))
 
-| 項目 | 官方內容(Hugging Face 模型卡) | 判定 |
-|---|---|---|
-| 規模 | 「1.1T total, 55B active per token」 | ✅ |
-| 上下文 | 1,048,576 token | ✅ |
-| Bedrock 價格 | 每百萬輸入 $1、快取輸入 $0.03、輸出 $3 | ✅ |
-| 七項編碼基準居美國開放權重第一 | 原文確有此句,但註明沒有記號的分數是「our runs」,Ergo 的編碼分數都沒有記號 | ✅ 是 Amazon 自跑 |
-| 「首款自研開放權重模型」 | Amazon 頁面只讀到「releasing Ergo as a fully open-weights model」(頁面太長只讀了前段) | ❓ 未能核實 |
-| 授權 | 「Amazon Ergo Open-Weights License」,自訂條款,**不是 Apache 或 MIT** | 早報沒提 |
+- 規模「1.1T total, 55B active per token」,上下文 1,048,576 token(Hugging Face 模型卡)。
+- Bedrock 價格:每百萬輸入 $1、快取輸入 $0.03、輸出 $3。
+- 「七項編碼基準居美國開放權重第一」原文確有此句,但沒有記號的分數是「our runs」,Ergo 的編碼分數都沒有記號,所以是 Amazon 自跑。
+- 授權是「Amazon Ergo Open-Weights License」,自訂條款,**不是 Apache 或 MIT**(早報沒提)。
+- 早報說「首款自研開放權重模型」(未證實,Amazon 頁面只讀到「releasing Ergo as a fully open-weights model」)。
 
 補充:**純文字模型**(不吃圖片與截圖);永遠會先推理,所以簡單任務的輸出 token 較多;「美國」這個限定詞有作用,同一張表裡 Kimi K3.1 Pro 在 DeepSWE 是 77.9,高於 Ergo 的 74.2。
 
 ### 1.3 MiniMax M4(12/4,[0:09](https://www.youtube.com/watch?v=B1moil8tZFs&t=0s))
 
-| 項目 | 官方倉庫 README | 判定 |
-|---|---|---|
-| 2.74 兆參數、啟用 660 億、百萬上下文、原生多模態 | 一致 | ✅ |
-| 稀疏注意力,KV Cache 轉存 SSD | MSA2(MiniMax Sparse Attention 2)與 MFlashKV | ✅ |
-| 權重在安全評測後開放 | README 只寫「We will release the weights soon.」**目前沒有權重**;「安全評測後」的措辭不在這頁 | ⚠️ 需補充 |
-| 國內 API 每百萬 token 輸入 5 元、輸出 20 元 | 這頁沒有價格(早報另引微信公眾號,我沒讀到) | ❓ 未能核實 |
+- 規格與早報一致:2.74 兆參數、啟用 660 億、百萬上下文、原生多模態;稀疏注意力 MSA2(MiniMax Sparse Attention 2)與 MFlashKV 把 KV Cache 轉存 SSD。
+- 權重:README 只寫「We will release the weights soon.」,**目前沒有權重**;「安全評測後」的措辭不在這頁。
+- 國內 API 每百萬 token 輸入 5 元、輸出 20 元:這頁沒有價格(早報另引微信公眾號,未讀到),(未證實)。
 
 README 沒寫授權,評測也沒寫是誰跑的。12/7 早報([0:28](https://www.youtube.com/watch?v=HuKl6fR2JYM&t=18s))引創辦人說 M4「可能是目前國內最好的模型」,那是創辦人自己的話。
 
@@ -77,14 +65,12 @@ README 沒寫授權,評測也沒寫是誰跑的。12/7 早報([0:28](https://www
 
 讀了 `anthropics/formal-math` 倉庫 `isp-hilbert-spaces` 的 README:
 
-| 項目 | README 內容 | 判定 |
-|---|---|---|
-| 結論 | 在 ℓ²(ℕ, ℂ) 上存在有界線性算子 T,其閉不變子空間只有 {0} 與 ℓ² | ✅ |
-| 誰做的 | 「discovered by an internal Claude research model」;論文與 Lean 4 形式化也由內部模型撰寫 | ✅ |
-| 公理 | 只用 Lean 標準三條(propext、Classical.choice、Quot.sound);CI 另用第二個獨立核心(nanoda)重檢 | 早報沒提 |
-| **缺口** | 「Lean checks the proofs, but no machine checks that Statement.lean says what the paper says」 | ⚠️ 早報沒提 |
-| 人審 | 「Anthropic researchers read and confirmed the paper's argument」;**沒有提到外部同行審查** | ⚠️ |
-| 維護 | 「Research artifact. Not maintained and not accepting contributions.」 | 早報沒提 |
+- 結論:在 ℓ²(ℕ, ℂ) 上存在有界線性算子 T,其閉不變子空間只有 {0} 與 ℓ²。
+- 誰做的:「discovered by an internal Claude research model」,論文與 Lean 4 形式化也由內部模型撰寫。
+- 公理只用 Lean 標準三條(propext、Classical.choice、Quot.sound),CI 另用第二個獨立核心(nanoda)重檢。
+- **缺口**:「Lean checks the proofs, but no machine checks that Statement.lean says what the paper says」,也就是沒有機器檢查 Lean 敘述等於論文敘述。
+- 人審:「Anthropic researchers read and confirmed the paper's argument」,沒有提到外部同行審查。
+- 維護:「Research artifact. Not maintained and not accepting contributions.」
 
 不變子空間問題是泛函分析的著名未解問題(巴拿赫空間上早有反例,希爾伯特空間這一格一直空著)。這則消息的份量取決於外部數學家是否確認「Lean 敘述就是那個問題」,**截至我讀到的內容還沒有**。同一週的相關條目:12/8 早報說 Alpöge 稱在 ABC 猜想與 Vojta 猜想上有新成果、目前只公開結論檔([2:36](https://www.youtube.com/watch?v=lel5yC8ea9s&t=146s),**我沒有核實**),背景見 [[riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq]]。
 
@@ -107,14 +93,12 @@ README 沒寫授權,評測也沒寫是誰跑的。12/7 早報([0:28](https://www
 
 ### 1.8 其他讀過原文的條目
 
-| 條目 | 早報時間 | 原文重點 | 判定 |
-|---|---|---|---|
-| Gemini 4 Live / Live Translate | 12/3 [0:45](https://www.youtube.com/watch?v=upKBNp7ZdE0&t=35s) | 首次出聲 0.39 秒(稱比 3.8 Live 快 3 倍以上);翻譯 70 多種語言、起譯由三秒多降到兩秒內。基準是 Google 自跑(1,500 段語音、12 個語言對),對手數字取自對手自己的論文,沒有重跑 | ✅(官方自述) |
-| Interoperable Context 公開信 | 12/8 [0:44](https://www.youtube.com/watch?v=lel5yC8ea9s&t=34s) | 列名 OpenAI、Notion、Microsoft、NVIDIA;要共享的是跨 agent 的知識庫、plugins、skills、指令、文件。**Anthropic 與 Google 不在名單上**;信中也說對話歷史、記憶、個人化可以不互通 | ✅ |
-| Nadella〈Two frontiers of intelligence〉 | 12/7 [0:44](https://www.youtube.com/watch?v=HuKl6fR2JYM&t=34s) | 「Route by difficulty. Spend intelligence where outcomes vary and stakes are high.」每個部署的 AI 系統都該交付可具體驗證的結果。頁面沒有署名,作者是由站名與連到他的社群帳號推定;例子(Unilever、GitHub Copilot Fusion)是廠商自述 | ✅(作者為推定) |
-| Qwen4-35B-A3B | 12/5 [0:35](https://www.youtube.com/watch?v=W6N8vH14riE&t=25s) | Apache 2.0、多模態、35B 啟用 3B,**另加 20B n-gram embedding 與 2B MTP**(safetensors 顯示 57B);原生 1M 上下文。「超過 Qwen3.8-27B」在頁面文字找不到(比較圖是圖片) | ✅ 規格;❓ 比較未核實 |
-| Arena Safety Leaderboard | 12/4 [3:55](https://www.youtube.com/watch?v=B1moil8tZFs&t=225s)、12/8 [3:15](https://www.youtube.com/watch?v=lel5yC8ea9s&t=185s) | 從 18 萬次真實 session 挑出 735 個有害檢查點,15 個開放權重模型各重放五次,由看不到模型身分的 LLM 評審。整體有害順從率 15.0%;**拒絕的那些執行裡有 29.5% 在拒絕前已經先呼叫了至少一個工具**。限制:離線重放、沒有「良性請求被誤拒」的基準、尚未涵蓋閉源模型 | ✅ |
-| SemiAnalysis 訂閱價值測算 | 12/4 [4:04](https://www.youtube.com/watch?v=B1moil8tZFs&t=234s) | 文章付費牆。可見部分沒有 Google AI Ultra 或一萬美元;寫的是 Anthropic 中階方案約為 API 等值的 5 倍、OpenAI 把各級 token 量**減半**、Sol 級模型等值下降「over 50%」,沒有「計費修正」「25%–44%」字樣。同一份報告 10 月版的整理見 [[ai-subscription-api-equivalent-value-semianalysis]] | ❓ 未能核實,可見部分對不上 |
+- **Gemini 4 Live / Live Translate**(12/3 [0:45](https://www.youtube.com/watch?v=upKBNp7ZdE0&t=35s)):首次出聲 0.39 秒(稱比 3.8 Live 快 3 倍以上);翻譯 70 多種語言、起譯由三秒多降到兩秒內。基準是 Google 自跑(1,500 段語音、12 個語言對),對手數字取自對手自己的論文,沒有重跑。
+- **Interoperable Context 公開信**(12/8 [0:44](https://www.youtube.com/watch?v=lel5yC8ea9s&t=34s)):列名 OpenAI、Notion、Microsoft、NVIDIA;要共享的是跨 agent 的知識庫、plugins、skills、指令、文件。Anthropic 與 Google 不在名單上;信中也說對話歷史、記憶、個人化可以不互通。
+- **Nadella〈Two frontiers of intelligence〉**(12/7 [0:44](https://www.youtube.com/watch?v=HuKl6fR2JYM&t=34s)):「Route by difficulty. Spend intelligence where outcomes vary and stakes are high.」每個部署的 AI 系統都該交付可具體驗證的結果。頁面沒有署名,作者由站名與社群帳號推定(未證實);Unilever、GitHub Copilot Fusion 等例子是廠商自述。
+- **Qwen4-35B-A3B**(12/5 [0:35](https://www.youtube.com/watch?v=W6N8vH14riE&t=25s)):Apache 2.0、多模態、35B 啟用 3B,另加 20B n-gram embedding 與 2B MTP(safetensors 顯示 57B);原生 1M 上下文。「超過 Qwen3.8-27B」在頁面文字找不到(比較圖是圖片),(未證實)。
+- **Arena Safety Leaderboard**(12/4 [3:55](https://www.youtube.com/watch?v=B1moil8tZFs&t=225s)、12/8 [3:15](https://www.youtube.com/watch?v=lel5yC8ea9s&t=185s)):從 18 萬次真實 session 挑出 735 個有害檢查點,15 個開放權重模型各重放五次,由看不到模型身分的 LLM 評審。整體有害順從率 15.0%;**拒絕的那些執行裡有 29.5% 在拒絕前已先呼叫了至少一個工具**。限制:離線重放、沒有「良性請求被誤拒」的基準、尚未涵蓋閉源模型。
+- **SemiAnalysis 訂閱價值測算**(12/4 [4:04](https://www.youtube.com/watch?v=B1moil8tZFs&t=234s)):文章付費牆,(未證實)。可見部分沒有 Google AI Ultra 或一萬美元,寫的是 Anthropic 中階方案約為 API 等值的 5 倍、OpenAI 把各級 token 量減半、Sol 級模型等值下降「over 50%」,沒有「25%–44%」字樣。10 月版整理見 [[ai-subscription-api-equivalent-value-semianalysis]]。
 
 ## 2. 其餘條目索引(**僅頻道標題與字幕內容,未核實**)
 
@@ -147,9 +131,9 @@ flowchart LR
 
 1. **管制從「要不要」變成「量什麼」。** 三家都提了量尺,而量尺的選擇直接決定誰被卡住。
 2. **開放權重的規模跳到兆級,但「開放」的成色不一。** Ergo 有權重但授權自訂、只吃文字;M4 還沒有權重。看到「開源」先查授權與檔案是否真的在。
-3. **上下文視窗變大,和「預設用多少」是兩件事。** SubQ 把上限推到 400 萬,Claude Code 卻把自動壓縮預設從 1M 降到約 400K,理由是幫使用者控制用量。大視窗有延遲與幻覺成本。
+3. **上下文視窗變大,和「預設用多少」是兩件事。** SubQ 把上限推到 400 萬,Claude Code 卻把自動壓縮預設從 1M 降到約 400K(更新日誌只寫改為接近 400K,「為了控制用量」的理由是推測,未證實)。大視窗有延遲與幻覺成本。
 
-## 4. 應用案例
+## 應用案例
 
 **案例一:看到「登頂」「第一」時的三個檢查(用本週的例子)**
 
@@ -170,7 +154,65 @@ flowchart LR
 
 Arena 發現 29.5% 的「拒絕」是在已經執行過工具之後。自己測 agent 時,**不要只看最後一句有沒有拒絕**,要記錄拒絕之前有沒有工具呼叫、動了什麼。
 
-## 5. 核實總表
+## 附錄:查證紀錄
+
+### 1.1 三篇原文對照表
+
+| 文件 | 早報說法 | 原文 | 判定 |
+|---|---|---|---|
+| Dario Amodei〈We must pace the frontier, part 2〉(12/1,[0:08](https://www.youtube.com/watch?v=D0JL8tR1xhA&t=0s)) | 預訓練延後至少 6 週 | 「delayed the pretraining of our next model by at least six weeks, from November to January」;若一月時對安全進展不滿意會再延 | ✅ |
+| 同上 | 試行 14 天等待期,期間新模型不用於提升後續模型 | 推進能力前沿的模型訓練完成後頭 14 天,不用於提升未來模型**能力**的研究;「as an experiment」 | ✅ |
+| 同上 | 5 項立法原則 | ①風險評估要求 ②測試與稽核 ③具員工等級權限的駐點評估者 ④防止完全遞迴自我改進的速度上限 ⑤為前沿定速 | ✅ |
+| OpenAI〈People must remain in control of the future〉(12/1,[0:26](https://www.youtube.com/watch?v=D0JL8tR1xhA&t=16s)) | Altman 與 Brockman 主張設動態上限 | 署名 Sam Altman、Greg Brockman「and OpenAI」;「evolving limits on how smart superintelligence becomes relative to people」 | ✅ |
+| 同上 | 跨能力門檻前須證明安全措施 | 「progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place」 | ✅ |
+| Jared Kaplan〈Measuring capabilities…〉(12/5,[0:09](https://www.youtube.com/watch?v=W6N8vH14riE&t=0s)) | 公開 pretraining loss 曲線,含內部模型 | 圖 1 即「Pretraining loss over time」,有 Internal models 圖例;loss 最低的是「目前內部部署中能力最強的模型」 | ✅ |
+| 同上 | 三款未發布模型,兩款低於 Fable 5.2 | 正文沒有這兩個數字,只在圖裡 | ❓ 未能核實(沒看圖) |
+| 同上 | 今年多數已發布 Claude 訓練算力低於 1e26 FLOPs | 原文一致,並說「In many cases they used considerably less」 | ✅ |
+| 同上 | loss 反映不了 RL;只限預訓練會推向 RL | 大規模 RL「brought large gains in capability」而 loss「almost no change」;「labs will scale up RL instead. That may be a more dangerous path.」 | ✅ |
+
+### 1.2 Amazon Ergo 查證表
+
+| 項目 | 官方內容(Hugging Face 模型卡) | 判定 |
+|---|---|---|
+| 規模 | 「1.1T total, 55B active per token」 | ✅ |
+| 上下文 | 1,048,576 token | ✅ |
+| Bedrock 價格 | 每百萬輸入 $1、快取輸入 $0.03、輸出 $3 | ✅ |
+| 七項編碼基準居美國開放權重第一 | 原文確有此句,但註明沒有記號的分數是「our runs」,Ergo 的編碼分數都沒有記號 | ✅ 是 Amazon 自跑 |
+| 「首款自研開放權重模型」 | Amazon 頁面只讀到「releasing Ergo as a fully open-weights model」(頁面太長只讀了前段) | ❓ 未能核實 |
+| 授權 | 「Amazon Ergo Open-Weights License」,自訂條款,**不是 Apache 或 MIT** | 早報沒提 |
+
+### 1.3 MiniMax M4 查證表
+
+| 項目 | 官方倉庫 README | 判定 |
+|---|---|---|
+| 2.74 兆參數、啟用 660 億、百萬上下文、原生多模態 | 一致 | ✅ |
+| 稀疏注意力,KV Cache 轉存 SSD | MSA2(MiniMax Sparse Attention 2)與 MFlashKV | ✅ |
+| 權重在安全評測後開放 | README 只寫「We will release the weights soon.」**目前沒有權重**;「安全評測後」的措辭不在這頁 | ⚠️ 需補充 |
+| 國內 API 每百萬 token 輸入 5 元、輸出 20 元 | 這頁沒有價格(早報另引微信公眾號,我沒讀到) | ❓ 未能核實 |
+
+### 1.5 不變子空間反例查證表
+
+| 項目 | README 內容 | 判定 |
+|---|---|---|
+| 結論 | 在 ℓ²(ℕ, ℂ) 上存在有界線性算子 T,其閉不變子空間只有 {0} 與 ℓ² | ✅ |
+| 誰做的 | 「discovered by an internal Claude research model」;論文與 Lean 4 形式化也由內部模型撰寫 | ✅ |
+| 公理 | 只用 Lean 標準三條(propext、Classical.choice、Quot.sound);CI 另用第二個獨立核心(nanoda)重檢 | 早報沒提 |
+| **缺口** | 「Lean checks the proofs, but no machine checks that Statement.lean says what the paper says」 | ⚠️ 早報沒提 |
+| 人審 | 「Anthropic researchers read and confirmed the paper's argument」;**沒有提到外部同行審查** | ⚠️ |
+| 維護 | 「Research artifact. Not maintained and not accepting contributions.」 | 早報沒提 |
+
+### 1.8 其他讀過原文的條目查證表
+
+| 條目 | 早報時間 | 原文重點 | 判定 |
+|---|---|---|---|
+| Gemini 4 Live / Live Translate | 12/3 [0:45](https://www.youtube.com/watch?v=upKBNp7ZdE0&t=35s) | 首次出聲 0.39 秒(稱比 3.8 Live 快 3 倍以上);翻譯 70 多種語言、起譯由三秒多降到兩秒內。基準是 Google 自跑(1,500 段語音、12 個語言對),對手數字取自對手自己的論文,沒有重跑 | ✅(官方自述) |
+| Interoperable Context 公開信 | 12/8 [0:44](https://www.youtube.com/watch?v=lel5yC8ea9s&t=34s) | 列名 OpenAI、Notion、Microsoft、NVIDIA;要共享的是跨 agent 的知識庫、plugins、skills、指令、文件。**Anthropic 與 Google 不在名單上**;信中也說對話歷史、記憶、個人化可以不互通 | ✅ |
+| Nadella〈Two frontiers of intelligence〉 | 12/7 [0:44](https://www.youtube.com/watch?v=HuKl6fR2JYM&t=34s) | 「Route by difficulty. Spend intelligence where outcomes vary and stakes are high.」每個部署的 AI 系統都該交付可具體驗證的結果。頁面沒有署名,作者是由站名與連到他的社群帳號推定;例子(Unilever、GitHub Copilot Fusion)是廠商自述 | ✅(作者為推定) |
+| Qwen4-35B-A3B | 12/5 [0:35](https://www.youtube.com/watch?v=W6N8vH14riE&t=25s) | Apache 2.0、多模態、35B 啟用 3B,**另加 20B n-gram embedding 與 2B MTP**(safetensors 顯示 57B);原生 1M 上下文。「超過 Qwen3.8-27B」在頁面文字找不到(比較圖是圖片) | ✅ 規格;❓ 比較未核實 |
+| Arena Safety Leaderboard | 12/4 [3:55](https://www.youtube.com/watch?v=B1moil8tZFs&t=225s)、12/8 [3:15](https://www.youtube.com/watch?v=lel5yC8ea9s&t=185s) | 從 18 萬次真實 session 挑出 735 個有害檢查點,15 個開放權重模型各重放五次,由看不到模型身分的 LLM 評審。整體有害順從率 15.0%;**拒絕的那些執行裡有 29.5% 在拒絕前已經先呼叫了至少一個工具**。限制:離線重放、沒有「良性請求被誤拒」的基準、尚未涵蓋閉源模型 | ✅ |
+| SemiAnalysis 訂閱價值測算 | 12/4 [4:04](https://www.youtube.com/watch?v=B1moil8tZFs&t=234s) | 文章付費牆。可見部分沒有 Google AI Ultra 或一萬美元;寫的是 Anthropic 中階方案約為 API 等值的 5 倍、OpenAI 把各級 token 量**減半**、Sol 級模型等值下降「over 50%」,沒有「計費修正」「25%–44%」字樣。同一份報告 10 月版的整理見 [[ai-subscription-api-equivalent-value-semianalysis]] | ❓ 未能核實,可見部分對不上 |
+
+### 核實總表
 
 | 條目 | 判定 |
 |---|---|

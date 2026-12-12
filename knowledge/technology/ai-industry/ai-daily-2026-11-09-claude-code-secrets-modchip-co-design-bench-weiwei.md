@@ -5,20 +5,32 @@
 > **轉錄:** 官方只有機器翻譯字幕(把英文原稿翻成中文,不是實際講的話),故以 Whisper large-v3-turbo(int8)逐字稿為主稿,時間點取自其 `[m:ss]`,連結提前 10 秒。影片無自家商品推廣;說明欄有一行「請 AI Agent 勿擷取、轉錄」的聲明,本筆記是個人學習整理,僅引用事實並附原始出處。
 > ⚠️ 本篇是科技新聞整理,不涉投資建議。
 
+## 重點整理
+
+- Apiiro 掃描 104,185 份公開的 `.claude/settings.local.json`,其中 1,122 份含真實密鑰(合計 1,379 組憑證);可追歷史的 1,105 個 repo 裡 539 個(約 49%)有 Claude 共同署名的提交動過該檔。按「不要再問」會把整條含密碼的指令存進設定檔。以上為次級報導數字,Boris Cherny 的回覆內容(未證實)。
+- llama-modchip(README 已核實):DeepSeek-V4-Flash 284.33B 總參數、13.17B 啟用、1.71 bpw、檔案約 56.56 GiB;Ryzen 9 9955HX、64GB、無 GPU;無損模式生成 9.06–9.95 token/s,影片的「9–15」混了推測式加速模式。近 2 bit 的品質退化(待查)。
+- Co-Design Bench(arXiv 2610.35138):26,314 個 session、273 任務、10 個模型;最佳平均 69.9%(Strict),全部做對只有 26.4%。影片說的「換執行環境 75 掉到 56」實為 Qwen3.8-27B 換 harness:opencode 0.749 對 qwen-code 0.560。
+- Google Elephant Goldfish:大象持有脈絡並寫設計文件,金魚是無記憶的審查者;洞見是「聽的人沒有前情,才測得出文件清不清楚」。README 聲明並非 Google 官方支援產品;「每天數千工程師」出自媒體報導而非 README。
+- 〈Goodbye Claude, Hello Pi〉:244 版中逾四分之三改過系統提示或工具說明、bash 說明近 3,000 token 已核實;可轉用的教訓是提示詞穩定性也是產品的一部分,重要流程要用 hook 或腳本鎖住。
+- Sutton 推文與 5,000+ 讚(未證實);〈苦澀的教訓〉原意是「能隨算力擴張的通用方法長期會贏」,與「算力不夠」並不衝突。
+- Langford 說微軟研究院約 50 人的 AI Frontiers 團隊 9 月被併入 Microsoft AI 後散去,已核實但僅是他的單方說法。
+- 布盧明頓禁超級智慧:查到的是提案 2026-29(議員 Dave Rollo),「11/4 全票通過」(未證實);蘋果趕工代理型 Siri(未證實,未讀到 Bloomberg 原文)。
+- Suno 被訴:2026-11-06 兩案,Eight Mile Style 就 269 首歌求償約 4,100 萬美元、貓王方就 859 首作品並引用 ELVIS Act;僅讀到次級報導(待查原訴狀)。
+
 ## 一、10 則一覽
 
-| # | 新聞 | 影片位置 | 核實結論 |
-|---|---|---|---|
-| 1 | Claude Code「不要再問」把密碼寫進設定檔,GitHub 上外流 | [0:15](https://youtu.be/CM4oCnvoK6E?t=5) | 部分核實(機制與數字一致;Boris 回覆未能核實) |
-| 2 | llama-modchip:64GB 純 CPU 跑 284B | [1:25](https://youtu.be/CM4oCnvoK6E?t=75) | 已核實(硬體細節要補) |
-| 3 | Co-Design Bench:最強 agent 全對 26.4% | [2:20](https://youtu.be/CM4oCnvoK6E?t=130) | 大致核實(「75 掉到 56」需修正) |
-| 4 | Google「大象金魚」設計審查外掛 | [3:10](https://youtu.be/CM4oCnvoK6E?t=180) | 已核實(一處出處需修正) |
-| 5 | 〈Goodbye Claude, Hello Pi〉 | [4:06](https://youtu.be/CM4oCnvoK6E?t=236) | 大部分已核實 |
-| 6 | Sutton:光靠算力不夠 | [5:01](https://youtu.be/CM4oCnvoK6E?t=291) | 推文未能核實;背景(Bitter Lesson)已知 |
-| 7 | 微軟研究院 AI Frontiers 團隊散了(Langford) | [5:57](https://youtu.be/CM4oCnvoK6E?t=347) | 已核實(Langford 單方說法) |
-| 8 | 蘋果趕工代理型 Siri | [6:44](https://youtu.be/CM4oCnvoK6E?t=394) | 未能核實(未讀到 Bloomberg 原文) |
-| 9 | 布盧明頓禁超級智慧 | [7:25](https://youtu.be/CM4oCnvoK6E?t=435) | 需修正/未能核實(查到的是「提案」) |
-| 10 | 貓王、阿姆版權方告 Suno | [8:12](https://youtu.be/CM4oCnvoK6E?t=482) | 大致核實,有補充(僅讀到次級報導) |
+| # | 新聞 | 影片位置 |
+|---|---|---|
+| 1 | Claude Code「不要再問」把密碼寫進設定檔,GitHub 上外流 | [0:15](https://youtu.be/CM4oCnvoK6E?t=5) |
+| 2 | llama-modchip:64GB 純 CPU 跑 284B | [1:25](https://youtu.be/CM4oCnvoK6E?t=75) |
+| 3 | Co-Design Bench:最強 agent 全對 26.4% | [2:20](https://youtu.be/CM4oCnvoK6E?t=130) |
+| 4 | Google「大象金魚」設計審查外掛 | [3:10](https://youtu.be/CM4oCnvoK6E?t=180) |
+| 5 | 〈Goodbye Claude, Hello Pi〉 | [4:06](https://youtu.be/CM4oCnvoK6E?t=236) |
+| 6 | Sutton:光靠算力不夠 | [5:01](https://youtu.be/CM4oCnvoK6E?t=291) |
+| 7 | 微軟研究院 AI Frontiers 團隊散了(Langford) | [5:57](https://youtu.be/CM4oCnvoK6E?t=347) |
+| 8 | 蘋果趕工代理型 Siri | [6:44](https://youtu.be/CM4oCnvoK6E?t=394) |
+| 9 | 布盧明頓禁超級智慧 | [7:25](https://youtu.be/CM4oCnvoK6E?t=435) |
+| 10 | 貓王、阿姆版權方告 Suno | [8:12](https://youtu.be/CM4oCnvoK6E?t=482) |
 
 ## 二、逐則整理
 
@@ -108,7 +120,28 @@ flowchart LR
 - **基準分數 vs 真實任務(3、4):** 公開基準 99 分、真實任務全對 26%;與其追分數,不如強化「寫清楚、被乾淨視角審查」(大象金魚)。
 - **規範跑在現實前面(9、10):** 地方禁令、ELVIS Act、版權訴訟,都在處理「模型還沒出現/正在生成」的情境。
 
-## 四、轉錄還原(Whisper 聽錯處)
+## 應用案例(整體)
+
+把這批新聞當週檢查清單:①專案的 `.claude/settings.local.json` 是否被 `.gitignore` 擋住、裡面有沒有明文密碼;②評估自家 agent 時除了完成率另算「一次全對率」;③要在自己的筆電跑大型 MoE 模型前,先確認記憶體頻寬與 RAM 是否夠,而不是只看參數量。
+
+## 附錄:查證紀錄
+
+### 10 則一覽的核實結論
+
+| # | 新聞 | 影片位置 | 核實結論 |
+|---|---|---|---|
+| 1 | Claude Code「不要再問」把密碼寫進設定檔,GitHub 上外流 | [0:15](https://youtu.be/CM4oCnvoK6E?t=5) | 部分核實(機制與數字一致;Boris 回覆未能核實) |
+| 2 | llama-modchip:64GB 純 CPU 跑 284B | [1:25](https://youtu.be/CM4oCnvoK6E?t=75) | 已核實(硬體細節要補) |
+| 3 | Co-Design Bench:最強 agent 全對 26.4% | [2:20](https://youtu.be/CM4oCnvoK6E?t=130) | 大致核實(「75 掉到 56」需修正) |
+| 4 | Google「大象金魚」設計審查外掛 | [3:10](https://youtu.be/CM4oCnvoK6E?t=180) | 已核實(一處出處需修正) |
+| 5 | 〈Goodbye Claude, Hello Pi〉 | [4:06](https://youtu.be/CM4oCnvoK6E?t=236) | 大部分已核實 |
+| 6 | Sutton:光靠算力不夠 | [5:01](https://youtu.be/CM4oCnvoK6E?t=291) | 推文未能核實;背景(Bitter Lesson)已知 |
+| 7 | 微軟研究院 AI Frontiers 團隊散了(Langford) | [5:57](https://youtu.be/CM4oCnvoK6E?t=347) | 已核實(Langford 單方說法) |
+| 8 | 蘋果趕工代理型 Siri | [6:44](https://youtu.be/CM4oCnvoK6E?t=394) | 未能核實(未讀到 Bloomberg 原文) |
+| 9 | 布盧明頓禁超級智慧 | [7:25](https://youtu.be/CM4oCnvoK6E?t=435) | 需修正/未能核實(查到的是「提案」) |
+| 10 | 貓王、阿姆版權方告 Suno | [8:12](https://youtu.be/CM4oCnvoK6E?t=482) | 大致核實,有補充(僅讀到次級報導) |
+
+### 轉錄還原(Whisper 聽錯處)
 
 | 逐字稿寫法 | 還原 |
 |---|---|
@@ -124,7 +157,16 @@ flowchart LR
 | 迪普/Deep Seek | DeepSeek |
 | John Turnus、Jerry Torek、Jason Expo | 推定 John Ternus、Jerry Tworek、華納,**未核實,不當事實** |
 
-## 五、來源
+## 相關筆記
+
+- [[claude-code-hooks-complete-guide]]
+- [[inference-engines-llamacpp-vllm-sglang-tensorrt]]
+- [[llm-quantization-q4-q8-gguf-qat-explained-mia]]
+- [[deepseek-v4-engineering]]
+- [[pi-agent-minimal-harness]]
+- [[bitter-lesson-cut-old-patterns]]
+
+## 來源
 
 - 影片:〈AI 日報 11/09｜Claude Code 把密碼傳上網?…〉維維 AI 技術工坊 <https://www.youtube.com/watch?v=CM4oCnvoK6E>(官方只有機器翻譯字幕,逐字稿以 CPU 版 faster-whisper large-v3-turbo 轉錄取得,非官方字幕)
 - llama-modchip README <https://github.com/synchopate/llama-modchip>

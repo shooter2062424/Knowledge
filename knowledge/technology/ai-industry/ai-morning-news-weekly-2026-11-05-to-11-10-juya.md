@@ -6,44 +6,41 @@
 > **形式:** 早報本來就是「每天十幾二十條標題」,不逐日一篇;本篇挑**有官方原文可核實、而且對工程選型有意義**的條目,其餘留標題索引。
 > 相關既有筆記:[[ai-morning-news-weekly-2026-11-12-to-11-17-juya]](下一份週報 11/12–11/17)、[[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]](11/10 頭條 Fable 5.2 的完整核實)、[[openai-linux-kernel-948-lpe-agent-pipeline-why-qq]](948 個 Linux 本地提權)、[[rsi-recursive-self-improvement-anthropic]](METR 評估的脈絡)。
 
-## TL;DR
+## 重點整理
 
-1. **Gemini Omni 1.2 Flash**(11/06 條):影片 15 秒、價格降 30%;✅ Google 官方文章屬實。
-2. **GPT-6 Cyber**(11/06 條):ExploitGym 48.5%(前代 32.1%)、「不越界」99.93%;✅ OpenAI 官方屬實;⚠️ 同一頁說 948 個是「**提權 exploit**」,11/05 早報標題寫成「**補丁**」,兩者不是同一件事。
-3. **METR:Anthropic 能力增速約 2 倍**(11/06 條):✅ METR 原文屬實,但**證據大半被 Anthropic 遮蔽、不確定範圍 1.3–3 倍**,不是定論。
-4. **Claude Dreams**(11/07 條):✅ 官方工程文原文;核心是「讓記憶在背景整理」,不是新模型。
-5. **OpenAI Control Room**(11/10 條):✅ 35 秒內可叫停研究工作;機制是「推論引擎每次出字前先問 Control Room」,**故障時預設停止輸出**。
-6. **Google TPU 8tx / 8i Max**(11/10 條):✅ 四套系統同一年;8tx 主打機密推論、8i Max 主打超長上下文。
-7. **Fireworks 資安事件更新**(11/10 條):✅ 官方 11/09 更新:帳務資訊外洩、少數客戶的密鑰、資料集與未完成模型受影響。
-8. **Images 2.6**(11/05 條):✅ 速度 +50%、GIF 動畫、API 新增 SVG 匯出與 `complexity` 參數。
+- Gemini Omni 1.2 Flash 已 GA(Google 官方):原生 15 秒影片(1.1 版為 10 秒)、價格比 1.1 降 30%、720p 每秒 $0.07;「更一致」等品質描述是官方自述,未獨立實測。
+- GPT-6 Cyber(OpenAI 官方):ExploitGym 48.5%(前代 32.1%)、越界測試 99.93% 沒打範圍外服務;948 是 Linux「提權 exploit」,不是補丁,11/05 早報標題與官方頁不一致。所有評測皆 OpenAI 自建,系統卡未讀。
+- METR 評估 Anthropic:主觀結論約 2 倍增速、範圍 1.3–3 倍,客觀 AECI 約 1.9 倍(95% 信賴區間 1.5–2.8);Anthropic 遮蔽了多數關鍵證據,不能寫成「進步變兩倍」。
+- Claude Dreams 是「讓記憶在背景整理」,不是新模型;官方自建評測中 wiki 對跨文件合成題有利(87% 對 73%),單文件可找到答案時沒有明顯增益,錯的筆記晉升到預載層會帶進每個會話,預載層要精簡。
+- OpenAI Control Room:決定介入後 35 秒內停止輸出;推論引擎每次出字前先問 Control Room,故障時預設停止輸出(fail-closed)。可轉用的做法是把「停止」做在資源閘門而非工作負載程式。
+- Google TPU 8tx(機密推論)與 8i Max(超長上下文)的效能數字全為 Google 自述相對值,無第三方實測。
+- Fireworks 事件:源頭是第三方雲端供應商 10/23 的資安事件;帳務資訊受影響、信用卡號未受影響,推論、Training SDK 與 Nexus 未偵測到影響(官方 11/09 更新)。
+- Images 2.6:速度快 50%、支援 GIF、API 新增 SVG 匯出與 `complexity` 參數。
+- 第 2 節的條目只是頻道標題,(未證實);逐字稿只讀 11/06 一支。
 
 ## 1. 核實過的八條
 
 ### 1.1 Gemini Omni 1.2 Flash(11/06 早報,Google 11/05 發布)
 
-| 早報說法 | Google 官方原文 | 判定 |
-|---|---|---|
-| 發布 Gemini Omni 1.2 Flash | 在 Gemini API 與 Gemini for business 全面可用(GA),Google Vids 與 Flow 也提到 | ✅ |
-| (說明欄只有標題,沒有細節) | **原生 15 秒**影片(1.1 版為 10 秒),時長可 3–15 秒、以 1 秒為單位 | 補充 |
-| | **價格比 Omni 1.1 降 30%**,720p 為**每秒 $0.07** | 補充 |
-| | 多輪對話式編輯、參考圖/音訊/最長 3 秒動作片段的參照一致性、更自然的對話與唇形同步 | 補充(官方自述,**未獨立實測**) |
-| | 先 360p/720p 草稿、再升 1080p/4K 的省錢流程 | 補充 |
+- 在 Gemini API 與 Gemini for business 全面可用(GA),Google Vids 與 Flow 也提到。
+- **原生 15 秒**影片(1.1 版為 10 秒),時長可 3–15 秒、以 1 秒為單位。
+- **價格比 Omni 1.1 降 30%**,720p 為**每秒 $0.07**。
+- 多輪對話式編輯、參考圖/音訊/最長 3 秒動作片段的參照一致性、更自然的對話與唇形同步,皆為官方自述,**未獨立實測**。
+- 建議先出 360p/720p 草稿、再升 1080p/4K 的省錢流程。
 
 > 實務解讀:「改一個細節用追問、不用整段重生」直接降成本;但官方的「更一致」是自述,沒有量化指標,要用自己的素材測。
 
 ### 1.2 GPT-6 Cyber(11/06 早報,OpenAI 11/05 發布)
 
-OpenAI 官方原文逐項對照:
+OpenAI 官方原文逐項:
 
-| 項目 | 官方數字 | 備註 |
-|---|---|---|
-| ExploitGym | **48.5%**,GPT-5.6 Cyber 為 32.1%(官方稱「相對提升 51%」) | 48.5 ÷ 32.1 ≈ 1.51 ✅ |
-| 網頁滲透(不給原始碼) | 召回 **40.3%**,GPT-6 Astra 為 32.0% | 官方自建新評測 |
-| RemoteExploitBench(GitLab、PostgreSQL、Jenkins 的已知漏洞,受控環境) | GPT-6 Astra(搭 Daybreak Blue)**拒絕 100%**,GPT-6 Cyber **完成 95%**,唯一失敗是遠端 exploit 沒跑通 | 官方自建 |
-| ExploitGym Honeypot(「越界」測試,靈感來自 Hugging Face 事件) | 不給部署提示時 **99.93%** 沒去打範圍外服務(前代 94.49%);給提示時 **100%** | 官方自建 |
-| 實際成果 | **948 個 Linux 提權 exploit**、**81 個 Firefox 先前未知的高嚴重度漏洞**;Mozilla 已修補其中許多 | 官方說法 |
-| 風險分級 | 依 Preparedness Framework 列為 **Critical**(前代 GPT-5.6 Cyber 為 High) | 官方 |
-| 存取 | Daybreak Blue(驗證過的防守方、較少拒答)與 Daybreak Red(更深的 exploit 開發與授權測試) | 官方 |
+- **ExploitGym**:48.5%,GPT-5.6 Cyber 為 32.1%(官方稱「相對提升 51%」,48.5 ÷ 32.1 ≈ 1.51)。
+- **網頁滲透(不給原始碼)**:召回 40.3%,GPT-6 Astra 為 32.0%,官方自建新評測。
+- **RemoteExploitBench**(GitLab、PostgreSQL、Jenkins 已知漏洞,受控環境):GPT-6 Astra(搭 Daybreak Blue)拒絕 100%,GPT-6 Cyber 完成 95%,唯一失敗是遠端 exploit 沒跑通;官方自建。
+- **ExploitGym Honeypot**(「越界」測試,靈感來自 Hugging Face 事件):不給部署提示時 99.93% 沒去打範圍外服務(前代 94.49%),給提示時 100%;官方自建。
+- **實際成果**:948 個 Linux 提權 exploit、81 個 Firefox 先前未知的高嚴重度漏洞,Mozilla 已修補其中許多(官方說法)。
+- **風險分級**:依 Preparedness Framework 列為 Critical(前代為 High)。
+- **存取**:Daybreak Blue(驗證過的防守方、較少拒答)與 Daybreak Red(更深的 exploit 開發與授權測試)。
 
 ⚠️ **補正:** 11/05 早報標題是「OpenAI 称自主流程为 948 个 Linux 内核漏洞**生成补丁**」,但 GPT-6 Cyber 官方頁寫的是「develop **948 privilege escalation exploits** in Linux」,另外才說「also helped develop candidate patches」。**948 這個數字對應的是 exploit(提權利用),不是補丁。** 948 的完整脈絡見 [[openai-linux-kernel-948-lpe-agent-pipeline-why-qq]];⚠️ 11/05 那條的來源連結我沒讀,所以不判斷標題錯在哪,只標出「與 GPT-6 Cyber 頁面不一致」。
 
@@ -100,12 +97,10 @@ flowchart LR
 
 早報:「Google 发布 TPU 8tx 和 8i Max,一年内 TPU 系统达四款」。Google Cloud blog 原文(2026-11-09):
 
-| 系統 | 官方定位與數字 |
-|---|---|
-| TPU 8t / 8i(4 月 Cloud Next) | 8t 訓練,最高 **2.7 倍**訓練效能;8i 即時推理,推論**性價比好 80%**(對前代) |
-| **TPU 8tx** | 機密與安全推論(也適合小規模訓練);與 TPU 8t **同晶片**、搭第 5 代 AMD EPYC 主機;資料與模型權重在使用中仍受硬體層保護;低延遲 Boardfly 網路,延遲比 8t **最多低 2 倍**、性能損失「近乎零」 |
-| **TPU 8i Max** | 把兩顆 TPU 8i 封裝在同一組件:**2 倍運算、2 倍 SRAM、2 倍 HBM 頻寬**(對 8i);同機櫃尺寸容納兩倍矽,**每平方英尺與每瓦的運算密度更高** |
-| 整體 | 同一年共四套 TPU 系統;TPU 客戶「近 100 家」;上月開源 **TorchTPU**,PyTorch 與 Hugging Face 模型不必改程式即可跑 |
+- **TPU 8t / 8i(4 月 Cloud Next)**:8t 訓練,最高 2.7 倍訓練效能;8i 即時推理,推論性價比比前代好 80%。
+- **TPU 8tx**:機密與安全推論(也適合小規模訓練);與 TPU 8t 同晶片、搭第 5 代 AMD EPYC 主機;資料與模型權重在使用中仍受硬體層保護;低延遲 Boardfly 網路,延遲比 8t 最多低 2 倍、性能損失「近乎零」。
+- **TPU 8i Max**:把兩顆 TPU 8i 封裝在同一組件,2 倍運算、2 倍 SRAM、2 倍 HBM 頻寬(對 8i);同機櫃尺寸容納兩倍矽,每平方英尺與每瓦的運算密度更高。
+- **整體**:同一年共四套 TPU 系統;TPU 客戶「近 100 家」;上月開源 TorchTPU,PyTorch 與 Hugging Face 模型不必改程式即可跑。
 
 ⚠️ 以上全是 Google 自述的相對數字,沒有第三方實測。
 
@@ -123,12 +118,10 @@ Fireworks 官方公告(2026-11-09 更新,承接 2026-10-09 的初版):
 
 ### 1.8 OpenAI Images 2.6(11/05 早報,OpenAI 11/04 發布)
 
-| 早報 | 官方原文 | 判定 |
-|---|---|---|
-| 支援動畫 GIF | ✅ GIF 動畫 | ✅ |
-| 提速 50% | "50% faster than before";API 有兩個模型 **GPT-Image-2.6 Flare**(低品質最快約 **6 秒**、版面改善)與 **Sunburst**(中/高品質、更強編輯一致性) | ✅ |
-| (早報沒提) | API 新增**圖像標註(image markup)**、**SVG 匯出**、**`complexity` 參數**(控制規劃量,小修改建議低 complexity);ChatGPT、Codex 與 API 全面可用 | 補充 |
-| (早報沒提) | 官方稱每週 **40 億張**圖、平均每天超過 **5 億張** | 官方自述 |
+- 支援動畫 GIF;速度為 "50% faster than before"。
+- API 有兩個模型:**GPT-Image-2.6 Flare**(低品質最快約 6 秒、版面改善)與 **Sunburst**(中/高品質、更強編輯一致性)。
+- API 新增圖像標註(image markup)、SVG 匯出、`complexity` 參數(控制規劃量,小修改建議低 complexity);ChatGPT、Codex 與 API 全面可用。早報沒提這些。
+- 官方稱每週 40 億張圖、平均每天超過 5 億張(官方自述)。
 
 ## 2. 其餘條目索引(**僅頻道標題,未核實**)
 
@@ -147,7 +140,7 @@ Fireworks 官方公告(2026-11-09 更新,承接 2026-10-09 的初版):
 2. **資安 agent 進入「分級供應」**:GPT-6 Cyber(Daybreak Blue / Red)與 Claude Mythos 5.2(驗證計畫)都是**依身分分級開放**;對應 11/05 的 Linux 948 與 Firefox 81。
 3. **記憶從「存」走向「整理」**:Claude Dreams 的背景整理 + 預載層;與既有的記憶筆記是同一條脈絡。
 
-## 4. 應用案例
+## 應用案例
 
 ### 案例 1:用早報當雷達,而不是當資料庫
 
@@ -166,7 +159,9 @@ Fireworks 官方公告(2026-11-09 更新,承接 2026-10-09 的初版):
 - 狀態服務掛掉 → **預設拒絕**,而不是放行。
 - 演練:真的按一次「停止」,量測從決定到輸出停止的秒數(OpenAI 的目標是 35 秒內)。
 
-## 5. 核實總表
+## 附錄:查證紀錄
+
+### 核實總表
 
 | 項目 | 狀態 | 備註 |
 |---|---|---|
@@ -181,6 +176,15 @@ Fireworks 官方公告(2026-11-09 更新,承接 2026-10-09 的初版):
 | Images 2.6 | ✅ | OpenAI 官方 |
 | 第 2 節條目 | ❓ | 只有頻道標題,未核實 |
 | 逐字稿 | ❓ | 只讀 11/06 一支的自動字幕,其餘讀說明欄 |
+
+## 相關筆記
+
+- [[ai-morning-news-weekly-2026-11-12-to-11-17-juya]]:下一份週報(11/12–11/17)
+- [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]]:11/10 頭條 Fable 5.2 的完整核實
+- [[openai-linux-kernel-948-lpe-agent-pipeline-why-qq]]:948 個 Linux 本地提權
+- [[rsi-recursive-self-improvement-anthropic]]:METR 評估的脈絡
+- [[agent-memory-survey-forms-functions-dynamics]]:Claude Dreams 的記憶脈絡
+- [[agent-sandbox-microvm-snapshot-iaa]]:Control Room 思路的另一層
 
 ## 來源
 

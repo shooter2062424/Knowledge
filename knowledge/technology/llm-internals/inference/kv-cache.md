@@ -6,9 +6,23 @@
 
 ---
 
+## 重點整理
+
+- KV Cache 把同一次請求內已算過的 K、V 存在 GPU 記憶體,新 token 只算自己的那一對再對整個堆疊跑注意力,省掉 decode 的重複矩陣乘法;代價是記憶體隨上下文長度與並行使用者數成長(§6、§7)。
+- 每 token 的 KV 大小取決於層數、KV 頭數、head dim 與精度。Llama 2 70B(80 層、8 組 KV 頭、head dim 128、fp16)約 0.31 MiB/token,10 萬 tokens 約 31 GiB;沒有 GQA 的話同一模型約 2.5 MiB/token(依公開 config 推算)。
+- GQA 把 KV 頭數壓到分組數(64 頭分 4 組,KV 記憶體約 1/16),但算力不減;Sparse Attention 才是減算力:MiniMax 的 MSA 以 128-token 區塊、每個 GQA 組保留 top-16 區塊,可見 token 上限 2,048(已對照 arXiv 全文)(§10)。
+- Sparse Attention 的評分層仍要看全部 token,所以塞進去的無關內容不會免費;「評分層約為主注意力十分之一」只是影片轉述(未證實)。DeepSeek DSA 的 K = 2048 也未能核實。
+- 1M 上下文是疊出來的:KV Cache 省重算 → GQA 砍記憶體 → Sparse Attention 砍算力 → 評分層再套 GQA;只是把常數壓低,根本問題沒有消失。
+- Prompt caching 是 KV Cache 的跨請求版,只能命中「從第一個 token 起完全相同」的前綴。Anthropic 官方拼接順序為 tools、system、messages,改工具定義會使整個快取失效(已核實)。
+- 價格:讀取價一般模型 0.1×、Opus 5.5 與 Sonnet 5.5 為 0.05×、Fable 5.1 與 Mythos 5.1 為 0.025×;寫入 5 分鐘 TTL 為 1.25×、1 小時 TTL 為 2×,所以第一次呼叫比不快取更貴,要靠後續命中才回本。影片的「$1 對 5 美分」是示意數字,不是官方定價。
+- 低於模型最短可快取長度(512 至 4,096 tokens,依模型)時不報錯也不快取,上線前要用 API 回傳的快取讀寫 token 數確認真的命中。
+- 實務心法:穩定內容放前面、使用者問題放最後;只追加不修改歷史;壓縮上下文要算代價(壓完第一輪得重寫快取)。
+
+---
+
 ## 1. 開場謎題
 
-同一個 prompt、同一個模型:**第一次呼叫花 $1,第二次只花 5 美分(便宜 20 倍)**。原因是現代 AI 推論最重要的把戲之一,而它的底層概念 **比 Transformer 還老**。
+同一個 prompt、同一個模型:**第一次呼叫花 $1,第二次只花 5 美分(便宜 20 倍;影片的示意數字,非官方定價)**。原因是現代 AI 推論最重要的把戲之一,而它的底層概念 **比 Transformer 還老**。
 
 ---
 
@@ -67,15 +81,15 @@ flowchart LR
 
 ## 7. 新瓶頸:記憶體牆(Memory Wall)
 
-- 快取住在 GPU 記憶體,**每生成一個 token 就多一筆**。影片說 70B 模型約 **0.5 MB/token**、10 萬 tokens 背 **50 GB**;⚠️ **需修正**:以 Llama 2 70B 的公開規格(80 層、8 組 KV 頭、head dim 128、fp16)推算約 **0.31 MiB/token**、10 萬 tokens 約 **31 GiB**,影片的數字對應的設定未說明(見 §12.3)。且 **每個並行使用者各有一份**。
-- 1995 年 Wulf & McKee 提的 **memory wall**:原文論點是處理器效能成長遠快於 DRAM 存取速度的改善(二手摘要多用「延遲」描述);「記憶體頻寬卻沒有」是常見簡化說法(見 §12.3)。
+- 快取住在 GPU 記憶體,**每生成一個 token 就多一筆**。以 Llama 2 70B 的公開規格(80 層、8 組 KV 頭、head dim 128、fp16)推算,約 **0.31 MiB/token**、10 萬 tokens 約 **31 GiB**(影片說的約 0.5 MB/token、50 GB 對應的設定未說明,已修正,見附錄 12.3)。且 **每個並行使用者各有一份**。
+- 1995 年 Wulf & McKee 提的 **memory wall**:原文論點是處理器效能成長遠快於 DRAM 存取延遲的改善(依二手摘要,未逐頁讀原文);影片「記憶體頻寬沒有成長」是常見簡化說法(見附錄 12.3)。
 - **結論金句:** 你的推論供應商賣的不是算力,是 **GPU 記憶體頻寬**。
 
 ---
 
 ## 8. Prompt Caching 與「順序」的省錢心法
 
-- **Anthropic 2024 年** 讓快取能 **跨 API 呼叫重用**,稱為 **prompt caching**:送出與近期請求 **相同的前綴**,供應商就把你的 KV cache 留在 GPU 記憶體,只對它跑注意力——**免矩陣乘法、免設定成本**。第一次呼叫付錢建快取,第二次只是「租用」→ 這就是 5 美分 vs $1 的由來。
+- **Anthropic 2024 年** 讓快取能 **跨 API 呼叫重用**,稱為 **prompt caching**:送出與近期請求 **相同的前綴**,供應商就把你的 KV cache 留在 GPU 記憶體,只對它跑注意力——**免矩陣乘法、免設定成本**。第一次呼叫付錢建快取(官方定價下寫入比一般輸入更貴,1.25× 或 2×),之後命中只是「租用」(讀取價 0.1× 以下)→ 這就是影片「5 美分 vs $1」示意的由來,要靠後續命中才回本(見附錄 12.2)。
 - **實務鐵則:順序很重要。**
   - 把 **穩定的東西放最前(底部)**:system prompt、工具定義、檢索到的文件。
   - 把 **使用者真正的問題放最後**。
@@ -204,7 +218,7 @@ flowchart LR
 | **選什麼** | **個別 token** | ⭐ **先切成區塊再選區塊** |
 | **區塊大小** | — | **128 個 token** |
 | **區塊怎麼給分** | — | ⭐ **取該區塊內的最高分當作整塊的分數**(max-pool) |
-| **選多少** | Top-K,**K = 2048 個位置** | ⭐ **每個 GQA 組各留 top-16 個區塊**,合計**固定 2,048 token 的預算** |
+| **選多少** | Top-K,**K = 2048 個位置** | ⭐ **每個 GQA 組各留 top-16 個區塊**,合計**上限 2,048 token 的預算**(論文為上限,非每次恰好 2,048) |
 
 📌 **核實補充(影片未提,但很值得知道的三點;2026-11-07 已對照 arXiv 全文核實,見 §12.3):**
 
@@ -235,7 +249,7 @@ flowchart LR
 | 為什麼可控 | 說明 |
 |---|---|
 | **① 功能簡單得多** | 評分層**不生成後續 token**,只對現有 token 打分 |
-| **② 規模小一個量級** | ⭐ **通常是主注意力的十分之一或更少** |
+| **② 規模小一個量級** | ⭐ **影片說通常是主注意力的十分之一或更少**(未證實) |
 | **③ 可以再套一次 GQA** | 每個主注意力層都有自己的評分層 ⇒ **把這些評分層分組合併,再省一次記憶體** |
 
 ```mermaid
@@ -320,14 +334,12 @@ flowchart LR
 
 > 結論(影片):上下文短一點不一定更省錢,**前綴穩住了,長一點反而更便宜**。與 [[token-saving-three-moves-context-control]]、[[context-engineering-processing-vs-thinking]] 互補:那兩篇偏砍 token,本節提醒**砍法本身可能破壞快取**。
 
-### 11.4 核實狀態
+### 11.4 小結:哪些說法站得住
 
-| 說法 | 狀態 |
-|---|---|
-| 命中價約為一般輸入價十分之一 | ⚠️ **需修正(2026-11-07)**:Anthropic 官方一般模型讀取價為 0.1×,但 Opus 5.5、Sonnet 5.5 為 0.05×,Fable 5.1 / Mythos 5.1 為 0.025×。「十分之一」只適用一般模型;詳 §12.2 |
-| Anthropic 拼接順序為工具、系統、訊息 | ✅ **已核實**:官方文件寫明「tools, system, then messages」(§12.2) |
-| 「改推理強度會使快取失效」 | ✅ **大致已核實**:官方寫明改 thinking 設定或 `output_config.effort` 會使 message 區塊失效;「換模型」未能於官方頁面核實 |
-| 「存的是 K/V 不是文字」「只能命中前綴」 | 機制正確,與 §6、§8 一致 |
+- Anthropic 官方一般模型的讀取價為基礎輸入價 0.1×,但 Opus 5.5、Sonnet 5.5 為 0.05×,Fable 5.1 / Mythos 5.1 為 0.025×;影片說的「約十分之一」只適用一般模型(詳附錄)。
+- Anthropic 的拼接順序為 tools、system、messages(官方文件原文,已核實)。
+- 改 thinking 設定或 `output_config.effort` 會使 message 區塊失效(官方已寫明);「中途換模型也會失效」未能於官方頁面核實(未證實)。
+- 「存的是 K/V 不是文字」「只能命中前綴」機制正確,與 §6、§8 一致。
 
 ### 11.5 應用案例
 
@@ -337,7 +349,15 @@ flowchart LR
 
 > 該片僅有自動字幕,同音字誤差多,已校正:「Pronocache / Proncash」=Prompt Cache、「钱罪/钱追」=前綴、「profile」=prefill(預填充)、「研码注意力」=因果(掩碼)注意力、「摄像手册」=飼養手冊、「Ansarapic」=Anthropic。
 
-## 12. 延伸閱讀與深度補充(2026-11-07 核實增補)
+### 11.6 實務補充:三個容易忽略的實務點
+
+1. **先看門檻再談快取**:同一份 FAQ,在最短可快取長度以下的模型上,開快取也沒有效果(附錄 12.2)。做成本試算前,先用一次呼叫看快取寫入/讀取 token 數。
+2. **1 小時 TTL 是寫入加倍的賭注**:寫入 2× 只在同一前綴會被讀取多次時才划算。低頻客服、一次性批次任務用預設 5 分鐘即可。第三方部落格的回本估算(約 2.1× 對 2.0×)未經官方核實,僅供參考。
+3. **讀取價隨模型不同**:同樣 90% 的折扣寫法不能直接套用到新模型,換模型前要重看定價表(附錄 12.2 的 0.05× 與 0.025×)。
+
+## 附錄:查證紀錄(2026-11-07 核實增補)
+
+以下小節編號沿用原 §12,正文中的「附錄 12.x」指此處。
 
 本節以一手來源與影片畫面逐項核對 §1–§11 的主要主張,並補上影片沒講、但實務上會踩到的細節。原有內容未刪,只在需要處加註。
 
@@ -393,11 +413,25 @@ flowchart LR
 - **DeepSeek DSA 的 K = 2048** — 🔎 本次未能核實(未讀 DeepSeek-V3.2 報告全文),維持原狀,見 [arXiv 2512.02556](https://arxiv.org/pdf/2512.02556)。
 - 影片說「評分層約為主注意力的十分之一或更少」 — 🔎 未能核實。
 
-### 12.4 應用補充:三個容易忽略的實務點
+### 12.0 §11.4 核實表(原表)
 
-1. **先看門檻再談快取**:同一份 FAQ,在最短可快取長度以下的模型上,開快取也沒有效果(§12.2)。做成本試算前,先用一次呼叫看快取寫入/讀取 token 數。
-2. **1 小時 TTL 是寫入加倍的賭注**:寫入 2× 只在同一前綴會被讀取多次時才划算。低頻客服、一次性批次任務用預設 5 分鐘即可。第三方部落格的回本估算(約 2.1× 對 2.0×)未經官方核實,僅供參考。
-3. **讀取價隨模型不同**:同樣 90% 的折扣寫法不能直接套用到新模型,換模型前要重看定價表(§12.2 的 0.05× 與 0.025×)。
+| 說法 | 狀態 |
+|---|---|
+| 命中價約為一般輸入價十分之一 | ⚠️ **需修正(2026-11-07)**:Anthropic 官方一般模型讀取價為 0.1×,但 Opus 5.5、Sonnet 5.5 為 0.05×,Fable 5.1 / Mythos 5.1 為 0.025×。「十分之一」只適用一般模型;詳 §12.2 |
+| Anthropic 拼接順序為工具、系統、訊息 | ✅ **已核實**:官方文件寫明「tools, system, then messages」(§12.2) |
+| 「改推理強度會使快取失效」 | ✅ **大致已核實**:官方寫明改 thinking 設定或 `output_config.effort` 會使 message 區塊失效;「換模型」未能於官方頁面核實 |
+| 「存的是 K/V 不是文字」「只能命中前綴」 | 機制正確,與 §6、§8 一致 |
+
+## 相關筆記
+
+- [[inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia]] — 推理為何比訓練重要:解碼頻寬上限、批次、前綴快取實測與供應商差異(YC Paper Club 核實)
+- [[multi-head-attention-explained]] — 多頭注意力,理解 GQA 為何能共享 K、V
+- [[deepseek-v4-engineering]] — DeepSeek 的 MLA → DSA → V4 記憶體實縮
+- [[open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind]] — 2026 開源模型注意力演化:SWA / Linear / Sparse / Compressed 四條省法與 MiniMax 退回 Full 的教訓
+- [[token-saving-three-moves-context-control]] — 砍 token 的三招,砍法本身可能破壞快取
+- [[parallel-reconsideration-looped-drafter-speculative-decoding-gdymind]] — Parallel Reconsideration:把 Looping 用在 speculative decoding 的 drafter
+- [[diffusion-gemma]] — DiffusionGemma:把「擴散」搬進語言模型,並行生成、可自我修正
+- [[issue-116]] — GitHub Weekly 第 116 期:Agent 記憶 OS、超省錢 De
 
 ## 來源
 
@@ -405,7 +439,7 @@ flowchart LR
 - ⭐ [1M上下文的秘密 Sparse Attention, GQA, KV Cache — 程序員老王](https://www.youtube.com/watch?v=eorQWlYarJY)(2026-09-03,約 11.3 分鐘,**自動字幕**;§10 來源)
 - ⭐ [Prompt Cache 與 KV Cache 的關係 — 軒轅的編程宇宙](https://www.youtube.com/watch?v=Hr-82fWJyWE)(2026-10-08,約 9.7 分鐘,自動字幕;§11 來源)
 - §10 的核實來源:
-  - [MiniMax Sparse Attention — arXiv 2606.13392](https://arxiv.org/abs/2606.13392)(MSA:128-token 區塊、每 GQA 組 top-16、固定 2,048 token 預算、強制納入本地區塊、KL 對齊損失)
+  - [MiniMax Sparse Attention — arXiv 2606.13392](https://arxiv.org/abs/2606.13392)(MSA:128-token 區塊、每 GQA 組 top-16、上限 2,048 token 預算、強制納入本地區塊、KL 對齊損失)
   - [DeepSeek-V3.2 技術報告 — arXiv 2512.02556](https://arxiv.org/pdf/2512.02556)(DSA 與 Lightning Indexer)
   - [DeepSeek Sparse Attention — Sebastian Raschka](https://sebastianraschka.com/llm-architecture-gallery/deepseek-sparse-attention/)
   - 本倉庫相關筆記:[[deepseek-v4-engineering]]、[[attention-residuals]]、[[cs336-training-cost-napkin-math]](§6.2 也談 GQA)
@@ -423,11 +457,3 @@ flowchart LR
 - [Llama 2 70B config(NousResearch 鏡像)](https://huggingface.co/NousResearch/Llama-2-70b-hf/raw/main/config.json)(§7、§12.3)
 - [MiniMax Sparse Attention — arXiv 2606.13392 HTML](https://arxiv.org/html/2606.13392)(§10.6、§12.3)
 - 影片畫面與時間:[YouTube Hr-82fWJyWE](https://www.youtube.com/watch?v=Hr-82fWJyWE)(§11,軒轅的編程宇宙,自動字幕;畫面截圖於 §12.1 核對)
-
-## 相關筆記
-
-- [[inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia]] — 推理為何比訓練重要:解碼頻寬上限、批次、前綴快取實測與供應商差異(YC Paper Club 核實)
-- [[issue-116]] — 同主題:GitHub Weekly 第 116 期:Agent 記憶 OS、超省錢 De
-- [[diffusion-gemma]] — 同主題:DiffusionGemma:把「擴散」搬進語言模型,並行生成、可自我修正
-- [[open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind]] — 2026 開源模型注意力演化:SWA / Linear / Sparse / Compressed 四條省法與 MiniMax 退回 Full 的教訓
-- [[parallel-reconsideration-looped-drafter-speculative-decoding-gdymind]] — 同主題:Parallel Reconsideration:把 Looping 用在 speculative decoding 的 drafter

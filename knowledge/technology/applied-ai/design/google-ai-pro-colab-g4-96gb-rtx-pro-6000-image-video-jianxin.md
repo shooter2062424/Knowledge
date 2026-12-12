@@ -21,26 +21,16 @@ flowchart TD
     G --> H["用完 colab stop<br/>費率回到每小時 0"]
 ```
 
-## 0. 核實總表
+## 重點整理
 
-| 影片說法 | 判定 | 依據 |
-|---|---|---|
-| AI Pro 每月 200 個 Colab 單元,Plus 50、Ultra 2,000 | ✅ | Google AI 方案頁:Plus 50 個、Pro 200 點、Ultra 5x 1,000 點、**Ultra 20x 2,000 個**(影片只講 2,000 那一檔) |
-| Colab 命令列支援 Linux 與 macOS、`colab new --gpu G4` | ✅(⚠️ 不支援 Windows) | 官方 README:「currently supports **Linux and macOS** only. Windows is not supported」;指令含 `colab new [--gpu]`、`colab stop`、`colab usage`;GPU 清單含 T4、L4、**G4**、H100、A100 |
-| 沒分到卡約 73 秒後回 503、不扣單元 | ❓ 未能核實 | README 沒寫 503 行為;Sulat 報導說單元「從 `colab new` 算到 `colab stop`」,與「沒分到不扣」不矛盾,但沒直接證實 |
-| G4 實為 NVIDIA RTX PRO 6000、96GB | ✅(⚠️ 關係) | 影片在機器上實查;Sulat 引用 Aaron Ring 的說法也稱 G4 即 RTX6000 Pro。**官方 FAQ 沒公布各卡型號與費率** |
-| NVIDIA 商城標價 16,000 美元 | ❓ 未能核實 | 影片引 Thunder Compute 文章;我沒讀原文 |
-| H100 灰色、需升級 AI Ultra | ⚠️ 部分 | 影片所見屬實;Sulat 引 Colab PM 說 H100 與 G4 只給 Pro+ 訂閱,**隨方案可能變動** |
-| G4 每小時約扣 **12.35** 單元 | ⚠️ 與他人實測不同 | Sulat 引 Cody Collier(2026-07-27)實測 G4 約 **8.90**、H100 約 18.05;**官方不公布費率**,可能隨時間調整,以 `colab usage` 當下顯示為準 |
-| 200 單元約 16 小時、600 單元約 48 小時 | ✅ 算術 | 200÷12.35≈16.2、600÷12.35≈48.6 |
-| 按單買價折算 G4 每小時約 1.23 美元 | ✅ 算術(⚠️ 前提) | 9.99 美元買 100 單元(Sulat 轉引第三方)×12.35÷100≈1.23;**說明欄自述,我沒查 Colab 官方價** |
-| RunPod 租 RTX PRO 6000 每小時 2.69 美元 | ✅(⚠️ 口徑) | RunPod 價格頁:**Secure Cloud 2.69**;**Community Cloud 是 1.69**,影片只取較貴的 |
-| 單元 90 天有效 | ❓ 未能核實 | FAQ 未寫;影片說已攢 3 個月、首日測完剩 589 個 |
-| Qwen-Image-2512:1664×928 橫圖 | ✅ | HF 頁 Quick Start:16:9 為 **1664×928**;授權 **Apache-2.0**、20B 參數 |
-| LTX-2.5 需先在網頁同意、可音畫同出 | ✅ | HF 頁:閘門模型;「synchronized, high-fidelity video and audio」;授權 **LTX-2.x Community License**(年營收低於 1,000 萬美元可免費商用,超過需另簽) |
-| 單線程下 71GB 約 20 分鐘、`hf_xet` 省約 15 分鐘 | 作者實測,未核實 | 我沒下載;HF 頁沒給總檔案大小 |
-| 免費試用不含、僅限 Colab 有付費方案的國家 | 未查 | 說明欄寫明;我沒查國家清單 |
-| A100 一段 5 秒 1080p 約 103 秒、Colab 每月約 500 段、Flow 約 33 條 10 秒 720p | 作者實測/推算 | Flow 點數:Pro 1,000 點(方案頁),**每條所需點數我沒查** |
+- AI Pro 方案每月附 200 個 Colab 單元(Google AI 方案頁:Plus 50、Pro 200、Ultra 20x 2,000);可選 G4(約 96GB、作者實機查得是 NVIDIA RTX PRO 6000)或 A100 80GB。
+- Colab 命令列 `colab new --gpu G4` 只支援 Linux 與 macOS,Windows 只能走網頁(官方 README)。
+- 費率官方不公布:作者實測 G4 約 12.35 單元/小時,他人(Sulat 轉引)實測約 8.90;依 12.35 推算 200 單元約 16 小時。預算規劃別只信單一數字,以 `colab usage` 當下顯示為準。
+- 單元從 `colab new` 計到 `colab stop`,忘了停機就一直扣;用完立刻 `colab stop` 或刪除執行階段,費率回 0。
+- 下載模型最耗單元:作者實測 71GB 單線程約 20 分鐘,改用 `hf_xet` 約省 15 分鐘(作者自測,未證實)。
+- 模型:Qwen-Image-2512(Apache-2.0,橫圖 1664×928)出圖;LTX-2.5 為閘門模型,需先在 HF 網頁同意,可音畫同出。LTX-2.x 授權年營收低於 1,000 萬美元可免費商用,超過需另簽。
+- 作者自測數字(未證實):單段 1664×928 出圖 43–45 秒、A100 5 秒 1080p 影片約 103 秒、單元 90 天效期(官方 FAQ 未寫)。
+- 方法:先小任務量一次實際扣費,再自己算每小時費率;已含在訂閱內的單元,重點是不浪費而非比租賃便宜。
 
 ## 1. 影片重點(時間為事件時間,連結已提前 10 秒)
 
@@ -75,9 +65,32 @@ flowchart TD
 - Linux/macOS 用命令列 `colab new --gpu G4` 失敗(503)就改 `A100`,兩張輪流請求;**Windows 用戶只能走網頁**,可挑美國低峰時段多試幾次。
 
 ### 案例 4|和租 GPU 比價
-- 本表的 1.23 美元是**單買單元折算**;若你已經訂 AI Pro,200 單元已含在訂閱內。對照 RunPod Community Cloud 的 1.69 美元,不一定比租賃便宜多少,**重點在「已含在訂閱裡」**。
+- 附錄核實表的 1.23 美元是**單買單元折算**;若你已經訂 AI Pro,200 單元已含在訂閱內。對照 RunPod Community Cloud 的 1.69 美元,不一定比租賃便宜多少,**重點在「已含在訂閱裡」**。
 
-## 字幕還原(推定)
+## 附錄:查證紀錄
+
+### 核實總表
+
+| 影片說法 | 判定 | 依據 |
+|---|---|---|
+| AI Pro 每月 200 個 Colab 單元,Plus 50、Ultra 2,000 | ✅ | Google AI 方案頁:Plus 50 個、Pro 200 點、Ultra 5x 1,000 點、**Ultra 20x 2,000 個**(影片只講 2,000 那一檔) |
+| Colab 命令列支援 Linux 與 macOS、`colab new --gpu G4` | ✅(⚠️ 不支援 Windows) | 官方 README:「currently supports **Linux and macOS** only. Windows is not supported」;指令含 `colab new [--gpu]`、`colab stop`、`colab usage`;GPU 清單含 T4、L4、**G4**、H100、A100 |
+| 沒分到卡約 73 秒後回 503、不扣單元 | ❓ 未能核實 | README 沒寫 503 行為;Sulat 報導說單元「從 `colab new` 算到 `colab stop`」,與「沒分到不扣」不矛盾,但沒直接證實 |
+| G4 實為 NVIDIA RTX PRO 6000、96GB | ✅(⚠️ 關係) | 影片在機器上實查;Sulat 引用 Aaron Ring 的說法也稱 G4 即 RTX6000 Pro。**官方 FAQ 沒公布各卡型號與費率** |
+| NVIDIA 商城標價 16,000 美元 | ❓ 未能核實 | 影片引 Thunder Compute 文章;我沒讀原文 |
+| H100 灰色、需升級 AI Ultra | ⚠️ 部分 | 影片所見屬實;Sulat 引 Colab PM 說 H100 與 G4 只給 Pro+ 訂閱,**隨方案可能變動** |
+| G4 每小時約扣 **12.35** 單元 | ⚠️ 與他人實測不同 | Sulat 引 Cody Collier(2026-07-27)實測 G4 約 **8.90**、H100 約 18.05;**官方不公布費率**,可能隨時間調整,以 `colab usage` 當下顯示為準 |
+| 200 單元約 16 小時、600 單元約 48 小時 | ✅ 算術 | 200÷12.35≈16.2、600÷12.35≈48.6 |
+| 按單買價折算 G4 每小時約 1.23 美元 | ✅ 算術(⚠️ 前提) | 9.99 美元買 100 單元(Sulat 轉引第三方)×12.35÷100≈1.23;**說明欄自述,我沒查 Colab 官方價** |
+| RunPod 租 RTX PRO 6000 每小時 2.69 美元 | ✅(⚠️ 口徑) | RunPod 價格頁:**Secure Cloud 2.69**;**Community Cloud 是 1.69**,影片只取較貴的 |
+| 單元 90 天有效 | ❓ 未能核實 | FAQ 未寫;影片說已攢 3 個月、首日測完剩 589 個 |
+| Qwen-Image-2512:1664×928 橫圖 | ✅ | HF 頁 Quick Start:16:9 為 **1664×928**;授權 **Apache-2.0**、20B 參數 |
+| LTX-2.5 需先在網頁同意、可音畫同出 | ✅ | HF 頁:閘門模型;「synchronized, high-fidelity video and audio」;授權 **LTX-2.x Community License**(年營收低於 1,000 萬美元可免費商用,超過需另簽) |
+| 單線程下 71GB 約 20 分鐘、`hf_xet` 省約 15 分鐘 | 作者實測,未核實 | 我沒下載;HF 頁沒給總檔案大小 |
+| 免費試用不含、僅限 Colab 有付費方案的國家 | 未查 | 說明欄寫明;我沒查國家清單 |
+| A100 一段 5 秒 1080p 約 103 秒、Colab 每月約 500 段、Flow 約 33 條 10 秒 720p | 作者實測/推算 | Flow 點數:Pro 1,000 點(方案頁),**每條所需點數我沒查** |
+
+### 字幕還原(推定)
 
 | Whisper 寫法 | 推定 |
 |---|---|

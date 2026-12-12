@@ -1,6 +1,6 @@
 # Caterpillar:賣挖土機的百年公司怎麼變成 AI 電力股,以及股價腰斬後的估值(Nick 美股咖啡館 + 財報原文核實)
 
-> 整理自 YouTube「Nick 美股咖啡館」〈旅居紐西蘭最後一天,我「挖」到一檔罕見優質美股!穩定擊敗大盤:無腦買入?〉(2026-12-09,30 分 49 秒,影片 ID `t0NcE_OSSRc`)。字幕軌標示為 zh-TW,但**後半段(約 10 分鐘後)是未校對的語音辨識**,錯字很多,見文末「字幕還原」。我只讀字幕與說明欄,**沒有看畫面**,所以他螢幕上的圖表與試算表我沒看到。
+> 整理自 YouTube「Nick 美股咖啡館」〈旅居紐西蘭最後一天,我「挖」到一檔罕見優質美股!穩定擊敗大盤:無腦買入?〉(2026-12-09,30 分 49 秒,影片 ID `t0NcE_OSSRc`)。字幕軌標示為 zh-TW,但**後半段(約 10 分鐘後)是未校對的語音辨識**,錯字很多,見附錄「字幕還原」。我只讀字幕與說明欄,**沒有看畫面**,所以他螢幕上的圖表與試算表我沒看到。
 >
 > **立場與利益聲明:** ① 片頭與片尾都在推 **Seeking Alpha 黑五優惠的聯盟連結**([0:39](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=29s)),說明欄另有盈透證券(IB)推薦連結,片尾請觀眾點擊當作贊助;② 他販售 Excel 估值模型;③ 影片中**沒有說明自己是否持有** Caterpillar,只說對這家公司「有一點私人情感」(他是土木系畢業)。
 >
@@ -11,6 +11,17 @@
 ## 一句話總結
 
 作者的主張:Caterpillar 靠資料中心用的發電機吃到 AI 紅利,訂單排到 2029–2030 年;股價從一千多跌到 563 美元後,他用現金流折現估出合理價約 550 美元,結論是**「差不多合理、稱不上便宜」**。我的核實:事實骨架大多成立,但有三處會改變判斷:**①「成長 36%、75%」是終端銷售統計,財報營收只成長 18% 與 30%;② 他引用的長期目標(年複合成長 5–7%)已在 2026 年 4 月上調為 6–9%;③ 他自稱保守的現金流成長假設,其實高於公司自己給的目標上限。**
+
+## 重點整理
+
+- 財報口徑:2026 年第三季 Power & Energy 財報營收 87.84 億美元(+18%)、發電 34.21 億美元(+30%);作者說的 +36%、+75% 是執行長口中的 sales to users(終端銷售統計),不是財報營收。
+- 積壓訂單 780 億美元創紀錄(+96%,較去年同期增加約 380 億),58% 預計 12 個月內出貨;往復式引擎大單排到 2029、渦輪排到 2030(執行長 Joe Creed,2026-10-29 法說)。
+- 長期目標:作者引用的營收年複合成長 5–7% 已在 2026-04-30 第一季法說上調為 6–9%;2030 年服務收入目標 300 億美元(2025 年服務收入仍是 240 億,持平);自由現金流目標區間 60–150 億美元。
+- 為什麼跌:公司說 2026 全年調整後營業利潤率接近目標區間底部(不含 IEEPA 關稅回收),原因有三個:策略性投資、關稅(全年約 22 億美元)、能源價格高導致運費上升。
+- 股價與市值:2026-12-08 收 563.40,較 2026-06-30 收盤歷史新高 1,064.90 低約 47%;市值以 4.576 億股計約 2,580 億美元(作者說 2,680 億有誤)。
+- 作者估值:保守情境(前五年每年 15%、後五年 10%)得約 550 美元,樂觀情境(20%、15%)得約 830 美元,結論是「差不多合理、稱不上便宜」;他的試算表我無法重算。
+- 我的判讀(本筆記推論):他稱「保守」的 15% 現金流成長,五年後約 211 億,高於公司目標上限 150 億約四成,所以不是真的保守;營收目標只有 6–9%,差距得靠利潤率擴張,但公司說今年利潤率在區間底部。
+- 風險與限制:訂單出貨比從年初約 1.7 降到約 1.3;2029–2030 年交貨有許可與交易對手信用風險;晨星「寬護城河」只在搜尋摘要看到,未能核實。⚠️非投資建議。
 
 ```mermaid
 flowchart TD
@@ -25,39 +36,31 @@ flowchart TD
     H --> J["產能跟不跟得上"]
 ```
 
----
-
 ## 1. 作者的論點與核實
 
 ### 1.1 公司與護城河
 
-| 作者說法 | 時間點 | 核實 | 判定 |
-|---|---|---|---|
-| 股價 563、市值 2,680 億美元 | [10:37](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=627s) | 12/8 收盤 563.40。市值以 4.576 億股計約 **2,580 億**,不是 2,680 億 | ✅ 股價;⚠️ 市值略高估 |
-| 今年 6 月股價一千多,半年內近腰斬 | [10:50](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=640s) | 收盤歷史新高 **1,064.90(2026-06-30)**;12/8 較該價低 47% | ✅ |
-| 晨星給最高等級的寬護城河 | [11:06](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=656s) | 晨星頁面回 403,只在搜尋摘要看到「Wide」;**晨星自己寫的護城河來源我沒讀到** | ❓ 未能核實 |
-| 護城河來自售後服務、機具聯網預測更換、轉換成本 | [11:23](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=673s)、[12:10](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=720s) | 這是作者的歸因。能找到的第三方說法是品牌、經銷網、自家金融;「轉換成本」是否為晨星的理由無法確認 | ❓ 作者觀點 |
-| 預估本益比 25 倍以下 | [12:27](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=737s) | 二手報價:預估本益比約 17–18 倍 | ✅(二手) |
-| 去年滿 100 歲 | [14:59](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=889s) | 10-K:1925 年於加州成立 | ✅ |
-| 四個部門:Power & Energy、營建、資源、金融 | [15:24](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=914s) | 一致。Energy & Transportation 於 **2025-11-04 投資人日**改名 Power & Energy。影片沒提:鐵路業務 2026 年起移到資源部門,歷史數字已重編 | ✅ |
+- 股價 563、市值:12/8 收盤 563.40;市值約 2,580 億美元,作者在 [10:37](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=627s) 說的 2,680 億略高估。
+- 今年 6 月股價一千多、半年內近腰斬([10:50](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=640s)):收盤歷史新高 1,064.90(2026-06-30),12/8 較該價低 47%。
+- 晨星給最高等級的寬護城河([11:06](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=656s)):晨星頁面回 403,只在搜尋摘要看到「Wide」,護城河來源未能核實。
+- 護城河來自售後服務、機具聯網預測更換、轉換成本([11:23](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=673s)、[12:10](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=720s)):這是作者的歸因;第三方說法是品牌、經銷網、自家金融,「轉換成本」是否為晨星理由無法確認。
+- 預估本益比 25 倍以下([12:27](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=737s)):二手報價約 17–18 倍(二手)。
+- 去年滿 100 歲([14:59](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=889s)):10-K 寫 1925 年於加州成立,屬實。
+- 四個部門([15:24](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=914s)):Power & Energy、營建、資源、金融,一致。Energy & Transportation 於 2025-11-04 投資人日改名 Power & Energy;影片沒提的是鐵路業務 2026 年起移到資源部門,歷史數字已重編。
 
 ### 1.2 股東報酬
 
-| 作者說法 | 時間點 | 核實 | 判定 |
-|---|---|---|---|
-| 股息連續 33 年成長 | [14:10](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=840s) | 2026 年 6 月新聞稿寫 32 年;第三季法說財務長:「this year will mark 33 consecutive years」。算進 2026 年是 33 | ✅ |
-| 殖利率 1.1%、配發率 24% | [14:27](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=857s) | 季配 1.63 美元(年增 8%);以 563 計殖利率約 1.11%–1.16%;配發率約 25%(另一家報價網站顯示 31.6%) | ✅ |
-| 1996 年至今含息報酬六千多趴,大盤「a hundred something percent」 | [13:42](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=812s) | 以還原收盤價自算(1996-01-02 至 2026-12-10):**CAT 約 +7,500%,標普 500 含息約 +1,900%**。Caterpillar 大幅領先屬實,但大盤不是一百多趴。字幕在這裡可能聽錯(例如 a thousand) | ✅ 方向;⚠️ 大盤數字照字面不對 |
+- 股息連續 33 年成長([14:10](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=840s)):2026 年 6 月新聞稿寫 32 年,第三季法說財務長說「this year will mark 33 consecutive years」,算進 2026 年是 33,屬實。
+- 殖利率 1.1%、配發率 24%([14:27](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=857s)):季配 1.63 美元(年增 8%),以 563 計殖利率約 1.11%–1.16%,配發率約 25%(另一家報價網站顯示 31.6%)。
+- 1996 年至今含息報酬六千多趴,大盤「a hundred something percent」([13:42](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=812s)):以還原收盤價自算(1996-01-02 至 2026-12-10),CAT 約 +7,500%、標普 500 含息約 +1,900%。Caterpillar 大幅領先屬實,但大盤不是一百多趴,字幕可能聽錯(例如 a thousand)。
 
 ### 1.3 AI 與發電
 
-| 作者說法 | 時間點 | 核實 | 判定 |
-|---|---|---|---|
-| 2025 年 Power & Energy 對外營收 270 億,首度超過營建的 248 億;看總營收 2023 年就超過了 | [15:10](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=900s)、[19:40](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1170s) | 10-K 部門附註(重編前,百萬美元)見下表,數字吻合 | ✅ |
-| 今年第三季 Power & Energy 成長 36%,發電成長 75% | [16:29](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=979s) | 這兩個數字是執行長口中的 **sales to users(終端銷售統計)**。**財報營收:Power & Energy 87.84 億對 74.63 億,+18%;發電 34.21 億對 26.34 億,+30%** | ⚠️ 需修正 |
-| 發電機過去賣給遠洋漁業、偏遠醫院當備用,現在在資料中心變主力電源 | [17:32](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1042s) | 第三季法說:「prime power demand continues to trend higher」。第一季法說:PROPWR 最多 2.1 GW 的大型燃氣發電機組作主力發電,並稱這是第六份至少 1 GW 的主力電源協議。**同一批法說也說:柴油備用機組仍是持續成長的基本盤** | ✅(補但書) |
-| 法說:往復式引擎訂單排到 2029、渦輪排到 2030 | [18:01](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1071s) | 執行長 Joe Creed,2026-10-29:「we are now taking some large reciprocating orders as far out as 2029 and turbine orders into 2030.」 | ✅ |
-| 類比美光:原本是循環股,AI 後訂單簽長約,敘事邏輯變了 | [18:27](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1097s) | 作者的類比。記憶體循環的歷史對照見 [[memory-cycle-history-1995-2018-vs-ai]] | 作者觀點 |
+- 2025 年 Power & Energy 對外營收 270 億,首度超過營建的 248 億;看總營收 2023 年就超過了([15:10](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=900s)、[19:40](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1170s)):10-K 部門附註數字吻合,見下表。
+- 今年第三季 Power & Energy 成長 36%、發電成長 75%([16:29](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=979s)):這是 sales to users 統計。財報營收 Power & Energy 87.84 億對 74.63 億(+18%),發電 34.21 億對 26.34 億(+30%)。
+- 發電機從備用變資料中心主力電源([17:32](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1042s)):第三季法說稱「prime power demand continues to trend higher」;第一季法說:PROPWR 最多 2.1 GW 大型燃氣發電機組作主力發電,為第六份至少 1 GW 的主力電源協議。但同批法說也說柴油備用機組仍是持續成長的基本盤。
+- 往復式引擎訂單排到 2029、渦輪排到 2030([18:01](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1071s)):執行長 Joe Creed 2026-10-29 原話「we are now taking some large reciprocating orders as far out as 2029 and turbine orders into 2030.」,屬實。
+- 類比美光,原本是循環股、AI 後簽長約([18:27](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1097s)):作者的類比,記憶體循環的歷史對照見 [[memory-cycle-history-1995-2018-vs-ai]]。
 
 部門營收(10-K,百萬美元,鐵路業務重編前):
 
@@ -71,24 +74,22 @@ flowchart TD
 
 ### 1.4 服務收入與長期目標
 
-| 作者說法 | 時間點 | 核實 | 判定 |
-|---|---|---|---|
-| 想學蘋果轉服務;2016 到 2024 服務收入增加 100 億 | [20:48](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1238s) | 投資人日:2016 年以來加了 100 億、增幅 71%,2024 年達 240 億 | ✅ |
-| 服務占比一直在 37–38%,沒有起來 | [21:02](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1252s) | 占機具與能源銷售:2024 年 39%、2025 年 37.5%。**2025 年服務收入仍是 240 億,持平** | ✅ |
-| 2026 年原本目標 280 億,新目標 300 億 | [22:37](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1347s) | 新目標原文:「$30 billion by 2030」。舊目標是「以 2016 年為基期翻倍」,換算約 280 億;**「2026 年」這個期限我沒讀到** | ✅ 新目標;❓ 舊期限 |
-| 未來營收年複合成長 5–7%,過去五年 4% | [22:02](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1312s) | 2025 年 11 月投資人日確是 5–7%(2024–2030)。**2026-04-30 第一季法說已上調為 6–9%**;發電銷售目標上調為 2030 年達 2024 年的三倍以上 | ⚠️ 需修正(資料過期) |
-| 營收到 1,000 億時營業利潤率上看 25% | [22:24](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1334s) | 投資人日把目標區間延伸到營收 600–1,000 億、利潤率 15%–25%,隨營收遞增。1,000 億時的確切區間我沒讀到 | ✅ 大致 |
-| 自由現金流目標 60–150 億,過去五年平均約 70 億 | [23:02](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1372s) | 目標區間 60–150 億屬實(原為 50–100 億)。五年平均 70 億我沒核對 | ✅ 區間 |
-| 股息維持高個位數成長 | [23:40](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1410s) | 「high single digit dividend raises… between now and 2030」 | ✅ |
+- 想學蘋果轉服務,2016 到 2024 服務收入增加 100 億([20:48](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1238s)):投資人日確認 2016 年以來加了 100 億、增幅 71%,2024 年達 240 億。
+- 服務占比一直在 37–38%([21:02](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1252s)):占機具與能源銷售 2024 年 39%、2025 年 37.5%;2025 年服務收入仍是 240 億,持平。
+- 2026 年原本目標 280 億,新目標 300 億([22:37](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1347s)):新目標原文「$30 billion by 2030」;舊目標是以 2016 年為基期翻倍,約 280 億,「2026 年」這個期限我沒讀到(待查)。
+- 營收年複合成長 5–7%,過去五年 4%([22:02](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1312s)):2025 年 11 月投資人日確是 5–7%(2024–2030),但 2026-04-30 第一季法說已上調為 6–9%,發電銷售目標上調為 2030 年達 2024 年的三倍以上。作者引用的是過期資料。
+- 營收到 1,000 億時營業利潤率上看 25%([22:24](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1334s)):投資人日把目標區間延伸到營收 600–1,000 億、利潤率 15%–25%、隨營收遞增;1,000 億時的確切區間我沒讀到。
+- 自由現金流目標 60–150 億,過去五年平均約 70 億([23:02](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1372s)):目標區間屬實(原為 50–100 億),五年平均 70 億我沒核對。
+- 股息維持高個位數成長([23:40](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1410s)):公司說「high single digit dividend raises… between now and 2030」,屬實。
 
 ### 1.5 為什麼跌
 
-| 作者說法 | 時間點 | 核實 | 判定 |
-|---|---|---|---|
-| 全年營業利潤率只會到目標區間下緣 | [24:01](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1431s) | 財務長:「Excluding IEEPA tariff recoveries, our full year adjusted operating profit margin is expected to be near the bottom of our target range.」 | ✅ |
-| 原因是關稅 | [24:26](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1456s) | 公司講了**三個**原因:策略性投資、關稅、能源價格高導致運費上升。2026 全年關稅成本約 22 億美元(不含已回收的約 5.2 億) | ⚠️ 需補充 |
-| 高點時股價對營運現金流 35 倍,過去十年頂多 20 倍 | [24:47](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1477s) | 我沒有取得這個倍數的歷史序列 | ❓ 未能核實 |
-| 分析師預估未來五年每股盈餘年增 18.5%,過去五年 12% | [26:08](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1558s) | 各家資料商差很大:一家顯示未來五年 26.7%、過去五年 28%;另一家三年預估 26.4%。**沒有一手來源** | ❓ 未能核實 |
+- 全年營業利潤率只會到目標區間下緣([24:01](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1431s)):財務長原話「Excluding IEEPA tariff recoveries, our full year adjusted operating profit margin is expected to be near the bottom of our target range.」,屬實。
+- 原因是關稅([24:26](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1456s)):公司講了三個原因,策略性投資、關稅、能源價格高導致運費上升;2026 全年關稅成本約 22 億美元(不含已回收的約 5.2 億)。作者只講關稅,需補充。
+- 高點時股價對營運現金流 35 倍,過去十年頂多 20 倍([24:47](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1477s)):我沒有取得這個倍數的歷史序列(未能核實)。
+- 分析師預估未來五年每股盈餘年增 18.5%,過去五年 12%([26:08](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1558s)):各家資料商差很大(一家顯示未來五年 26.7%、過去五年 28%;另一家三年預估 26.4%),沒有一手來源(未能核實)。
+
+完整的作者說法、時間點與判定(✅/⚠️/❓)逐列表格,見附錄「A. 作者論點逐項核實表」。
 
 ---
 
@@ -123,6 +124,12 @@ flowchart TD
 - 影片上架隔天(12/10)股價盤中約 541 美元,跌約 5.9%(二手報價,盤中數字)。
 
 ---
+## 附:前半段的旅居雜談(僅摘要)
+
+- 11 月開銷約 15.7 萬新台幣,10 月約 23.5 萬;少了長程機票,但塔斯馬尼亞與紐西蘭南北島三地租車加油近 3 萬([1:30](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=80s))。
+- 他的心得:不必逼自己在最短時間找到人生志業,先出門做點什麼,「one thing leads to another」([7:29](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=439s))。
+- 選 Caterpillar 的起因:在皇后鎮民宿遇到一位以開挖土機為專長申請簽證的人([8:47](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=517s))。
+
 
 ## 3. 應用案例
 
@@ -153,13 +160,62 @@ Caterpillar 每季會講兩種數字,差很多:
 
 ---
 
-## 附:前半段的旅居雜談(僅摘要)
+## 附錄:查證紀錄
 
-- 11 月開銷約 15.7 萬新台幣,10 月約 23.5 萬;少了長程機票,但塔斯馬尼亞與紐西蘭南北島三地租車加油近 3 萬([1:30](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=80s))。
-- 他的心得:不必逼自己在最短時間找到人生志業,先出門做點什麼,「one thing leads to another」([7:29](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=439s))。
-- 選 Caterpillar 的起因:在皇后鎮民宿遇到一位以開挖土機為專長申請簽證的人([8:47](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=517s))。
+### A. 作者論點逐項核實表
 
-## 字幕還原
+#### 1.1 公司與護城河
+
+| 作者說法 | 時間點 | 核實 | 判定 |
+|---|---|---|---|
+| 股價 563、市值 2,680 億美元 | [10:37](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=627s) | 12/8 收盤 563.40。市值以 4.576 億股計約 **2,580 億**,不是 2,680 億 | ✅ 股價;⚠️ 市值略高估 |
+| 今年 6 月股價一千多,半年內近腰斬 | [10:50](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=640s) | 收盤歷史新高 **1,064.90(2026-06-30)**;12/8 較該價低 47% | ✅ |
+| 晨星給最高等級的寬護城河 | [11:06](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=656s) | 晨星頁面回 403,只在搜尋摘要看到「Wide」;**晨星自己寫的護城河來源我沒讀到** | ❓ 未能核實 |
+| 護城河來自售後服務、機具聯網預測更換、轉換成本 | [11:23](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=673s)、[12:10](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=720s) | 這是作者的歸因。能找到的第三方說法是品牌、經銷網、自家金融;「轉換成本」是否為晨星的理由無法確認 | ❓ 作者觀點 |
+| 預估本益比 25 倍以下 | [12:27](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=737s) | 二手報價:預估本益比約 17–18 倍 | ✅(二手) |
+| 去年滿 100 歲 | [14:59](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=889s) | 10-K:1925 年於加州成立 | ✅ |
+| 四個部門:Power & Energy、營建、資源、金融 | [15:24](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=914s) | 一致。Energy & Transportation 於 **2025-11-04 投資人日**改名 Power & Energy。影片沒提:鐵路業務 2026 年起移到資源部門,歷史數字已重編 | ✅ |
+
+#### 1.2 股東報酬
+
+| 作者說法 | 時間點 | 核實 | 判定 |
+|---|---|---|---|
+| 股息連續 33 年成長 | [14:10](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=840s) | 2026 年 6 月新聞稿寫 32 年;第三季法說財務長:「this year will mark 33 consecutive years」。算進 2026 年是 33 | ✅ |
+| 殖利率 1.1%、配發率 24% | [14:27](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=857s) | 季配 1.63 美元(年增 8%);以 563 計殖利率約 1.11%–1.16%;配發率約 25%(另一家報價網站顯示 31.6%) | ✅ |
+| 1996 年至今含息報酬六千多趴,大盤「a hundred something percent」 | [13:42](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=812s) | 以還原收盤價自算(1996-01-02 至 2026-12-10):**CAT 約 +7,500%,標普 500 含息約 +1,900%**。Caterpillar 大幅領先屬實,但大盤不是一百多趴。字幕在這裡可能聽錯(例如 a thousand) | ✅ 方向;⚠️ 大盤數字照字面不對 |
+
+#### 1.3 AI 與發電
+
+| 作者說法 | 時間點 | 核實 | 判定 |
+|---|---|---|---|
+| 2025 年 Power & Energy 對外營收 270 億,首度超過營建的 248 億;看總營收 2023 年就超過了 | [15:10](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=900s)、[19:40](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1170s) | 10-K 部門附註(重編前,百萬美元)見下表,數字吻合 | ✅ |
+| 今年第三季 Power & Energy 成長 36%,發電成長 75% | [16:29](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=979s) | 這兩個數字是執行長口中的 **sales to users(終端銷售統計)**。**財報營收:Power & Energy 87.84 億對 74.63 億,+18%;發電 34.21 億對 26.34 億,+30%** | ⚠️ 需修正 |
+| 發電機過去賣給遠洋漁業、偏遠醫院當備用,現在在資料中心變主力電源 | [17:32](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1042s) | 第三季法說:「prime power demand continues to trend higher」。第一季法說:PROPWR 最多 2.1 GW 的大型燃氣發電機組作主力發電,並稱這是第六份至少 1 GW 的主力電源協議。**同一批法說也說:柴油備用機組仍是持續成長的基本盤** | ✅(補但書) |
+| 法說:往復式引擎訂單排到 2029、渦輪排到 2030 | [18:01](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1071s) | 執行長 Joe Creed,2026-10-29:「we are now taking some large reciprocating orders as far out as 2029 and turbine orders into 2030.」 | ✅ |
+| 類比美光:原本是循環股,AI 後訂單簽長約,敘事邏輯變了 | [18:27](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1097s) | 作者的類比。記憶體循環的歷史對照見 [[memory-cycle-history-1995-2018-vs-ai]] | 作者觀點 |
+
+#### 1.4 服務收入與長期目標
+
+| 作者說法 | 時間點 | 核實 | 判定 |
+|---|---|---|---|
+| 想學蘋果轉服務;2016 到 2024 服務收入增加 100 億 | [20:48](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1238s) | 投資人日:2016 年以來加了 100 億、增幅 71%,2024 年達 240 億 | ✅ |
+| 服務占比一直在 37–38%,沒有起來 | [21:02](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1252s) | 占機具與能源銷售:2024 年 39%、2025 年 37.5%。**2025 年服務收入仍是 240 億,持平** | ✅ |
+| 2026 年原本目標 280 億,新目標 300 億 | [22:37](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1347s) | 新目標原文:「$30 billion by 2030」。舊目標是「以 2016 年為基期翻倍」,換算約 280 億;**「2026 年」這個期限我沒讀到** | ✅ 新目標;❓ 舊期限 |
+| 未來營收年複合成長 5–7%,過去五年 4% | [22:02](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1312s) | 2025 年 11 月投資人日確是 5–7%(2024–2030)。**2026-04-30 第一季法說已上調為 6–9%**;發電銷售目標上調為 2030 年達 2024 年的三倍以上 | ⚠️ 需修正(資料過期) |
+| 營收到 1,000 億時營業利潤率上看 25% | [22:24](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1334s) | 投資人日把目標區間延伸到營收 600–1,000 億、利潤率 15%–25%,隨營收遞增。1,000 億時的確切區間我沒讀到 | ✅ 大致 |
+| 自由現金流目標 60–150 億,過去五年平均約 70 億 | [23:02](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1372s) | 目標區間 60–150 億屬實(原為 50–100 億)。五年平均 70 億我沒核對 | ✅ 區間 |
+| 股息維持高個位數成長 | [23:40](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1410s) | 「high single digit dividend raises… between now and 2030」 | ✅ |
+
+#### 1.5 為什麼跌
+
+| 作者說法 | 時間點 | 核實 | 判定 |
+|---|---|---|---|
+| 全年營業利潤率只會到目標區間下緣 | [24:01](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1431s) | 財務長:「Excluding IEEPA tariff recoveries, our full year adjusted operating profit margin is expected to be near the bottom of our target range.」 | ✅ |
+| 原因是關稅 | [24:26](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1456s) | 公司講了**三個**原因:策略性投資、關稅、能源價格高導致運費上升。2026 全年關稅成本約 22 億美元(不含已回收的約 5.2 億) | ⚠️ 需補充 |
+| 高點時股價對營運現金流 35 倍,過去十年頂多 20 倍 | [24:47](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1477s) | 我沒有取得這個倍數的歷史序列 | ❓ 未能核實 |
+| 分析師預估未來五年每股盈餘年增 18.5%,過去五年 12% | [26:08](https://www.youtube.com/watch?v=t0NcE_OSSRc&t=1558s) | 各家資料商差很大:一家顯示未來五年 26.7%、過去五年 28%;另一家三年預估 26.4%。**沒有一手來源** | ❓ 未能核實 |
+
+### B. 字幕還原
 
 後半段字幕是語音辨識原稿。下列為我依上下文與財報用語的**推定**:
 
@@ -181,6 +237,15 @@ Caterpillar 每季會講兩種數字,差很多:
 | 訂單已經簽到八幾年之後 | 推定「二八年之後」 | 低 |
 | 大盤 a hundred something percent | 可能是 a thousand something | 低,見 1.2 |
 
+## 相關筆記
+
+- [[ai-proof-five-moat-stocks-nick]] — 同作者,用護城河挑不怕 AI 的公司
+- [[google-amazon-q3-2026-selloff-nick]] — 同作者,財報後大跌的加碼邏輯與估值推演
+- [[when-to-add-reason-not-percent-fico-nick]] — 同作者,下跌後加碼看理由不看跌幅
+- [[memory-cycle-history-1995-2018-vs-ai]] — 記憶體循環史,對照「AI 讓循環股變長約」的說法
+- [[ai-adoption-electricity-revolution-analogy]] — AI 與電力基礎建設的類比
+- [[viking-holdings-river-cruise-moat]] — 另一個非軟體業護城河的個股分析
+
 ## 來源
 
 - Nick 美股咖啡館影片:https://www.youtube.com/watch?v=t0NcE_OSSRc (字幕帶時間;後半為語音辨識;未看畫面)
@@ -195,12 +260,3 @@ Caterpillar 每季會講兩種數字,差很多:
 - 未能讀到:晨星的護城河報告(403);分析師共識的一手來源
 
 > ⚠️ 非投資建議。財報數字由查證工具讀取官方文件後回報,下單前請自己開 8-K 與 10-K 對一次。
-
-## 相關筆記
-
-- [[ai-proof-five-moat-stocks-nick]] — 同作者,用護城河挑不怕 AI 的公司
-- [[google-amazon-q3-2026-selloff-nick]] — 同作者,財報後大跌的加碼邏輯與估值推演
-- [[when-to-add-reason-not-percent-fico-nick]] — 同作者,下跌後加碼看理由不看跌幅
-- [[memory-cycle-history-1995-2018-vs-ai]] — 記憶體循環史,對照「AI 讓循環股變長約」的說法
-- [[ai-adoption-electricity-revolution-analogy]] — AI 與電力基礎建設的類比
-- [[viking-holdings-river-cruise-moat]] — 另一個非軟體業護城河的個股分析

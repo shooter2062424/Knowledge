@@ -6,10 +6,22 @@
 **整理日期:** 2026-11-25(2026-12-11 增補 §8)
 
 > ⚠️ **立場揭露:** 作者在說明欄推廣自己的 Skool 付費社群(「完整文章與提示詞模板」放在社群內),片尾也推廣自家「AI 實戰營」。**本文不轉述付費內容**。說明欄另附作者自己的 Muse 邀請碼,作者與被邀請者**雙方各得 token**,所以作者在推薦註冊上有利益。作者在 [11:59](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=709s) 自述「這支影片沒有贊助商」。
-> ⚠️ **性質說明:** 這是個人實測示範(作者在台灣、用 VPN 註冊)。**定價與額度是會變的**,見下方核實表,影片說的月費與官方報導不一致。
+> ⚠️ **性質說明:** 這是個人實測示範(作者在台灣、用 VPN 註冊)。**定價與額度是會變的**,影片說的月費與官方報導不一致(以 §8 更正為準)。
 > 📎 同一產品的產業面(為何爆紅、成本、誰會贏)見 [[personal-agent-muse-meta-google-race]];同類產品比較見 [[always-on-agent-grok-bot-lee-robinson]]。
 
 ---
+
+## 重點整理
+
+- Muse 是 Meta 的個人 Agent:每人一台含瀏覽器的雲端 Linux 電腦(muse.ai 官方說明),可長期記憶、會主動推事情給你;FB、IG、Threads 若在同一個 Accounts Center 會自動連上,而且只看得到使用者本人看得到的內容(Meta 新聞稿 2026-11-23)。
+- 台灣已於 2026-12-10 上線(中央社、iThome 報導),不再需要 VPN;需滿 18 歲、iOS 18 以上,App Store 供應商為 Meta Platforms。影片一的 VPN 註冊流程已過時。
+- 付費方案以 §8 為準:美國 Power 每月 20 美元、Maximum 每月 100 美元(Meta 說明中心)。影片一說的「每月 16 美金」是錯的;影片二說台灣 530 元與 2,700 元,但聯合報與 VOCO 報導是 650 元與 3,300 元,差異未查到解釋,下單前以 app 內升級頁為準(價格未證實)。
+- 設定上先做兩件事:到「資料控制」關掉 AI 訓練開關(預設開啟,關掉後回溯適用);權限先選 Always ask,不要按 Always allow。
+- Always allow 的範圍是「同一連接器的同一類動作」,比直覺大。財星報導(2026-10-19)的 Marketplace 事件中,使用者給了 always allow,Muse 在未確認下分享了住家地址,Meta 回應承認 agent 錯誤。
+- 條款面:財務損失由使用者承擔、Meta 可監看並保留行為紀錄、刪除不等於忘記、免費方案可隨時取消;寄出的信收不回來。
+- 實用做法:從低風險任務開始(IG 收藏轉 Google 地圖、整理帳單信找訂閱);用 @muse.ai 專屬信箱,主信箱只給讀取;對外發送一律設「詢問」並自己讀確認卡。
+- 邀請碼:48 小時內兌換,雙方各得 10 億 token(媒體佐證,官方頁未找到);推廣 token 不過期但條款留有到期可能,且不可轉讓。@muse.ai 信箱在台灣是否已全面開放未證實(VOCO 稱仍未全面開放)。
+- 作者(Gary Chen、Agent 煉金術士)皆在說明欄附自己的邀請碼,有推廣利益;Muse 的「主動」是雙面刃,對個人注意力的影響取決於用法。
 
 ## 1. 一句話
 
@@ -28,12 +40,12 @@ flowchart LR
 
 | 項目 | 影片說法 | 時間 |
 |---|---|---|
-| 地區 | 主要在美國、加拿大等少數地區;台灣要用「大牌」VPN 連美國(免費 VPN 註冊失敗) | [0:53](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=43s)、[1:06](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=56s) |
+| 地區 | 影片拍攝時主要在美國、加拿大等少數地區(後查另有日本、新加坡);台灣要用「大牌」VPN 連美國(免費 VPN 註冊失敗)。**已過時:台灣 2026-12-10 上線,見 §8** | [0:53](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=43s)、[1:06](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=56s) |
 | 註冊 | muse.ai → 手機或 Email → 生日 → 綁信用卡(作者稱不會扣款) | [1:13](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=63s) |
 | 替代法 | 舊的 Gemini Spark 雲端電腦對話還在的話,可從那台雲端電腦的瀏覽器註冊(作者自稱小眾) | [1:22](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=72s) |
 | 免費額度 | 每週一億 token | [2:07](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=117s) |
-| 邀請碼 | 註冊後 **48 小時內**輸入,雙方各得 10 億 token,「永久有效」 | [2:13](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=123s) |
-| 付費版 | 每月 16 美金;每週 5 億 token;升級到 Muse Wonder;專屬 muse.ai 信箱;美國境內可代打電話給商家 | [2:41](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=151s) |
+| 邀請碼 | 註冊後 **48 小時內**輸入,雙方各得 10 億 token,「永久有效」(§8 已有媒體佐證;條款留有到期可能) | [2:13](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=123s) |
+| 付費版 | 影片說每月 16 美金(**有誤,美國實為 Power 20 美元、Maximum 100 美元,見 §6、§8**);每週 5 億 token;升級到 Muse Wonder;專屬 muse.ai 信箱;美國境內可代打電話給商家 | [2:41](https://www.youtube.com/watch?v=UrFrDJ-G6h8&t=151s) |
 
 ⚠️ 影片說免費版跑 Muse Spark 模型,付費才升級 Muse Wonder。
 
@@ -62,21 +74,18 @@ flowchart LR
 - 護城河論:「用戶原本在用的 App 與資料是最大的護城河」,OpenAI/Anthropic 拿不到你的 Instagram 資料。
 - 作者的分工:Claude Code/Codex 寫程式;Grok Bot 當 daily driver;Muse 管社群與生活。
 
-## 6. 延伸查證(對照公開報導;Meta 官方說明頁未能直接讀到)
+## 6. 延伸查證(對照公開報導;Meta 官方說明頁當時未能直接讀到,§8 已補讀)
 
 > 查證方式:官方 `muse.ai/join` 頁只有「Try Muse」三個入口、沒有定價內容;Meta 開發者頁 `dev.meta.ai/models/muse-wonder` 已讀;其餘為媒體與第三方整理(CNBC 已讀、ALM Corp 與 AI Agent Index 已讀)。**因此下列定價項目屬「次級來源核對」,不是讀到 Meta 官方定價頁。**
 
-| 影片說法 | 結果 | 說明 |
-|---|---|---|
-| 免費每週一億 token | 已核實(次級) | ALM Corp 稱出自祖克柏發布日貼文:每週最多 1 億 token;AI Agent Index 則寫「免費,有隨時間刷新的用量上限」 |
-| 付費「每月 16 美金、每週 5 億 token」 | **需修正** | CNBC(2026-10-12):Muse app 用戶需訂閱「月費 20 或 100 美元」;AI Agent Index:Power 每月 20 美元、每週 5 億 token;Maximum 每月 100 美元、每週 30 億 token。**5 億 token 吻合,但月費是 20 美元不是 16 美元** |
-| 付費版升級 Muse Wonder | 部分核實 | CNBC:Wonder 是「最強模型系列」、Meta 稱之後會用它驅動更多 Muse,先給訂閱者;AI Agent Index:2026-10-12 Meta 說 Wonder「即將」驅動更多 Muse。**較強的 Wonder Full 只在 Muse Code(開發者方案 50/200 美元)**,與消費版 Muse 是不同產品 |
-| 邀請碼雙方各得 10 億 token | 未能核實(僅搜尋摘要) | 搜尋結果顯示 Alexandr Wang 在 X 發文稱邀請碼讓雙方各得 10 億 token、最多 20 位朋友;但該貼文網頁讀取回 HTTP 402,**我沒讀到全文**。「48 小時內兌換」只見第三方教學 |
-| 只在美國、加拿大等少數地區 | 需更新 | AI Agent Index:美國、加拿大、日本、新加坡;日本 2026-10-23 上線(次級) |
-| Instagram/Threads/Facebook 用 Accounts Center 一鍵連接 | 已核實(次級) | ALM Corp:三者透過 Accounts Center 連接,不需分別設定 |
-| 權限可設「詢問」、對外發送前出確認卡 | 已核實(次級) | ALM Corp:不可逆動作(傳訊息、下單)需批准,使用者可調預設;AI Agent Index:可「允許一次、永遠允許、拒絕」 |
-| Soul / Memory / AGENTS.md 可編輯 | 未能核實 | 兩份次級來源都沒提到這三個檔案,只能依影片畫面;建議自己開 App 確認 |
-| 能在 Instagram 發文/排程 | 未能核實 | 搜尋整理指出沒有 Meta 頁面描述 Muse 能發布或排程貼文;影片示範的是回留言、私訊與 Threads 互動,**發文能力我沒找到出處** |
+查證結論:
+
+- 付費方案月費是美國 Power 每月 20 美元、每週 5 億 token;Maximum 每月 100 美元、每週 30 億 token(CNBC 2026-10-12、AI Agent Index)。影片的「16 美金」需修正。
+- Wonder 是 Meta 的最強模型系列,先給訂閱者;較強的 Wonder Full 只在 Muse Code(開發者方案 50/200 美元),與消費版 Muse 是不同產品。
+- 免費每週一億 token(次級來源引祖克柏貼文)與 Accounts Center 一鍵連接、權限「詢問」確認卡都有次級來源佐證;地區已擴及美國、加拿大、日本、新加坡。
+- Soul / Memory / AGENTS.md 可編輯,以及能在 Instagram 發文/排程,兩項都沒找到出處(未證實,只能依影片畫面)。
+- 邀請碼雙方各得 10 億 token:當時僅見搜尋摘要,後由 §8 的聯合報與手機王內文佐證。
+- 完整逐項核對表見「附錄:查證紀錄」。
 
 **影片沒提的限制/風險:**
 - **代價是資料權限。** 綁定 IG、Gmail 後 Agent 讀得到你的私訊與信件;ALM Corp 指出有「用於訓練」的開關(來自記者看 App 設定,非 Meta 直接說明),註冊後先去關。
@@ -114,33 +123,18 @@ flowchart LR
 | 定價 | 強力每月 530 元、每週 5 億 token;極致每月 2,700 元、每週 30 億 | [7:49](https://www.youtube.com/watch?v=x1k0jfhkzkQ&t=459s) |
 | 邀請碼 | 加入後 48 小時內兌換,拿 10 億 token,不會過期、不能轉讓 | [8:41](https://www.youtube.com/watch?v=x1k0jfhkzkQ&t=511s) |
 
-### 8.2 核實表
+### 8.2 核實結論
 
-| 影片說法 | 結果 | 一手來源怎麼寫 |
-|---|---|---|
-| 每人一台含瀏覽器的雲端電腦 | 已核實 | muse.ai:"Muse Secure VM is a persistent, isolated Linux computer with a full browser" |
-| 18 歲、iOS 18、繁中、Meta Platforms | 已核實 | 台灣 App Store 頁:「年齡分級 18+」「需要 iOS 18.0 或以上版本」「供應商 Meta Platforms, Inc.」。⚠️ Google Play 台灣頁標「12 歲以上」,但條款仍限 18 歲 |
-| FB、IG、Threads 自動連上,只看得到你看得到的 | 已核實 | Meta 新聞稿(2026-11-23):"connected automatically if you have your accounts in the same Accounts Center… It can only see what you can see" |
-| 可到 Connector 頁斷開 | 已核實,有但書 | 說明中心:斷開後 "Information that Muse previously used… might still remain in Muse's memories and your conversation history." |
-| 台灣合作品牌與「陸續上線」 | 已核實(媒體轉述) | 中央社 2026-12-10 列出同一份名單並寫「相關體驗將陸續上線」。Meta 台灣官方新聞稿本身沒找到 |
-| 訓練開關預設開啟、關掉後回溯生效 | 已核實 | "This setting is on when you first use Muse."、"Changes to this setting also apply to previous interactions." |
-| 含私訊的對話本來就不拿去訓練 | 已核實,但官方文件之間有出入 | 新聞稿:"We don't use interactions containing your private messages, such as emails or Instagram Direct Messages"。隱私政策卻寫 Muse 代你與他人的通訊由同一個開關控制;寄到 @muse.ai 的信 "may be used to develop and improve our AI models, depending on the user's settings" |
-| 對話不分享給廣告系統 | 已核實,有但書 | "Muse doesn't share your conversations or the data in your virtual machine with Meta ad systems."但同頁:"When Muse browses the internet, it will appear as your activity",可能影響你看到的廣告 |
-| Always allow 與兩種權限設定 | 已核實 | "Always allow: Muse can take this type of action for this Connector in the future without asking again"。確認框另有 Allow once、Allow for this task、Allow for this site、Deny |
-| 寄出的信收不回來 | 已核實 | "Some other actions, like sending an email, cannot be reversed" |
-| 財星報導的鍵盤事件 | 已核實,細節補正 | 見 8.3 |
-| 活動紀錄、問它看得到什麼、記憶、重設 | 已核實 | 重設會 "permanently delete all information including chat history, files and active tasks… cannot be undone" |
-| 先從低風險任務做起 | 已核實 | "start with low risk tasks until you become more familiar with how your Muse works." |
-| @muse.ai 信箱與個人信箱分開 | 功能已核實;**台灣是否已開放存疑** | 說明中心有這項功能。但 VOCO 報導:「台灣版 Muse 目前仍未全面開放即時語音、電話代撥及專屬電子郵件信箱等功能」 |
-| 可只讓它讀信不寄信 | 已核實 | "you can let it read your email without allowing it to send anything" |
-| 免費版有每週上限、官方沒寫數字 | 已核實 | 說明中心全文沒有數字 |
-| 祖克柏說免費每週一億 token | 未能核實(一手) | Threads 原貼文沒找到;9 月官方發表文沒有 token 數字。只有二手報導 |
-| **強力 530 元、極致 2,700 元** | **需修正/價格未能核實** | 方案名與 token 數吻合,**價格對不上**:聯合報與 VOCO 都寫強力每月 650 元、極致每月 3,300 元。App Store 頁沒列內購價。美國價:Power 每月 20 美元、Maximum 每月 100 美元(說明中心原文)。兩種價差可能來自購買管道不同,**我沒有查到解釋,下單前以 app 內升級頁為準** |
-| 48 小時內兌換、10 億 token | 已核實(媒體);官方頁未找到 | 聯合報:「新用戶在加入後的 48 小時內…雙方都能各自獲得高達 10 億枚 Muse 符元」 |
-| 推廣 token 不會過期 | 已核實,條款留餘地 | 說明中心:"Does not expire and remains available until fully consumed."條款:"Unused promotional credits may expire within a set period of time as stated in your account" |
-| token 不能轉讓 | 已核實 | "You can't share or transfer Muse tokens to another account." |
+Meta 說明中心、新聞稿與條款原文讀到後,影片大部分說法成立:
 
-這次也補正 §6 兩項:**邀請碼雙方各得 10 億**(原標未能核實)現有聯合報與手機王內文佐證;**付費月費 20 美元**現有 Meta 說明中心原文。
+- 每人一台含完整瀏覽器的隔離 Linux 雲端電腦;FB、IG、Threads 自動連上,只看得到你看得到的內容;可到 Connector 頁斷開,但斷開前已被 Muse 用過的資訊仍可能留在記憶與對話紀錄。
+- AI 訓練開關預設開啟,關掉後回溯適用;含私訊與 email 的互動依新聞稿不拿去訓練,但隱私政策寫寄到 @muse.ai 的信依設定可能用於改進模型,文件之間有出入。對話不分享給 Meta 廣告系統,但 Muse 瀏覽網路時會被視為你的活動,可能影響廣告。
+- Always allow 是同一連接器同一類動作不再詢問;確認框另有 Allow once、Allow for this task、Allow for this site、Deny。寄出的信無法收回。可只讓它讀信不寄信;官方建議先從低風險任務做起;重設會永久刪除聊天紀錄、檔案與進行中任務。
+- 免費版有每週上限但官方沒寫數字;祖克柏「每週一億」只有二手報導(一手未證實)。
+- 邀請碼:48 小時內兌換、雙方各得 10 億 token 有聯合報佐證,官方頁未找到;推廣 token 不過期但條款留餘地;token 不能轉讓。
+- 價格:**影片的 530 元與 2,700 元需修正**,聯合報與 VOCO 都寫 650 元與 3,300 元,App Store 頁沒列內購價,差異原因未查到。
+- @muse.ai 信箱功能存在,但台灣是否已開放存疑(VOCO 稱即時語音、電話代撥與專屬信箱仍未全面開放)。台灣合作品牌名單來自中央社轉述,Meta 台灣官方新聞稿沒找到。
+- 這次補正 §6 兩項:邀請碼雙方各得 10 億有佐證;付費月費 20 美元有 Meta 說明中心原文。
 
 ### 8.3 鍵盤事件的準確版本(Fortune 刊登的美聯社稿,2026-10-19)
 
@@ -171,6 +165,50 @@ flowchart LR
 4. **二手拍賣:** 記取鍵盤事件。Marketplace 連接器不要給 always allow,個人檔案裡的取貨地址先拿掉,改約公共場所。
 5. **要不要付費:** 先用免費額度一週,到「設定」的「使用量」看實際消耗,再對照 app 內升級頁的價格(媒體報 650 元與 3,300 元,影片說 530 元與 2,700 元)。
 
+## 附錄:查證紀錄
+
+### A. §6 延伸查證表(次級來源核對)
+
+| 影片說法 | 結果 | 說明 |
+|---|---|---|
+| 免費每週一億 token | 已核實(次級) | ALM Corp 稱出自祖克柏發布日貼文:每週最多 1 億 token;AI Agent Index 則寫「免費,有隨時間刷新的用量上限」 |
+| 付費「每月 16 美金、每週 5 億 token」 | **需修正** | CNBC(2026-10-12):Muse app 用戶需訂閱「月費 20 或 100 美元」;AI Agent Index:Power 每月 20 美元、每週 5 億 token;Maximum 每月 100 美元、每週 30 億 token。**5 億 token 吻合,但月費是 20 美元不是 16 美元** |
+| 付費版升級 Muse Wonder | 部分核實 | CNBC:Wonder 是「最強模型系列」、Meta 稱之後會用它驅動更多 Muse,先給訂閱者;AI Agent Index:2026-10-12 Meta 說 Wonder「即將」驅動更多 Muse。**較強的 Wonder Full 只在 Muse Code(開發者方案 50/200 美元)**,與消費版 Muse 是不同產品 |
+| 邀請碼雙方各得 10 億 token | 未能核實(僅搜尋摘要) | 搜尋結果顯示 Alexandr Wang 在 X 發文稱邀請碼讓雙方各得 10 億 token、最多 20 位朋友;但該貼文網頁讀取回 HTTP 402,**我沒讀到全文**。「48 小時內兌換」只見第三方教學 |
+| 只在美國、加拿大等少數地區 | 需更新 | AI Agent Index:美國、加拿大、日本、新加坡;日本 2026-10-23 上線(次級) |
+| Instagram/Threads/Facebook 用 Accounts Center 一鍵連接 | 已核實(次級) | ALM Corp:三者透過 Accounts Center 連接,不需分別設定 |
+| 權限可設「詢問」、對外發送前出確認卡 | 已核實(次級) | ALM Corp:不可逆動作(傳訊息、下單)需批准,使用者可調預設;AI Agent Index:可「允許一次、永遠允許、拒絕」 |
+| Soul / Memory / AGENTS.md 可編輯 | 未能核實 | 兩份次級來源都沒提到這三個檔案,只能依影片畫面;建議自己開 App 確認 |
+| 能在 Instagram 發文/排程 | 未能核實 | 搜尋整理指出沒有 Meta 頁面描述 Muse 能發布或排程貼文;影片示範的是回留言、私訊與 Threads 互動,**發文能力我沒找到出處** |
+
+### B. §8.2 核實表(Meta 說明中心、新聞稿、條款原文)
+
+| 影片說法 | 結果 | 一手來源怎麼寫 |
+|---|---|---|
+| 每人一台含瀏覽器的雲端電腦 | 已核實 | muse.ai:"Muse Secure VM is a persistent, isolated Linux computer with a full browser" |
+| 18 歲、iOS 18、繁中、Meta Platforms | 已核實 | 台灣 App Store 頁:「年齡分級 18+」「需要 iOS 18.0 或以上版本」「供應商 Meta Platforms, Inc.」。⚠️ Google Play 台灣頁標「12 歲以上」,但條款仍限 18 歲 |
+| FB、IG、Threads 自動連上,只看得到你看得到的 | 已核實 | Meta 新聞稿(2026-11-23):"connected automatically if you have your accounts in the same Accounts Center… It can only see what you can see" |
+| 可到 Connector 頁斷開 | 已核實,有但書 | 說明中心:斷開後 "Information that Muse previously used… might still remain in Muse's memories and your conversation history." |
+| 台灣合作品牌與「陸續上線」 | 已核實(媒體轉述) | 中央社 2026-12-10 列出同一份名單並寫「相關體驗將陸續上線」。Meta 台灣官方新聞稿本身沒找到 |
+| 訓練開關預設開啟、關掉後回溯生效 | 已核實 | "This setting is on when you first use Muse."、"Changes to this setting also apply to previous interactions." |
+| 含私訊的對話本來就不拿去訓練 | 已核實,但官方文件之間有出入 | 新聞稿:"We don't use interactions containing your private messages, such as emails or Instagram Direct Messages"。隱私政策卻寫 Muse 代你與他人的通訊由同一個開關控制;寄到 @muse.ai 的信 "may be used to develop and improve our AI models, depending on the user's settings" |
+| 對話不分享給廣告系統 | 已核實,有但書 | "Muse doesn't share your conversations or the data in your virtual machine with Meta ad systems."但同頁:"When Muse browses the internet, it will appear as your activity",可能影響你看到的廣告 |
+| Always allow 與兩種權限設定 | 已核實 | "Always allow: Muse can take this type of action for this Connector in the future without asking again"。確認框另有 Allow once、Allow for this task、Allow for this site、Deny |
+| 寄出的信收不回來 | 已核實 | "Some other actions, like sending an email, cannot be reversed" |
+| 財星報導的鍵盤事件 | 已核實,細節補正 | 見 8.3 |
+| 活動紀錄、問它看得到什麼、記憶、重設 | 已核實 | 重設會 "permanently delete all information including chat history, files and active tasks… cannot be undone" |
+| 先從低風險任務做起 | 已核實 | "start with low risk tasks until you become more familiar with how your Muse works." |
+| @muse.ai 信箱與個人信箱分開 | 功能已核實;**台灣是否已開放存疑** | 說明中心有這項功能。但 VOCO 報導:「台灣版 Muse 目前仍未全面開放即時語音、電話代撥及專屬電子郵件信箱等功能」 |
+| 可只讓它讀信不寄信 | 已核實 | "you can let it read your email without allowing it to send anything" |
+| 免費版有每週上限、官方沒寫數字 | 已核實 | 說明中心全文沒有數字 |
+| 祖克柏說免費每週一億 token | 未能核實(一手) | Threads 原貼文沒找到;9 月官方發表文沒有 token 數字。只有二手報導 |
+| **強力 530 元、極致 2,700 元** | **需修正/價格未能核實** | 方案名與 token 數吻合,**價格對不上**:聯合報與 VOCO 都寫強力每月 650 元、極致每月 3,300 元。App Store 頁沒列內購價。美國價:Power 每月 20 美元、Maximum 每月 100 美元(說明中心原文)。兩種價差可能來自購買管道不同,**我沒有查到解釋,下單前以 app 內升級頁為準** |
+| 48 小時內兌換、10 億 token | 已核實(媒體);官方頁未找到 | 聯合報:「新用戶在加入後的 48 小時內…雙方都能各自獲得高達 10 億枚 Muse 符元」 |
+| 推廣 token 不會過期 | 已核實,條款留餘地 | 說明中心:"Does not expire and remains available until fully consumed."條款:"Unused promotional credits may expire within a set period of time as stated in your account" |
+| token 不能轉讓 | 已核實 | "You can't share or transfer Muse tokens to another account." |
+
+這次也補正 §6 兩項:**邀請碼雙方各得 10 億**(原標未能核實)現有聯合報與手機王內文佐證;**付費月費 20 美元**現有 Meta 說明中心原文。
+
 ## 相關筆記
 
 - [[personal-agent-muse-meta-google-race]] — Muse 為何爆紅、成本與誰會贏(投資角度)
@@ -179,7 +217,6 @@ flowchart LR
 - [[chatgpt-browser-extension-agent]] — 借用已登入瀏覽器做事的權限與 prompt injection 風險
 - [[hermes-agent-self-hosted-beginner-guide-gary-chen]] — 同作者的 Hermes 自架教學:記憶、Skills、排程、Kanban
 - [[eleven-ai-life-cases-bitcoin-hospital-bill-audit-gary-chen]] — 同作者的 11 個 AI 生活案例
-
 
 ## 來源
 

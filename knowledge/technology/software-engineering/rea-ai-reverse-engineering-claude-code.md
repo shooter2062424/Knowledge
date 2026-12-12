@@ -6,11 +6,25 @@
 **增補來源(§8):** YouTube〈五天七万星：逆向工程被 AI 重写了〉(Why QQ,2026-10-12,約 9.7 分;官方 zh-Hans 字幕),數字已對照 6.4.0 原始碼、CHANGELOG 與 HN 公開 API
 **增補來源(§9):** YouTube〈REA 到底在紅什麼？原理、實測，以及我的看法〉(Gary Chen,2026-10-15,約 13.4 分;官方 zh-TW 字幕;作者導流自家 Skool 付費社群,本文不轉述付費素材)
 **增補來源(§10):** YouTube〈逆向一切的REA，到底是个啥？…〉(軒轅的編程宇宙,2026-10-13,約 12.7 分;Whisper 轉錄、無業配)
-**整理日期:** 2026-10-12(2026-10-13 增補 §8、2026-10-16 增補 §9、2026-11-05 增補 §10、2026-11-07 核實增補 §11)
+**整理日期:** 2026-10-12(2026-10-13 增補 §8、2026-10-16 增補 §9、2026-11-05 增補 §10、2026-11-07 核實增補,見文末附錄 D)
 
 > 📌 立場:本片未見業配或聯盟連結(片尾請觀眾按 YouTube 的 Hype 助推)。
 > ⚖️ REA 只用於合法的研究、分析與重建;需要的授權與法律合規由使用者自己負責。對有 EULA 明文禁止逆向的軟體,請先確認再動手。
 > 🔗 本庫 [[issue-134]] 有 REA 的專案速覽(支援目標總表、官方案例、安裝指令);本篇聚焦「怎麼用、怎麼驗、會踩什麼坑」。
+
+---
+
+## 重點整理
+
+- REA 是 MCP 加 skill 的中間層,**自身不含反編譯引擎**:一頭接 Claude Code、Codex、Cursor 等智能體,另一頭把 Ghidra、Hopper、IDA 等專業引擎包成 provider;你只需提出一個具體問題,REA 把材料(原始指令、反編譯程式碼、呼叫關係)拿回來,智能體負責解釋。
+- 與「直接問模型」的差別是**證據**:結論帶位址、檔案行號與分析侷限,skill 規定觀察、推論、未知分開講,靜態分析不能說成「觀察到執行」;重建功能時還有「重建義務帳本」,沒有證據永遠不算結清。
+- 什麼時候用:完整原始碼用一般程式碼工具即可(skill 原文),成品(安裝包、執行檔、Electron 應用、正在跑的網頁)才輪到 REA。Electron 與 JavaScript 的靜態分析不需分析引擎,只有原生程式深入分析才要 Hopper、Ghidra 或 IDA(原生冷啟動逾時上限預設 330 秒)。
+- 已核實的案例:計算器 `200 + 10% = 220`、`200 × 10% = 20` 的規則與 Microsoft 公開原始碼相符,但函式是分析者輔助選定的,不是一句話從零找到;小恐龍速度從 6 每次加 0.001、到 13.001 的核對是 REA 之外另用 Playwright 做的;DX-Ball 的函式與原程式比對 3,205 組輸入全對、63 位元組一致。
+- 方法上最可帶走的是「讀到真的在跑的東西,再核對一次」:偽程式碼是反編譯器推的、可能漏東西,要有原始指令對照才查得出漏在哪;讓智能體給檔案與行號,再出小預測去驗證。
+- 五個新手坑:本地分析不等於資料不外流(結果會交給模型服務商);裝了 skill 不等於接上 MCP,要跑 `setup` 並重啟智能體;不必一上來裝 IDA/Ghidra;拿到答案要驗證;更新後要重跑 setup,新版本才生效。
+- 護城河與威脅:客戶端程式碼藏不住,但伺服器端邏輯拿不到;HN 的三條爭論是安全(讓 Agent 自己裝的信任鏈)、價值(比自由發揮強在哪)、版權(LLM 複刻不算淨室開發)。
+- 資安老手的七輪加固實測(單一樣本、自製程式):一般混淆、運行期解密、普通殼都擋不住,第 7 輪 VMP 虛擬化未破;作者認為功勞主要來自模型與 IDA,REA 增量有限。
+- 未證實:「100 多個工具、約 100K token」(原始碼呼叫點約 159 處,量級相符但精確數字未核實)、作者的七輪耗時不可當通用基準、「有裝 vs 沒裝 REA」的對照未附出處、VMProtect 3.8.4 更新內容未查到。
 
 ---
 
@@ -196,16 +210,6 @@ npx -y rea-agents@latest analyze-javascript-application /absolute/path/to/app --
 
 ---
 
-## 7. 核實總表
-
-| 類別 | 項目 |
-|---|---|
-| ✅ 已核實 | 計算器規則與運算子 ID(對照 Microsoft MIT 原始碼);小恐龍參數 6 / 0.001 / 13 與 1,000 / 4,000 / 10,000 次更新的速度;DX-Ball 3,205 組比對與 63 位元組一致;Electron 靜態分析不需分析引擎;原生深入分析用 Hopper / Ghidra / IDA;入門練習 6 個檔案、輸出到下載資料夾的 `notes.csv`、兩欄 `id,title`;setup 先列變更、備份、同意才套用、裝完重啟;更新後需重跑 setup;本地分析但結果會送到模型服務商 |
-| 📌 補充 | 計算器案例的**函式選定是分析者輔助的**,示範提示詞不是自主端到端發現的錄影;小恐龍的速度核對是 **REA 之外另用 Playwright** 做的;入門練習只驗證了 CSV 格式化,匯出位置仍是靜態結論;skill 明文規定完整原始碼不要用 REA、不能把靜態分析說成觀察到執行 |
-| ⚠️ 版本提醒 | 官網證據檔用的是 `rea-agents` **4.1.0**(2026-10-07~09 錄製),本文查詢時 npm 已是 **6.4.0**;工具清單以連上的 MCP server 實際提供的為準(skill 原文也這樣要求) |
-
----
-
 ## 8. 增補:爆紅一週、工程設計、門檻與 HN 三條爭論(Why QQ)
 
 > 來源:Why QQ〈五天七万星：逆向工程被 AI 重写了〉(2026-10-12,約 9.7 分;官方 zh-Hans 字幕)。作者自述通讀 v6.3.0 原始碼並讀完 HN 主帖留言。📌 立場:本片未見業配或付費推廣。本節數字已用本文 clone 的 6.4.0 與 HN 公開 API 交叉核對。
@@ -246,13 +250,11 @@ REA **自己一個反編譯器都沒寫**:一頭用 MCP 接 Claude Code / Codex 
 
 ### 8.4 門檻沒有宣傳的那麼低
 
-| 項目 | 影片說法 | 查核 |
-|---|---|---|
-| 原生分析 | 依賴 Ghidra 或 Hopper;Ghidra 免費,但**大型 binary 冷啟動最長要 330 秒** | ✅ `docs/installation.md`:provider 啟動期限**預設 330,000 ms**,可用 `REA_GHIDRA_STARTUP_TIMEOUT_MS` / `REA_HOPPER_STARTUP_TIMEOUT_MS` 調整(這是逾時上限,不是每次都要等這麼久) |
-| 授權費 | Hopper 個人版 99 美元、IDA 一年 365 美元起 | ❓ 本文未核實,以各家官網為準 |
-| Windows | Ghidra 支援仍屬實驗性質 | ✅ README 連結的文件就叫「experimental Windows Ghidra support」 |
-| Node.js | 22.19 以上 | ✅ README:22.x(≥22.19)、24.x(≥24.11)或 26+ |
-| 穩定度 | 開著的 issue 過百,集中在引擎連線與路徑處理;6.3.0 就有好幾條 breaking change | 📌 版本確實一天一跳;本文第 5 節「坑 5:更新後要重跑 setup」就是這個現實的對策 |
+- **原生分析**依賴 Ghidra 或 Hopper;影片說大型 binary 冷啟動最長要 330 秒,`docs/installation.md` 證實 provider 啟動期限預設 330,000 ms,可用 `REA_GHIDRA_STARTUP_TIMEOUT_MS` / `REA_HOPPER_STARTUP_TIMEOUT_MS` 調整(這是逾時上限,不是每次都要等這麼久)。
+- **授權費**:影片說 Hopper 個人版 99 美元、IDA 一年 365 美元起(未核實,以各家官網為準)。
+- **Windows**:Ghidra 支援仍屬實驗性質(README 連結的文件就叫「experimental Windows Ghidra support」)。
+- **Node.js**:需 22.19 以上(README:22.x ≥22.19、24.x ≥24.11 或 26+)。
+- **穩定度**:影片說開著的 issue 過百,集中在引擎連線與路徑處理,6.3.0 就有好幾條 breaking change;版本確實一天一跳,所以第 5 節「坑 5:更新後要重跑 setup」是對策。
 
 ### 8.5 HN 三條爭論(社群討論,非研究結論)
 
@@ -380,16 +382,12 @@ flowchart TB
 
 ⭐ **作者的建議起手式:** 挑一個你平常就極度熟悉的產品,用 REA 做一個「雙胞胎」——熟悉,才看得出它哪裡做對、哪裡在猜。目標越聚焦、越具體越好(名字雖叫 Reverse Engineer Anything)。
 
-### 9.9 核實狀態
+### 9.9 案例與熱度的查核結果
 
-| 說法 | 結果 |
-|---|---|
-| REA = MCP + skill,接到 Ghidra、Hopper、IDA 等工具 | ✅ 與 §2、§8.2 原始碼一致 |
-| 打雪仗(Ski or Die)用 Rust 重做 | ✅ [tuunanet/rea-ski-or-die-reconstruction](https://github.com/tuunanet/rea-ski-or-die-reconstruction) 存在:1990 年 MS-DOS 遊戲的 Snowball War 小遊戲,以 Rust + SDL2 從零重建;本文查詢時(10-16)0 star、未標授權 |
-| 魂斗羅第一關網頁版 | 🟡 出自 **rea.run**——⚠️ 該站自述為「**community guide**」(社群指南,真相來源仍在 GitHub),**不是官方網站**(官方 homepage 為 rea.tools);案例頁自述 80%、70% 完成度屬「會話自評」,且該站撰文時沒有重跑 ROM |
-| 有裝 vs. 沒裝 REA 的對照 | ⚠️ 影片轉述、**未附出處,本文查無** |
-| 大廠會內建類似逆向 skill | ⚠️ 作者推測 |
-| 熱度 | 📌 本文 10-16 查詢 morluto/rea 約 **26.9 萬 star**(§8 的 10-12 為約 10.2 萬) |
+- 影片提到的「打雪仗(Ski or Die)用 Rust 重做」是真的:[tuunanet/rea-ski-or-die-reconstruction](https://github.com/tuunanet/rea-ski-or-die-reconstruction) 是 1990 年 MS-DOS 遊戲 Snowball War 小遊戲的 Rust + SDL2 從零重建;本文查詢時(10-16)0 star、未標授權。
+- 「魂斗羅第一關網頁版」出自 **rea.run**,該站自述為「community guide」,**不是官方網站**(官方 homepage 為 rea.tools);案例頁的 80%、70% 完成度是「會話自評」,撰文時沒有重跑 ROM。
+- 「有裝 vs 沒裝 REA 的對照」是影片轉述、未附出處(未證實);「大廠會內建類似逆向 skill」是作者推測。
+- 熱度:本文 10-16 查詢 morluto/rea 約 26.9 萬 star(§8 的 10-12 為約 10.2 萬)。
 
 ---
 
@@ -449,20 +447,59 @@ flowchart TB
 - **選工具鏈**:若你只想讓 Agent 逆向,最小可行組合是 **Agent + IDA/Ghidra 的 MCP**;REA 的附加價值在於 skill 流程指引與證據整理,是否值得 100K token 的工具描述成本,可依任務決定。
 - **做合法資安研究/CTF**:本節的做法(自製樣本、不碰商業產品)可直接沿用,避免法律與下架風險。
 
-### 10.6 核實狀態
+### 10.6 影片沒講、但讀到的補充
 
-- ✅ 已與前文(§2、§8 原始碼導讀)一致:REA 為 MCP + skill 接 IDA/Ghidra/Hopper 等,自身不含反編譯引擎。
-- ⚠️ **單次、單作者、自製樣本**的耗時與結果,不可當通用基準;模型為 DeepSeek 驅動,換模型結果會不同(作者也如此推測)。
-- ⚠️ 「100+ 工具、約 100K token」為作者實測,**本文未獨立驗證**。VMP 版本號 3.8.4(字幕「VNP」→ VMProtect 已由畫面「VMP.exe 是 VMProtect 加殼」核實;版本 3.8.4 本身未能查到官方更新紀錄,見 §11)。
-- 逐字稿還原:「立项/立顿」=逆向、「分枫/分枂」=分析、「VNP」=VMP(VMProtect)、「Deep City Carnets」=DeepSeek harness、「LMDB」=推定 LLDB、「Windy bug / 长流4D bug」=WinDbg / x64dbg、「GDP」=GDB。
+- **Apple Silicon 上跑 Windows 保護樣本的成本**:畫面上的 AI 工作紀錄顯示,在 Mac 上要自己找 Wine 版本、靠 Rosetta 執行,還會撞上頁面對齊問題。這讓「在 Mac 上做 Windows 樣本的動態分析」比影片的敘述更麻煩;這是 AI 工作紀錄的內容,⚠️ 未獨立驗證。
+- **虛擬化的意義**:VMProtect 的思路是把原生指令換成自訂虛擬指令機,所以「解殼 + dump 記憶體」不等於拿到原始邏輯。影片第七輪的結果與這個設計一致(✅ 與官網摘要相符)。
+- **復刻的範圍**:2048 的範例是**靜態**逆向加重寫,§10.3 的「格子比原版大」說明復刻不是逐位元複製;若要驗證動態行為,還需要另外比對(例如 §4.1 小恐龍的做法:在受控環境呼叫原函式核對)。
+
+### 10.7 應用案例:用畫面核對影片裡的版本與工具
+
+看到影片說「某軟體的某版本」或「用了某工具」時,先找**畫面**:例如本次的 `lldb`、Wine 版本、macOS `2048.app` 都直接出現在 AI 工作紀錄中,比聽字幕可靠;畫面沒有的(例如 IDA 字樣),就只能寫成「口述」。再拿版本號去查官方更新紀錄,查不到就寫「未能核實」,不用猜。
 
 ---
 
-## 11. 延伸閱讀與深度補充(2026-11-07 核實增補)
+## 附錄:查證紀錄
+
+### 附錄 A:原 §7 核實總表
+
+| 類別 | 項目 |
+|---|---|
+| ✅ 已核實 | 計算器規則與運算子 ID(對照 Microsoft MIT 原始碼);小恐龍參數 6 / 0.001 / 13 與 1,000 / 4,000 / 10,000 次更新的速度;DX-Ball 3,205 組比對與 63 位元組一致;Electron 靜態分析不需分析引擎;原生深入分析用 Hopper / Ghidra / IDA;入門練習 6 個檔案、輸出到下載資料夾的 `notes.csv`、兩欄 `id,title`;setup 先列變更、備份、同意才套用、裝完重啟;更新後需重跑 setup;本地分析但結果會送到模型服務商 |
+| 📌 補充 | 計算器案例的**函式選定是分析者輔助的**,示範提示詞不是自主端到端發現的錄影;小恐龍的速度核對是 **REA 之外另用 Playwright** 做的;入門練習只驗證了 CSV 格式化,匯出位置仍是靜態結論;skill 明文規定完整原始碼不要用 REA、不能把靜態分析說成觀察到執行 |
+| ⚠️ 版本提醒 | 官網證據檔用的是 `rea-agents` **4.1.0**(2026-10-07~09 錄製),本文查詢時 npm 已是 **6.4.0**;工具清單以連上的 MCP server 實際提供的為準(skill 原文也這樣要求) |
+
+### 附錄 B:§8.4 原門檻查核表與 §9.9 原核實表
+
+| 項目 | 影片說法 | 查核 |
+|---|---|---|
+| 原生分析 | 依賴 Ghidra 或 Hopper;Ghidra 免費,但**大型 binary 冷啟動最長要 330 秒** | ✅ `docs/installation.md`:provider 啟動期限**預設 330,000 ms**,可用 `REA_GHIDRA_STARTUP_TIMEOUT_MS` / `REA_HOPPER_STARTUP_TIMEOUT_MS` 調整(這是逾時上限,不是每次都要等這麼久) |
+| 授權費 | Hopper 個人版 99 美元、IDA 一年 365 美元起 | ❓ 本文未核實,以各家官網為準 |
+| Windows | Ghidra 支援仍屬實驗性質 | ✅ README 連結的文件就叫「experimental Windows Ghidra support」 |
+| Node.js | 22.19 以上 | ✅ README:22.x(≥22.19)、24.x(≥24.11)或 26+ |
+| 穩定度 | 開著的 issue 過百,集中在引擎連線與路徑處理;6.3.0 就有好幾條 breaking change | 📌 版本確實一天一跳;本文第 5 節「坑 5:更新後要重跑 setup」就是這個現實的對策 |
+
+| 說法 | 結果 |
+|---|---|
+| REA = MCP + skill,接到 Ghidra、Hopper、IDA 等工具 | ✅ 與 §2、§8.2 原始碼一致 |
+| 打雪仗(Ski or Die)用 Rust 重做 | ✅ [tuunanet/rea-ski-or-die-reconstruction](https://github.com/tuunanet/rea-ski-or-die-reconstruction) 存在:1990 年 MS-DOS 遊戲的 Snowball War 小遊戲,以 Rust + SDL2 從零重建;本文查詢時(10-16)0 star、未標授權 |
+| 魂斗羅第一關網頁版 | 🟡 出自 **rea.run**——⚠️ 該站自述為「**community guide**」(社群指南,真相來源仍在 GitHub),**不是官方網站**(官方 homepage 為 rea.tools);案例頁自述 80%、70% 完成度屬「會話自評」,且該站撰文時沒有重跑 ROM |
+| 有裝 vs. 沒裝 REA 的對照 | ⚠️ 影片轉述、**未附出處,本文查無** |
+| 大廠會內建類似逆向 skill | ⚠️ 作者推測 |
+| 熱度 | 📌 本文 10-16 查詢 morluto/rea 約 **26.9 萬 star**(§8 的 10-12 為約 10.2 萬) |
+
+### 附錄 C:§10 核實狀態與逐字稿還原
+
+- ✅ 已與前文(§2、§8 原始碼導讀)一致:REA 為 MCP + skill 接 IDA/Ghidra/Hopper 等,自身不含反編譯引擎。
+- ⚠️ **單次、單作者、自製樣本**的耗時與結果,不可當通用基準;模型為 DeepSeek 驅動,換模型結果會不同(作者也如此推測)。
+- ⚠️ 「100+ 工具、約 100K token」為作者實測,**本文未獨立驗證**。VMP 版本號 3.8.4(字幕「VNP」→ VMProtect 已由畫面「VMP.exe 是 VMProtect 加殼」核實;版本 3.8.4 本身未能查到官方更新紀錄,見附錄 D)。
+- 逐字稿還原:「立项/立顿」=逆向、「分枫/分枂」=分析、「VNP」=VMP(VMProtect)、「Deep City Carnets」=DeepSeek harness、「LMDB」=推定 LLDB、「Windy bug / 长流4D bug」=WinDbg / x64dbg、「GDP」=GDB。
+
+### 附錄 D:2026-11-07 核實增補(畫面與一手來源)
 
 > 本節是 §10 的核實。依影片的專有名詞(VMProtect、UPX、Wine、LLDB、2048)去看畫面與一手來源;**影片沒講、但讀到的東西**才列為深度補充,查不到的一律標「未能核實」。
 
-### 11.1 畫面核實(影片截圖,時間點來自逐字稿)
+#### D.1 畫面核實(影片截圖,時間點來自逐字稿)
 
 | 時間 | 畫面看到什麼 | 對應的說法與結論 |
 |---|---|---|
@@ -471,7 +508,7 @@ flowchart TB
 | [8:16] 前後 | 示意圖:「殼・解開 ✓」「內存・dump ✓」,`main()`、`read_input()`、`print_result()` 之外,中間一格標「虛擬化保護」 | 第七輪「殼解開了、記憶體拿到了,但受保護的邏輯仍是 VM 位元組碼」的敘述 ✅ 一致 |
 | [9:55] 前後 | macOS `2048.app` 的靜態逆向紀錄,產出 6 個 Swift 檔 1,144 行的復刻版,用時 37 分 7 秒 | 復刻目標是 **Mac App**,不是網頁;見 §10.3 的核實框 |
 
-### 11.2 一手來源查核
+#### D.2 一手來源查核
 
 | 說法 | 結果 |
 |---|---|
@@ -480,24 +517,20 @@ flowchart TB
 | 3.8 架構的虛擬化內部 | 📌 搜尋到 [Recon 2024 的 VMProtect 3.8 架構演講頁](https://cfp.recon.cx/recon2024/talk/YQK3FK),⚠️ 只看到標題與摘要,**未讀內容** |
 | 「100 多個工具、約 100K token」 | 見 §10.1 的補查:只能粗估呼叫點約 159 處,**未能精確核實** |
 
-### 11.3 影片沒講、但讀到的深度補充
-
-- **Apple Silicon 上跑 Windows 保護樣本的成本**:畫面上的 AI 工作紀錄顯示,在 Mac 上要自己找 Wine 版本、靠 Rosetta 執行,還會撞上頁面對齊問題。這讓「在 Mac 上做 Windows 樣本的動態分析」比影片的敘述更麻煩;這是 AI 工作紀錄的內容,⚠️ 未獨立驗證。
-- **虛擬化的意義**:VMProtect 的思路是把原生指令換成自訂虛擬指令機,所以「解殼 + dump 記憶體」不等於拿到原始邏輯。影片第七輪的結果與這個設計一致(✅ 與官網摘要相符)。
-- **復刻的範圍**:2048 的範例是**靜態**逆向加重寫,§10.3 的「格子比原版大」說明復刻不是逐位元複製;若要驗證動態行為,還需要另外比對(例如 §4.1 小恐龍的做法:在受控環境呼叫原函式核對)。
-
-### 11.4 仍未能核實的點
+#### D.3 仍未能核實的點
 
 - VMProtect 3.8.4 的確切更新內容與發布日期。
 - Gcenx 便攜版 Wine 11.18 的版本號(只有畫面字樣)。
 - 畫面左上的模型名稱(低解析度,約為 DeepSeek 系列 Flash 版本),未確認。
 - Rolf Rolles 2011 年的 VMProtect 分析文章(只在搜尋摘要中看到,未讀全文、未取得連結,不列入來源)。
 
-### 11.5 應用案例:用畫面核對影片裡的版本與工具
+## 相關筆記
 
-看到影片說「某軟體的某版本」或「用了某工具」時,先找**畫面**:例如本次的 `lldb`、Wine 版本、macOS `2048.app` 都直接出現在 AI 工作紀錄中,比聽字幕可靠;畫面沒有的(例如 IDA 字樣),就只能寫成「口述」。再拿版本號去查官方更新紀錄,查不到就寫「未能核實」,不用猜。
-
----
+- [[issue-134]] — GitHub 週報收錄 REA 的專案速覽(支援目標總表、官方案例、安裝指令)
+- [[claude-code-mods-explained]] — 同為擴充 Claude Code 能力,但 mod 跑在行程內、MCP 在行程外
+- [[claude-code-source-full-map]] — Claude Code 原始碼全覽地圖:11 個子系統與它們怎麼咬合
+- [[issue-109]] — GitHub Weekly 第 109 期:被開源的 Claude Code
+- [[system-one-models-jev-calibrated-decisions]] — 作者類比的 Jev 案例:被市場驗證的需求
 
 ## 來源
 
@@ -515,13 +548,6 @@ flowchart TB
 - [REA 官網](https://rea.tools/) · [入門練習 first investigation](https://rea.tools/first-investigation/) · [案例集](https://rea.tools/showcase/)
 - [Microsoft Calculator 原始碼:百分號分支(scifunc.cpp)](https://github.com/microsoft/calculator/blob/d125246a4e19842ce1332e6c7839cf0e110027d8/src/CalcManager/CEngine/scifunc.cpp#L98-L111)
 - [wayou/t-rex-runner:速度設定](https://github.com/wayou/t-rex-runner/blob/5455bfa408ec6b707c7300ff194b7390733a766d/index.js#L106-L135)
-- [VMProtect 官網 Overview(§11,僅搜尋摘要,未能讀全文)](https://vmpsoft.com/vmprotect/overview)
-- [VMProtect 新聞頁(§11,僅搜尋摘要:3.8.5 於 2023-11-07 發布;未能抓取頁面)](https://vmpsoft.com/news/page/2/)
-- [Recon 2024:VMProtect 3.8 架構演講(§11,僅見標題與摘要)](https://cfp.recon.cx/recon2024/talk/YQK3FK)
-
-📎 相關筆記:[[issue-134]](GitHub 週報收錄 REA)、[[claude-code-mods-explained]](同為擴充 Claude Code 能力,但 mod 跑在行程內、MCP 在行程外)
-
-## 相關筆記
-
-- [[claude-code-source-full-map]] — 同主題:Claude Code 原始碼全覽地圖:11 個子系統與它們怎麼咬合
-- [[issue-109]] — 同主題:GitHub Weekly 第 109 期:被開源的 Claude Code、J
+- [VMProtect 官網 Overview(附錄 D,僅搜尋摘要,未能讀全文)](https://vmpsoft.com/vmprotect/overview)
+- [VMProtect 新聞頁(附錄 D,僅搜尋摘要:3.8.5 於 2023-11-07 發布;未能抓取頁面)](https://vmpsoft.com/news/page/2/)
+- [Recon 2024:VMProtect 3.8 架構演講(附錄 D,僅見標題與摘要)](https://cfp.recon.cx/recon2024/talk/YQK3FK)

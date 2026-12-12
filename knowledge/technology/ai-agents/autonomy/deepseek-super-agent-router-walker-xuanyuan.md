@@ -12,9 +12,23 @@
 
 ---
 
+## 重點整理
+
+- Router 與 Walker 是兩層分工:Router 常駐、輕量模型、只做對話與分派,所有跨任務資訊匯總在這;Walker 每任務一個、上下文隔離、用較強模型,完成或遇問題只向 Router 回報,由 Router 統一回覆。你面前始終只有一個對話窗。
+- 事件觸發四步:先用寫死的程式規則過濾(來源、群組、白名單)→ 同一話題組成 thread,由 Walker 訂閱(多對多,直達不經 Router)→ 近期內容 inline、長內容留在外面用 ID 一跳一跳回溯 → 後台先試做,確認可行才交出結果,否則全程不出聲。
+- 非同步 shell(Start/Stop)讓前台聊天與後台幹活互不阻塞;repo 實作為前台命令超過 5 秒轉後台 job,完成時帶結果喚醒 Executor。渠道要分密度:IM 低打擾,郵件與文件完整、資訊密度高(回覆不超過 100 詞是 repo 的硬上限)。
+- 持久在線的設計是把計算、狀態、執行環境拆開:計算無狀態放雲端、會話記錄存資料庫、本機只留輕量小程式執行命令。這是設計方向,公開 repo 沒有實作。
+- 公開 repo `dsh-superagent-prototype`(2026-10-31,MIT)是研究原型,README 明說非官方產品、與文章描述的實作不完全相同:有 orchestrator/worker、Source/Trigger/Thread/Eval/Ticket/Subscription、accept mode(off/observe 預設/auto);沒有 Watchdog 與 Daemon,雲端與本機分離也未見。
+- 影片名稱與 repo 不一致(Router/Walker 對應 orchestrator/worker),原因無法確認;repo 預設更保守,例如 Agent 不會用自己的帳號啟用 auto-merge。
+- 最大風險是安全:被更多事件驅動就接觸更多不可信輸入;Executor 以 `danger-full-access` 用操作者的 OS 帳號執行,wrapper 不是安全邊界,應使用專用 OS 帳號與最小權限。
+- 消融實驗(二手報導,IT之家與愛范兒):直通訂閱省的是路由與 token,不是完成時間;每種方案只跑 5 次,是小樣本,且主要測調度而非編碼品質。「人同時只顧 3–5 個會話」與部分分項數字(20.4、13.8、29.0、12.6、15.5)只見影片,未證實。
+- 設計文章〈Exploring Super-agent Design〉全文未取得,本篇設計內容主要來自影片轉述。
+
+---
+
 ## 一句話總結
 
-影片的論點:**今天的 Agent 是「一個會話一次做一件事、你說一句才動一下」的串行 ReAct 迴圈,瓶頸已從 AI 變成人的注意力(同時最多盯 3–5 個會話)。DeepSeek 提的 Super Agent 把「對人說話」和「幹活」拆成兩層(Router + Walker),再加上事件觸發、非同步工具、雲端計算 + 本機執行環境分離、看門狗,讓 Agent 變成連續、高效、主動、持久。** 我的核實結論:方向有 repo 佐證,但**影片用的名稱(Router、Walker、Watchdog、Daemon)與原型 repo 的名稱並不一致,且 repo 只實作了部分設計**。
+影片的論點:**今天的 Agent 是「一個會話一次做一件事、你說一句才動一下」的串行 ReAct 迴圈,瓶頸已從 AI 變成人的注意力(同時最多盯 3–5 個會話,此數字只見影片轉述,未證實)。DeepSeek 提的 Super Agent 把「對人說話」和「幹活」拆成兩層(Router + Walker),再加上事件觸發、非同步工具、雲端計算 + 本機執行環境分離、看門狗,讓 Agent 變成連續、高效、主動、持久。** 提醒:影片用的名稱(Router、Walker、Watchdog、Daemon)與原型 repo 的名稱不一致,repo 也只實作了部分設計(見重點整理與 §4)。
 
 ---
 
@@ -92,28 +106,15 @@ Agent 幹活綁著三樣東西:**計算**(推進 Agent 迴圈)、**狀態**(會�
 
 ---
 
-## 4. 核實紀錄(2026-11-03 查證,已 clone 原型 repo 讀完)
+## 4. 原型 repo 對照結論(2026-11-03 已 clone 讀完)
 
-查證對象:`github.com/deepseek-ai/dsh-superagent-prototype`(2026-10-31 發布,MIT,單一 commit「add the dsh-superagent research prototype」)。
+查證對象:`github.com/deepseek-ai/dsh-superagent-prototype`(2026-10-31 發布,MIT,單一 commit)。
 
-**已核實**
-- repo 存在,README 明確標示「**Research prototype for reference only, not an official DeepSeek product**」,並說「這份程式與內部版本、與文章 *Exploring Super-agent Design: Towards a More Autonomous Agent System* 描述的實作**不完全相同**,文章中的**部分設計只是未來方向,原型沒有實作**」。這與影片「只是驗證思路和原型」吻合。
-- 設計哲學與「主動但安靜」吻合:`docs/000-philosophy.md` 的核心原則是「**用最少的人類注意力,給出最多價值**」;Agent 只在被請求或有團隊寫明規則時行動,只在人需要決策或可用結果時才說話,主動型工作預設只「記錄會做什麼」(observe 模式)。
-- 兩層分工有對應:repo 有 **main Session**(代碼與提示詞稱 `orchestrator`,使用 `dsh-superagent-router` 預設)負責評估事件、分派、回覆,以及每個 Ticket 一個 **Executor Session**(代碼稱 `worker`,目錄與 Session 名 `worker-<ticket id>`)。
-- 事件 → 評估 → 執行的模型也對應:Source(GitHub、飛書)產生 **Trigger**,同一話題組成 **Thread**,Thread 內一次只跑一個 **Eval**;Eval 通過才建立 **Ticket** 與授權範圍 **Mandate**;**Subscription 是多對多**,後續訊息直接 fan-out 給訂閱的 Ticket,不經 Eval。這與影片「過濾 → 路由 → 多對多訂閱」一致。
-- 非同步工具:`docs/003-execution.md` 寫明 Executor 的前台 shell 命令超過 **5 秒移為後台 job**,Executor 因此能在下一步收到新訊息而不是卡在長命令上;完成的 job 或 subagent 會帶結果喚醒 Executor。與影片「Start/Stop 非同步」概念吻合。
-- 渠道規矩有對應:提示詞要求 IM 低打擾、只在需要決策或驗收時發訊息(`prompts/` 下的 replies、handoff 等)。
-- 安全顧慮屬實且 repo 更直白:Executor 以 `danger-full-access` 用操作者的 OS 帳號執行,帳號 wrapper「**不是安全邊界**」,worker 能用絕對路徑執行任何程式;建議為 Agent 使用專用 OS 帳號。
-
-**需修正 / 影片名稱與 repo 不一致**
-- 影片的 **Router / Walker** 在 repo 裡叫 **orchestrator(main Session)/ worker(Executor Session)**;repo 的核心術語是 Source、Trigger、Thread、Eval、Mandate、Ticket、Assignment、Subscription。可能是 DeepSeek 原文章用的名稱與 repo 不同,也可能是影片作者的譯名或 Whisper 誤聽;**我無法確認哪一個**。
-- **repo 內沒有 Watchdog 與「Daemon」**:對 `docs/`、`prompts/`、`src/` 搜尋 watchdog、daemon,無對應實作。repo 的 `Passes`(每 2 秒的處理輪詢)、重啟後恢復被中斷的 Assignment、Eval 逾時重排、重試與 `unavailable` 判定,屬於較基礎的恢復機制,**不等於影片說的「用模型判斷 Walker 有沒有實質進展」的看門狗**。
-- **「計算在雲端容器無狀態、狀態存資料庫、本機只裝輕量 Daemon」在 repo 中也沒有看到**:repo 的部署是一個本機 DeepSeek Harness profile(`127.0.0.1` 面板),狀態在本機 state 目錄。所以模組四(雲端 + 本機分離)更可能是**文章裡的設計方向,不是原型已實作的內容**。
-- 影片的「**Router 用輕量模型**」:repo 有 `role-models` 與設定可分別指定 Eval / Execution 模型,但「Router 預設輕量」的**經驗說法**我沒在 repo 中看到。
-
-**未能核實**
-- 〈Exploring Super-agent Design: Towards a More Autonomous Agent System〉全文(兩次搜尋都沒找到);因此影片中「人同時最多顧 3–5 個會話」「Router 事件越多平均處理越快」「靜默復現並修復」「近期內容 inline、長內容留外面的快取式上下文」等說法,**都只有影片轉述,未對照原文**。其中「上下文用 ID 一跳一跳往外找」的概念,repo 內有 `orchestrator_eval_read` 逐頁擴展上下文的工具,但是否就是影片所說機制未確認。
-- 「各種雲端小龍蝦」的具體所指,與 Manus 之外的產品未確認。
+- **對得上的:** 設計哲學是「用最少的人類注意力,給出最多價值」,主動型工作預設只記錄會做什麼(observe);main Session(代碼稱 `orchestrator`)負責評估與分派,每個 Ticket 一個 Executor Session(`worker-<ticket id>`);Source 產生 Trigger,同一話題成 Thread,Thread 內一次一個 Eval,通過才建 Ticket 與授權範圍 Mandate;Subscription 多對多、後續訊息不經 Eval 直接 fan-out;前台 shell 超過 5 秒轉後台 job;提示詞要求 IM 低打擾。
+- **對不上的:** repo 沒有 Watchdog 與 Daemon(`Passes` 每 2 秒輪詢、重啟後恢復 Assignment、Eval 逾時重排屬基礎恢復機制,不等於用模型判斷有無進展的看門狗);雲端無狀態計算 + 本機輕量 Daemon 在 repo 中沒看到(部署是本機 Harness profile,狀態在本機 state 目錄),更可能是文章的設計方向;「Router 預設輕量」的經驗說法 repo 也未見(只有 Eval / Execution 分別指定模型的設定)。
+- **安全:** Executor 以 `danger-full-access` 用操作者的 OS 帳號執行,帳號 wrapper「不是安全邊界」,建議專用 OS 帳號。
+- **名稱落差:** 影片的 Router/Walker 在 repo 叫 orchestrator/worker,可能是文章用名、影片作者譯名或 Whisper 誤聽,無法確認。
+- **未證實:** 設計文章全文沒找到,因此「人同時最多顧 3–5 個會話」「Router 事件越多平均處理越快」「靜默復現並修復」「inline / 外部快取式上下文」只有影片轉述;repo 有 `orchestrator_eval_read` 逐頁擴展上下文,但是否即影片所說機制未確認;「雲端小龍蝦」具體所指未確認。
 
 ---
 
@@ -140,18 +141,15 @@ flowchart TD
     G --> H["人工審核後合併"]
 ```
 
-| 影片說法 | 對照 repo(`dsh-superagent-prototype`) |
-|---|---|
-| 安裝只要把一段提示詞發給 AI 工具,它讀 SETUP 文件、下載、安裝,過程中問你選哪個資訊源 | **屬實**:README 寫「Read SETUP.md…set up dsh-superagent with me」;SETUP.md 規定**一次一個問題**、給推薦答案、**最後列完整計畫經確認才執行**、**絕不在聊天裡要密碼** |
-| 資訊源有 GitHub 與飛書,任務要有來源也要能回覆,是**雙向**通道 | **屬實**:Source 同時定義事件與回覆的 Channel(GitHub 留言 / 飛書話題回覆) |
-| SuperAgent 跑在**另一個獨立的 DeepSeek Harness 站點**,與日常工作的桌面介面分開 | **屬實**:docs/006 要求建一個**專用 profile**(如 `superagent`),因為外掛會改行程層級的 `PATH` 與 git 設定,需獨立重啟與升級 |
-| **自己不能給自己提問**:用自己的帳號開 issue,Agent 不接;必須有另一個人(同事 / 協作者)當發起者 | **方向屬實,但原因要說準**:Agent 要用**專用的 GitHub 帳號**(不能是 GitHub App,因為要讀該帳號的通知);Source 會**丟掉 Agent 自己的訊息**。若 Agent 帳號與你是同一個,你的 issue 就被當成它自己的訊息。更完整的規則是:發起者要在**准入名單**上,且要「@Agent」才是明確請求 |
-| **@ 它** → 立刻接單;**沒 @ 但發起者在名單內** → 看模式:**「僅觀察」只記錄、不幹活;「自動接單」則直接開工** | **大致屬實**,repo 的名稱是 accept mode:`off` / `observe`(**預設**)/ `auto`。明確 @ 的請求**在任何模式都會執行**;未 @ 的「主動」工作在 `observe` 只記錄「會接」的判斷,`auto` 才真接。注意 repo 的 auto 還要求**有符合的規則(rule)**,不是只要在名單內就接,影片說得較寬鬆 |
-| 每個任務**新建工作目錄**,分派一個**專屬執行 session**;主 session(協調者)負責收單、讀取、分派 | **屬實**:每個 Ticket 一個 `worker-<id>` Executor Session 與目錄;prepare 指令常用 `git worktree` 建 checkout |
-| 設定可選**研判模型**(負責研判與路由)、**執行模型**、推理強度,**並行工單數預設 3** | **部分核實**:repo 有分開指定 Eval / Execution 模型與 `maxWorkers` 設定;**「預設 3」我沒在文件中看到數字**,以面板為準 |
-| 提示詞分階段、可改,可定溝通方式、通知寫法、交付要求 | **屬實**:docs/004 把提示詞拆成多個可覆寫的部分(shared / orchestrator / worker / handoff / team 的 communication、delivery、scope 等) |
-| UI 變更的 PR 要附**改前 / 改後截圖**,並有「修改範圍」「單向門 / 雙向門」欄位 | **改前改後屬實且是硬規定**:`prompts/team/delivery.md` 要求 UI 變更的 PR 描述**必須同時有 Before 和 After**,只有 After 算未完成,且禁止拿 mockup 冒充舊版。**「單向門 / 雙向門」不在 repo 的預設提示詞裡**,影片說那是用 mattpocock/skills 的 PR 技能產生的模板;其解釋(單向門 = 發布後無法回滾、雙向門 = 可回滾)是作者的說法,我未核實該技能 |
-| 人工審核後合併;未來低風險 PR 可能連審核都省掉、自動發布 | repo 預設**相反且更保守**:**Agent 不會用自己的帳號啟用 auto-merge**,預設由人合併;除非提示詞指定另一個帳號的 merge CLI,且 PR 小於 200 行、必要核准涵蓋 head commit 才可自動合併。影片這句是作者對**趨勢**的看法,不是這個原型現在的行為 |
+- 安裝只要把提示詞丟給 coding agent:README 寫「Read SETUP.md…set up dsh-superagent with me」;SETUP.md 規定一次一個問題、給推薦答案、最後列完整計畫經確認才執行、絕不在聊天裡要密碼。
+- 資訊源有 GitHub 與飛書,是雙向通道(Source 同時定義事件與回覆 Channel)。
+- SuperAgent 跑在獨立的 DeepSeek Harness 站點:docs/006 要求建專用 profile(如 `superagent`),因外掛會改行程層級的 `PATH` 與 git 設定。
+- 「自己不能給自己提問」方向屬實但原因要說準:Agent 要用專用 GitHub 帳號(不能是 GitHub App),Source 會丟掉 Agent 自己的訊息;發起者要在准入名單上,且要 @Agent 才是明確請求。
+- accept mode 是 `off` / `observe`(預設)/ `auto`:明確 @ 的請求在任何模式都會執行;未 @ 的主動工作在 observe 只記錄「會接」,auto 才真接,且 auto 還需要有符合的規則,影片說得較寬鬆。
+- 每個任務一個 `worker-<id>` Executor Session 與目錄(prepare 常用 `git worktree`);repo 有分開指定 Eval / Execution 模型與 `maxWorkers`,影片說「並行工單數預設 3」未在文件中看到(未證實)。
+- docs/004 把提示詞拆成可覆寫的多部分(shared / orchestrator / worker / handoff / team 的 communication、delivery、scope)。
+- UI 變更的 PR 必須同時有 Before 與 After 截圖(`prompts/team/delivery.md` 硬規定,禁止用 mockup 冒充舊版);「單向門 / 雙向門」欄位不在 repo 預設提示詞,影片說來自 mattpocock/skills 的 PR 技能(未核實該技能)。
+- 人工審核後合併:repo 預設更保守,Agent 不會用自己的帳號啟用 auto-merge;除非指定另一帳號的 merge CLI,且 PR 小於 200 行、必要核准涵蓋 head commit。「未來低風險 PR 自動發布」是作者對趨勢的看法,不是原型現況。
 
 ### 6.2 作者的結論(影片觀點)
 
@@ -169,17 +167,15 @@ flowchart TD
 
 這支直接講設計文章(2026-10-31 發表,英文題名〈Exploring Super-agent Design: Towards a More Autonomous Agent System〉,我現在從 IT之家、愛范兒的報導確認它存在,**但仍未讀到英文原文**)。相對前兩支,新增的內容:
 
-| 項目 | 影片說法 | 核對 |
-|---|---|---|
-| 人同時只能跟 3 到 5 個活躍 Session | 文章的觀察 | 未能核實(報導未見此數字) |
-| 三個對象要分清 | 設計文章(內部實例)、GitHub repo(公開研究原型、只實作一部分)、DeepSeek Harness(底層環境) | ✅ 與前面 §4 一致;README 自己註明僅供研究參考 |
-| Fast Path / Slow Path | 程式規則先擋來源、群組、白名單、明確請求;過關的候選才交 LLM 判斷語意 | 設計文章概念;repo 對應 Eval 與 accept mode(`docs/002`) |
-| 訂閱直通 | 同一 PR 的 CI 與評審、同一 IM 話題的後續,直接投給已建立的 Worker,不再重新路由 | ✅ `docs/002`:訂閱 Thread 的訊息直達 Ticket、繞過 gate、不授予新權限 |
-| Inline & Spill、Chain of Recall | 高機率用到的放進視窗,長文只留摘要與讀取入口;每個 Trigger/Thread/Worker 有 ID,可沿引用鏈回溯 | 報導一致;repo 未逐項核對 |
-| start()/stop() 非同步 | `start()` 立即返回 Started,完成結果作為新事件投回;前台 Shell 五秒後轉背景 | ✅ 五秒規則見 §4;文章同時注明**異步機制已在 Harness 實現、尚未預設開啟**(影片轉述) |
-| 回覆不超過 100 詞 | 文章驗證過的規則 | ✅ repo `prompts/replies.md`:「100 words is a hard ceiling, not a writing target」,傳輸層會拒絕更長的 IM 訊息,連 Markdown 連結標籤與網址都算字數 |
-| Watchdog、雲端 Agent Loop + 本地 daemon(BYOM) | 設計方向,影片明說公開版沒實作 | ✅ repo 全文搜尋沒有 watchdog;與 §4 結論一致 |
-| 接受模式 off / observe / auto,預設 observe | 命中規則的推斷任務只記錄 would accept,不執行 | ✅ `docs/002`:`observe` (default),正向評估記為 ignore 並標 "would accept" |
+- 影片說人同時只能跟 3 到 5 個活躍 Session,稱是文章的觀察;報導未見此數字(未證實)。
+- 三個對象要分清:設計文章(內部實例)、GitHub repo(公開研究原型、只實作一部分)、DeepSeek Harness(底層環境);README 自己註明僅供研究參考。
+- Fast Path / Slow Path:程式規則先擋來源、群組、白名單、明確請求,過關的候選才交 LLM 判斷語意;repo 對應 Eval 與 accept mode(`docs/002`)。
+- 訂閱直通:同一 PR 的 CI 與評審、同一 IM 話題的後續直接投給已建立的 Worker;`docs/002` 確認訂閱 Thread 的訊息直達 Ticket、繞過 gate、不授予新權限。
+- Inline & Spill、Chain of Recall:高機率用到的放進視窗,長文只留摘要與讀取入口,每個物件有 ID 可沿引用鏈回溯;報導一致,repo 未逐項核對。
+- start()/stop() 非同步:start() 立即返回 Started,完成結果作為新事件投回,前台 Shell 五秒後轉背景;文章同時注明異步機制已在 Harness 實現、尚未預設開啟(影片轉述)。
+- 回覆不超過 100 詞:repo `prompts/replies.md` 寫「100 words is a hard ceiling, not a writing target」,傳輸層會拒絕更長的 IM 訊息,連 Markdown 連結標籤與網址都算字數。
+- Watchdog、雲端 Agent Loop + 本地 daemon(BYOM)是設計方向,影片明說公開版沒實作,與 §4 一致。
+- 接受模式 off / observe / auto 預設 observe,命中規則的推斷任務只記錄 would accept(`docs/002`)。
 
 ### 消融實驗(最容易被誤讀的數字)
 
@@ -207,13 +203,61 @@ flowchart LR
 
 **應用案例:** 想自己做小型版本,可照影片建議從非核心倉庫開始:只接明確 @ 請求、先跑 observe,記錄每次「接單、打斷、交付」,再逐步開一條窄規則,而不是一開始就開 auto。
 
-## 8. 與本庫其他筆記的關係
+## 附錄:查證紀錄
 
-- 底層執行環境:[[agent-runtime-deepseek-harness-cordis]](DeepSeek Harness 的插件樹與事件日誌;dsh-superagent 就是打包成這個 harness 的 bundle)。
-- 長時間自主執行的評估問題:[[long-running-agents-goal-evaluation]]。
-- 同一頻道的另一支(KV cache / 長上下文):[[long-context-attention-mha-to-csa-xuanyuan]]。
+### A. §4 核實紀錄原文(2026-11-03 查證)
 
-## 字幕還原(Whisper 推定,已通讀檢查)
+查證對象:`github.com/deepseek-ai/dsh-superagent-prototype`(2026-10-31 發布,MIT,單一 commit「add the dsh-superagent research prototype」)。
+
+**已核實**
+- repo 存在,README 明確標示「**Research prototype for reference only, not an official DeepSeek product**」,並說「這份程式與內部版本、與文章 *Exploring Super-agent Design: Towards a More Autonomous Agent System* 描述的實作**不完全相同**,文章中的**部分設計只是未來方向,原型沒有實作**」。這與影片「只是驗證思路和原型」吻合。
+- 設計哲學與「主動但安靜」吻合:`docs/000-philosophy.md` 的核心原則是「**用最少的人類注意力,給出最多價值**」;Agent 只在被請求或有團隊寫明規則時行動,只在人需要決策或可用結果時才說話,主動型工作預設只「記錄會做什麼」(observe 模式)。
+- 兩層分工有對應:repo 有 **main Session**(代碼與提示詞稱 `orchestrator`,使用 `dsh-superagent-router` 預設)負責評估事件、分派、回覆,以及每個 Ticket 一個 **Executor Session**(代碼稱 `worker`,目錄與 Session 名 `worker-<ticket id>`)。
+- 事件 → 評估 → 執行的模型也對應:Source(GitHub、飛書)產生 **Trigger**,同一話題組成 **Thread**,Thread 內一次只跑一個 **Eval**;Eval 通過才建立 **Ticket** 與授權範圍 **Mandate**;**Subscription 是多對多**,後續訊息直接 fan-out 給訂閱的 Ticket,不經 Eval。這與影片「過濾 → 路由 → 多對多訂閱」一致。
+- 非同步工具:`docs/003-execution.md` 寫明 Executor 的前台 shell 命令超過 **5 秒移為後台 job**,Executor 因此能在下一步收到新訊息而不是卡在長命令上;完成的 job 或 subagent 會帶結果喚醒 Executor。與影片「Start/Stop 非同步」概念吻合。
+- 渠道規矩有對應:提示詞要求 IM 低打擾、只在需要決策或驗收時發訊息(`prompts/` 下的 replies、handoff 等)。
+- 安全顧慮屬實且 repo 更直白:Executor 以 `danger-full-access` 用操作者的 OS 帳號執行,帳號 wrapper「**不是安全邊界**」,worker 能用絕對路徑執行任何程式;建議為 Agent 使用專用 OS 帳號。
+
+**需修正 / 影片名稱與 repo 不一致**
+- 影片的 **Router / Walker** 在 repo 裡叫 **orchestrator(main Session)/ worker(Executor Session)**;repo 的核心術語是 Source、Trigger、Thread、Eval、Mandate、Ticket、Assignment、Subscription。可能是 DeepSeek 原文章用的名稱與 repo 不同,也可能是影片作者的譯名或 Whisper 誤聽;**我無法確認哪一個**。
+- **repo 內沒有 Watchdog 與「Daemon」**:對 `docs/`、`prompts/`、`src/` 搜尋 watchdog、daemon,無對應實作。repo 的 `Passes`(每 2 秒的處理輪詢)、重啟後恢復被中斷的 Assignment、Eval 逾時重排、重試與 `unavailable` 判定,屬於較基礎的恢復機制,**不等於影片說的「用模型判斷 Walker 有沒有實質進展」的看門狗**。
+- **「計算在雲端容器無狀態、狀態存資料庫、本機只裝輕量 Daemon」在 repo 中也沒有看到**:repo 的部署是一個本機 DeepSeek Harness profile(`127.0.0.1` 面板),狀態在本機 state 目錄。所以模組四(雲端 + 本機分離)更可能是**文章裡的設計方向,不是原型已實作的內容**。
+- 影片的「**Router 用輕量模型**」:repo 有 `role-models` 與設定可分別指定 Eval / Execution 模型,但「Router 預設輕量」的**經驗說法**我沒在 repo 中看到。
+
+**未能核實**
+- 〈Exploring Super-agent Design: Towards a More Autonomous Agent System〉全文(兩次搜尋都沒找到);因此影片中「人同時最多顧 3–5 個會話」「Router 事件越多平均處理越快」「靜默復現並修復」「近期內容 inline、長內容留外面的快取式上下文」等說法,**都只有影片轉述,未對照原文**。其中「上下文用 ID 一跳一跳往外找」的概念,repo 內有 `orchestrator_eval_read` 逐頁擴展上下文的工具,但是否就是影片所說機制未確認。
+- 「各種雲端小龍蝦」的具體所指,與 Manus 之外的產品未確認。
+
+### B. §6.1 影片說法對照 repo 表
+
+| 影片說法 | 對照 repo(`dsh-superagent-prototype`) |
+|---|---|
+| 安裝只要把一段提示詞發給 AI 工具,它讀 SETUP 文件、下載、安裝,過程中問你選哪個資訊源 | **屬實**:README 寫「Read SETUP.md…set up dsh-superagent with me」;SETUP.md 規定**一次一個問題**、給推薦答案、**最後列完整計畫經確認才執行**、**絕不在聊天裡要密碼** |
+| 資訊源有 GitHub 與飛書,任務要有來源也要能回覆,是**雙向**通道 | **屬實**:Source 同時定義事件與回覆的 Channel(GitHub 留言 / 飛書話題回覆) |
+| SuperAgent 跑在**另一個獨立的 DeepSeek Harness 站點**,與日常工作的桌面介面分開 | **屬實**:docs/006 要求建一個**專用 profile**(如 `superagent`),因為外掛會改行程層級的 `PATH` 與 git 設定,需獨立重啟與升級 |
+| **自己不能給自己提問**:用自己的帳號開 issue,Agent 不接;必須有另一個人(同事 / 協作者)當發起者 | **方向屬實,但原因要說準**:Agent 要用**專用的 GitHub 帳號**(不能是 GitHub App,因為要讀該帳號的通知);Source 會**丟掉 Agent 自己的訊息**。若 Agent 帳號與你是同一個,你的 issue 就被當成它自己的訊息。更完整的規則是:發起者要在**准入名單**上,且要「@Agent」才是明確請求 |
+| **@ 它** → 立刻接單;**沒 @ 但發起者在名單內** → 看模式:**「僅觀察」只記錄、不幹活;「自動接單」則直接開工** | **大致屬實**,repo 的名稱是 accept mode:`off` / `observe`(**預設**)/ `auto`。明確 @ 的請求**在任何模式都會執行**;未 @ 的「主動」工作在 `observe` 只記錄「會接」的判斷,`auto` 才真接。注意 repo 的 auto 還要求**有符合的規則(rule)**,不是只要在名單內就接,影片說得較寬鬆 |
+| 每個任務**新建工作目錄**,分派一個**專屬執行 session**;主 session(協調者)負責收單、讀取、分派 | **屬實**:每個 Ticket 一個 `worker-<id>` Executor Session 與目錄;prepare 指令常用 `git worktree` 建 checkout |
+| 設定可選**研判模型**(負責研判與路由)、**執行模型**、推理強度,**並行工單數預設 3** | **部分核實**:repo 有分開指定 Eval / Execution 模型與 `maxWorkers` 設定;**「預設 3」我沒在文件中看到數字**,以面板為準 |
+| 提示詞分階段、可改,可定溝通方式、通知寫法、交付要求 | **屬實**:docs/004 把提示詞拆成多個可覆寫的部分(shared / orchestrator / worker / handoff / team 的 communication、delivery、scope 等) |
+| UI 變更的 PR 要附**改前 / 改後截圖**,並有「修改範圍」「單向門 / 雙向門」欄位 | **改前改後屬實且是硬規定**:`prompts/team/delivery.md` 要求 UI 變更的 PR 描述**必須同時有 Before 和 After**,只有 After 算未完成,且禁止拿 mockup 冒充舊版。**「單向門 / 雙向門」不在 repo 的預設提示詞裡**,影片說那是用 mattpocock/skills 的 PR 技能產生的模板;其解釋(單向門 = 發布後無法回滾、雙向門 = 可回滾)是作者的說法,我未核實該技能 |
+| 人工審核後合併;未來低風險 PR 可能連審核都省掉、自動發布 | repo 預設**相反且更保守**:**Agent 不會用自己的帳號啟用 auto-merge**,預設由人合併;除非提示詞指定另一個帳號的 merge CLI,且 PR 小於 200 行、必要核准涵蓋 head commit 才可自動合併。影片這句是作者對**趨勢**的看法,不是這個原型現在的行為 |
+
+### C. §7 影片說法核對表
+
+| 項目 | 影片說法 | 核對 |
+|---|---|---|
+| 人同時只能跟 3 到 5 個活躍 Session | 文章的觀察 | 未能核實(報導未見此數字) |
+| 三個對象要分清 | 設計文章(內部實例)、GitHub repo(公開研究原型、只實作一部分)、DeepSeek Harness(底層環境) | ✅ 與前面 §4 一致;README 自己註明僅供研究參考 |
+| Fast Path / Slow Path | 程式規則先擋來源、群組、白名單、明確請求;過關的候選才交 LLM 判斷語意 | 設計文章概念;repo 對應 Eval 與 accept mode(`docs/002`) |
+| 訂閱直通 | 同一 PR 的 CI 與評審、同一 IM 話題的後續,直接投給已建立的 Worker,不再重新路由 | ✅ `docs/002`:訂閱 Thread 的訊息直達 Ticket、繞過 gate、不授予新權限 |
+| Inline & Spill、Chain of Recall | 高機率用到的放進視窗,長文只留摘要與讀取入口;每個 Trigger/Thread/Worker 有 ID,可沿引用鏈回溯 | 報導一致;repo 未逐項核對 |
+| start()/stop() 非同步 | `start()` 立即返回 Started,完成結果作為新事件投回;前台 Shell 五秒後轉背景 | ✅ 五秒規則見 §4;文章同時注明**異步機制已在 Harness 實現、尚未預設開啟**(影片轉述) |
+| 回覆不超過 100 詞 | 文章驗證過的規則 | ✅ repo `prompts/replies.md`:「100 words is a hard ceiling, not a writing target」,傳輸層會拒絕更長的 IM 訊息,連 Markdown 連結標籤與網址都算字數 |
+| Watchdog、雲端 Agent Loop + 本地 daemon(BYOM) | 設計方向,影片明說公開版沒實作 | ✅ repo 全文搜尋沒有 watchdog;與 §4 結論一致 |
+| 接受模式 off / observe / auto,預設 observe | 命中規則的推斷任務只記錄 would accept,不執行 | ✅ `docs/002`:`observe` (default),正向評估記為 ignore 並標 "would accept" |
+
+### D. 字幕還原(Whisper 推定,已通讀檢查)
 
 | 字幕寫法 | 還原 | 備註 |
 |---|---|---|
@@ -235,6 +279,14 @@ flowchart LR
 | 警官查 | 僅觀察(observe) | 推定 |
 | 門控/門空、單順門 | 單向門 / 雙向門 | 與上下文「無法回滾 / 可回滾」吻合,推定 |
 
+## 相關筆記
+
+- [[agent-runtime-deepseek-harness-cordis]] — DeepSeek Harness 的插件樹與事件日誌;dsh-superagent 就是打包成這個 harness 的 bundle
+- [[long-running-agents-goal-evaluation]] — 長時間自主執行的評估問題
+- [[long-context-attention-mha-to-csa-xuanyuan]] — 同一頻道:KV cache 與長上下文
+- [[issue-127]] — 第 127 期:DeepSeek Harness、出版級圖表 Skill、自我進化
+- [[orca-bots-how-many-bots-to-build-ai-suifeng]] — Orca Bot 以職責切分、審批點寫進提示詞
+
 ## 來源
 
 - 轩辕的编程宇宙〈DeepSeek最新开源的Super Agent是什么东西,一个动画彻底搞懂!〉 https://www.youtube.com/watch?v=jLeYfSBXG_E (無字幕,CPU faster-whisper 轉錄,非官方字幕)
@@ -246,8 +298,3 @@ flowchart LR
 - 設計文章報導(二手):IT之家 https://www.ithome.com/1/020/615.htm ;愛范兒 https://www.ifanr.com/1687026
 
 > 本篇的設計內容主要來自影片轉述,**原文章未能取得(只確認存在於 2026-10-31,並以二手報導核對部分數字)**;與 repo 的對照以上述核實段為準。引用具體機制前請回到 DeepSeek 原文章與 repo 文件。
-
-## 相關筆記
-
-- [[issue-127]] — 同主題:第 127 期:DeepSeek Harness、出版級圖表 Skill、自我進
-- [[orca-bots-how-many-bots-to-build-ai-suifeng]] — 同一頻道:Orca Bot 以職責切分、審批點寫進提示詞

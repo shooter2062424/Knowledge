@@ -5,38 +5,27 @@
 > **本篇做了什麼:** 影片裡的遊戲實驗(Saltline、Gears 風格關卡、Ember Wake、Lex 的家庭遊戲)出處都是開發者在社群平台的貼文,我查不到一手頁面,所以**專案細節一律標「影片轉述,未能核實」**。能核實的是兩塊:①**定價與成本算術**(對照 Anthropic 官方定價文件,自行重算影片的 3,668 美元與 165:1),②**GDC 2026 產業調查數字**(對照 GDC 官方文章)。
 > 相關既有筆記:[[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]](同一個模型的另一組長時間實驗與 harness)、[[ai-morning-news-weekly-2026-11-05-to-11-10-juya]](11/10 Fable 5.2 發布週報)、[[fable-5-1-usability-over-capability]](Fable 5.1 的定價與用法)。
 
-## TL;DR
+## 重點整理
 
-1. 影片主張:Fable 5.2 這次最大的進展不是畫面,而是**在沒有人持續介入的情況下,獨立完成一段長工程**(Saltline 8 小時、Gears 風格實驗近 44 小時、SNES 遊戲 4 小時 26 分)。
-2. ✅ **成本算術經得起重算**:445M 輸入 token × 8 美元/百萬 + 2.7M 輸出 × 40 美元/百萬 = 3,668 美元,和影片「不用快取要 3,668 美元」完全吻合;輸入輸出比 165:1 也對。
-3. 帶得走的觀念:**長時間 Agent 的帳單主要是「每一步重讀上下文」的輸入,不是輸出**;快取讀取 0.2 美元對 8 美元(便宜 40 倍)決定了能不能跑得起。
-4. ⚠️ 影片自己也承認:「一個可玩的關卡」不等於 3A 遊戲,**自動測試(能不能跑)和真人試玩(好不好玩)缺一不可**。
-5. ⚠️ 所有「開發者報告的成本」(550、14,710、72 美元)與遊戲細節都是自述,本篇無法獨立驗證。
+- 官方定價(Anthropic Pricing 文件,2026-11-13 讀取):Fable 5.2 輸入 8 美元、快取讀取 0.20 美元、輸出 40 美元(每百萬 token);快取讀取比一般輸入便宜 40 倍。
+- 影片的「不用快取要 3,668 美元」是 445M 輸入 × 8 + 2.7M 輸出 × 40 的結果,重算吻合;全部快取命中的理論下限約 197 美元,開發者自述的 550 美元落在兩者之間。
+- 輸入輸出比約 165:1(445 ÷ 2.7 ≈ 164.8):長時間 Agent 每一步都重讀專案上下文,帳單主要是輸入而不是輸出,所以成本槓桿在快取命中率與上下文管理。
+- 快取寫入每百萬 token 要 10–16 美元,比一般輸入還貴,所以「有快取就一定便宜」不成立,要看命中率。
+- 影片的主張:Fable 5.2 的進展在於沒有人持續介入下獨立完成長工程(Saltline 8 小時、Gears 風格實驗 43 小時 48 分、SNES 遊戲 4 小時 26 分);這些專案的時長、成本、功能與 60 fps 都是開發者自述(未證實),本篇查不到一手來源。
+- 14,710 美元是依公開 API 價格折算的「等價成本」,不是開發者真付的錢;缺少輸入輸出與快取拆分,無法重算(待查)。
+- GDC 2026 官方文章:36% 遊戲從業者在工作中使用生成式 AI;52% 認為對產業有負面影響(官方寫去年為 30%,但樣本偏北美西歐、問卷設計有差異,趨勢解讀要保守)。
+- 可遷移的方法:驗收分兩層,自動測試管「能不能跑」,真人試玩管「好不好玩」;「一個可玩的關卡」不等於 3A 遊戲,作者自己的判斷是 AI 目前只能做高品質原型。
 
 ## 1. 影片逐段重點(帶時間)
 
-| 時間 | 內容 | 本篇核實狀態 |
-|---|---|---|
-| [0:29](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=19s) | 開發者 Matthew Berman 給 Fable 5.2 的初始指令:用 Unreal Engine 5 做《戰爭機器:E-Day》風格遊戲 | 未能核實(查不到原貼文) |
-| [0:53](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=43s) | 專案連續跑 43 小時 48 分 | 未能核實 |
-| [0:57](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=47s) | 約 86.3 億 token | 未能核實 |
-| [1:00](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=50s) | 依公開 API 價格折算約 14,710 美元 | 折算方式見 §3;未能核實 |
-| [1:06](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=56s) | 影片強調這是「等價成本」,不是開發者真付的錢 | 影片自己有講清楚 |
-| [1:40](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=90s) | 解釋 one-shot:人只給一次初始指令,之後不再逐步指揮、不人工指錯 | 定義合理 |
-| [1:58](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=108s) | Anthropic 工程師 Felix Rieseberg 的 Saltline:FPS、接近 3A 視覺、只做小關卡 | 未能核實 |
-| [2:16](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=126s) | 模型自己工作 8 小時,交付瀏覽器可玩的第一人稱射擊 | 未能核實 |
-| [3:17](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=187s) | 8 小時累計約 4.45 億輸入、270 萬輸出 token | 數字未能核實;**比例算術 ✅** |
-| [3:22](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=192s) | 輸入輸出比約 165:1 | ✅ 445 ÷ 2.7 ≈ 164.8 |
-| [3:41](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=211s) | Fable 5.2 快取讀取 0.2 美元/百萬,普通輸入 8 美元 | ✅ 官方定價文件 |
-| [3:48](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=218s) | 開發者報告實際約 550 美元 | 自述,未能核實 |
-| [3:56](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=226s) | 完全不用快取要約 3,668 美元 | ✅ 重算吻合(§3) |
-| [5:12](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=302s) | 模型與貼圖大量「程式碼生成」:用數學函數與 Shader 產生視覺 | Felix 補充說明,未能核實 |
-| [6:43](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=393s) | SNES 動作遊戲 Ember Wake:4 小時 26 分、約 72 美元、5 關 5 Boss、自稱真機 60 fps | 未能核實 |
-| [6:57](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=407s) | 模型自己組織 5 個 Agent 分管資源;Blender 建模→Python 量化→SNES 圖形格式 | 未能核實 |
-| [7:25](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=435s) | Lex 的家庭橫版遊戲:約 175 張圖、140 段音訊;模型自己寫 Bot 在無頭瀏覽器跑 12 關並截圖檢查 | 見 §5,僅二手標題對得上 |
-| [8:10](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=480s) | 作者判斷:AI 還不能做 3A,只能做高品質原型 | 觀點 |
-| [9:38](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=568s) | GDC 2026:36% 從業者已在工作使用生成式 AI | ✅ 官方文章 |
-| [9:49](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=579s) | 52% 認為生成式 AI 對產業有負面影響 | ✅ 官方文章 |
+- **Gears 風格實驗**:開發者 Matthew Berman 用一次初始指令,請 Fable 5.2 在 Unreal Engine 5 做《戰爭機器:E-Day》風格遊戲([0:29](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=19s)),專案連續跑 43 小時 48 分([0:53](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=43s))、約 86.3 億 token([0:57](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=47s)),依公開 API 價格折算約 14,710 美元([1:00](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=50s));影片強調這是「等價成本」,不是開發者真付的錢([1:06](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=56s))。以上數字皆為自述(未證實)。
+- **one-shot 的定義**:人只給一次初始指令,之後不再逐步指揮、不人工指錯([1:40](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=90s))。
+- **Saltline**:Anthropic 工程師 Felix Rieseberg 做的 FPS,接近 3A 視覺但只有小關卡([1:58](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=108s)),模型自己工作 8 小時,交付瀏覽器可玩的第一人稱射擊([2:16](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=126s))。8 小時累計約 4.45 億輸入、270 萬輸出 token([3:17](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=187s)),輸入輸出比約 165:1([3:22](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=192s));這些 token 數為自述(未證實),但比例算術已核實。
+- **成本**:Fable 5.2 快取讀取 0.2 美元/百萬、普通輸入 8 美元([3:41](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=211s),官方定價文件已核實);開發者報告實際約 550 美元([3:48](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=218s),自述);完全不用快取約 3,668 美元([3:56](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=226s),重算吻合,見 §3)。
+- **程式碼生成資產**:模型與貼圖大量用數學函數與 Shader 產生視覺([5:12](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=302s)),為 Felix 補充說明(未證實)。
+- **Ember Wake(SNES)**:4 小時 26 分、約 72 美元、5 關 5 Boss、自稱真機 60 fps([6:43](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=393s));模型自己組織 5 個 Agent 分管資源,流程為 Blender 建模、Python 量化、轉成 SNES 圖形格式([6:57](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=407s))。皆為影片轉述(未證實)。
+- **Lex 的家庭橫版遊戲**:約 175 張圖、140 段音訊;模型自己寫 Bot 在無頭瀏覽器跑 12 關並截圖檢查([7:25](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=435s));僅二手標題對得上情節,細節(待查)。
+- **作者判斷**:AI 還不能做 3A,只能做高品質原型([8:10](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=480s));GDC 2026 的 36% 與 52% 分別在 [9:38](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=568s) 與 [9:49](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=579s),已對照官方文章核實。
 
 ## 2. 三個實驗的規模對照(全部為影片轉述)
 
@@ -107,13 +96,6 @@ flowchart TD
 - ⚠️ 需注意:官方文章沒有寫調查執行日期;二手報導提到樣本約一半在美國、偏北美與西歐,代表性有限;另有報導說 GDC 自己避免做逐年比較(因問卷設計差異),所以「30%→52%」的趨勢解讀要保守。
 - ⚠️ 影片說「代碼輔助與原型製作是常見用途」:我在官方文章沒讀到這句,有二手摘要稱多數人用於研究與腦力激盪(未核實),所以這句標未能核實。
 
-## 5. 影片提到、但本篇沒能查實的內容
-
-- **Saltline、Gears 風格關卡、Ember Wake**:我搜尋了作者與專案名稱,沒有找到原始貼文或可讀的一手頁面(搜尋結果只有泛談 Fable 5.2 長時間建構的二手網站)。**成本、時長、功能清單、60 fps 都是自述。**
-- **Lex 的家庭橫版遊戲**:搜尋到一則標題為「Fable 5.2 built my nephew's dream beat 'em up overnight」的二手轉貼,標題與影片情節對得上(侄子的設計、12 關),但我只看到標題,**175 張圖與 140 段音訊等細節未逐項核實**。
-- **「這是 Gears 的複製品」**:Gears of War: E-Day 是微軟 The Coalition 的真實作品,影片說的是「風格」且自己指出動作生硬、翻越掩體動畫有瑕疵([8:19](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=489s))。本篇不評論畫面品質,也不把它當成與官方遊戲同級的證據。
-- ⚠️ 搜尋時看到某篇二手文章說 Anthropic「沒有 Fable 5.2 的官方頁面」,但官方定價文件已列有 Claude Fable 5.2,該說法過時,不採用。
-
 ## 6. 應用案例
 
 **案例一:估算自己的長時間 Agent 預算。** 想讓 Agent 跑一晚做一個小型網頁遊戲。先估「步數 × 每步平均上下文」得到輸入 token,再用 §3.2 的兩個極端框出範圍:全無快取是上限,全部快取命中是下限。若估出來輸入 4 億 token,上限約 3,200 美元、下限約 80 美元(輸出另計),落差 40 倍,所以**先確認任務的呼叫方式是否能穩定命中快取**(固定前綴、不要每輪改系統提示),再決定要不要跑。
@@ -124,7 +106,41 @@ flowchart TD
 
 **案例四:讀別人的「一鍵做出 3A」宣傳時的檢查表。** ①人給了幾次指令 ②跑了多久、花多少(是否為等價成本)③成果是關卡還是完整遊戲 ④開發者是否公開工具呼叫紀錄(影片 [4:42](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=282s) 與 [6:18](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=368s) 都說沒公開)。
 
-## 7. 核實總表
+## 附錄:查證紀錄
+
+### A. 影片逐段核實狀態(原 §1 表)
+
+| 時間 | 內容 | 本篇核實狀態 |
+|---|---|---|
+| [0:29](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=19s) | 開發者 Matthew Berman 給 Fable 5.2 的初始指令:用 Unreal Engine 5 做《戰爭機器:E-Day》風格遊戲 | 未能核實(查不到原貼文) |
+| [0:53](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=43s) | 專案連續跑 43 小時 48 分 | 未能核實 |
+| [0:57](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=47s) | 約 86.3 億 token | 未能核實 |
+| [1:00](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=50s) | 依公開 API 價格折算約 14,710 美元 | 折算方式見 §3;未能核實 |
+| [1:06](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=56s) | 影片強調這是「等價成本」,不是開發者真付的錢 | 影片自己有講清楚 |
+| [1:40](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=90s) | 解釋 one-shot:人只給一次初始指令,之後不再逐步指揮、不人工指錯 | 定義合理 |
+| [1:58](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=108s) | Anthropic 工程師 Felix Rieseberg 的 Saltline:FPS、接近 3A 視覺、只做小關卡 | 未能核實 |
+| [2:16](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=126s) | 模型自己工作 8 小時,交付瀏覽器可玩的第一人稱射擊 | 未能核實 |
+| [3:17](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=187s) | 8 小時累計約 4.45 億輸入、270 萬輸出 token | 數字未能核實;**比例算術 ✅** |
+| [3:22](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=192s) | 輸入輸出比約 165:1 | ✅ 445 ÷ 2.7 ≈ 164.8 |
+| [3:41](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=211s) | Fable 5.2 快取讀取 0.2 美元/百萬,普通輸入 8 美元 | ✅ 官方定價文件 |
+| [3:48](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=218s) | 開發者報告實際約 550 美元 | 自述,未能核實 |
+| [3:56](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=226s) | 完全不用快取要約 3,668 美元 | ✅ 重算吻合(§3) |
+| [5:12](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=302s) | 模型與貼圖大量「程式碼生成」:用數學函數與 Shader 產生視覺 | Felix 補充說明,未能核實 |
+| [6:43](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=393s) | SNES 動作遊戲 Ember Wake:4 小時 26 分、約 72 美元、5 關 5 Boss、自稱真機 60 fps | 未能核實 |
+| [6:57](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=407s) | 模型自己組織 5 個 Agent 分管資源;Blender 建模→Python 量化→SNES 圖形格式 | 未能核實 |
+| [7:25](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=435s) | Lex 的家庭橫版遊戲:約 175 張圖、140 段音訊;模型自己寫 Bot 在無頭瀏覽器跑 12 關並截圖檢查 | 見 §5,僅二手標題對得上 |
+| [8:10](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=480s) | 作者判斷:AI 還不能做 3A,只能做高品質原型 | 觀點 |
+| [9:38](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=568s) | GDC 2026:36% 從業者已在工作使用生成式 AI | ✅ 官方文章 |
+| [9:49](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=579s) | 52% 認為生成式 AI 對產業有負面影響 | ✅ 官方文章 |
+
+### B. 影片提到、但本篇沒能查實的內容(原 §5)
+
+- **Saltline、Gears 風格關卡、Ember Wake**:我搜尋了作者與專案名稱,沒有找到原始貼文或可讀的一手頁面(搜尋結果只有泛談 Fable 5.2 長時間建構的二手網站)。**成本、時長、功能清單、60 fps 都是自述。**
+- **Lex 的家庭橫版遊戲**:搜尋到一則標題為「Fable 5.2 built my nephew's dream beat 'em up overnight」的二手轉貼,標題與影片情節對得上(侄子的設計、12 關),但我只看到標題,**175 張圖與 140 段音訊等細節未逐項核實**。
+- **「這是 Gears 的複製品」**:Gears of War: E-Day 是微軟 The Coalition 的真實作品,影片說的是「風格」且自己指出動作生硬、翻越掩體動畫有瑕疵([8:19](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=489s))。本篇不評論畫面品質,也不把它當成與官方遊戲同級的證據。
+- ⚠️ 搜尋時看到某篇二手文章說 Anthropic「沒有 Fable 5.2 的官方頁面」,但官方定價文件已列有 Claude Fable 5.2,該說法過時,不採用。
+
+### C. 核實總表(原 §7)
 
 | 項目 | 結果 |
 |---|---|
@@ -137,6 +153,15 @@ flowchart TD
 | Saltline、Gears 風格、Ember Wake、Lex 專案細節 | 未能核實(查不到一手) |
 | 「AI 還不能做 3A」 | 作者觀點,與其自陳的「只有單一關卡」一致 |
 
+## 相關筆記
+
+- [[ai-subscription-api-equivalent-value-semianalysis]] — 訂閱與 API 的成本換算,補足帳單背景
+- [[long-running-agents-goal-evaluation]] — 長時間 Agent 的成本與評估
+- [[claude-haiku-5-5-cheap-model-computer-use]] — 同一系列模型的價格結構
+- [[prompting-claude-fable-5-2-official-guide-checklist-why-qq]] — 同主題:Fable 5.2 該怎麼下提示:Anthropic 官方提示指南的十項調整與影
+- [[blender-threejs-three-ways-glb-mcp-code-only-oceanads]] — Blender MCP 與 Three.js 的三種 3D 做法
+- [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]] — 同一個模型的另一組長時間實驗與 harness
+
 ## 來源
 
 - 影片:Why QQ〈3 行 Prompt,做出「战争机器」?Claude Fable 5.2 的 1.5 个实验〉,https://www.youtube.com/watch?v=IE6TXR86WjQ(官方簡體字幕,非 Whisper)
@@ -145,11 +170,3 @@ flowchart TD
 - GDC 2026 State of the Game Industry:https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/
 - GDC 新聞稿(Business Wire):https://www.businesswire.com/news/home/20260129438528/en/2026-State-of-the-Game-Industry-Report-Reveals-Widening-Effect-of-Layoffs-Broader-Perspectives-on-Generative-AI-Unionization-Tariffs-and-More
 - 二手轉貼(僅標題核對 Lex 案例):https://zeli.app/story/50433659
-
-## 相關筆記
-
-- [[ai-subscription-api-equivalent-value-semianalysis]] — 訂閱與 API 的成本換算,補足帳單背景
-- [[long-running-agents-goal-evaluation]] — 長時間 Agent 的成本與評估
-- [[claude-haiku-5-5-cheap-model-computer-use]] — 同一系列模型的價格結構
-- [[prompting-claude-fable-5-2-official-guide-checklist-why-qq]] — 同主題:Fable 5.2 該怎麼下提示:Anthropic 官方提示指南的十項調整與影
-- [[blender-threejs-three-ways-glb-mcp-code-only-oceanads]] — Blender MCP 與 Three.js 的三種 3D 做法

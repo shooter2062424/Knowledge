@@ -15,11 +15,26 @@
 
 ---
 
+## 重點整理
+
+- 人最大的風險不是被 Agent 騙,而是模型變強、明顯錯誤變少後**不知不覺停止自己判斷**。光譜是認知卸載(你仍掌控並負責)→ 延遲判斷(工具產出直接成為你的輸入)→ 認知投降(AI 的產出變成你的想法);「延遲判斷」一詞出自本篇譯文,Addy 部落格原文沒有。
+- 判準只有一個:**錯了誰承擔**。犯錯成本低的事(例如三家評價相近的飯店挑一家)可以整個交出去;投資、職涯建議、做什麼功能、版本能不能上線不交。工作與大部分檢查可以卸載,責任不能。
+- 實用的四個動作:提問前先寫下假設;Agent 完成後先看它執行的指令與原始輸出、再看摘要;要它列出替你做過的決定與假設;最後寫下一件它沒檢查的事。
+- 綠燈只證明某個特定屬性:測試若和功能犯同樣的錯照樣通過。要在事前定義何謂「已驗證」,說不出自動檢查會漏掉什麼,就該要求人工審查。
+- 意圖債(Addy〈The Intent Debt〉,已核實):隱含的目標、限制、理由存在於產物裡,「Agent 可以靠讀程式碼重建理解,但無法生成意圖」,意圖必須源自你。協調稅(〈The Orchestration Tax〉,已核實):Agent 生成的量與你敢署名的量之間的差距,產出超出你能擔保的範圍時審查就變成碰運氣。
+- 一手數據:Anthropic 技能形成實驗(2026-01-29,已讀原文)52 名工程師學不熟悉的 Trio 函式庫,AI 組測驗 50% 對手寫組 67%,相差 17 個百分點,完成時間約 23 對 25 分鐘無顯著差異,落差最大在除錯題;用法比有沒有用 AI 重要,邊做邊追問概念的人沒有掉分。原文自陳樣本小、只測短期、互動模式與結果之間沒有因果結論。
+- Shaw & Nave(Wharton)實驗:三個預先註冊實驗、N = 1,372,AI 出錯時受試者表現低於完全不用 AI(二手報導一致)。但「AI 答錯時 73% 的人接受錯誤答案」與二手報導的約 80% 衝突,SSRN 原頁讀不到(未證實),不要當成上班時的失誤率。
+- 未證實或待查:「監督悖論」一詞是否為 Anthropic 用語、「理解債」是 Jeremy Twei 所提的歸屬、原 X 貼文的全文與 11/3 發布日期。作者本人在 Anthropic 做 Claude Code,有利益關係,請把「多用 Agent」視為其立場;全文主軸其實是「多用之外要主動把關」。
+
+---
+
 ## 1. 問題:預設沒有任何機制逼你思考
 
 過去提問到回答之間的空檔,是人思考與品味發生的地方;現在縮成幾秒。而且模型越好,**顯著錯誤比例越低,多數產出「寫得極佳且基本正確」,讓人覺得沒必要回頭細看**。即使同時跑多個 Agent,審視產出的仍只有你一雙眼睛。
 
 ## 2. 光譜:卸載、延遲、投降
+
+(三段式中的「延遲判斷」出自本篇譯文,Addy〈Cognitive Surrender〉原文沒有這個詞。)
 
 ```mermaid
 flowchart TD
@@ -76,7 +91,7 @@ flowchart TD
 
 ## 7. 「模型之後會比我更會檢查」
 
-作者承認檢測能力方面多半沒錯、也主張把更多檢測推給 Agent,但:**終究要有人為發布的成果負責**;該信任 Agent 到什麼程度本身是主觀判斷;模型會出錯的地方一直在變。他引用 Anthropic 內部對工程師與研究員的研究所稱的「**監督悖論**」:監督 Claude 所需的程式碼技能,可能因過度依賴 AI 而退化。無法交給模型的是:你在構建什麼、為什麼值得做、影響誰、願意做什麼妥協。
+作者承認檢測能力方面多半沒錯、也主張把更多檢測推給 Agent,但:**終究要有人為發布的成果負責**;該信任 Agent 到什麼程度本身是主觀判斷;模型會出錯的地方一直在變。他引用 Anthropic 內部對工程師與研究員的研究所稱的「**監督悖論**」(此詞未能在 Anthropic 原文核到,未證實,見附錄 C):監督 Claude 所需的程式碼技能,可能因過度依賴 AI 而退化。無法交給模型的是:你在構建什麼、為什麼值得做、影響誰、願意做什麼妥協。
 
 ## 8. 日常實踐(挑適合的做)
 
@@ -96,37 +111,15 @@ flowchart TD
 
 ---
 
-## 核實紀錄(2026-11-05 查證)
-
-**已核實(對照 Addy Osmani 部落格原文)**
-- 「認知卸載 vs 認知投降」:[Cognitive Surrender](https://addyosmani.com/blog/cognitive-surrender/)(2026-05-05):卸載是交付機制但仍判斷結果是否合理;投降是停止形成自己的看法、AI 產出變成你的產出。引用華頓商學院 Shaw 與 Nave 的三個實驗(1,372 人),AI 答錯時 **73% 的受試者接受錯誤答案**;並稱認知投降是「理解債」累積的機制。⚠️ **2026-11-07 補充:「73%」與「1,372 人」僅見於 Addy 文章轉述;二手報導多寫約 80%(79.8%),SSRN 原頁於本次查證時回 HTTP 403。此數字現列為「衝突、未能核實」,請勿直接引用。**
-- 「Andy Clark 的委派 vs 協同」「提問前先形成預期」「請模型反駁自己」「不靠 AI 定期寫程式」均出現在該文。
-- 「意圖債」:[The Intent Debt](https://addyosmani.com/blog/intent-debt/)(2026-06-05)。定義為「外部化的理由、目標、限制缺失或流失」,存在於產物而非程式碼或人;**「Agent 可以靠讀程式碼重建理解,但無法生成意圖」**;借用 Margaret-Anne Storey 的「三重債務模型」(技術債、認知債、意圖債彼此獨立);他把認知債稱作「理解債(comprehension debt)」。
-- 「協調稅」:[The Orchestration Tax](https://addyosmani.com/blog/orchestration-tax/)(2026-05-24)。定義與「結構性差距」說法吻合;並提出「平行 Agent 數量應等於你能認真 code review 的數量」「批次審查」。
-- 華頓論文:Shaw 與 Nave 的 *Thinking—Fast, Slow, and Artificial* 確為 SSRN 預印本([papers.ssrn.com/abstract=6097646](https://papers.ssrn.com/abstract=6097646));另有評論指出其樣本、複現性、方法學有爭議(來源為二手彙整,**證據強度請保守看待**)。2026-11-07 查證:SSRN 原頁回 HTTP 403,無法讀摘要;WebSearch 所得二手報導都確認「三個實驗、1,372 人」,但「接受錯誤答案比例」一處為 73%、多處為約 80%,**故該比例未能核實**。
-
-**需修正 / 注意**
-- 譯文說「理解債(Comprehension debt)是 Jeremy Twei 提出的詞彙」。Addy 在〈The Intent Debt〉裡的說法是**他自己一直把認知債稱作理解債**,並未提到 Jeremy Twei;且文章也未說誰最早創造「認知債」。此歸屬我**無法核實**,請勿當成定論。
-- 「Anthropic 技能形成實驗」的「低 17%」:Addy 原文與影片都寫 17,但 Anthropic 原文是 **50% 對 67%,即相差 17 個百分點**(相對降幅約 25%)。筆記中凡寫「低 17%」處,應讀作「低 17 個百分點」。(2026-11-07 已核實,見下文延伸段。)
-- 譯文的「延遲判斷(Deferral)」這一階:Addy 的〈Cognitive Surrender〉原文**沒有出現這個詞**,是本篇(較新、我找不到原文的長文)才有的三段式。
-- 「Anthropic 內部研究稱之為監督悖論」:〈Cognitive Surrender〉原文有引用 Anthropic 技能形成研究(用 AI 生成程式碼同時學習的工程師,理解測驗低 17%),**「paradox of supervision」這個詞與引文我沒有逐字核到**。
-
-**未能核實**
-- 本篇全文的原始出處(X 貼文內容與是否有部落格版本)。
-- Boris Cherny、[[context-engineering-claude-5-unhobbling|Thariq]] Shihipar、Storey 等被點名者的原話,僅憑譯文轉述。
-- 「用前沿模型問『我有漏掉什麼嗎?』總能再列出兩三點」是作者個人經驗,非對照實驗。
-
 ## 10. 補充:Why QQ〈600 行 PR〉影片版(2026-11-05)——同一篇文章的壓縮講法與延伸數據
 
 > 影片 [600行PR](https://www.youtube.com/watch?v=CghXuvlAhD0)(頻道 Why QQ,2026-11-05,約 10 分鐘)說明欄直接附上本篇同一則 X 貼文網址(`x.com/addyosmani/status/2117512471930167377`),內容是該文的口語改寫,**並加進幾個本篇前文沒有的資料點**。以下只記新增或值得對照的部分;重複的(認知光譜、意圖債、協調稅)不再複述。
 
 **新增資料點**
 
-| 項目 | 影片說法 | 備註 |
-|---|---|---|
-| Anthropic 技能形成實驗 | 隨機對照,52 名工程師學習不熟悉的函式庫;用 AI 組與不用 AI 組**完成時間無顯著差異**,但隨後理解測驗 **50% 對 67%,差 17 個百分點**,差距較大的部分含**除錯**;主動追問概念、請 AI 解釋程式碼的人理解保持較好,整包丟給 AI 的較弱 | 2026-11-07 已對照 Anthropic 原文核實:52 人、AI 組 50% 對非 AI 組 67%、相差 17 個百分點、完成時間 23 對 25 分鐘(p = 0.391,無顯著差異)、落差最大在除錯題。影片畫面(截圖時間 2:56)也以「理解差距 17 個百分點」字卡呈現 |
-| Storey 的學生團隊案例 | 做軟體專案的學生,推進到第 7、8 週時,簡單修改也會弄壞別的功能;追問才發現沒人說得清模組如何協作、設計決定從何而來——**程式碼還在,團隊共享的系統模型已散** | 對應前文「三重債務」(技術債/認知債/意圖債)。影片據此建議:紀錄變更時除了改了哪些檔案,還要留下**約束、被否決的方案與取捨理由**,否則新人只能繼續靠 Agent 解釋,債務往下傳 |
-| Claude Code 團隊審查數字 | 6 至 9 月合併 PR 增加一倍以上,需回滾比例下降超過 40%;文件修改、一般產品邏輯、計費與 CI 工作流**不該共用同一個批准按鈕** | 與 [[claude-code-team-code-review-seven-layers]] 的核實表一致(「more than doubled」「fell by more than 40 percent」) |
+- **Anthropic 技能形成實驗**:隨機對照,52 名工程師學習不熟悉的函式庫;用 AI 組與不用 AI 組完成時間無顯著差異(約 23 對 25 分鐘,p = 0.391),但隨後理解測驗 **50% 對 67%,差 17 個百分點**,落差最大在**除錯**;主動追問概念、請 AI 解釋程式碼的人理解保持較好,整包丟給 AI 的較弱。已對照 Anthropic 原文核實;影片畫面(截圖時間 2:56)也以「理解差距 17 個百分點」字卡呈現。
+- **Storey 的學生團隊案例**:做軟體專案的學生,推進到第 7、8 週時,簡單修改也會弄壞別的功能;追問才發現沒人說得清模組如何協作、設計決定從何而來——**程式碼還在,團隊共享的系統模型已散**。對應前文「三重債務」(技術債/認知債/意圖債)。影片據此建議:紀錄變更時除了改了哪些檔案,還要留下**約束、被否決的方案與取捨理由**,否則新人只能繼續靠 Agent 解釋,債務往下傳。
+- **Claude Code 團隊審查數字**:6 至 9 月合併 PR 增加一倍以上,需回滾比例下降超過 40%;文件修改、一般產品邏輯、計費與 CI 工作流**不該共用同一個批准按鈕**。與 [[claude-code-team-code-review-seven-layers]] 的核實表一致(「more than doubled」「fell by more than 40 percent」)。
 
 **影片整理出的「四個日常動作」**(Osmani 建議的壓縮版,可放進 PR 模板)
 
@@ -148,12 +141,30 @@ flowchart TD
 
 > 週五下午 Agent 回報「訂單同步重構完成,CI 全綠」,diff 600 行。照影片版流程:①開 session 前你已寫下「只該動 sync 層,冪等鍵不能變」;②先看它跑的命令與原始輸出,發現只跑了單元測試、沒跑整合測試;③要它列出所做決定,發現它把逾時預設從 30 秒改成 5 秒、還順手改了 11 個舊測試的預期值;④你挑三行(逾時設定、重試迴圈、一個改過的斷言)關掉解釋自己說明用途,第二個說不出來,就回頭問清楚;⑤PR 描述補上「未驗證:併發下的重複扣款」與回滾開關名稱,再按核准。
 
-**影片轉錄校正(Whisper)與核實**
-- 「Adios Money」= **Addy Osmani**(同音誤聽);「奥斯马尼」= 奧斯馬尼 = Osmani;「Margaret and Story」= **Margaret-Anne Storey**;「Cloud Code」= **Claude Code**;「認之投降」= 認知投降;「成為編排式」(截圖時間 6:30)= 「稱為編排稅」,即 orchestration tax。皆為依上下文與本篇前文的推定。
-- 影片說 Osmani 長文「11 月 3 日發布」:與前文「原貼文無法抓取」並存,**發布日期未能獨立核實**。
-- 影片本身無業配;片尾「一鍵三連」為頻道例行呼籲,未納入。
+## 11. 補充:Agent 煉金術士版(2026-12-07)——Shaw & Nave 實驗數字、監督悖論與兩步練習
 
-## 延伸閱讀與深度補充(2026-11-07 核實增補)
+> 影片:[Claude Code 工程師 Addy Osmani:AI 越準你越不檢查](https://youtu.be/PvwqwnDAA0U)|頻道:Agent 煉金術士|2026-12-02|10:56(官方 zh-Hant 字幕,帶時間;說明欄附 Addy 原貼文與 SSRN 連結)。這支補上先前筆記缺的**實驗數字與具體例子**;其核實總表見附錄 D。
+
+### 11.1 影片補充的具體內容
+
+- **開場公式**([0:19 起](https://youtu.be/PvwqwnDAA0U?t=9)–[0:26 起](https://youtu.be/PvwqwnDAA0U?t=16)):AI 越準 → 你越少停下來看 → 它真錯的那一次你已抓不到。Addy 在 Google 待十四年以上、今年九月加入 Anthropic 做 Claude Code([0:28 起](https://youtu.be/PvwqwnDAA0U?t=18)),11 月 3 日的 X 長文超過 700 萬次觀看(日期與觀看數均為影片轉述,未證實)([0:44 起](https://youtu.be/PvwqwnDAA0U?t=34)–[0:47 起](https://youtu.be/PvwqwnDAA0U?t=37))。
+- **調度稅**([1:58 起](https://youtu.be/PvwqwnDAA0U?t=108)–[2:10 起](https://youtu.be/PvwqwnDAA0U?t=120)):agent 做出來的量,與你敢簽名負責的量之間的差距;產出多過你能負責的量,你就不是在審查。
+- **三層與非程式例子**([2:24 起](https://youtu.be/PvwqwnDAA0U?t=134)–[3:47 起](https://youtu.be/PvwqwnDAA0U?t=217)):卸載(你負責、會推翻,例:逐句讀道歉信、刪掉做不到的交期)→ 順從(AI 答案直接當起點,例:沒看怎麼估就把市場規模放進提案)→ 投降(答案悄悄變成你的,例:每週會議週報,第一週逐句對照、第三週只看標題、第六週主管問數字來源答不出來)。**滑落不是一個決定,而是每週少看一點**([3:44 起](https://youtu.be/PvwqwnDAA0U?t=214)–[3:47 起](https://youtu.be/PvwqwnDAA0U?t=217))。
+- **認知反射測驗例題**([4:05 起](https://youtu.be/PvwqwnDAA0U?t=235)–[4:25 起](https://youtu.be/PvwqwnDAA0U?t=255)):球拍加球 1.10 美元、球拍貴 1 美元,球多少?直覺答 0.10,正確是 0.05。
+- **理解債與認知債**([6:53 起](https://youtu.be/PvwqwnDAA0U?t=403)–[7:07 起](https://youtu.be/PvwqwnDAA0U?t=417)):程式越寫越多、真正看懂的越少是理解債,放大到團隊是認知債;容易還,條件是你知道自己哪裡不懂,但這又要求你本來懂一些([7:07 起](https://youtu.be/PvwqwnDAA0U?t=417))。
+- **三個做法**([8:04 起](https://youtu.be/PvwqwnDAA0U?t=474)–[9:06 起](https://youtu.be/PvwqwnDAA0U?t=536)):①**綠燈只證明它測到的那件事**(先問證明了什麼、沒證明什麼;非程式例:50 通客戶電話整理,抽幾份原始記錄對照、找出結論最靠哪個數字並追到算法);②**agent 說做完時先別看摘要,先看實際步驟與每步結果**(指令與輸出);③**解釋不出來就不送出**(不願署名就不送;程式隨機挑幾行問自己在做什麼、文件則關掉憑記憶寫出主要論點)。
+- **什麼可以整個交出去**([9:24 起](https://youtu.be/PvwqwnDAA0U?t=554)–[10:05 起](https://youtu.be/PvwqwnDAA0U?t=595)):判準只有一個:**錯了,誰承擔?** Addy 把三間評分相近飯店的選擇整個交給 AI(代價小);但自己的投資、給孩子的職涯建議、工作上要做什麼與能不能上線不交。結論:工作可以交、大部分檢查也可以交,**責任不行**。
+- **兩步練習**([10:11 起](https://youtu.be/PvwqwnDAA0U?t=601)–[10:34 起](https://youtu.be/PvwqwnDAA0U?t=624)):①問 AI 之前先寫下你自己覺得答案是什麼,一句話、猜錯沒關係(讀過漂亮答案後很難再想到別的可能);②AI 做完後,寫下一件**它沒有檢查的事**。
+
+### 11.2 我的補充
+
+| 觀點 | 說明 |
+|---|---|
+| 這支影片最可用的是「兩步練習」 | 成本一分鐘,先寫猜測可以防錨定,事後寫「它沒檢查什麼」逼你想漏洞 |
+| 實驗不能直接套到工作 | CRT 題只有一個對答案、有誘人的錯答案;真實工作的錯誤常更隱晦。實驗證明的是「像直覺又有把握的錯答案很容易被接受」 |
+| Anthropic 研究反而是更好的證據 | 該研究顯示**用法比有沒有用 AI 重要**:邊做邊問概念的人沒有掉分,對應 Addy 的「陪我想 vs. 替我想」 |
+
+## 延伸閱讀:一手來源(2026-11-07 核實增補)
 
 **① Anthropic 技能形成實驗(一手原文已讀)**
 - 論文:〈How AI assistance impacts the formation of coding skills〉,Anthropic 2026-01-29 發布,arXiv 2601.20245。原文:<https://www.anthropic.com/research/AI-assistance-coding-skills>
@@ -169,6 +180,36 @@ flowchart TD
 - 核心主張:生成式 AI 可能降低技術債,卻加快認知債與意圖債的累積。
 - **校正:** 本筆記前文把「理解債(comprehension debt)」當作認知債的同義詞。Addy 原文用的是 comprehension debt;Storey 的「認知債」定義更偏團隊共享理解。兩者接近但範圍不同,寫作時請分開。
 
+## 附錄:查證紀錄
+
+### 附錄 A:核實紀錄(2026-11-05 查證)
+
+**已核實(對照 Addy Osmani 部落格原文)**
+- 「認知卸載 vs 認知投降」:[Cognitive Surrender](https://addyosmani.com/blog/cognitive-surrender/)(2026-05-05):卸載是交付機制但仍判斷結果是否合理;投降是停止形成自己的看法、AI 產出變成你的產出。引用華頓商學院 Shaw 與 Nave 的三個實驗(1,372 人),AI 答錯時 **73% 的受試者接受錯誤答案**;並稱認知投降是「理解債」累積的機制。⚠️ **2026-11-07 補充:「73%」與「1,372 人」僅見於 Addy 文章轉述;二手報導多寫約 80%(79.8%),SSRN 原頁於本次查證時回 HTTP 403。此數字現列為「衝突、未能核實」,請勿直接引用。**
+- 「Andy Clark 的委派 vs 協同」「提問前先形成預期」「請模型反駁自己」「不靠 AI 定期寫程式」均出現在該文。
+- 「意圖債」:[The Intent Debt](https://addyosmani.com/blog/intent-debt/)(2026-06-05)。定義為「外部化的理由、目標、限制缺失或流失」,存在於產物而非程式碼或人;**「Agent 可以靠讀程式碼重建理解,但無法生成意圖」**;借用 Margaret-Anne Storey 的「三重債務模型」(技術債、認知債、意圖債彼此獨立);他把認知債稱作「理解債(comprehension debt)」。
+- 「協調稅」:[The Orchestration Tax](https://addyosmani.com/blog/orchestration-tax/)(2026-05-24)。定義與「結構性差距」說法吻合;並提出「平行 Agent 數量應等於你能認真 code review 的數量」「批次審查」。
+- 華頓論文:Shaw 與 Nave 的 *Thinking—Fast, Slow, and Artificial* 確為 SSRN 預印本([papers.ssrn.com/abstract=6097646](https://papers.ssrn.com/abstract=6097646));另有評論指出其樣本、複現性、方法學有爭議(來源為二手彙整,**證據強度請保守看待**)。2026-11-07 查證:SSRN 原頁回 HTTP 403,無法讀摘要;WebSearch 所得二手報導都確認「三個實驗、1,372 人」,但「接受錯誤答案比例」一處為 73%、多處為約 80%,**故該比例未能核實**。
+
+**需修正 / 注意**
+- 譯文說「理解債(Comprehension debt)是 Jeremy Twei 提出的詞彙」。Addy 在〈The Intent Debt〉裡的說法是**他自己一直把認知債稱作理解債**,並未提到 Jeremy Twei;且文章也未說誰最早創造「認知債」。此歸屬我**無法核實**,請勿當成定論。
+- 「Anthropic 技能形成實驗」的「低 17%」:Addy 原文與影片都寫 17,但 Anthropic 原文是 **50% 對 67%,即相差 17 個百分點**(相對降幅約 25%)。筆記中凡寫「低 17%」處,應讀作「低 17 個百分點」。(2026-11-07 已核實,見下文延伸段。)
+- 譯文的「延遲判斷(Deferral)」這一階:Addy 的〈Cognitive Surrender〉原文**沒有出現這個詞**,是本篇(較新、我找不到原文的長文)才有的三段式。
+- 「Anthropic 內部研究稱之為監督悖論」:〈Cognitive Surrender〉原文有引用 Anthropic 技能形成研究(用 AI 生成程式碼同時學習的工程師,理解測驗低 17%),**「paradox of supervision」這個詞與引文我沒有逐字核到**。
+
+**未能核實**
+- 本篇全文的原始出處(X 貼文內容與是否有部落格版本)。
+- Boris Cherny、[[context-engineering-claude-5-unhobbling|Thariq]] Shihipar、Storey 等被點名者的原話,僅憑譯文轉述。
+- 「用前沿模型問『我有漏掉什麼嗎?』總能再列出兩三點」是作者個人經驗,非對照實驗。
+
+### 附錄 B:Why QQ 影片版的轉錄校正與核實
+
+- 「Adios Money」= **Addy Osmani**(同音誤聽);「奥斯马尼」= 奧斯馬尼 = Osmani;「Margaret and Story」= **Margaret-Anne Storey**;「Cloud Code」= **Claude Code**;「認之投降」= 認知投降;「成為編排式」(截圖時間 6:30)= 「稱為編排稅」,即 orchestration tax。皆為依上下文與本篇前文的推定。
+- 影片說 Osmani 長文「11 月 3 日發布」:與前文「原貼文無法抓取」並存,**發布日期未能獨立核實**。
+- 影片本身無業配;片尾「一鍵三連」為頻道例行呼籲,未納入。
+
+### 附錄 C:延伸段的畫面、「監督悖論」與字幕核對
+
 **③ 意圖債的畫面與原理(影片字卡,已截圖核對)**
 - 影片 [7:27] 處(<https://www.youtube.com/watch?v=CghXuvlAhD0&t=437s>)的字卡寫:「模糊需求 → 代理補全 → 意圖債」,並附實踐建議「寫清邊界與取捨的簡報;若兩次改寫仍不達標,停止優化提示詞,重定義問題」。字卡上的例子是「需求裡沒寫用戶是誰、哪些情況不做、怎樣算完成」。
 - 這與 Addy〈The Intent Debt〉的「Agent 可以靠讀程式碼重建理解,但無法生成意圖」一致(見前文核實紀錄)。
@@ -180,11 +221,7 @@ flowchart TD
 - 截圖(影片畫面,已讀,於逐字稿查得的時間):片頭字卡「測試全綠,也可能沒人懂代碼」;[2:47] 起的字幕「讓52名工程師學習一個不熟悉的庫」(<https://www.youtube.com/watch?v=CghXuvlAhD0&t=157s>)同段字卡為「速度沒有換來理解」與「理解差距 17 個百分點」(截圖取自 2:46 畫面);[2:56] 「兩組成績是50%對67%」(<https://www.youtube.com/watch?v=CghXuvlAhD0&t=166s>);[7:27] 意圖債字卡(見上)。
 - 逐字稿中的錯字(Whisper):「Adios Money」「奧斯馬尼」「Cloud Code」等已在前文處理;本次另見「認之投降」「代研」「設計理由」等,皆為同音/近音誤寫,已依畫面與上下文改為「認知投降」「代碼」「設計理由」。
 
-## 12. 補充:Agent 煉金術士版(2026-12-07)——Shaw & Nave 實驗數字、監督悖論與兩步練習
-
-> 影片:[Claude Code 工程師 Addy Osmani:AI 越準你越不檢查](https://youtu.be/PvwqwnDAA0U)|頻道:Agent 煉金術士|2026-12-02|10:56(官方 zh-Hant 字幕,帶時間;說明欄附 Addy 原貼文與 SSRN 連結)。這支補上先前筆記缺的**實驗數字與具體例子**。
-
-### 12.1 核實總表(僅新增項目)
+### 附錄 D:Agent 煉金術士版核實總表(僅新增項目)
 
 | 影片說法 | 判定 | 依據 |
 |---|---|---|
@@ -195,26 +232,17 @@ flowchart TD
 | 能用 AI 的組別即使 AI 約一半答錯,信心仍較高 | ✅ | 多家報導同樣提到信心在 AI 出錯時仍上升 |
 | Anthropic 一月的對照實驗:52 位工程師學沒用過的 Python 函式庫,用 AI 組測驗平均 50 分、自寫組 67 分 | ✅ | Anthropic 研究頁〈AI assistance coding skills〉:52 位(多數資淺)工程師、受試者先前至少一年每週用 Python、不熟 Trio 函式庫;**AI 組平均 50%、手寫組 67%,約差近兩個字母等級(低 17%)**;差距最大的是除錯題 |
 | 「用 AI 但會要 AI 解釋、追問概念的人,分數與自寫組差不多」 | ✅ | 同頁:測驗分數 65% 以上的使用型態都是「用 AI 同時寫程式與問概念」;低於 40% 的是把工作全部委派、認知卸載較多的型態 |
-| 「Anthropic 問了一百多位工程師,稱之為監督悖論」 | ⚠️ 沿用 §核實紀錄 | 先前筆記已指出「監督悖論」一詞我在 Anthropic 原文沒找到;此處不重複背書 |
+| 「Anthropic 問了一百多位工程師,稱之為監督悖論」 | ⚠️ 沿用附錄 A | 先前筆記已指出「監督悖論」一詞我在 Anthropic 原文沒找到;此處不重複背書 |
 
-### 12.2 影片補充的具體內容
+## 相關筆記
 
-- **開場公式**([0:19 起](https://youtu.be/PvwqwnDAA0U?t=9)–[0:26 起](https://youtu.be/PvwqwnDAA0U?t=16)):AI 越準 → 你越少停下來看 → 它真錯的那一次你已抓不到。Addy 在 Google 待十四年以上、今年九月加入 Anthropic 做 Claude Code([0:28 起](https://youtu.be/PvwqwnDAA0U?t=18)),11 月 3 日的 X 長文超過 700 萬次觀看([0:44 起](https://youtu.be/PvwqwnDAA0U?t=34)–[0:47 起](https://youtu.be/PvwqwnDAA0U?t=37))。
-- **調度稅**([1:58 起](https://youtu.be/PvwqwnDAA0U?t=108)–[2:10 起](https://youtu.be/PvwqwnDAA0U?t=120)):agent 做出來的量,與你敢簽名負責的量之間的差距;產出多過你能負責的量,你就不是在審查。
-- **三層與非程式例子**([2:24 起](https://youtu.be/PvwqwnDAA0U?t=134)–[3:47 起](https://youtu.be/PvwqwnDAA0U?t=217)):卸載(你負責、會推翻,例:逐句讀道歉信、刪掉做不到的交期)→ 順從(AI 答案直接當起點,例:沒看怎麼估就把市場規模放進提案)→ 投降(答案悄悄變成你的,例:每週會議週報,第一週逐句對照、第三週只看標題、第六週主管問數字來源答不出來)。**滑落不是一個決定,而是每週少看一點**([3:44 起](https://youtu.be/PvwqwnDAA0U?t=214)–[3:47 起](https://youtu.be/PvwqwnDAA0U?t=217))。
-- **認知反射測驗例題**([4:05 起](https://youtu.be/PvwqwnDAA0U?t=235)–[4:25 起](https://youtu.be/PvwqwnDAA0U?t=255)):球拍加球 1.10 美元、球拍貴 1 美元,球多少?直覺答 0.10,正確是 0.05。
-- **理解債與認知債**([6:53 起](https://youtu.be/PvwqwnDAA0U?t=403)–[7:07 起](https://youtu.be/PvwqwnDAA0U?t=417)):程式越寫越多、真正看懂的越少是理解債,放大到團隊是認知債;容易還,條件是你知道自己哪裡不懂,但這又要求你本來懂一些([7:07 起](https://youtu.be/PvwqwnDAA0U?t=417))。
-- **三個做法**([8:04 起](https://youtu.be/PvwqwnDAA0U?t=474)–[9:06 起](https://youtu.be/PvwqwnDAA0U?t=536)):①**綠燈只證明它測到的那件事**(先問證明了什麼、沒證明什麼;非程式例:50 通客戶電話整理,抽幾份原始記錄對照、找出結論最靠哪個數字並追到算法);②**agent 說做完時先別看摘要,先看實際步驟與每步結果**(指令與輸出);③**解釋不出來就不送出**(不願署名就不送;程式隨機挑幾行問自己在做什麼、文件則關掉憑記憶寫出主要論點)。
-- **什麼可以整個交出去**([9:24 起](https://youtu.be/PvwqwnDAA0U?t=554)–[10:05 起](https://youtu.be/PvwqwnDAA0U?t=595)):判準只有一個:**錯了,誰承擔?** Addy 把三間評分相近飯店的選擇整個交給 AI(代價小);但自己的投資、給孩子的職涯建議、工作上要做什麼與能不能上線不交。結論:工作可以交、大部分檢查也可以交,**責任不行**。
-- **兩步練習**([10:11 起](https://youtu.be/PvwqwnDAA0U?t=601)–[10:34 起](https://youtu.be/PvwqwnDAA0U?t=624)):①問 AI 之前先寫下你自己覺得答案是什麼,一句話、猜錯沒關係(讀過漂亮答案後很難再想到別的可能);②AI 做完後,寫下一件**它沒有檢查的事**。
-
-### 12.3 我的補充
-
-| 觀點 | 說明 |
-|---|---|
-| 這支影片最可用的是「兩步練習」 | 成本一分鐘,先寫猜測可以防錨定,事後寫「它沒檢查什麼」逼你想漏洞 |
-| 實驗不能直接套到工作 | CRT 題只有一個對答案、有誘人的錯答案;真實工作的錯誤常更隱晦。實驗證明的是「像直覺又有把握的錯答案很容易被接受」 |
-| Anthropic 研究反而是更好的證據 | 該研究顯示**用法比有沒有用 AI 重要**:邊做邊問概念的人沒有掉分,對應 Addy 的「陪我想 vs. 替我想」 |
+- [[claude-code-team-code-review-seven-layers]] — 文中引用的 code review 原則
+- [[agent-verification-before-scale-lauren-tan-reaction]] — 先給 Agent 驗證手段再談規模
+- [[llmentalist-effect-cold-reading-and-verifiers]] — 流暢的輸出為何讓人放鬆警戒
+- [[dialectical-negation-thinking-layered-cognition]] — 辯證思考法,與批判性思考互為對照
+- [[enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao]] — 個人用 AI 快 100 倍、公司卻沒感覺:能力與流程落差
+- [[fowler-llm-voice-ai-writing-uncanny-valley]] — Martin Fowler〈LLM Voice〉:AI 文字的恐怖谷
+- [[thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane]] — Thariq 的 /human 資料夾:讓 AI 寫的程式人看得懂
 
 ## 來源
 
@@ -229,13 +257,3 @@ flowchart TD
 - Anthropic〈How AI assistance impacts the formation of coding skills〉(2026-01-29,arXiv 2601.20245):https://www.anthropic.com/research/AI-assistance-coding-skills
 - Storey〈From Technical Debt to Cognitive and Intent Debt〉(arXiv 2603.22106):https://arxiv.org/abs/2603.22106
 - Shaw & Nave SSRN 原頁(本次回 HTTP 403,未能讀取):https://papers.ssrn.com/abstract=6097646
-
-相關閱讀:[[claude-code-team-code-review-seven-layers]](文中引用的 code review 原則)、[[agent-verification-before-scale-lauren-tan-reaction]](先給 Agent 驗證手段再談規模)、[[llmentalist-effect-cold-reading-and-verifiers]](流暢的輸出為何讓人放鬆警戒)。
-
-## 相關筆記
-
-- [[dialectical-negation-thinking-layered-cognition]] — 同主題:「肯定 → 否定 → 否定之否定」:一場即興辯論拆出的辯證思考法,與它的對照工具
-- [[enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao]] — 同主題:個人用 AI 快 100 倍、公司卻沒感覺:能力落差與流程落差,以及原演講沒被摘
-- [[issue-119]] — 同主題:GitHub Weekly 第 119 期:生產級 Agent 技能包、蘋果官方
-- [[fowler-llm-voice-ai-writing-uncanny-valley]] — 同主題:Martin Fowler〈LLM Voice〉:AI 文字的恐怖谷,與工程師該
-- [[thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane]] — 同主題:Thariq 的 /human 資料夾:讓 AI 寫的程式人看得懂、改得動,與遊戲平衡、個人軟體

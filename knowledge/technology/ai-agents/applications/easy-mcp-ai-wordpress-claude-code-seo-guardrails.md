@@ -4,9 +4,21 @@
 **來源:** YouTube 頻道 **YAHA学堂**〈MCP让Claude Code直接管你的Wordpress网站|Easy MCP AI实测教程〉(2026-10-02,約 8 分,YouTube 自動字幕)
 **整理日期:** 2026-11-05
 
-> 影片未見業配;結尾有 YouTube「Hype」互動呼籲(略)。**核實:** 對照 [WordPress.org 外掛頁](https://wordpress.org/plugins/easy-mcp-ai/)(作者 Themeisle)與外掛官網介紹。**影片拍攝時工具數為 117;外掛頁現為 280+、版本 2.4.0(2026-11-07 核實時;前次整理寫 2.3.2),功能已擴充**,下文凡有出入處標明。
+> 影片未見業配;結尾有 YouTube「Hype」互動呼籲(略)。**核實:** 對照 [WordPress.org 外掛頁](https://wordpress.org/plugins/easy-mcp-ai/)(作者 Themeisle)與外掛官網介紹。**影片拍攝時工具數為 117;外掛頁現為 280+、版本 2.4.0(2026-11-07 核實時),功能已擴充**,下文凡有出入處標明。
 
 ---
+
+## 重點整理
+
+- Easy MCP AI 是 Themeisle 作者的免費 WordPress 外掛,把站台變成 MCP 伺服器;Claude、ChatGPT、Cursor 等客戶端經 OAuth 授權後可讀寫文章、媒體與 SEO 欄位,WordPress 密碼不會交給 AI 客戶端。
+- 授權有 Full access、Read-only、Custom 三檔;AI 的權限等同授權的那個帳號(你是管理員它就是管理員),所以安全設定比功能更重要。
+- 影片最有價值的示範:6 篇已發布文章的 SEO 標題與 meta 描述一句話批次補完,且每次寫入前的批准提示都會攤出標題與描述,可逐篇審核。
+- 三道煞車:強制草稿(預設關閉,且只涵蓋外掛自己建立的工具,其他外掛與後續編輯不受限)、停用工具清單(官方安全頁列出 39 個高風險工具)、一鍵暫停(拒絕所有呼叫,連唯讀也不行)。
+- 刪除文章/頁面/媒體的工具不一定預設關閉,要自己到 Settings → Advanced → Disabled tools 勾選;官方稱多數新安裝預設關閉,但沒列出清單(「改使用者、換主題」是否逐項預設關閉未證實)。
+- 速率限制有版本差異:影片與設定頁截圖是每分鐘 60 次,外掛頁 2.4.0 寫預設 120 次,以安裝版設定頁為準;工具數影片當時 117 個,外掛頁 2.4.0 為 280 個以上。
+- 走 claude.ai 連接器時請求從 Anthropic 雲端發出,IP 白名單一開就會把自己擋掉;站台在 Cloudflare 等反向代理後,要設定 `EASY_MCP_AI_TRUSTED_PROXIES`,否則白名單、速率限制與稽核都分不出訪客。
+- 「不經第三方中轉」是指外掛不經作者服務,流量仍會經過 Anthropic 的連接器;Anthropic IP 範圍細節本筆記未讀原頁(未證實)。
+- 可帶走的方法:先用 Read-only 產出建議清單審閱,再換較大授權逐篇寫入;並開強制草稿與稽核紀錄。
 
 ## TL;DR
 
@@ -24,7 +36,7 @@ flowchart LR
 
 ## 1. 三步設定(影片流程)
 
-1. **安裝並啟用**外掛(官方市場直接搜;普通虛擬主機可用。前次整理曾寫「正式站 OAuth 須 HTTPS、Cloudflare Flexible SSL 下會拒發 token」,本次核實的外掛頁未見此句,**標未能核實**)→ 自動進入設定精靈,共三步:連上 AI、確認連通、試提示詞。
+1. **安裝並啟用**外掛(官方市場直接搜;普通虛擬主機可用;「Cloudflare Flexible SSL 下 OAuth 拒發 token」之說未證實,見附錄)→ 自動進入設定精靈,共三步:連上 AI、確認連通、試提示詞。
 2. **連 AI:** 選 Claude Code 會開啟 claude.ai 連接器頁,網址已預填成你站的 MCP URL → 外掛偵測到兩種登入方式(顯示 Detected)→ Connect 跳到**你站的授權頁**。這是 **OAuth**:WordPress 密碼不交給 Claude。授權三檔:**Full access / Read-only / Custom**(依分類勾選)。
 3. **Claude Code 端不用再裝東西**:連接器自動同步,進去選「查看工具」可看到每個工具標註 read-only / destructive 等權限(影片當時 117 個)。
 4. **確認連通**:請它列最近 5 篇文章(呼叫 `List Posts`,Claude Code 會先問你允許);能列出,且草稿狀態也正確,就代表通了。
@@ -43,13 +55,11 @@ flowchart LR
 
 ## 4. ⭐ 第五段:三道煞車(影片重點)
 
-| 煞車 | 效果 | 外掛頁核實 |
-|---|---|---|
-| **Force Draft(強制草稿)** | AI 新增的文章/頁面不論要求什麼狀態一律存草稿。影片實測:批准提示裡傳的是 `publish`,回來是 `draft`,AI 自己發現 | ✅ 有此功能,**預設關閉**;⚠️ 官方註明只涵蓋 Easy MCP **自己的建立工具**,**其他外掛的 abilities 與後續編輯不受限**。影片 [5:41](https://www.youtube.com/watch?v=OCE-qMzzb_U&t=331s) 起示範,截圖 5:43(t=343s)的設定頁顯示此開關為開啟 |
-| **停用工具** | 勾選的工具無論從哪個連線來都呼叫不到;被停用者**連工具清單都看不到**,AI 不知道有此功能。影片稱「改使用者、改站設定、啟用外掛、換主題」出廠已關,**刪文章/頁面/媒體預設沒關,要自己勾** | ✅ **站台層級停用清單存在**:官方安全頁寫可在 *Easy MCP AI → Settings → Advanced → Disabled tools* 對所有 client 一次停用,列出 **39 個高風險工具**(刪除類、使用者與站台設定變更、外掛與主題安裝等),並稱「多數新安裝預設關閉」(未列出哪些)。影片截圖 6:10(t=370s)可見勾選清單與 `Whitelist tools` 欄(畫面文字「All 122 tools are available」)。刪除文章工具:影片 [6:42] 起實測,截圖 6:42 附近 Claude Code 回覆「已开放的工具里没有 wp_delete_post」(畫面原文為簡體),需自行開放 |
-| **一鍵暫停(總開關)** | 所有 AI 呼叫全拒絕,連唯讀查詢也不行 | ✅ 官方安全頁稱 **Pause All AI Access**:「One switch on the dashboard refuses every tool call and empties the tool list.」;同頁「Tool calls are logged, including refused ones」(被拒呼叫仍入稽核紀錄)。「client 保持登入」一句未在頁面見到,**未核實**。影片 [6:57](https://www.youtube.com/watch?v=OCE-qMzzb_U&t=407s) 介紹 |
-| **Rate limit** | 影片:預設每 token 每分鐘 60 次,不用動 | ✅ 影片截圖 5:43(t=343s)設定頁顯示 **60**;⚠️ 外掛頁 2.4.0 寫預設 **120 次/分鐘/token**,搜尋摘要多處寫 60,屬版本差異,以安裝版設定頁為準 |
-| **IP whitelist** | 影片建議**先別開**:走 claude.ai 連接器時請求從 **Anthropic 伺服器**發出,不是你家 IP,開了會把自己擋在外面 | ✅ 設定頁文字(截圖 6:10 可見):「Cloud clients such as claude.ai and ChatGPT connect from the vendor's servers, not from the user's machine」,並建議列入廠商 IP 範圍或留空;Anthropic 官方支援頁證實 connector 連線來自其雲端。⚠️ 外掛頁用詞是「IP allowlist for API tokens」,設定頁則寫適用於 MCP endpoint 的每個請求,兩者略有出入(詳見下節) |
+- **強制草稿(Force Draft):** AI 新增的文章/頁面不論要求什麼狀態一律存草稿。影片 [5:41](https://www.youtube.com/watch?v=OCE-qMzzb_U&t=331s) 起實測:批准提示裡傳的是 `publish`,回來是 `draft`,AI 自己發現。預設關閉,且只涵蓋外掛自己的建立工具。
+- **停用工具:** 勾選的工具無論從哪個連線來都呼叫不到,連工具清單都看不到,AI 不知道有此功能。站台層級在 Settings → Advanced → Disabled tools 設定。影片稱改使用者、改站設定、啟用外掛、換主題出廠已關,刪文章/頁面/媒體預設沒關要自己勾;影片 [6:42](https://www.youtube.com/watch?v=OCE-qMzzb_U&t=392s) 起實測,Claude Code 回覆已開放的工具裡沒有 `wp_delete_post`,需自行開放。
+- **一鍵暫停(Pause All AI Access):** 所有 AI 呼叫全拒絕,連唯讀查詢也不行,被拒呼叫仍入稽核紀錄。影片 [6:57](https://www.youtube.com/watch?v=OCE-qMzzb_U&t=407s) 介紹。
+- **速率限制:** 影片稱預設每 token 每分鐘 60 次,不用動(外掛頁 2.4.0 寫 120,以安裝版設定頁為準)。
+- **IP 白名單:** 影片建議先別開,因走 claude.ai 連接器時請求從 Anthropic 伺服器發出,不是你家 IP,開了會把自己擋在外面。
 
 - 其他外掛頁揭露:**Audit Log**(工具呼叫紀錄,預設 30 天)與 **Change History**(修改前後快照,新安裝預設開);**每天一次**從 `skills.easymcpai.com` 下載簽章的 skill 指示(只帶外掛版本,可用 `wp-config.php` 常數 `EASY_MCP_AI_SKILLS_SYNC` 關閉);接 GA4 / Search Console / Semrush / Ahrefs 等分析來源時,憑證與查詢參數會送往該供應商,費用由供應商收。
 
@@ -76,7 +86,21 @@ flowchart LR
 - **IP 白名單與反向代理(設定頁畫面文字,截圖 6:10 可見)**:若站台在 Cloudflare 或負載平衡器後面,WordPress 只看到代理的 IP,白名單、速率限制與稽核紀錄都無法區分不同訪客。解法是在 `wp-config.php` 宣告 `EASY_MCP_AI_TRUSTED_PROXIES`。這是影片沒講的風險點。
 - **請求來源**:Anthropic 官方支援頁寫明 connector 請求「from Anthropic's cloud infrastructure, rather than from your local device」,私有網路需把 Anthropic IP 加進防火牆;官方 IP 清單在 [platform.claude.com/docs/en/api/ip-addresses](https://platform.claude.com/docs/en/api/ip-addresses)。**本次未實際打開該頁,故未抄錄 CIDR**(第三方部落格的範圍數字不採用)。來源:[Anthropic 支援:custom connectors 與 remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
-## 核實總表
+## 附錄:查證紀錄
+
+本節保留全部查證內容。前次整理曾寫外掛版本 2.3.2、並曾寫「正式站 OAuth 須 HTTPS、Cloudflare Flexible SSL 下會拒發 token」,本次對照外掛頁未見此句,標未能核實。
+
+### §4 三道煞車逐項核實(外掛頁、官方安全頁、截圖)
+
+| 煞車 | 效果 | 外掛頁核實 |
+|---|---|---|
+| **Force Draft(強制草稿)** | AI 新增的文章/頁面不論要求什麼狀態一律存草稿。影片實測:批准提示裡傳的是 `publish`,回來是 `draft`,AI 自己發現 | ✅ 有此功能,**預設關閉**;⚠️ 官方註明只涵蓋 Easy MCP **自己的建立工具**,**其他外掛的 abilities 與後續編輯不受限**。影片 [5:41](https://www.youtube.com/watch?v=OCE-qMzzb_U&t=331s) 起示範,截圖 5:43(t=343s)的設定頁顯示此開關為開啟 |
+| **停用工具** | 勾選的工具無論從哪個連線來都呼叫不到;被停用者**連工具清單都看不到**,AI 不知道有此功能。影片稱「改使用者、改站設定、啟用外掛、換主題」出廠已關,**刪文章/頁面/媒體預設沒關,要自己勾** | ✅ **站台層級停用清單存在**:官方安全頁寫可在 *Easy MCP AI → Settings → Advanced → Disabled tools* 對所有 client 一次停用,列出 **39 個高風險工具**(刪除類、使用者與站台設定變更、外掛與主題安裝等),並稱「多數新安裝預設關閉」(未列出哪些)。影片截圖 6:10(t=370s)可見勾選清單與 `Whitelist tools` 欄(畫面文字「All 122 tools are available」)。刪除文章工具:影片 [6:42] 起實測,截圖 6:42 附近 Claude Code 回覆「已开放的工具里没有 wp_delete_post」(畫面原文為簡體),需自行開放 |
+| **一鍵暫停(總開關)** | 所有 AI 呼叫全拒絕,連唯讀查詢也不行 | ✅ 官方安全頁稱 **Pause All AI Access**:「One switch on the dashboard refuses every tool call and empties the tool list.」;同頁「Tool calls are logged, including refused ones」(被拒呼叫仍入稽核紀錄)。「client 保持登入」一句未在頁面見到,**未核實**。影片 [6:57](https://www.youtube.com/watch?v=OCE-qMzzb_U&t=407s) 介紹 |
+| **Rate limit** | 影片:預設每 token 每分鐘 60 次,不用動 | ✅ 影片截圖 5:43(t=343s)設定頁顯示 **60**;⚠️ 外掛頁 2.4.0 寫預設 **120 次/分鐘/token**,搜尋摘要多處寫 60,屬版本差異,以安裝版設定頁為準 |
+| **IP whitelist** | 影片建議**先別開**:走 claude.ai 連接器時請求從 **Anthropic 伺服器**發出,不是你家 IP,開了會把自己擋在外面 | ✅ 設定頁文字(截圖 6:10 可見):「Cloud clients such as claude.ai and ChatGPT connect from the vendor's servers, not from the user's machine」,並建議列入廠商 IP 範圍或留空;Anthropic 官方支援頁證實 connector 連線來自其雲端。⚠️ 外掛頁用詞是「IP allowlist for API tokens」,設定頁則寫適用於 MCP endpoint 的每個請求,兩者略有出入(詳見下節) |
+
+### 核實總表
 
 | 項目 | 結果 |
 |---|---|
@@ -91,6 +115,14 @@ flowchart LR
 | 「出廠已關閉改使用者/換主題等」 | ⚠️ 部分核實:官方稱多數新安裝預設關閉,但未列出清單,「改使用者、換主題」未逐項確認 |
 | 「Cloudflare Flexible SSL 下 OAuth 拒發 token」 | ❓ 本次外掛頁未見,未能核實 |
 
+## 相關筆記
+
+- [[agent-paid-api-cost-guardrails-mcp]] — 有副作用的 agent 動作:先讀後寫與硬上限
+- [[function-calling-mcp-a2a]] — MCP 協定概念
+- [[mcp-server-first-build-four-pitfalls]] — 自己寫 MCP server 的常見坑
+- [[mcp-2026-07-28-stateless-rewrite]] — MCP 協定改版對 server 的影響
+- [[claude-code-dont-ask-again-secrets-leak-checklist-why-qq]] — Claude Code 權限與密鑰外洩
+
 ## 來源
 
 - YouTube:[MCP让Claude Code直接管你的Wordpress网站|Easy MCP AI实测教程](https://www.youtube.com/watch?v=OCE-qMzzb_U)(YAHA学堂,2026-10-02;YouTube 自動字幕)
@@ -101,9 +133,3 @@ flowchart LR
 - Anthropic 支援:[Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 - Anthropic IP 位址(未實際讀取):[platform.claude.com/docs/en/api/ip-addresses](https://platform.claude.com/docs/en/api/ip-addresses)
 - 本庫延伸:[[agent-paid-api-cost-guardrails-mcp]]、[[function-calling-mcp-a2a]]
-
-## 相關筆記
-
-- [[mcp-server-first-build-four-pitfalls]] — 自己寫 MCP server 的常見坑
-- [[mcp-2026-07-28-stateless-rewrite]] — MCP 協定改版對 server 的影響
-- [[claude-code-dont-ask-again-secrets-leak-checklist-why-qq]] — Claude Code 權限與密鑰外洩

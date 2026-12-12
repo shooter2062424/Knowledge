@@ -9,6 +9,17 @@
 
 kepano 的做法是:**不用資料夾分主題,每則筆記靠 `categories` 屬性指向一個分類頁,再用 Bases 產生各種視圖**。每個分類需要三個檔案:範本、分類頁、`.base`。交接文的部門方案是把這套搬到團隊,但它在幾處和 kepano 原則、和本庫另一篇 Obsidian + Claude Code 筆記互相牴觸,**列在第 6 節,等使用者決定**。
 
+## 重點整理
+
+- kepano 的做法:不用資料夾分主題,每則筆記靠 `categories` 屬性指向分類頁,再由 Bases 產生各種視圖(stephango.com/vault 與 `kepano-obsidian` 倉庫已核實)。
+- 一個分類三件套:Templates 範本(定義欄位並帶 `categories`)、Categories 分類頁(`tags: categories`,嵌入 `.base` 的視圖)、`.base`(全域 filter 加多個 view)。「三層」說法是整理者的歸納,文章沒有。
+- kepano 的 8 條個人規則:不拆多個 vault、不用資料夾做組織、不用非標準 Markdown、分類與標籤用複數、大量使用內部連結、日期用 YYYY-MM-DD、用 7 分評分、每週只留一個 to-do list;倉庫自稱「in no way dogmatic」,可只取想要的部分。
+- 屬性型別集中在 `.obsidian/types.json`,實際型別名是 `multitext`、`date`、`number`、`text`、`tags`、`aliases`,沒有叫 `list` 的型別;「值盡量用連結」文章沒明說,只是隱含。
+- 團隊同步事實(官方資料已核實):Obsidian 商業授權自 2025-02-20 起改為選購;Sync 共用 vault 最多 20 人,每人要有自己的訂閱;沒有地端版本。Sync 是否有細部權限、是否支援即時共編,官方頁面沒寫(未證實)。
+- Part 2 部門導入方案(八個類別、約六週)仍是提案未定案,我只核實事實陳述,沒評估設計好壞;已有 issue tracker 時 tracker 是狀態唯一來源,Obsidian 只放設計理由與關聯。
+- 與 kepano 原則衝突的 5 點待使用者決定:資料夾分層、檔名前綴、連結方向、AI 自動化、Daily(見第 6 節)。
+- 倉庫範本沒有 `CLAUDE.md`:這個格式為人類整理設計,要給 AI 用得自己加入口檔。
+
 ## 1. 核心理念與 8 條個人規則
 
 - File over app:vault 只是一個 `.md` 資料夾;由下而上、維護成本低。
@@ -19,15 +30,15 @@ kepano 的做法是:**不用資料夾分主題,每則筆記靠 `categories` 屬�
 
 ## 2. 資料夾
 
-| 位置 | 內容 | 命名 | 核實 |
-|---|---|---|---|
-| 根目錄 | 自己寫的:日記、文章、evergreen、會議、專案 | 自由;碎片想法 `YYYY-MM-DD HHmm 標題` | ✅ |
-| References/ | 外部事物:書、電影、地點、人 | 精確標題 | ✅(文章列書、電影、地點、人;**Podcast 在倉庫有 `Podcasts.base`**,文章未列) |
-| Clippings/ | 別人寫的文章 | 文章標題 | ✅ |
-| Daily/ | 每日筆記 | `YYYY-MM-DD.md` | ✅ 命名;**「不在裡面寫字、只用來被連結」文章沒寫,未能核實** |
-| Templates/(含 Bases/) | 範本、`.base` | `X Template.md` | ✅(倉庫 `Templates/Bases/*.base`) |
-| Attachments/ | 圖片、PDF 等 | — | ✅ |
-| Categories/ | 分類總覽頁 | 複數 | ✅ 且**只出現在可下載的 vault**,他自己的 vault 放根目錄 |
+| 位置 | 內容 | 命名 |
+|---|---|---|
+| 根目錄 | 自己寫的:日記、文章、evergreen、會議、專案 | 自由;碎片想法 `YYYY-MM-DD HHmm 標題` |
+| References/ | 外部事物:書、電影、地點、人(倉庫另有 `Podcasts.base`) | 精確標題 |
+| Clippings/ | 別人寫的文章 | 文章標題 |
+| Daily/ | 每日筆記(「不在裡面寫字、只用來被連結」文章沒寫,未證實) | `YYYY-MM-DD.md` |
+| Templates/(含 Bases/) | 範本、`.base` | `X Template.md` |
+| Attachments/ | 圖片、PDF 等 | — |
+| Categories/ | 分類總覽頁;只出現在可下載的 vault,他自己的 vault 放根目錄 | 複數 |
 
 Attachments、Daily、Templates 在他的 vault 中**從檔案導覽隱藏**(文章)。
 
@@ -71,11 +82,9 @@ flowchart TD
 
 **Obsidian 設定**(來自倉庫 `.obsidian/`,**文章本身沒寫設定值**):
 
-| 外掛 | 設定 | 核實 |
-|---|---|---|
-| templates | 資料夾 `Templates` | ✅ |
-| daily-notes | 資料夾 `Daily`,範本 `Templates/Daily Note Template` | ✅ |
-| zk-prefixer | 格式 `YYYY-MM-DD HHmm`,資料夾 `/`,範本 `Templates/Journal Template` | ✅ |
+- templates:資料夾 `Templates`。
+- daily-notes:資料夾 `Daily`,範本 `Templates/Daily Note Template`。
+- zk-prefixer:格式 `YYYY-MM-DD HHmm`,資料夾 `/`,範本 `Templates/Journal Template`。
 
 ## 5. Part 2:部門導入規劃草案(提案,未定案)
 
@@ -101,14 +110,9 @@ flowchart TD
 
 **團隊同步事實核實:**
 
-| 陳述 | 結果 |
-|---|---|
-| Obsidian 自 2025-02-20 起商業授權改選購,公司內使用不必付費 | ✅ 官方部落格:2025-02-20「Starting today, the Obsidian Commercial license is optional」 |
-| Sync 共用 vault 最多 20 人 | ✅ FAQ:「up to 20 people」 |
-| 每人都要有自己的訂閱 | ✅ 「All collaborators must have an active Sync subscription」 |
-| 沒有地端版本 | ✅ 「does not have an on-premises solution at this time」 |
-| **沒有細部權限** | **未能核實**:我讀的 teams/sync 與 FAQ 都沒提;「Manage users」「Limitations」兩節內容未取得 |
-| **不能即時共編** | **未能核實**:同上,頁面沒說有或沒有 |
+- Obsidian 自 2025-02-20 起商業授權改選購,公司內使用不必付費(官方部落格:「Starting today, the Obsidian Commercial license is optional」)。
+- Sync 共用 vault 最多 20 人(FAQ:「up to 20 people」),每位協作者都要有自己有效的 Sync 訂閱,且沒有地端版本(「does not have an on-premises solution at this time」)。
+- 是否有細部權限、能否即時共編:所讀的 teams/sync 與 FAQ 都沒提,「Manage users」「Limitations」兩節未取得(未證實)。
 
 **導入步驟(約六週,提案)**:第 1 週 fork kepano-obsidian、刪個人類別、建八個類別三件套;第 2–3 週只推會議紀錄並連結人、Feature、Issue;第 4 週把最常出現的空連結建成正式筆記;第 5 週從舊 wiki 搬 10–20 篇;第 6 週全部門推廣,之後每季清過期知識。已有 issue tracker 時,tracker 是狀態唯一來源,Obsidian 只放設計理由、調查過程與關聯。建議用內部 Git 同步(Obsidian Git 外掛),範本與 Base 修改走 PR。
 
@@ -158,6 +162,54 @@ flowchart TD
 
 延伸:AI 讀寫 vault 的做法見 [[obsidian-claude-code-cross-project-vault-agentcrew]];Karpathy 的 LLM Wiki 見 [[llm-wiki-karpathy]];Claude 蓋知識庫見 [[self-improving-knowledge-base-claude-cowork]]。
 
+## 附錄:查證紀錄
+
+### §2 資料夾表(含核實欄)
+
+| 位置 | 內容 | 命名 | 核實 |
+|---|---|---|---|
+| 根目錄 | 自己寫的:日記、文章、evergreen、會議、專案 | 自由;碎片想法 `YYYY-MM-DD HHmm 標題` | ✅ |
+| References/ | 外部事物:書、電影、地點、人 | 精確標題 | ✅(文章列書、電影、地點、人;**Podcast 在倉庫有 `Podcasts.base`**,文章未列) |
+| Clippings/ | 別人寫的文章 | 文章標題 | ✅ |
+| Daily/ | 每日筆記 | `YYYY-MM-DD.md` | ✅ 命名;**「不在裡面寫字、只用來被連結」文章沒寫,未能核實** |
+| Templates/(含 Bases/) | 範本、`.base` | `X Template.md` | ✅(倉庫 `Templates/Bases/*.base`) |
+| Attachments/ | 圖片、PDF 等 | — | ✅ |
+| Categories/ | 分類總覽頁 | 複數 | ✅ 且**只出現在可下載的 vault**,他自己的 vault 放根目錄 |
+
+### §4 Obsidian 設定表(含核實欄;來自倉庫 `.obsidian/`,文章本身沒寫設定值)
+
+| 外掛 | 設定 | 核實 |
+|---|---|---|
+| templates | 資料夾 `Templates` | ✅ |
+| daily-notes | 資料夾 `Daily`,範本 `Templates/Daily Note Template` | ✅ |
+| zk-prefixer | 格式 `YYYY-MM-DD HHmm`,資料夾 `/`,範本 `Templates/Journal Template` | ✅ |
+
+### §5 團隊同步事實核實表
+
+| 陳述 | 結果 |
+|---|---|
+| Obsidian 自 2025-02-20 起商業授權改選購,公司內使用不必付費 | ✅ 官方部落格:2025-02-20「Starting today, the Obsidian Commercial license is optional」 |
+| Sync 共用 vault 最多 20 人 | ✅ FAQ:「up to 20 people」 |
+| 每人都要有自己的訂閱 | ✅ 「All collaborators must have an active Sync subscription」 |
+| 沒有地端版本 | ✅ 「does not have an on-premises solution at this time」 |
+| **沒有細部權限** | **未能核實**:我讀的 teams/sync 與 FAQ 都沒提;「Manage users」「Limitations」兩節內容未取得 |
+| **不能即時共編** | **未能核實**:同上,頁面沒說有或沒有 |
+
+### 其他逐條核實摘要
+
+- 倉庫實物核實(第 3 節)全部 ✅:Movie Template 欄位、`Categories/Movies.md`、`Movies.base` filter 與 views、`list(director).contains(this)`、`Related.base` 的 `LinksOverlap > 2`。
+- 未能核實:「每年用 40 題範本」、「第一次提到就加連結、空連結是刻意線索」、Daily「不在裡面寫字」;需修正:「值盡量用連結」寫成規則(文章只隱含)、型別名稱不是 `list`。
+- 我沒有實際在 Obsidian 內跑 Part 2 的 `Issues.base` 範例。
+- 享哥文章的工作流為文章自述,未能核實。
+
+## 相關筆記
+
+- [[obsidian-claude-code-cross-project-vault-agentcrew]] — 由上而下(projects 與 pillars)的另一種架構,附 CLAUDE.md 入口與官方 skill
+- [[markdown-agent-memory]] — Markdown 當記憶載體的依據
+- [[project-cairn-experience-to-knowledge-skill]] — 把經驗沉澱成知識庫的做法
+- [[claude-md-from-zero-to-mastery]] — Agent 規則檔的結構
+- [[issue-118]] — 同主題:GitHub Weekly 第 118 期:自託管 AI 工作空間、AI 求職系
+
 ## 來源
 
 - 交接文件(使用者轉交,另一個 Claude 對話產出,2026-11-14 收到),原稿 artifact(需登入,我未讀取):
@@ -169,11 +221,3 @@ flowchart TD
 - Obsidian 商業授權改為選購:https://obsidian.md/blog/free-for-work/
 - Obsidian Sync 團隊共用 vault:https://obsidian.md/help/teams/sync
 - Obsidian Sync FAQ:https://obsidian.md/help/sync/faq
-
-## 相關筆記
-
-- [[obsidian-claude-code-cross-project-vault-agentcrew]] — 由上而下(projects 與 pillars)的另一種架構,附 CLAUDE.md 入口與官方 skill
-- [[markdown-agent-memory]] — Markdown 當記憶載體的依據
-- [[project-cairn-experience-to-knowledge-skill]] — 把經驗沉澱成知識庫的做法
-- [[claude-md-from-zero-to-mastery]] — Agent 規則檔的結構
-- [[issue-118]] — 同主題:GitHub Weekly 第 118 期:自託管 AI 工作空間、AI 求職系

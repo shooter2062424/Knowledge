@@ -2,7 +2,7 @@
 
 **主題分類:** 科技 / AI Agent — Skills 設計與維護
 **來源:** YouTube 頻道 **Andy Lin 林玉堂**〈Anthropic 工程師:別再做 AI Agent 了!改用 Skills 的 6 個層級|Jay E〉(2026-11-24,8 分 42 秒)https://youtu.be/C9XzsJF-FNY
-**影片性質:** **二次整理**。說明欄載明原素材為 Jay E | RoboNuggets〈Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)〉https://www.youtube.com/watch?v=IMSYKloMFrE(原片約 16 分鐘)。本篇只看了這支 8 分鐘摘要,**沒看原片**,所以「Level 1、4、5」影片幾乎沒講,不補寫。說明欄結尾推廣作者的免費學習網站(10xboost),非付費業配。
+**影片性質:** **二次整理**。說明欄載明原素材為 Jay E | RoboNuggets〈Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)〉https://www.youtube.com/watch?v=IMSYKloMFrE(原片約 16 分鐘)。本篇只看了這支 8 分鐘摘要,**沒看原片**,所以 Level 1、5 影片沒講、Level 4 只簡述,不補寫。說明欄結尾推廣作者的免費學習網站(10xboost),非付費業配。
 **無官方字幕**:逐字稿以 CPU **faster-whisper large-v3-turbo(int8,不帶詞表)** 轉錄、非官方字幕。中英旁白交疊,VAD 切掉約 3:00–3:15 等片段,下文凡逐字稿聽錯的人名都已對照一手來源改正(見〈字幕還原〉)。
 **整理日期:** 2026-11-26
 
@@ -10,18 +10,16 @@
 
 ---
 
-## TL;DR
+## 重點整理
 
-| 重點 | 一句話 | 核實 |
-|---|---|---|
-| 三層比喻 | 模型 = 晶片、Agent(harness)= 作業系統、Skill = 裝在上面的 App | ✅ 與 Barry Zhang 演講比喻一致(見[[building-claude-skills]]) |
-| 少即是多 | 一個調教好的通用 Agent 勝過 100 個缺領域知識的分身 | ⚠️ 屬作者與講者觀點,非量測結果 |
-| Skill 本質 | 一個資料夾 + `name`/`description` 標籤;模型靠標籤決定要不要打開 | ✅ agentskills.io 規格 |
-| 開放標準 | 影片稱「超過 70 個平台」採用 | ⚠️ 開放標準屬實;**「70」與「ChatGPT」未能核實** |
-| Level 2 Skillify | 先親手做一次,再叫 Claude 把過程打包成 Skill | 影片自述,未查官方功能名 |
-| Level 3 螢幕錄製 | 錄畫面 + 口述,讓 Claude 學會沒有 API / MCP 的後台操作 | 影片自述,**官方文件未查到**,標未能核實 |
-| Level 6 偶爾不用 Skill | 每半年刪掉 CLAUDE.md、Skills、hooks,看新模型自己能做到什麼 | ❌ **未能核實**(見〈延伸查證〉) |
-| 殘害效應(hobbling) | 模型已會做的事,你寫的規則反而擋路;Claude Code 砍了 80% 系統提示 | ❌ **未能核實** |
+- **三層比喻**:模型 = 晶片、Agent(harness)= 作業系統、Skill = 裝在上面的 App,與 Anthropic 的 Barry Zhang 與 Mahesh Murag 在 AI Engineer(2025-11)演講的脈絡一致(見 [[building-claude-skills]])。主張是「一個通用 Agent 加一批 Skills」,不是「不要 Agent」;影片標題是二手濃縮加標題黨。
+- **Skill 格式(agentskills.io 核實)**:含 `SKILL.md` 的資料夾,metadata 至少 `name` 與 `description`,可附 `scripts/`、`references/`、`assets/`。
+- **漸進式披露(agentskills.io 核實)**:啟動時只載入名稱與描述,任務吻合才讀完整指令,執行時再按需載入檔案;所以模型是靠描述決定要不要打開 Skill。
+- **開放標準**:格式由 Anthropic 發起並釋出為開放標準、已被多個產品採用(核實);影片稱「超過 70 個平台、含 ChatGPT」未能核實,客戶清單是動態頁面抓不到。
+- **六層級**:影片明講 Level 2(Skillify:自己先做一次、帶實習生一樣交給 Claude、最後打包成 Skill)、Level 3(螢幕錄製加口述,適合沒有 API 或 MCP 的舊後台)、Level 4(Skill 擴成含客戶資料庫、品牌規範的資源包);Level 1 只在說明欄提到官方產生器,Level 5 全片未提。Level 2、3 為影片自述,**螢幕錄製學 Skill 官方文件未查到**(待查)。
+- **Level 6 與「殘害效應」**:「每半年刪掉 CLAUDE.md、Skills、hooks 看新模型能做什麼」、「hobbling 是 Boris 創的詞」、「Claude Code 砍了 80% 系統提示」都只有二手轉述,找不到 Cherny 或 Anthropic 原話(未證實)。核心精神「新模型出來要重新檢視舊規則」合理,可用評測決定留不留([[skill-doctor-self-improving-agent-loop]])。
+- **判讀**:「少 Agent」不等於「不要多代理」;領域知識放進可攜 Skill,需要平行處理與隔離上下文時多代理仍有用。
+- **限制**:本篇只看 8 分鐘二次整理,未看原片;講者名「Barry Jung」「Dari Zhang」是逐字稿聽錯,正確為 Barry Zhang 與 Mahesh Murag;約 6:49–7:16 的 Whisper 輸出亂碼,不採用。
 
 ## 一、影片脈絡(附時間)
 
@@ -56,15 +54,36 @@ flowchart TB
 | Level 3 | **螢幕錄製**:邊操作邊口述每個按鈕為何點,Claude 看錄影後提出 Skill | 適合沒有 MCP / API 的舊後台 |
 | Level 4 | Skill 可擴成含客戶資料庫、品牌規範、詞庫的資源包 | 對應 Skill 資料夾內的 `references/`、`assets/` |
 | Level 5 | 影片未提 | — |
-| Level 6 | 偶爾**完全不用** Skill,測試新模型的原生能力 | 見下 |
+| Level 6 | 偶爾**完全不用** Skill,測試新模型的原生能力(原話出處未證實) | 見下 |
 
-## 三、應用案例
+## 三、判讀
+
+1. **「少 Agent」與「不要多代理」不是同一件事。** 演講原意是:領域知識不要綁死在某個 Agent,放進可攜的 Skill。需要平行處理、隔離上下文時,多代理仍有用。
+2. **Level 6 的核心合理、細節存疑。** 「新模型出來後重新檢視舊規則」符合常識(規則可能過時),但「每半年全刪」與「砍 80%」缺原始出處,只能當待驗證說法。可與 [[skill-doctor-self-improving-agent-loop]] 的評測式維護對照:用實測決定留不留,而非憑感覺刪。
+3. **螢幕錄製學 Skill 沒找到官方文件**,實作前請先在自己版本的 Claude 確認是否真有此功能,別照影片假設。
+
+## 四、應用案例
 
 - **每週登入供應商後台下載報表**(影片舉的例子):該網站沒有 MCP、沒有 API。錄一次螢幕並口述「點這顆是為了選上週區間」,讓 Claude 產生 Skill。⚠️ 實務風險:後台改版按鈕位置就失效;含帳密的畫面不要錄進去,錄影可能被送往模型。
 - **一人公司 / 小企業**:不開十個「行銷 Agent、客服 Agent」,留一個 Claude Code,裝「品牌語氣」「報價單格式」「客訴回覆流程」三個 Skill,換模型時 Skill 還能帶走。
 - **每季體檢**:把現有 Skills 與 CLAUDE.md 備份(例如 git 分支)後暫時停用,用同一批任務比較有無 Skill 的結果,只留真的提升表現的。這是 Level 6 想法的**安全版**,不必真的刪光。
 
-## 四、延伸查證
+## 附錄:查證紀錄
+
+### TL;DR 核實表(原版)
+
+| 重點 | 一句話 | 核實 |
+|---|---|---|
+| 三層比喻 | 模型 = 晶片、Agent(harness)= 作業系統、Skill = 裝在上面的 App | ✅ 與 Barry Zhang 演講比喻一致(見[[building-claude-skills]]) |
+| 少即是多 | 一個調教好的通用 Agent 勝過 100 個缺領域知識的分身 | ⚠️ 屬作者與講者觀點,非量測結果 |
+| Skill 本質 | 一個資料夾 + `name`/`description` 標籤;模型靠標籤決定要不要打開 | ✅ agentskills.io 規格 |
+| 開放標準 | 影片稱「超過 70 個平台」採用 | ⚠️ 開放標準屬實;**「70」與「ChatGPT」未能核實** |
+| Level 2 Skillify | 先親手做一次,再叫 Claude 把過程打包成 Skill | 影片自述,未查官方功能名 |
+| Level 3 螢幕錄製 | 錄畫面 + 口述,讓 Claude 學會沒有 API / MCP 的後台操作 | 影片自述,**官方文件未查到**,標未能核實 |
+| Level 6 偶爾不用 Skill | 每半年刪掉 CLAUDE.md、Skills、hooks,看新模型自己能做到什麼 | ❌ **未能核實**(見〈延伸查證〉) |
+| 殘害效應(hobbling) | 模型已會做的事,你寫的規則反而擋路;Claude Code 砍了 80% 系統提示 | ❌ **未能核實** |
+
+### 延伸查證
 
 | 影片說法 | 結果 | 依據 |
 |---|---|---|
@@ -78,13 +97,7 @@ flowchart TB
 | Claude Code 把系統提示砍掉 80% | **未能核實** | 只有一則 LinkedIn 轉述,沒有 Anthropic 發行說明或文件佐證 |
 | 5 分半內說的「Fable 和 Opus 5.5 更聰明」 | **逐字稿不通順** | 該段 Whisper 中文大量亂碼(約 6:49–7:16),語意不確定,不採用 |
 
-### 判讀
-
-1. **「少 Agent」與「不要多代理」不是同一件事。** 演講原意是:領域知識不要綁死在某個 Agent,放進可攜的 Skill。需要平行處理、隔離上下文時,多代理仍有用。
-2. **Level 6 的核心合理、細節存疑。** 「新模型出來後重新檢視舊規則」符合常識(規則可能過時),但「每半年全刪」與「砍 80%」缺原始出處,只能當待驗證說法。可與 [[skill-doctor-self-improving-agent-loop]] 的評測式維護對照:用實測決定留不留,而非憑感覺刪。
-3. **螢幕錄製學 Skill 沒找到官方文件**,實作前請先在自己版本的 Claude 確認是否真有此功能,別照影片假設。
-
-## 五、字幕還原(Whisper 聽錯處)
+### 字幕還原(Whisper 聽錯處)
 
 | 逐字稿 | 推定 | 依據 |
 |---|---|---|
