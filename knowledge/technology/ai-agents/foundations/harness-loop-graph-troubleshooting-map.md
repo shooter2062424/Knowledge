@@ -479,6 +479,15 @@ Next: search for that operation's ticket before creating another
 
 ---
 
+## 相關筆記
+
+- [[agent-harness-loop-llmops-eval-explained]] — Harness、Loop 名詞入門解釋
+- [[ai-harness-explained]] — 釐清 harness 的兩種含義
+- [[loop-vs-graph-debate-engineering-view]] — Loop 與 Graph 之爭的工程視角
+- [[graph-engineering-node-edge-state]] — Graph 的節點、邊與狀態設計
+- [[long-running-agents-goal-evaluation]] — 長時間 Agent 的目標與獨立評估(對應 §8.1 驗收契約)
+- [[shopify-helix-checkpoints-and-gates]] — checkpoint 與關卡的實務版(對應 §8.5 續跑)
+
 ## 來源
 
 - Why QQ(為什麼叫 QQ,YouTube),〈58 萬瀏覽 6.5 萬人收藏的 Agent 排障表,我抄了〉(2026-07-31,約 12 分鐘):<https://www.youtube.com/watch?v=s3yiXTxueoI>
@@ -490,12 +499,3 @@ Next: search for that operation's ticket before creating another
 - Stripe API Reference,〈Idempotent requests〉:<https://docs.stripe.com/api/idempotent_requests>
 - Python 文件,`csv.DictWriter`:<https://docs.python.org/3/library/csv.html#csv.DictWriter>
 - 延伸(本庫):[Loop Engineering 實務:怎麼設計、什麼任務值得](./loop-engineering-when-and-how-gary-chen.md) · [Harness 演進史](./harness-engineering-evolution.md) · [Codex Multi-agent V2 與 Graph Engineering](../applications/codex-multi-agent-v2-graph-engineering.md) · [Bitter Lesson:模型變強後砍舊 prompt](./bitter-lesson-cut-old-patterns.md)
-
-## 相關筆記
-
-- [[agent-harness-loop-llmops-eval-explained]] — Harness、Loop 名詞入門解釋
-- [[ai-harness-explained]] — 釐清 harness 的兩種含義
-- [[loop-vs-graph-debate-engineering-view]] — Loop 與 Graph 之爭的工程視角
-- [[graph-engineering-node-edge-state]] — Graph 的節點、邊與狀態設計
-- [[long-running-agents-goal-evaluation]] — 長時間 Agent 的目標與獨立評估(對應 §8.1 驗收契約)
-- [[shopify-helix-checkpoints-and-gates]] — checkpoint 與關卡的實務版(對應 §8.5 續跑)

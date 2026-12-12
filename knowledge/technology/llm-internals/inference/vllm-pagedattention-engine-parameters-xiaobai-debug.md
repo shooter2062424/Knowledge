@@ -211,6 +211,13 @@ flowchart LR
 
 另有幾處我判斷為 Whisper 聽寫的雜訊而沒有採用(例如 [24:11](https://youtu.be/4Gv6GDK7Lf0?t=1441) 附近「必非語啊」疑為某個語音名稱,[24:38](https://youtu.be/4Gv6GDK7Lf0?t=1468) 的「受人以魚不如受人以漁」諺語),不影響內容。
 
+## 相關筆記
+
+- [[defeating-nondeterminism-batch-invariance]] — 批次大小如何影響推論結果
+- [[gpu-unlock-ada-tensor-half-rate-override]] — prefill 與 decode 瓶頸的實際差異
+- [[transformers-local-deepseek-r1-distill]] — 本機推論的另一條實作路線
+- [[issue-121]] — 同主題:第 121 期:DeepSeek 推理加速、Google 設計記憶規範、AI 投
+
 ## 來源
 
 - 影片:小白debug〈Vibe 知識大賞|大模型推理引擎 vLLM 是什麼?…〉 https://youtu.be/4Gv6GDK7Lf0
@@ -220,10 +227,3 @@ flowchart LR
 - PostgreSQL 官方文件〈Connections, process per user〉:https://www.postgresql.org/docs/current/connect-estab.html
 - PostgreSQL 原始碼:https://github.com/postgres/postgres (`src/backend/access/nbtree/README`、`configure.ac`)
 - Lehman & Yao, 〈Efficient Locking for Concurrent Operations on B-Trees〉(B-Link 樹來源,經 `nbtree` README 引用)
-
-## 相關筆記
-
-- [[defeating-nondeterminism-batch-invariance]] — 批次大小如何影響推論結果
-- [[gpu-unlock-ada-tensor-half-rate-override]] — prefill 與 decode 瓶頸的實際差異
-- [[transformers-local-deepseek-r1-distill]] — 本機推論的另一條實作路線
-- [[issue-121]] — 同主題:第 121 期:DeepSeek 推理加速、Google 設計記憶規範、AI 投

@@ -196,14 +196,6 @@ flowchart TD
 | 維度災難「Bellman 1961」、雙下降、Johnson-Lindenstrauss、Mercer 定理 | **未能核實** | 未讀一手來源,僅依 PDF 與通行知識陳述 |
 | 長版各章「學習資源」連結 | **未逐一點開** | 這些連結(Wikipedia、scikit-learn 文件、StatQuest、3Blue1brown 等)多為通用教材;其中 sklearn 文件與 Bergstra 論文頁我有讀;影片連結未點開驗證 |
 
-## 來源
-
-- 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`ML_AI_Core_Concepts_Guide.pdf`、`Machine Learning & AI Concepts Guide.pdf`(作者 Anjana「AI & Tech」@aiwithanju;社群引流型素材;兩份內容高度重疊,已合併)。
-- scikit-learn,SVM:https://scikit-learn.org/stable/modules/svm.html
-- scikit-learn,r2_score:https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html
-- scikit-learn,BaggingClassifier:https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.BaggingClassifier.html
-- Bergstra & Bengio,Random Search for Hyper-Parameter Optimization(JMLR 13):https://jmlr.org/papers/v13/bergstra12a.html
-
 ## 相關筆記
 
 - [[model-evaluation-techniques-guide]] — 驗證策略與評估指標的延伸
@@ -212,3 +204,11 @@ flowchart TD
 - [[unsupervised-ml-algorithms-guide]] — 同主題:非監督式機器學習演算法完整指南:K-Means、階層式、DBSCAN、PCA、t
 - [[probability-distribution-transformation-map-chihua]] — 機率分布轉換地圖:從 Uniform 一路串到 Chi-square,每條轉換用模擬核實
 - [[monte-carlo-method-curse-of-dimensionality-mcmc-holomorphiclabs]] — 蒙特卡羅:抽樣估期望、重要性採樣、MCMC,附模擬核實
+
+## 來源
+
+- 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`ML_AI_Core_Concepts_Guide.pdf`、`Machine Learning & AI Concepts Guide.pdf`(作者 Anjana「AI & Tech」@aiwithanju;社群引流型素材;兩份內容高度重疊,已合併)。
+- scikit-learn,SVM:https://scikit-learn.org/stable/modules/svm.html
+- scikit-learn,r2_score:https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html
+- scikit-learn,BaggingClassifier:https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.BaggingClassifier.html
+- Bergstra & Bengio,Random Search for Hyper-Parameter Optimization(JMLR 13):https://jmlr.org/papers/v13/bergstra12a.html

@@ -87,14 +87,14 @@
 
 ---
 
+## 相關筆記
+
+- [[harness-learning-proposer-rl]] — 訓練改 harness 的模型
+- [[agentic-harness-engineering-observability-evolution]] — harness 自我演化與可觀測性
+
 ## 來源
 
 - 硅谷101(主持 陳茜),〈再訪田淵棟:46.5 億美金估值的 RSI,與 AI 自進化｜Neolabs 特輯【101 視頻播客】〉,YouTube:<https://www.youtube.com/watch?v=F7oNfszczVc>(2026-06-05)。**本片有官方中文字幕,逐字稿據此整理。**
 - 受訪者:田淵棟(Recursive Superintelligence 聯合創始人/前 Meta FAIR 研究總監)。
 - 提及之研究/公司:Coconut(連續思維鏈)、Looped Transformer、Vision Transformer、The AI Scientist-v2(Jeff Clune, Nature)、AlphaFold/AlphaEvolve/AlphaZero、SSI、AMI Labs、Ineffable Intelligence、Thinking Machines、DeepSeek V4、Anthropic Mythos、Meta Muse Spark。
 - 延伸:本庫 [[rsi-recursive-self-improvement-anthropic]]、[[self-harness]]、[[karpathy-autoresearch]]、[[jepa-lecun-world-models]]、[[deepseek-v4-engineering]]、[[spacex-rise-history]](同為硅谷101)。
-
-## 相關筆記
-
-- [[harness-learning-proposer-rl]] — 訓練改 harness 的模型
-- [[agentic-harness-engineering-observability-evolution]] — harness 自我演化與可觀測性

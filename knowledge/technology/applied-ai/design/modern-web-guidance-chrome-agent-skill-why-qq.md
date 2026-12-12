@@ -146,6 +146,14 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[agent-verification-before-scale-lauren-tan-reaction]] — 先定義驗證再放大;本篇增補的「先寫檢查項再測」同精神
+- [[claude-web-design-skills-benchmark-pnh]] — 網站類 Claude Code Skill 的實測對照
+- [[impeccable-frontend-design-skill-ai-slop]] — 另一個讓 AI 前端不走樣的設計 Skill
+- [[chenxing-github-top5-2026-11-14-graphify-hallmark-anthropic-skills-pocock-t3code]] — 同期的 Hallmark 與 Skills 倉庫介紹
+- [[issue-138]] — 同日週報中 Meta Astryx:給 Agent 查詢元件的設計系統
+
 ## 來源
 
 - 增補影片:YAHA學堂〈Claude Code 真需要 Google 這個技能?Modern Web Guidance 教學|13 次實測〉(2026-11-18):https://www.youtube.com/watch?v=vLTHW_MHWFM(YouTube 自動字幕 zh-Hans,機翻痕跡明顯,非人工字幕)
@@ -156,11 +164,3 @@ flowchart LR
   - <https://github.com/GoogleChrome/modern-web-guidance>
   - <https://github.com/GoogleChrome/modern-web-guidance-src>
 - 官方文件:<https://developer.chrome.com/docs/modern-web-guidance>(本次未讀,僅 README 引用)
-
-## 相關筆記
-
-- [[agent-verification-before-scale-lauren-tan-reaction]] — 先定義驗證再放大;本篇增補的「先寫檢查項再測」同精神
-- [[claude-web-design-skills-benchmark-pnh]] — 網站類 Claude Code Skill 的實測對照
-- [[impeccable-frontend-design-skill-ai-slop]] — 另一個讓 AI 前端不走樣的設計 Skill
-- [[chenxing-github-top5-2026-11-14-graphify-hallmark-anthropic-skills-pocock-t3code]] — 同期的 Hallmark 與 Skills 倉庫介紹
-- [[issue-138]] — 同日週報中 Meta Astryx:給 Agent 查詢元件的設計系統

@@ -59,12 +59,6 @@
 | Vibe Coding 定義與起源 | **未能核實** | 我未讀一手出處(提出者的原始貼文);原稿只給通俗定義,未註明來源 |
 | MoE「更高準確度」之類的 Key Benefits | **未能核實** | 原稿的 benefit 皆為概括性宣稱,未附論文或數據,我未逐項驗證 |
 
-## 來源
-
-- 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`13 Essential AI Concepts for Beginners.pdf`(作者 Anjana「AI & Tech」@aiwithanju;社群引流型素材)。
-- Hu 等,LoRA: Low-Rank Adaptation of Large Language Models:https://arxiv.org/abs/2106.09685
-- tiktoken(OpenAI 開源 tokenizer,本機以 `cl100k_base` 實測):https://github.com/openai/tiktoken
-
 ## 相關筆記
 
 - [[ai-concepts-layered-map-baibai]] — 同為 AI 名詞地圖的分層整理
@@ -72,3 +66,9 @@
 - [[rag-from-scratch-buffett-clone-gary]] — RAG 的入門實作與排查
 - [[why-llms-hallucinate-benchmarks-reward-guessing]] — 幻覺概念的深入原因
 - [[ai-agent-beginner-course-five-elements-knowledge-base]] — 同主題:AI Agent 入門課:五大核心要素、知識庫(RAG)與 Cherry Stu
+
+## 來源
+
+- 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`13 Essential AI Concepts for Beginners.pdf`(作者 Anjana「AI & Tech」@aiwithanju;社群引流型素材)。
+- Hu 等,LoRA: Low-Rank Adaptation of Large Language Models:https://arxiv.org/abs/2106.09685
+- tiktoken(OpenAI 開源 tokenizer,本機以 `cl100k_base` 實測):https://github.com/openai/tiktoken

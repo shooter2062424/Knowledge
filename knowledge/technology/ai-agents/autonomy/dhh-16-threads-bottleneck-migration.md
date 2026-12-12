@@ -431,6 +431,10 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[issue-123]] — 同主題:第 123 期:多說話人 ASR、並行 Agent 工作台、DESIGN.md
+
 ## 來源
 
 - [DHH:AI工作流的实践经验 | AI时代程序员必备 | 想法,视野,品味 — Why QQ](https://www.youtube.com/watch?v=EhcRX53sUJk)(2026-09-01,約 8.7 分鐘,官方 zh-Hans 字幕)
@@ -448,7 +452,3 @@ flowchart LR
 > ⚠️ 本文為對一支公開影片的整理與查證。§12 已逐項標示核實狀態 ——
 > **其中相當一部分細節無法從公開逐字稿佐證,請以影片轉述看待。**
 > Amabot 尚未開源,相關描述全部來自訪談轉述。
-
-## 相關筆記
-
-- [[issue-123]] — 同主題:第 123 期:多說話人 ASR、並行 Agent 工作台、DESIGN.md 

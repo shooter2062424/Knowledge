@@ -173,6 +173,12 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[claude-cowork-vs-chat-four-questions]] — 何時該用 Cowork 的判準
+- [[defining-tasks-not-prompts]] — 提示詞如何寫成可執行的任務
+- [[claude-app-nine-hidden-settings-memory-skills-dispatch]] — Cowork 排程與 Dispatch
+
 ## 來源
 
 - [公司少算我2143块加班费！我用Claude Cowork自动化对账：3分钟抓出3个克扣漏洞 — YAHA學堂](https://www.youtube.com/watch?v=zK2TjT17b8U)(2026-09-10,約 9.9 分鐘,無字幕以 faster-whisper 轉錄)
@@ -186,9 +192,3 @@ flowchart LR
 
 > 該片無字幕,逐字稿以 CPU 版 faster-whisper(small / int8 / zh)轉錄取得,**非官方字幕**,可能有少量聽寫誤差
 > (轉錄中的「Colork」「Co-work」「Co-Ec」均為 **Claude Cowork**、「劳吉法」為**勞基法**、「eH2」為 **HR 系統**、「Hype」為 YouTube 的 **Hype** 曝光機制、「醉伤」為**倍數**)。
-
-## 相關筆記
-
-- [[claude-cowork-vs-chat-four-questions]] — 何時該用 Cowork 的判準
-- [[defining-tasks-not-prompts]] — 提示詞如何寫成可執行的任務
-- [[claude-app-nine-hidden-settings-memory-skills-dispatch]] — Cowork 排程與 Dispatch

@@ -135,6 +135,10 @@ Opus 5.5 會自己盤點環境,但你可以**主動降低它找錯路的機率**
 
 ---
 
+## 相關筆記
+
+- [[pixelfx-code-pixel-effects-agent-render-feedback-loop]] — 同主題:PixelFX:244 個純程式碼像素特效,與「讓 Agent 看自己的輸出」的
+
 ## 來源
 
 - YouTube:[Opus 5.5殺瘋了,你一定得用看看這個模型](https://www.youtube.com/watch?v=3iXsVw9wsjw)(Gary Chen @garychenai,2026-09-29;官方繁中字幕)
@@ -144,7 +148,3 @@ Opus 5.5 會自己盤點環境,但你可以**主動降低它找錯路的機率**
 - 工具:[Blender](https://www.blender.org/)、[OpenCV](https://opencv.org/)、[Remotion](https://www.remotion.dev/)
 
 📎 相關筆記:[[rsi-recursive-self-improvement-anthropic]](§11 Opus 5.5 發布)、[[blender-previz-mcp-ai-video]](用 agent 操作 Blender)、[[shopify-helix-checkpoints-and-gates]](把「好」寫成關卡)
-
-## 相關筆記
-
-- [[pixelfx-code-pixel-effects-agent-render-feedback-loop]] — 同主題:PixelFX:244 個純程式碼像素特效,與「讓 Agent 看自己的輸出」的

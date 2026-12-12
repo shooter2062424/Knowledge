@@ -94,6 +94,14 @@ flowchart TD
 
 字幕整體清楚。「Vantage score」= VantageScore;「Rocket Mortgage / Rocket Companies」= Rocket Companies(房貸公司);「盈透證券」= Interactive Brokers(推廣連結,未納入)。「NU」指 Nu Holdings(Nubank 母公司),字幕寫法正確。無股票需送台股查表(皆為美股)。
 
+## 相關筆記
+
+- [[google-amazon-q3-2026-selloff-nick]] — 同作者,下跌後加碼的理由判斷
+- [[ai-proof-five-moat-stocks-nick]] — 同作者,護城河與現金流的篩選標準
+- [[pltr-earnings-growth-ceiling-and-valuation-digestion]] — 財報後大跌的估值消化與增速見頂
+- [[just-keep-buying-nick-maggiulli]] — 同主題:在瘋狂股市裡,你還該「持續買入」嗎?——Nick Maggiulli 訪談筆記
+- [[mcdonalds-traffic-decline-franchisee-turnaround]] — 同主題:麥當勞跌三成是一生一次的機會嗎?客流、加盟商與兩次歷史翻身
+
 ## 來源
 
 - Nick 美股咖啡館〈公開2026最強投資策略:股票到底跌幾%才能加碼?〉(2026-10-03)https://www.youtube.com/watch?v=7aWsuekAoqY (官方 zh-TW 字幕)
@@ -107,11 +115,3 @@ flowchart TD
 - (2026-11-07 增補,搜尋摘要)TransUnion 0.99 定價:https://nationalmortgageprofessional.com/news/transunion-locks-99-cent-vantagescore-pricing-through-2028 (403,未能直接讀取)
 
 > 以上數字來自二手媒體整理,**未直接讀 FICO / TransUnion 公司公告**;下單前請對照一手來源。⚠️ 非投資建議。
-
-## 相關筆記
-
-- [[google-amazon-q3-2026-selloff-nick]] — 同作者,下跌後加碼的理由判斷
-- [[ai-proof-five-moat-stocks-nick]] — 同作者,護城河與現金流的篩選標準
-- [[pltr-earnings-growth-ceiling-and-valuation-digestion]] — 財報後大跌的估值消化與增速見頂
-- [[just-keep-buying-nick-maggiulli]] — 同主題:在瘋狂股市裡,你還該「持續買入」嗎?——Nick Maggiulli 訪談筆記
-- [[mcdonalds-traffic-decline-franchisee-turnaround]] — 同主題:麥當勞跌三成是一生一次的機會嗎?客流、加盟商與兩次歷史翻身

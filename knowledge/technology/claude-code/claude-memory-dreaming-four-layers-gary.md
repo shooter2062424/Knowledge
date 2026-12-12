@@ -127,13 +127,13 @@ flowchart LR
 
 本庫的 CLAUDE.md 精簡與維護方法見 [[claude-md-cut-82-percent-and-maintain-it]];Markdown 記憶的通用設計見 [[markdown-agent-memory]];記憶形式與功能的學術綜述見 [[agent-memory-survey-forms-functions-dynamics]];同一篇 Anthropic 文章的週報版見 [[ai-morning-news-weekly-2026-11-05-to-11-10-juya]] §1.4。Gary 先前的概念圖見 [[claude-code-beginner-concept-map-gary]]。
 
+## 相關筆記
+
+- [[claude-md-from-zero-to-mastery]] — 同主題:15 分鐘學完 CLAUDE.md:三個位置、做減法的三問、做加法的五問、以及怎
+
 ## 來源
 
 - 影片:[AI 開始會做夢了?Claude 記憶拆解!](https://youtu.be/ZJkfmrbmuFg)(Gary Chen,2026-11-11)。逐字稿:YouTube 自動字幕(zh-Hant,帶時間,非官方字幕);抓取時有 429,最終寫出檔案並已全程讀完。說明欄含 Skool 社群連結 [https://www.skool.com/gary-chen](https://www.skool.com/gary-chen)(推廣,未加入)。
 - Anthropic:[The components of agent memory](https://anthropic.com/research/components-of-agent-memory)(2026-11-06,Lance Martin;已讀全文)。
 - Claude Code 官方文件:[Memory](https://code.claude.com/docs/en/memory)(已讀 CLAUDE.md 與 auto memory 段落)。
 - 社群報導(僅讀搜尋摘要):[implicator.ai](https://www.implicator.ai/anthropic-adds-auto-dream-to-claude-code-fixing-memory-decay-between-sessions/)、[claudefa.st](https://claudefa.st/blog/guide/mechanics/auto-dream)。
-
-## 相關筆記
-
-- [[claude-md-from-zero-to-mastery]] — 同主題:15 分鐘學完 CLAUDE.md:三個位置、做減法的三問、做加法的五問、以及怎

@@ -161,6 +161,14 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[grpo-vs-gepa]] — 思維鏈強化學習訓練訊號的延伸
+- [[why-reinforcement-learning-is-hard-caleb]] — 推理能力背後的強化學習難點
+- [[context-engineering-processing-vs-thinking]] — 思考與 token 成本的取捨
+- [[transformers-local-deepseek-r1-distill]] — 同主題:用 Hugging Face Transformers 在本機跑 DeepSee
+- [[looped-transformers-universal-transformer-latent-reasoning-caleb]] — 對照:在潛在空間推理的 Looped Transformer,T 次循環可模擬 T 步 CoT
+
 ## 來源
 
 - YouTube:[AI思维链有什么用?](https://www.youtube.com/watch?v=-IpmrE558Fs)(程序员老王,2026-09-17)、[AI思维链是幻象吗?[白话读论文]](https://www.youtube.com/watch?v=ZLDfTwHm56A)(程序员老王,2025-10-02)——**兩片皆無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕**
@@ -175,11 +183,3 @@ flowchart LR
 - [Is Chain-of-Thought Reasoning of LLMs a Mirage? A Data Distribution Lens](https://arxiv.org/abs/2508.01191)(Zhao et al.,2025)
 
 **Whisper 專有名詞還原對照:** 思续铲/思绝铅/斯维莲 → 思維鏈;Scratch → scratchpad;Training Worry Fires / Warrior Fire / Varifier → Training Verifiers / verifier;Self-Tought Resonance / START → STaR;Deepseak / DeepSeakMess → DeepSeek / DeepSeekMath;GPRO → GRPO;Jimmy Knight → Gemini;亚利桑那大学 → Arizona State University。
-
-## 相關筆記
-
-- [[grpo-vs-gepa]] — 思維鏈強化學習訓練訊號的延伸
-- [[why-reinforcement-learning-is-hard-caleb]] — 推理能力背後的強化學習難點
-- [[context-engineering-processing-vs-thinking]] — 思考與 token 成本的取捨
-- [[transformers-local-deepseek-r1-distill]] — 同主題:用 Hugging Face Transformers 在本機跑 DeepSee
-- [[looped-transformers-universal-transformer-latent-reasoning-caleb]] — 對照:在潛在空間推理的 Looped Transformer,T 次循環可模擬 T 步 CoT

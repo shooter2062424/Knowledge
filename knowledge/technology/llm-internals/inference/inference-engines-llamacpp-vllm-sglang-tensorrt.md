@@ -149,14 +149,6 @@ KV cache 大小約 ≈ `2(K 與 V)× 層數 × KV 頭數 × 每頭維度 × 序�
 
 ---
 
-## 來源
-
-- YouTube:[Inference Engines explained in 10min..](https://www.youtube.com/watch?v=_xM8scs4_x4)(Caleb Writes Code,2026-09-30;英文自動字幕;含 Zapier 業配)
-- 論文:[Efficient Memory Management for Large Language Model Serving with PagedAttention(vLLM, SOSP 2023)](https://arxiv.org/abs/2309.06180)
-- 論文:[SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
-- 專案:[llama.cpp](https://github.com/ggml-org/llama.cpp)、[vLLM](https://github.com/vllm-project/vllm)、[SGLang](https://github.com/sgl-project/sglang)、[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)
-- 比較文章:[Spheron — vLLM vs SGLang 2026](https://www.spheron.network/blog/vllm-vs-sglang-2026/)
-
 ## 相關筆記
 
 - [[inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia]] — 推理為何比訓練重要:解碼頻寬上限、批次、前綴快取實測與供應商差異(YC Paper Club 核實)
@@ -165,3 +157,11 @@ KV cache 大小約 ≈ `2(K 與 V)× 層數 × KV 頭數 × 每頭維度 × 序�
 - [[issue-128]] — 同主題:第 128 期:圖片生成 Three.js 3D 模型、Omarchy、Mac 
 - [[issue-136]] — 同主題:第 136 期:消費級顯卡跑 DeepSeek(Strata)、DeepSeek
 - [[diffusion-gemma]] — 同主題:DiffusionGemma:把「擴散」搬進語言模型,並行生成、可自我修正
+
+## 來源
+
+- YouTube:[Inference Engines explained in 10min..](https://www.youtube.com/watch?v=_xM8scs4_x4)(Caleb Writes Code,2026-09-30;英文自動字幕;含 Zapier 業配)
+- 論文:[Efficient Memory Management for Large Language Model Serving with PagedAttention(vLLM, SOSP 2023)](https://arxiv.org/abs/2309.06180)
+- 論文:[SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- 專案:[llama.cpp](https://github.com/ggml-org/llama.cpp)、[vLLM](https://github.com/vllm-project/vllm)、[SGLang](https://github.com/sgl-project/sglang)、[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)
+- 比較文章:[Spheron — vLLM vs SGLang 2026](https://www.spheron.network/blog/vllm-vs-sglang-2026/)

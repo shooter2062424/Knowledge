@@ -339,6 +339,11 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[ci-cd-for-ai-coding-gary]] — 後續:AI 說「等 CI 通過再 Merge」是什麼意思,Lint/Typecheck/Test/Build 與 CD
+- [[dawo-nixos-laptop-as-code-dutch-government]] — 同主題:荷蘭政府為什麼選 NixOS:DAWO 把 GitOps 推到每張辦公桌(Lap
+
 ## 來源
 
 - ⭐ [URL发给朋友打不开?localhost 不是网址,是只对你有效的暗号 — YAHA學堂](https://www.youtube.com/watch?v=8unONuKIaPs)(2026-09-21,約 20.6 分鐘;**§九來源**。**該片無字幕也無自動字幕,逐字稿以 CPU faster-whisper 轉錄取得、非官方字幕**)
@@ -352,8 +357,3 @@ flowchart LR
   - [Cloudflare Pages Pricing 2026: Free Tier Limits, Workers Costs & When to Upgrade — DEV](https://dev.to/nayankyada/cloudflare-pages-pricing-2026-free-tier-limits-workers-costs-when-to-upgrade-2ono)
   - [Cloudflare Pages 官方](https://pages.cloudflare.com/)
 - 延伸:本庫 [[git-github-for-vibe-coders]](同作者的前一步:把程式碼推上 GitHub)、[[vibe-coding-security-threat-modeling]](同作者的資安入門)、[[anthropic-threat-intelligence-2026-09]](API key 已成攻擊目標)、[[function-calling-mcp-a2a]]、[[mcp-server-first-build-four-pitfalls]]、[[ai-brownfield-codebase-five-steps]]。
-
-## 相關筆記
-
-- [[ci-cd-for-ai-coding-gary]] — 後續:AI 說「等 CI 通過再 Merge」是什麼意思,Lint/Typecheck/Test/Build 與 CD
-- [[dawo-nixos-laptop-as-code-dutch-government]] — 同主題:荷蘭政府為什麼選 NixOS:DAWO 把 GitOps 推到每張辦公桌(Lap

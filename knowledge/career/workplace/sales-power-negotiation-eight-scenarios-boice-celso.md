@@ -195,13 +195,6 @@ flowchart LR
 | Boice 帶三間新創上市、培訓逾 1000 業務 | 未能核實(自述與主持人介紹) |
 | LACE 框架來源 | 未能核實 |
 
-## 來源
-
-- 影片:[談判時千萬別說「我幫你爭取」!外商總經理教你高情商回擊](https://youtu.be/FnFynx60R_8)(西索 Celso,2026-11-01)。逐字稿:YouTube 自動字幕(zh-TW,真人語音辨識,帶時間,非官方字幕),全程已讀。
-- 影片說明欄:課程《業務進化力》連結 [https://go.hahow.in/Boice/CELSO500](https://go.hahow.in/Boice/CELSO500)(推廣連結,未點入閱讀課程內容)。
-- Grant, A. M. (2013). Rethinking the Extraverted Sales Ideal: The Ambivert Advantage. *Psychological Science*, 24(6), 1024–1030. [全文 PDF](https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/Grant_PsychScience2013.pdf)、[DOI 頁](https://journals.sagepub.com/doi/full/10.1177/0956797612463706)
-- Tversky, A., & Kahneman, D. (1974). Judgment under Uncertainty: Heuristics and Biases. *Science*, 185(4157), 1124–1131(僅查到引用資訊與二手摘要,未讀原文)。
-
 ## 相關筆記
 
 - [[ten-toxic-manager-traits]] — 職場談判與主管關係的另一面
@@ -210,3 +203,9 @@ flowchart LR
 - [[presentation-three-biases-curse-of-knowledge-primacy-spotlight]] — 報告前三個認知偏誤:知識詛咒、首因、聚光燈
 - [[unity-principle-five-ways-affinity-fraud-influence-weisway]] — 席爾迪尼《影響力》第七原理「自己人」:請教建議、共同身份
 
+## 來源
+
+- 影片:[談判時千萬別說「我幫你爭取」!外商總經理教你高情商回擊](https://youtu.be/FnFynx60R_8)(西索 Celso,2026-11-01)。逐字稿:YouTube 自動字幕(zh-TW,真人語音辨識,帶時間,非官方字幕),全程已讀。
+- 影片說明欄:課程《業務進化力》連結 [https://go.hahow.in/Boice/CELSO500](https://go.hahow.in/Boice/CELSO500)(推廣連結,未點入閱讀課程內容)。
+- Grant, A. M. (2013). Rethinking the Extraverted Sales Ideal: The Ambivert Advantage. *Psychological Science*, 24(6), 1024–1030. [全文 PDF](https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/Grant_PsychScience2013.pdf)、[DOI 頁](https://journals.sagepub.com/doi/full/10.1177/0956797612463706)
+- Tversky, A., & Kahneman, D. (1974). Judgment under Uncertainty: Heuristics and Biases. *Science*, 185(4157), 1124–1131(僅查到引用資訊與二手摘要,未讀原文)。

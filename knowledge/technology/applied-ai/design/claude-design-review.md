@@ -51,11 +51,11 @@ Anthropic 的拼圖:**Claude Code(工程師)+ [[claude-cowork-vs-chat-four-quest
 
 ---
 
-## 來源
-
-- [YouTube:Claude Design 使用評測,又一批新創公司遭殃?(Gary Chen)](https://youtu.be/Z613KdxJpKg)
-
 ## 相關筆記
 
 - [[diagram-design-skill-rules-not-model-yaha]] — 同主題:diagram-design:Claude Code 畫圖 Skill 為什麼沒
 - [[nano-banana-3-layers-transparent-svg-model-card-juya]]:Nano Banana 3 的圖層拆分與可編輯 SVG,對照寫 SVG 路線
+
+## 來源
+
+- [YouTube:Claude Design 使用評測,又一批新創公司遭殃?(Gary Chen)](https://youtu.be/Z613KdxJpKg)

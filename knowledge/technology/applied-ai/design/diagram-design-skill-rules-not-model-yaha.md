@@ -113,12 +113,6 @@ flowchart TD
   - 「九個節點在預算內」:與 `output-spec.md` 的 `balanced ≤12` 互相矛盾(見延伸②)。
 - **未能核實:** 影片中的耗時比較(Figma 30 分鐘 vs 1 分多鐘)、三項渲染修正(CSS 撐寬、位移多兩行、紙色底)為作者實測,我未重跑;`playwright install chromium` 的完整指令形式;「balanced ≤12」與「§7 九節點」哪個為作者真正意圖。
 
-## 來源
-
-- 〈GitHub 冲榜第一的 Claude Code 画图 Skill…〉YAHA学堂,2026-09-03:https://www.youtube.com/watch?v=rq4EHbqaaAk (自動字幕,簡體,非官方人工字幕)
-- cathrynlavery/diagram-design(MIT):https://github.com/cathrynlavery/diagram-design(2026-11-07 shallow clone 讀取:`skills/diagram-design/SKILL.md`、`references/export.md`、`references/output-spec.md`、`commands/export-diagram.md`、`README.md`)
-- Playwright Python 文件:https://playwright.dev/python/docs/intro
-
 ## 相關筆記
 
 - [[claude-design-review]] — 同為 Claude 設計工具的評測與取捨
@@ -128,3 +122,9 @@ flowchart TD
 - [[ai-ppt-claude-vs-gpt-four-prompt-steps-mia]] — 同主題:讓 Claude 和 GPT 做 PPT:差的是那幾句話——從「一句話」到能上台
 - [[issue-127]] — 同主題:第 127 期:DeepSeek Harness、出版級圖表 Skill、自我進
 - [[issue-130]] — 同主題:第 130 期:可驗證的架構圖 Skill、即時 3D 地球觀測台、多智能體 A
+
+## 來源
+
+- 〈GitHub 冲榜第一的 Claude Code 画图 Skill…〉YAHA学堂,2026-09-03:https://www.youtube.com/watch?v=rq4EHbqaaAk (自動字幕,簡體,非官方人工字幕)
+- cathrynlavery/diagram-design(MIT):https://github.com/cathrynlavery/diagram-design(2026-11-07 shallow clone 讀取:`skills/diagram-design/SKILL.md`、`references/export.md`、`references/output-spec.md`、`commands/export-diagram.md`、`README.md`)
+- Playwright Python 文件:https://playwright.dev/python/docs/intro

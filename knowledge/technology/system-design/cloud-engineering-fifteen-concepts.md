@@ -100,6 +100,13 @@ flowchart TD
 - 加密頁僅畫「同一把金鑰」的對稱流程,未區分傳輸中與靜態加密、金鑰管理(KMS)。
 - DR 頁沒有 RTO / RPO、也沒有「演練」,實務上沒演練過的備援常不可用。
 
+## 相關筆記
+
+- [[scaling-web-architecture-bubble-tea]] — 網站擴展與負載的入門比喻
+- [[dawo-nixos-laptop-as-code-dutch-government]] — IaC 與 GitOps 的實際案例
+- [[raid-explained-why-raid5-unsafe]] — 儲存冗餘與容錯的基礎原理
+- [[trillion-record-realtime-search-kafka-dedup]] — 同主題:一兆筆紀錄的即時搜尋:從 36 小時延遲砍到 5 分鐘的去重管線
+
 ## 來源
 
 - 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`15 Essential Cloud Engineering Concepts for Beginners.pdf`(作者 Anjana「AI & Tech」@aiwithanju 的社群引流型素材,無文字層,逐頁看圖轉寫)
@@ -109,10 +116,3 @@ flowchart TD
 - AWS IAM 最佳實務:https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
 - Google Cloud Workload Identity Federation:https://docs.cloud.google.com/iam/docs/workload-identity-federation
 - OpenTelemetry Observability primer:https://opentelemetry.io/docs/concepts/observability-primer/
-
-## 相關筆記
-
-- [[scaling-web-architecture-bubble-tea]] — 網站擴展與負載的入門比喻
-- [[dawo-nixos-laptop-as-code-dutch-government]] — IaC 與 GitOps 的實際案例
-- [[raid-explained-why-raid5-unsafe]] — 儲存冗餘與容錯的基礎原理
-- [[trillion-record-realtime-search-kafka-dedup]] — 同主題:一兆筆紀錄的即時搜尋:從 36 小時延遲砍到 5 分鐘的去重管線

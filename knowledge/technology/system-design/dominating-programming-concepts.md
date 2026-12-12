@@ -71,11 +71,11 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[os-boot-process-firmware-bootloader-kernel-first-process-ep05]] — 從按下電源到第一個程式:作業系統開機四棒接力
+
 ## 來源
 
 - Shade of Code,〈programming concepts that are DOMINATING right now〉,YouTube:<https://www.youtube.com/watch?v=yVvW0NaWe40>(2026-06-05)
 - 影片提及技術:RxJS、React/SolidJS/Angular、Cloudflare Workers/Vercel Edge Functions/Deno Deploy、Rust、RAG/agent orchestration、CRDTs、SQLite+WASM、Linear、Figma。(英文影片,內容以自動字幕整理為繁中。)
-
-## 相關筆記
-
-- [[os-boot-process-firmware-bootloader-kernel-first-process-ep05]] — 從按下電源到第一個程式:作業系統開機四棒接力

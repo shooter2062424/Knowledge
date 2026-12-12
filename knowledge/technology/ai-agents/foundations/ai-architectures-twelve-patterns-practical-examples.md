@@ -79,12 +79,12 @@ flowchart TD
 | 「Fine-tuning 把知識/行為改在模型內」 | **概念正確,補充限制** | 微調擅長行為與格式,**不擅長可靠地灌入大量新事實**,事實性更新通常仍以 RAG 較穩;此判斷屬通行工程建議,**我未在本次另讀論文逐項驗證**。LoRA 等高效微調見 [[lora-fine-tuning-explained]] |
 | 自主代理「少監督」 | **需補充** | 原稿未談風險;自主度愈高,越需要最小權限、人工核可高風險動作、可觀測性,見姊妹篇 [[agentic-ai-ten-concepts-interview-map]] 與 OWASP LLM01 的緩解建議(最小權限、高風險人工核可等,我已在該篇讀過原文) |
 
+## 相關筆記
+
+- [[ai-agent-beginner-course-five-elements-knowledge-base]] — 同主題:AI Agent 入門課:五大核心要素、知識庫(RAG)與 Cherry Stu
+- [[ai-system-design-guide]] — 同主題:AI System Design Guide(ombharatiya):生產級
+
 ## 來源
 
 - 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`12 AI Architectures with Practical Examples.pdf`(作者 Anjana「AI & Tech」@aiwithanju;社群引流型素材)。
 - OWASP GenAI, LLM01 Prompt Injection(引用其最小權限與高風險人工核可建議):https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-
-## 相關筆記
-
-- [[ai-agent-beginner-course-five-elements-knowledge-base]] — 同主題:AI Agent 入門課:五大核心要素、知識庫(RAG)與 Cherry Stu
-- [[ai-system-design-guide]] — 同主題:AI System Design Guide(ombharatiya):生產級 

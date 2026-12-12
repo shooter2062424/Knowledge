@@ -93,6 +93,13 @@ flowchart LR
 | MoE「fewer parameters per token」 | **需修正(易誤解)** | 這是活躍參數,不是總參數;**未重新讀 MoE 論文核實**,此判斷依本庫 [[moe-mixture-of-experts-from-ffn]] 的說明 |
 | BM25 公式細節、Semantic Chunking 優劣、KV Cache 記憶體增長、LLM judge 偏見、Distributed Tracing | **未能核實(未讀一手來源)** | 本篇對這幾項僅為通行工程知識,我未另讀 Robertson 論文、OpenTelemetry 或 judge 偏見論文;KV Cache 部分可參考本庫 [[kv-cache]](我未重讀該篇內容來交叉核對) |
 
+## 相關筆記
+
+- [[ai-agent-beginner-course-five-elements-knowledge-base]] — 同主題:AI Agent 入門課:五大核心要素、知識庫(RAG)與 Cherry Stu
+- [[ai-system-design-guide]] — 同主題:AI System Design Guide(ombharatiya):生產級 
+- [[ai-engineering-five-cards-llm-rag-agents-evals-finetune]] — 同主題:AI Engineering 五頁速查卡(提示→RAG→微調順序、Evals、Agent 錯誤累積、推論成本)
+- [[hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval]] — 本庫實測:BM25 + NIM 向量(70/30)+ 重排,困難題庫 R@1 0.96 → 1.00
+
 ## 來源
 
 - 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`20 AI Engineering Concepts - Easily Explained.pdf`、`12 AI Architectures with Practical Examples.pdf`(姊妹篇見 [[ai-architectures-twelve-patterns-practical-examples]])(作者 Anjana「AI & Tech」@aiwithanju;社群引流型素材)。
@@ -103,10 +110,3 @@ flowchart LR
 - Model Context Protocol:https://modelcontextprotocol.io/docs/getting-started/intro
 - Martin Fowler, CircuitBreaker:https://martinfowler.com/bliki/CircuitBreaker.html
 - OWASP GenAI, LLM01 Prompt Injection:https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-
-## 相關筆記
-
-- [[ai-agent-beginner-course-five-elements-knowledge-base]] — 同主題:AI Agent 入門課:五大核心要素、知識庫(RAG)與 Cherry Stu
-- [[ai-system-design-guide]] — 同主題:AI System Design Guide(ombharatiya):生產級 
-- [[ai-engineering-five-cards-llm-rag-agents-evals-finetune]] — 同主題:AI Engineering 五頁速查卡(提示→RAG→微調順序、Evals、Agent 錯誤累積、推論成本)
-- [[hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval]] — 本庫實測:BM25 + NIM 向量(70/30)+ 重排,困難題庫 R@1 0.96 → 1.00

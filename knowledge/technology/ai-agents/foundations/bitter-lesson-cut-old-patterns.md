@@ -63,11 +63,11 @@ flowchart TD
 
 ---
 
-## 來源
-
-- [YouTube:Mythos 要來了,你的舊提示詞正在拖垮新模型?(Gary Chen)](https://youtu.be/MdZWB8eC83Q)
-
 ## 相關筆記
 
 - [[prompting-claude-fable-5-2-official-guide-checklist-why-qq]] — 同主題:Fable 5.2 該怎麼下提示:Anthropic 官方提示指南的十項調整與影
 - [[freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq]] — 同主題:微軟 Freehand 論文把苦澀教訓套到 harness,含核實與反轉數據
+
+## 來源
+
+- [YouTube:Mythos 要來了,你的舊提示詞正在拖垮新模型?(Gary Chen)](https://youtu.be/MdZWB8eC83Q)

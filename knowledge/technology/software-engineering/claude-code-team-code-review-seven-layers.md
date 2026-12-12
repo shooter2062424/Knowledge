@@ -244,14 +244,6 @@ flowchart TD
 
 ---
 
-## 來源
-
-- Why QQ〈AI 写了九成代码,回滚率反降四成〉:https://www.youtube.com/watch?v=-snid-l-rOA(官方 zh-Hans 字幕)
-- Anthropic(claude.dev 部落格)〈How the Claude Code team does code review〉,2026-10-15:https://claude.dev/blog/solving-code-review-at-anthropic/
-- Addy Osmani X 貼文(兩張原圖出處):https://x.com/addyosmani/status/2114604912520921136
-- 繁中貼文導讀〈人工 Code Review 撐不住了〉(2026-12-02 貼入,對照原文見第八節)
-- InfoQ 報導:https://infoq.com/news/2026/11/claude-code-review(65→78%、8.9→1.5% 與原文一致)
-
 ## 相關筆記
 
 - [[ub-mode-uncle-bob-quality-gate-skill-crapper-dryer-mutator]] — 同主題:ub-mode:Bob 大叔給 coding agent 的「工程質量門禁」技能
@@ -260,3 +252,11 @@ flowchart TD
 - [[claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil]] — 同主題:人是爛審核員、「收得回來嗎」與檢查點
 - [[ai-native-sdlc-landing-checklist]] — 同主題:AI 原生 SDLC 落地清單(評審從逐行朗讀改成證據判斷)
 - [[claude-code-2-1-335-seven-features-pitfalls-yaha]] — 2.1.333–335 七項功能實測(REVIEW.md 子目錄、Interrupt hook 等)對照官方日誌
+
+## 來源
+
+- Why QQ〈AI 写了九成代码,回滚率反降四成〉:https://www.youtube.com/watch?v=-snid-l-rOA(官方 zh-Hans 字幕)
+- Anthropic(claude.dev 部落格)〈How the Claude Code team does code review〉,2026-10-15:https://claude.dev/blog/solving-code-review-at-anthropic/
+- Addy Osmani X 貼文(兩張原圖出處):https://x.com/addyosmani/status/2114604912520921136
+- 繁中貼文導讀〈人工 Code Review 撐不住了〉(2026-12-02 貼入,對照原文見第八節)
+- InfoQ 報導:https://infoq.com/news/2026/11/claude-code-review(65→78%、8.9→1.5% 與原文一致)

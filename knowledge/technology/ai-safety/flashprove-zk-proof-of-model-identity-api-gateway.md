@@ -64,12 +64,6 @@ flowchart LR
 - ❓ **未能核實**:「Claude 參與大量撰寫密碼學系統」只見影片轉述與 Anthropic 頁面作者列表,repo 文件本次未逐字找到;影片「Anthropic 聯合 MIT 與 EPFL」——作者列表含 Anthropic、EPFL、MIT(及 StarkWare、Succinct 等隸屬標註)屬實,但「聯合」的組織關係以官方頁為準。
 - 🔍 **未讀**:論文 PDF(`paper/paper.pdf`)與 Lean 程式本體,數學細節(IOP 構造、Sumcheck 次數)僅採影片與文件摘要。
 
-## 來源
-- Why QQ:〈你调用的 Claude，真的是 Claude 吗？〉 https://www.youtube.com/watch?v=v0tNOeirrO0 (2026-11-07,官方 zh-Hans 字幕)
-- Anthropic:Provable inference(FlashProve) https://www.anthropic.com/research/provable-inference (2026-11-02)
-- GitHub:anthropics/FlashProve(Apache 2.0) https://github.com/anthropics/FlashProve — `guide/performance.md`、`guide/what-is-proved.md`、`guide/known-limits.md`、`docs/architecture.md`
-- 延伸:本庫 [[ai-subscription-api-equivalent-value-semianalysis]]、[[opencode-console-breach-guardrail-asymmetry]]
-
 ## 相關筆記
 
 - [[llm-api-relay-stations]] — API 網關偷換模型的實際案例
@@ -78,3 +72,8 @@ flowchart LR
 - [[rsa-260-factored-verifiability-as-design]] — 同主題:RSA-260 被分解:一條推文、一次除法,全世界同時確認 —— 以及「可驗證性
 - [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]] — AI 與密碼學:格密碼論文與聯合聲明的對照
 
+## 來源
+- Why QQ:〈你调用的 Claude，真的是 Claude 吗？〉 https://www.youtube.com/watch?v=v0tNOeirrO0 (2026-11-07,官方 zh-Hans 字幕)
+- Anthropic:Provable inference(FlashProve) https://www.anthropic.com/research/provable-inference (2026-11-02)
+- GitHub:anthropics/FlashProve(Apache 2.0) https://github.com/anthropics/FlashProve — `guide/performance.md`、`guide/what-is-proved.md`、`guide/known-limits.md`、`docs/architecture.md`
+- 延伸:本庫 [[ai-subscription-api-equivalent-value-semianalysis]]、[[opencode-console-breach-guardrail-asymmetry]]

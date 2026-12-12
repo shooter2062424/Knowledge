@@ -481,6 +481,11 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[meta-muse-beginner-guide-instagram-threads-gary-chen]] — Gary Chen 新手教學:Muse 註冊、介面、IG/Threads 連接器與權限設定
+- [[issue-102]] — 同主題:GitHub Weekly 第 102 期:個人 AI 助理、React 生成影
+
 ## 來源
 
 - YAHA學堂:〈Grok Bot 極速入門版教程〉 https://www.youtube.com/watch?v=8tmDJ9ZuFc8 (2026-11-06,無字幕,Whisper 轉錄;§8 來源)
@@ -494,8 +499,3 @@ flowchart TD
 - [Anthropic Tool Search Tool 文件](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)
 - [Anthropic Prompt Caching 文件](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - 延伸:本庫 [[context-engineering-claude-5-unhobbling]]、[[long-running-agents-goal-evaluation]]、[[markdown-agent-memory]]、[[harness-engineering-evolution]]、[[bitter-lesson-cut-old-patterns]]
-
-## 相關筆記
-
-- [[meta-muse-beginner-guide-instagram-threads-gary-chen]] — Gary Chen 新手教學:Muse 註冊、介面、IG/Threads 連接器與權限設定
-- [[issue-102]] — 同主題:GitHub Weekly 第 102 期:個人 AI 助理、React 生成影

@@ -252,6 +252,14 @@ flowchart LR
 - ❓ 影片的 Qwen3.5-2B 模型卡與 imatrix 是否使用未查。
 - ⚠️ 影片的 4,080 位置一致率為單一小模型的單次測量,不是能力評測。
 
+## 相關筆記
+
+- [[inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia]] — 推理為何比訓練重要:解碼頻寬上限、批次、前綴快取實測與供應商差異(YC Paper Club 核實)
+- [[cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq]] — Cactus Mirage:21.6 MB 端側視覺模型,2 位元量化的實際位元數與一手來源核實
+- [[tinyml-efficient-ai-mit-6-5940-course-map]] — TinyML 與 MIT 6.5940:把量化、剪枝推到只有幾百 KB 記憶體的 MCU
+- [[transformers-local-deepseek-r1-distill]] — 同主題:用 Hugging Face Transformers 在本機跑 DeepSee
+- [[huffman-coding-prefix-free-tree]] — 同主題:哈夫曼編碼:為什麼檔案能越壓越小,以及「前綴碼」這個關鍵限制
+
 ## 來源
 
 - 影片:[模型名里的 Q4、Q8 是什么?我把同一个 AI 压成了 9 个版本(Mia 码上 AI)](https://www.youtube.com/watch?v=GvlftOu2uNA),2026-11-05。**該片無字幕,逐字稿以 CPU 版 Whisper(faster-whisper `large-v3-turbo` int8)轉錄,非官方字幕**;圖表數字取自畫面截圖。
@@ -263,11 +271,3 @@ flowchart LR
 - [NVIDIA:Introducing NVFP4 for Efficient and Accurate Low-Precision Inference](https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/)
 - 論文(arXiv):[1308.3432 STE](https://arxiv.org/abs/1308.3432)、[1712.05877 整數量化與訓練](https://arxiv.org/abs/1712.05877)、[2208.07339 LLM.int8()](https://arxiv.org/abs/2208.07339)、[2210.17323 GPTQ](https://arxiv.org/abs/2210.17323)、[2211.10438 SmoothQuant](https://arxiv.org/abs/2211.10438)、[2306.00978 AWQ](https://arxiv.org/abs/2306.00978)、[2305.14314 QLoRA](https://arxiv.org/abs/2305.14314)、[2305.17888 LLM-QAT](https://arxiv.org/abs/2305.17888)、[2407.11062 EfficientQAT](https://arxiv.org/abs/2407.11062)、[2310.11453 BitNet](https://arxiv.org/abs/2310.11453)、[2402.17764 BitNet b1.58](https://arxiv.org/abs/2402.17764)、[2404.00456 QuaRot](https://arxiv.org/abs/2404.00456)、[2405.16406 SpinQuant](https://arxiv.org/abs/2405.16406)、[2411.07191 Super Weight](https://arxiv.org/abs/2411.07191)、[2402.17762 Massive Activations](https://arxiv.org/abs/2402.17762)、[2411.04330 Scaling Laws for Precision](https://arxiv.org/abs/2411.04330)、[2310.10537 Microscaling 格式](https://arxiv.org/abs/2310.10537)
 - 玩具實驗:本倉庫 [`research/quantization-toy/`](../../../../research/quantization-toy/q.py)
-
-## 相關筆記
-
-- [[inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia]] — 推理為何比訓練重要:解碼頻寬上限、批次、前綴快取實測與供應商差異(YC Paper Club 核實)
-- [[cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq]] — Cactus Mirage:21.6 MB 端側視覺模型,2 位元量化的實際位元數與一手來源核實
-- [[tinyml-efficient-ai-mit-6-5940-course-map]] — TinyML 與 MIT 6.5940:把量化、剪枝推到只有幾百 KB 記憶體的 MCU
-- [[transformers-local-deepseek-r1-distill]] — 同主題:用 Hugging Face Transformers 在本機跑 DeepSee
-- [[huffman-coding-prefix-free-tree]] — 同主題:哈夫曼編碼:為什麼檔案能越壓越小,以及「前綴碼」這個關鍵限制

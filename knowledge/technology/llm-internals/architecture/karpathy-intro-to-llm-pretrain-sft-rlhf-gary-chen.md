@@ -120,6 +120,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[why-llms-hallucinate-benchmarks-reward-guessing]] — 幻覺與評分機制的更深入討論
+- [[microgpt-karpathy]] — Karpathy 的最小 GPT 實作
+- [[karpathy-how-i-use-llms]] — Karpathy 另一支「我怎麼用 LLM」演講的整理
+- [[karpathy-software-3-0]] — Karpathy 的 Software 3.0 觀點
+- [[prompt-injection-5-techniques-defenses]] — 提示詞注入的五種技術與防禦
+- [[why-reinforcement-learning-is-hard-caleb]] — 強化學習為什麼難
+- [[llm-explained-3blue1brown]] — LLM 原理的圖解版
+
 ## 來源
 
 - 影片:Gary Chen「一支影片搞懂 AI 的底層邏輯,LLM 到底是什麼?」(2026-11-14):<https://www.youtube.com/watch?v=qtHozNsemsI>
@@ -131,13 +141,3 @@ flowchart LR
   - The Reversal Curse:<https://arxiv.org/abs/2309.12288>
   - DeepSeek-R1:<https://arxiv.org/abs/2501.12948>
 - 佛羅里達律師案例(新聞轉述,未讀判決原文):<https://www.law360.com/articles/2516510>、<https://oecd.ai/en/incidents/2026-07-10-40ea>
-
-## 相關筆記
-
-- [[why-llms-hallucinate-benchmarks-reward-guessing]] — 幻覺與評分機制的更深入討論
-- [[microgpt-karpathy]] — Karpathy 的最小 GPT 實作
-- [[karpathy-how-i-use-llms]] — Karpathy 另一支「我怎麼用 LLM」演講的整理
-- [[karpathy-software-3-0]] — Karpathy 的 Software 3.0 觀點
-- [[prompt-injection-5-techniques-defenses]] — 提示詞注入的五種技術與防禦
-- [[why-reinforcement-learning-is-hard-caleb]] — 強化學習為什麼難
-- [[llm-explained-3blue1brown]] — LLM 原理的圖解版

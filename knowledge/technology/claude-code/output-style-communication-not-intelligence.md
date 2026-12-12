@@ -462,6 +462,10 @@ Matt Pocock 針對同一個問題的做法**不是 output style,而是一個叫 
 
 ---
 
+## 相關筆記
+
+- [[issue-131]] — 同主題:第 131 期:讓 Agent 少說廢話的 Skill、飛書官方 CLI、消費級
+
 ## 來源
 
 - [You Think Claude Got Dumber? You're Actually Just Missing This Setting — Gary Chen](https://www.youtube.com/watch?v=E8Bx9OlpmdM)(2026-08,約 11.7 分鐘,官方繁中字幕)
@@ -473,7 +477,3 @@ Matt Pocock 針對同一個問題的做法**不是 output style,而是一個叫 
 
 > ✅ **2026-08-22:本文原先標記「未能就地核實儲存路徑」的部分,已比對官方文件確認並寫進第四節坑三。**
 > ⚠️ 但**版本差異仍然存在** —— `Concise` 需 v2.1.237 以上、`/output-style` 在 v2.1.91 後已移除。**可用選項請以你當下的 `/config` 選單為準**;官方另有 `debug-your-config` 一頁專門診斷「output style 沒生效」。
-
-## 相關筆記
-
-- [[issue-131]] — 同主題:第 131 期:讓 Agent 少說廢話的 Skill、飛書官方 CLI、消費級

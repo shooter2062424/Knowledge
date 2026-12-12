@@ -899,6 +899,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[openai-perplexity-intelligence-ruler-stop-line-mia]] — OpenAI 對數困惑度圖把這次結果標在 0.76 那一格
+- [[riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq]] — Alpöge 與 Claude 的黎曼猜想 Lean 證明:短文、1,737 萬行、驗證範圍與保留(Agent 煉金術士 + Why QQ)
+- [[anthropic-art-enzyme-discovery-research-harness]] — 同主題:Anthropic 用 949 個 agent session 找到新酶系統 A
+- [[gpt-6-astra-napoleon-marmont-cipher]] — 同主題:GPT-6 Astra 解開 217 年的拿破崙密信:從一張模糊掃描圖到可重現的
+- [[astra-ten-open-problems-and-agi-two-axes-caleb]] — 同主題:Astra 解出十個數學開放問題,然後呢?用「機制」與「能力」兩條軸看 AGI 
+- [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 同一批 OpenAI 數學預印本:整數乘法低於 n log n,含 Harvey 筆記核實(Mia 科普)
+- [[openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq]] — 後續:openai/math 倉庫的矩陣乘法指數 9/4 預印本與機器驗證範圍
+
 ## 來源
 
 - ⭐⭐ [AI is solving math faster than human verification.. — Caleb Writes Code](https://www.youtube.com/watch?v=Z6AxbfCXeX8)(2026-10-13,約 8.7 分鐘,自動英文字幕;**§10 來源**。⚠️ 含 Verda 業配與折扣碼,本文不轉述)
@@ -927,13 +937,3 @@ flowchart LR
   - [OpenAI faces theft accusation over Navier-Stokes claim — Cybernews](https://cybernews.com/ai-news/openai-navier-stokes-theft-accusations/)
   - [10,000 OpenAI agents crack 90-year-old Navier-Stokes mystery in just 88 hours — Interesting Engineering](https://interestingengineering.com/ai-robotics/openai-navier-stokes-mystery-solved)
 - 延伸:本庫 [[rsi-recursive-self-improvement-anthropic]]、[[anthropic-html-work-pages]]、[[gpt-6-astra-token-efficiency-and-harness]]、[[claude-cowork-overtime-pay-audit-prompt]]。
-
-## 相關筆記
-
-- [[openai-perplexity-intelligence-ruler-stop-line-mia]] — OpenAI 對數困惑度圖把這次結果標在 0.76 那一格
-- [[riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq]] — Alpöge 與 Claude 的黎曼猜想 Lean 證明:短文、1,737 萬行、驗證範圍與保留(Agent 煉金術士 + Why QQ)
-- [[anthropic-art-enzyme-discovery-research-harness]] — 同主題:Anthropic 用 949 個 agent session 找到新酶系統 A
-- [[gpt-6-astra-napoleon-marmont-cipher]] — 同主題:GPT-6 Astra 解開 217 年的拿破崙密信:從一張模糊掃描圖到可重現的
-- [[astra-ten-open-problems-and-agi-two-axes-caleb]] — 同主題:Astra 解出十個數學開放問題,然後呢?用「機制」與「能力」兩條軸看 AGI 
-- [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 同一批 OpenAI 數學預印本:整數乘法低於 n log n,含 Harvey 筆記核實(Mia 科普)
-- [[openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq]] — 後續:openai/math 倉庫的矩陣乘法指數 9/4 預印本與機器驗證範圍

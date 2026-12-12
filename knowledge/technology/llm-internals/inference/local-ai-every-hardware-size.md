@@ -136,13 +136,6 @@ flowchart LR
 
 ---
 
-## 來源
-
-- YouTube:[Every Size Local AI In 24 Minutes](https://www.youtube.com/watch?v=rPGJhrunbxo)(Tina Huang,2026-09-28;英文自動字幕;含 Crusoe 業配與聯盟連結)
-- 片中工具與模型:[TinyStories(論文)](https://arxiv.org/abs/2305.07759)、[Whisper](https://github.com/openai/whisper)、[Piper TTS](https://github.com/rhasspy/piper)、[Moondream](https://github.com/vikhyat/moondream)、[Google AI Edge Gallery](https://github.com/google-ai-edge/gallery)、[Draw Things](https://drawthings.ai/)、[Ultralytics YOLO](https://docs.ultralytics.com/)、[OpenCode](https://github.com/sst/opencode)
-
-📎 相關筆記:[[inference-engines-llamacpp-vllm-sglang-tensorrt]]、[[kv-cache]]、[[rtx-spark-gb10-soc]]
-
 ## 相關筆記
 
 - [[google-ai-pro-colab-g4-96gb-rtx-pro-6000-image-video-jianxin]] — 同主題:Google AI Pro 的 Colab 96GB G4 出圖出影片流程與成本
@@ -155,3 +148,10 @@ flowchart LR
 - [[issue-118]] — 同主題:GitHub Weekly 第 118 期:自託管 AI 工作空間、AI 求職系
 - [[issue-126]] — 同主題:第 126 期:MiniMax H3 全模態影音模型、PDF 解析分流、團隊級 
 - [[tela-cpp-cuda-minimax-h3-6gb-vram-ai-future]] — 同主題:Tela 用 C++/CUDA 重寫 H3 推論,顯存 23GB→15GB、最低 6GB 的數字核實(AI未來式)
+
+## 來源
+
+- YouTube:[Every Size Local AI In 24 Minutes](https://www.youtube.com/watch?v=rPGJhrunbxo)(Tina Huang,2026-09-28;英文自動字幕;含 Crusoe 業配與聯盟連結)
+- 片中工具與模型:[TinyStories(論文)](https://arxiv.org/abs/2305.07759)、[Whisper](https://github.com/openai/whisper)、[Piper TTS](https://github.com/rhasspy/piper)、[Moondream](https://github.com/vikhyat/moondream)、[Google AI Edge Gallery](https://github.com/google-ai-edge/gallery)、[Draw Things](https://drawthings.ai/)、[Ultralytics YOLO](https://docs.ultralytics.com/)、[OpenCode](https://github.com/sst/opencode)
+
+📎 相關筆記:[[inference-engines-llamacpp-vllm-sglang-tensorrt]]、[[kv-cache]]、[[rtx-spark-gb10-soc]]

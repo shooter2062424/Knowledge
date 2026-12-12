@@ -99,6 +99,11 @@ flowchart TD
 5. **方案與平台現況(2026-11-07)**:computer use 為 beta,Pro / Max / Ultra,macOS 與 Windows;Team、Enterprise 目前無法使用(同上官方求助頁)。影片說的「只有 Pro/Max」已過時。
 6. **仍未能核實的**:(a) 影片「四題中兩題指向 Cowork 就直接走」屬作者經驗;(b) 「連接器 → 瀏覽器 → 螢幕」工具順序;(c) 影片說明的 computer use 截圖原理、以及「設定裡打開」的步驟。
 
+## 相關筆記
+
+- [[issue-101]] — 同主題:GitHub Weekly 第 101 期:開源版 Cowork、資料工程實戰課
+- [[claude-artifact-install-as-app-personal-software-gary-chen]] — Artifact 安裝成桌面 App 的權限與限制
+
 ## 來源
 
 - [如何在Claude Cowork和Chat之间进行选择?4个问题当场判断 — YAHA学堂](https://www.youtube.com/watch?v=huGHec7mpm8)(2026-09-17;該片無官方字幕,逐字稿以 CPU 版 Whisper 轉錄,可能有同音字誤差)
@@ -107,8 +112,3 @@ flowchart TD
 - [Best practices for getting started with Claude Cowork — Claude 官方部落格](https://claude.com/blog/best-practices-for-getting-started-with-claude-cowork)(2026-11-07 核實:先反問、描述交付物、Chat 與 Cowork 的判準)
 - [Get started with Claude Cowork — Claude 官方支援](https://support.claude.com/en/articles/13345190)(2026-11-07 核實:定時任務雲端執行、用量成本)
 - [Let Claude use your computer in Cowork — Claude 官方支援](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)(2026-11-07 核實:computer use beta、Pro/Max/Ultra、Team/Enterprise 不可用、逐應用程式詢問)
-
-## 相關筆記
-
-- [[issue-101]] — 同主題:GitHub Weekly 第 101 期:開源版 Cowork、資料工程實戰課
-- [[claude-artifact-install-as-app-personal-software-gary-chen]] — Artifact 安裝成桌面 App 的權限與限制

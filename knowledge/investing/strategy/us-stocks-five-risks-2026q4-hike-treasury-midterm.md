@@ -376,6 +376,12 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[us-stocks-ai-turning-point-fomo-over-pullback]] — 同主題:美股連漲 13 天還能追嗎?「真實通脹」數據、AI 情緒三大轉向信號,與「踏空風
+- [[us-tariff-ieepa-struck-down-refunds-and-section-301]] — 同主題:川普關稅被判違法之後:1,660 億美元退稅、150 天的過渡條款,與無縫接上的
+- [[us-stocks-freefall-fed-put-ai-demand-meitoujun-20261122]] — 同作者 11/22:美股自由落體、Fed Put 與 AI 需求(美投君)
+
 ## 來源
 
 - [5大风险集中爆发!大跌将至?但1大机会你必须把握住! — 美投君 / 美投讲美股](https://www.youtube.com/watch?v=KG9M-8mvq7Q)(2026-09-13,約 20.7 分鐘)
@@ -402,9 +408,3 @@ flowchart TB
 > 「盈利 / 盐利 / 盂利 / 盎利」為 **盈利**、「估值 / 伺服值 / 估計」為 **估值**、「鴿派 / 銀派 / 鹰派」依上下文為 **鷹派 / 鴿派**、
 > 「郑乔」為 **正巧**、「格林斯潘」為 **葛林斯潘**、「美投經濟 / 美特爾軍 / 米特軍 / 美頭」為 **美投君**、「看觀 / 看官」為 **看官**。
 > ⚠️ **由於本片數字密集且轉錄品質受限,所有關鍵數字均已在上節標示核實狀態;請以原始資料為準。**
-
-## 相關筆記
-
-- [[us-stocks-ai-turning-point-fomo-over-pullback]] — 同主題:美股連漲 13 天還能追嗎?「真實通脹」數據、AI 情緒三大轉向信號,與「踏空風
-- [[us-tariff-ieepa-struck-down-refunds-and-section-301]] — 同主題:川普關稅被判違法之後:1,660 億美元退稅、150 天的過渡條款,與無縫接上的
-- [[us-stocks-freefall-fed-put-ai-demand-meitoujun-20261122]] — 同作者 11/22:美股自由落體、Fed Put 與 AI 需求(美投君)

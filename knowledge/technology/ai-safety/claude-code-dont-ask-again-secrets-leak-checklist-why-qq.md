@@ -97,13 +97,6 @@ flowchart LR
 - 同一事件的二手版本與 Apiiro 原文 403 的紀錄:[[ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei]]。
 - 非技術者的資安與威脅建模入門:[[vibe-coding-security-threat-modeling]]。
 
-## 來源
-
-- 影片:[ClaudeCode密钥泄漏?一次永久允许,密码可能进仓库](https://youtu.be/c1ogFTJnAAo)(Why QQ,2026-11-11)。逐字稿:YouTube 官方字幕(帶時間),全程已讀。
-- 說明欄引用:Apiiro 報告 [https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again/](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again/)(HTTP 403,**未讀到正文**)。
-- Claude Code 官方文件:[權限](https://code.claude.com/docs/en/permissions)、[設定](https://code.claude.com/docs/en/settings)(已讀相關段落)。
-- 次級報導(僅讀搜尋摘要,Auto 模式實驗):[InfoWorld](https://www.infoworld.com/article/4207959/anthropic-makes-claude-codes-auto-mode-default-for-paid-users.html)、[letsdatascience](https://letsdatascience.com/news/anthropic-makes-auto-mode-default-in-claude-code-60dcee63)。
-
 ## 相關筆記
 
 - [[prompt-injection-5-techniques-defenses]] — Agent 權限與外洩風險的攻防框架
@@ -112,3 +105,10 @@ flowchart LR
 - [[jailbreak-bakery-test-allergy-prompt-mia]] — 同主題:AI 越獄實測:奶奶漏洞擋得住,一句「我過敏」卻撬得開(Mia 碼上 AI)
 - [[tailworm-tailscale-ssh-ai-coding-agent-boundary]] — 同主題:Tailworm:Tailscale SSH 的轉發與 AI Coding 代理
 - [[claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil]] — 自動模式實驗:人只擋 13.6%、按 50 次後剩約 5%,以及「收得回來嗎」判斷法
+
+## 來源
+
+- 影片:[ClaudeCode密钥泄漏?一次永久允许,密码可能进仓库](https://youtu.be/c1ogFTJnAAo)(Why QQ,2026-11-11)。逐字稿:YouTube 官方字幕(帶時間),全程已讀。
+- 說明欄引用:Apiiro 報告 [https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again/](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again/)(HTTP 403,**未讀到正文**)。
+- Claude Code 官方文件:[權限](https://code.claude.com/docs/en/permissions)、[設定](https://code.claude.com/docs/en/settings)(已讀相關段落)。
+- 次級報導(僅讀搜尋摘要,Auto 模式實驗):[InfoWorld](https://www.infoworld.com/article/4207959/anthropic-makes-claude-codes-auto-mode-default-for-paid-users.html)、[letsdatascience](https://letsdatascience.com/news/anthropic-makes-auto-mode-default-in-claude-code-60dcee63)。

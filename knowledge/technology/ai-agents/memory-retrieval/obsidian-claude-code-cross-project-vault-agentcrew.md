@@ -161,6 +161,12 @@ flowchart TD
 
 本庫對照:純 Markdown 記憶的做法見 [[markdown-agent-memory]];Karpathy 的 LLM Wiki 見 [[llm-wiki-karpathy]];用 Claude 蓋會自我改進的知識庫見 [[self-improving-knowledge-base-claude-cowork]];經驗知識化 skill 見 [[project-cairn-experience-to-knowledge-skill]]。
 
+## 相關筆記
+
+- [[kepano-obsidian-vault-format-and-team-rollout-plan]] — 另一種由下而上的架構(categories 加 Bases),與本影片的由上而下對照
+- [[issue-115]] — 同主題:GitHub Weekly 第 115 期:桌面 AI 助手、程式 Agent 
+- [[issue-118]] — 同主題:GitHub Weekly 第 118 期:自託管 AI 工作空間、AI 求職系
+
 ## 來源
 
 - AgentCrew Academy〈AI 一直忘記?我用 Obsidian + Claude Code 蓋了會自己長大的知識庫〉:https://youtu.be/EhMKfG1dvnI (頻道人工字幕 zh-TW;時間點取自帶時間字幕,連結提前 10 秒)
@@ -168,9 +174,3 @@ flowchart TD
 - Obsidian 官方 skills:https://github.com/obsidianmd/obsidian-skills (影片說明欄連結為 https://github.com/kepano/obsidian-skills;本機 shallow clone 後讀 `README.md`、`plugins/obsidian/plugin.json`、`skills/obsidian-cli/SKILL.md`、`skills/obsidian-headless/SKILL.md`、`skills/obsidian-markdown/SKILL.md` 開頭,讀完已刪除副本)
 - Obsidian:https://obsidian.md
 - Claude Code:https://claude.com/claude-code
-
-## 相關筆記
-
-- [[kepano-obsidian-vault-format-and-team-rollout-plan]] — 另一種由下而上的架構(categories 加 Bases),與本影片的由上而下對照
-- [[issue-115]] — 同主題:GitHub Weekly 第 115 期:桌面 AI 助手、程式 Agent 
-- [[issue-118]] — 同主題:GitHub Weekly 第 118 期:自託管 AI 工作空間、AI 求職系

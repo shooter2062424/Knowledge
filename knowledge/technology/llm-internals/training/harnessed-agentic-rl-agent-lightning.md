@@ -246,6 +246,12 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[why-reinforcement-learning-is-hard-caleb]] — 強化學習難點與資料生成的背景
+- [[grpo-vs-gepa]] — 同為 agent 訓練訊號的對照
+- [[harness-learning-proposer-rl]] — 讓 harness 自我改進的同類研究
+
 ## 來源
 
 - [Agent Lightning v1.0: Towards Harnessed Agentic RL](https://arxiv.org/abs/2608.17528)(arXiv:2608.17528v1,2026-08-18)—— Microsoft、復旦大學、浙江大學、愛丁堡大學
@@ -255,9 +261,3 @@ flowchart TB
 - 本倉庫相關筆記:[[sdar-agentic-rl]]、[[defeating-nondeterminism-batch-invariance]]、[[agentic-harness-engineering-observability-evolution]]、[[hermes-main-agent-orchestration]]、[[pi-minimal-agent-harness-teardown]]
 
 > ⚠️ 本文為論文內容之整理;所有數字均出自論文自報的實驗,**未經獨立複現**。論文為 preprint(v1)。
-
-## 相關筆記
-
-- [[why-reinforcement-learning-is-hard-caleb]] — 強化學習難點與資料生成的背景
-- [[grpo-vs-gepa]] — 同為 agent 訓練訊號的對照
-- [[harness-learning-proposer-rl]] — 讓 harness 自我改進的同類研究

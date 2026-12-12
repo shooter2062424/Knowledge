@@ -332,6 +332,11 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[three-timeframe-liquidity-sweep-order-block-ig-reel]] — 同主題:日線掃流動性、1H、5M 訂單塊三步策略(未驗證)
+- [[swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi]] — 回檔 2/3 公式 (B−A)÷3＋A 的拆解與回測規格
+
 ## 來源
 
 - [放量突破前高,為什麼你一追就被套?4層證據看懂真假突破與破底翻 — 簡一聊交易](https://www.youtube.com/watch?v=7_UKPsakszU)(2026-08-21,約 16.2 分鐘。⚠️ 說明欄含 TOPONE Markets 推廣連結與 TradingView 連結;⭐ 但影片亦自行標示「不構成任何投資建議」)
@@ -343,8 +348,3 @@ flowchart TB
 > 「量價效率」「破底翻 / 破底番」維持原詞、「回渠 / 回側 / 回渡」為 **回測**、
 > 「資損 / 掃損」為 **止損 / 掃停損**、「私校位置 / 失效位置」為 **失效位置**、
 > 「垂直線之後」為 **垂直下跌之後**、「KBUN / K-Bong」為 **K 棒**、「簡醫療交易」為 **簡一聊交易**。
-
-## 相關筆記
-
-- [[three-timeframe-liquidity-sweep-order-block-ig-reel]] — 同主題:日線掃流動性、1H、5M 訂單塊三步策略(未驗證)
-- [[swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi]] — 回檔 2/3 公式 (B−A)÷3＋A 的拆解與回測規格

@@ -136,6 +136,12 @@ model.save_pretrained("lora-wenyan")       # 只存 LoRA 權重,檔案只有幾 
 
 ---
 
+## 相關筆記
+
+- [[weight-space-programming-llm-edits-weights]] — 同主題:權重空間編程(Weight-Space Programming):讓 LLM 直
+- [[gemma-4-fine-tuning-overview-official-guide]] — Gemma 4 官方微調總覽:方法選擇與顯存表
+- [[ai-engineering-five-cards-llm-rag-agents-evals-finetune]] — 同主題:AI Engineering 五頁速查卡(提示→RAG→微調順序、Evals、Agent 錯誤累積、推論成本)
+
 ## 來源
 
 - [YouTube:什么是LoRA 大模型微调是怎么回事(程序员老王,2026-03-19)](https://www.youtube.com/watch?v=hZ6fSjPGQWM)(無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕)
@@ -147,9 +153,3 @@ model.save_pretrained("lora-wenyan")       # 只存 LoRA 權重,檔案只有幾 
 📎 相關筆記:[[pytorch-from-zero-transformer-series]]、[[multi-head-attention-explained]]、[[llm-abliteration-refusal-direction]](另一種不重訓、直接改權重的方法)
 
 **Whisper 專有名詞還原對照:** 吞噬/吞吞模块 → Attention 模組;Cure projection → Q projection;DeepSeq/DeepSync → DeepSeek;预讯链 → 預訓練;监督为条/监独微谣 → 監督微調;DAR → 但二者;阿普主 → UP 主;千问三 → Qwen3;36万1个Token → 36 兆個 token;T度/体度 → 梯度;ADAM W 优发器 → AdamW 優化器;LowRank/Laura/Loro/LOWRA → LoRA;Adaption → Adaptation;KVcash → KV cache。
-
-## 相關筆記
-
-- [[weight-space-programming-llm-edits-weights]] — 同主題:權重空間編程(Weight-Space Programming):讓 LLM 直
-- [[gemma-4-fine-tuning-overview-official-guide]] — Gemma 4 官方微調總覽:方法選擇與顯存表
-- [[ai-engineering-five-cards-llm-rag-agents-evals-finetune]] — 同主題:AI Engineering 五頁速查卡(提示→RAG→微調順序、Evals、Agent 錯誤累積、推論成本)

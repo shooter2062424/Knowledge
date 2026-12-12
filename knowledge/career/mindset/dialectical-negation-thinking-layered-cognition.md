@@ -162,6 +162,11 @@ flowchart TD
 | 9:55 | 「沈博洋的無線套」 | 「沈伯洋」(說明欄標籤),後半「無線套」**無法確定** |
 | 1:25–2:30 | 「釋開的預導鏈」 | 推定與「第一島鏈」有關,**未確定** |
 
+## 相關筆記
+
+- [[addy-osmani-critical-thinking-when-agents-do-the-work]] — 批判性思考與反例檢驗的工程版
+- [[four-traits-interesting-conversation]] — 自我覺察與清楚表達,對應思辨的基礎
+
 ## 來源
 
 - 影片:[【全程字幕】統一的意義?!河南網友「超犀利論證」…(CTITV NEWS)](https://www.youtube.com/watch?v=WP_uW6HiiFg),2026-11-01,影片授權 @IamJackLiu。**該片無字幕,逐字稿以 CPU 版 Whisper(faster-whisper `large-v3-turbo` int8)轉錄取得,非官方字幕**,可能有少量聽寫誤差。
@@ -169,8 +174,3 @@ flowchart TD
 - [Stanford Encyclopedia of Philosophy:Hegel's Dialectics](https://plato.stanford.edu/entries/hegel-dialectics/)(僅讀到搜尋摘要)
 - [青原惟信「見山是山」文本(terebess.hu)](https://terebess.hu/zen/qingyuan.html)、[五燈會元(維基文庫)](https://zh.wikisource.org/wiki/五燈會元)
 - [Gary Klein, Performing a Project Premortem(HBR 2007)](https://hbr.org/2007/09/performing-a-project-premortem)
-
-## 相關筆記
-
-- [[addy-osmani-critical-thinking-when-agents-do-the-work]] — 批判性思考與反例檢驗的工程版
-- [[four-traits-interesting-conversation]] — 自我覺察與清楚表達,對應思辨的基礎

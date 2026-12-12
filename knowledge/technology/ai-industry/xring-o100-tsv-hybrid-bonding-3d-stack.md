@@ -104,6 +104,12 @@ flowchart TB
 - **小米官方宣稱的細節(轉述)**:[EqualOcean](https://www.equalocean.com/news/2026082522135-xiaomi-unveils-xring-o100-1-22tb-s-ai-accelerator-device-models) 寫小米稱 1.22TB/s「近記憶體頻寬,約為主流手機記憶體的 16 倍」(1.22TB/s ÷ 16 ≈ 76GB/s,與影片「60–140GB/s」同量級);[PC Watch](https://pc.watch.impress.co.jp/docs/news/2135253.html) 寫 NPU 14 核心、330 TOPS。兩篇都沒有列 TSV 數量、層厚或裸晶面積。
 - **影片沒講、但報導提到的風險**:搜尋摘要提到一篇評論文章指出,小米公開說法中承認要處理高溫鍵合時的晶圓翹曲與破裂;1.22TB/s 也需量產硬體驗證。代工廠 TSMC 為媒體報導,非小米原文(未核實)。
 
+## 相關筆記
+
+- [[lithography-euv-light-source-and-asml-light-control]] — 晶片製程的光學與設備基礎
+- [[nvidia-moat-memory-bandwidth-cuda-software]] — 記憶體頻寬與堆疊封裝的產業脈絡
+- [[ssd-nand-flash-floating-gate-engineering]] — 3D 堆疊的另一個實例
+
 ## 來源
 
 - 影片:[3层堆叠! TSV+混合键合: 玄戒O100的堆叠之路(Redknot-乔红,2026-08-26)](https://www.youtube.com/watch?v=eOcyZqtw0Fg)
@@ -111,9 +117,3 @@ flowchart TB
 - [EqualOcean:Xiaomi Unveils XRING O100](https://www.equalocean.com/news/2026082522135-xiaomi-unveils-xring-o100-1-22tb-s-ai-accelerator-device-models)
 - [AICybr:Xiaomi AI Cube and Xring O100](https://aicybr.com/blog/xiaomi-ai-cube-xring-o100-local-ai)
 - 延伸(本庫):[[advanced-packaging-explained]]、[[hbm-high-bandwidth-memory-principle]]
-
-## 相關筆記
-
-- [[lithography-euv-light-source-and-asml-light-control]] — 晶片製程的光學與設備基礎
-- [[nvidia-moat-memory-bandwidth-cuda-software]] — 記憶體頻寬與堆疊封裝的產業脈絡
-- [[ssd-nand-flash-floating-gate-engineering]] — 3D 堆疊的另一個實例

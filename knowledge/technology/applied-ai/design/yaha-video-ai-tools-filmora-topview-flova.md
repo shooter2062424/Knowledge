@@ -124,6 +124,16 @@ flowchart TD
 - **需修正(字幕):** Topview「40A」→ **40 OZ**(已核實,見 Topview 節)。
 - **未能核實:** Filmora 與 Flova 皆無公開原始碼可對;所有功能操作、單次扣點數、成效對比皆為影片自述。Flova 的「探照燈參考圖含麥架」截圖未能直接看到參考圖內容。Seedance 2.5 發布日與參考圖上限為第三方說法。「Identity Lock」為講者念出且畫面上為計畫標題,repo 內無此字樣。
 
+## 相關筆記
+
+- [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 本地跑 AI 影片生成的實測
+- [[google-flow-omni-1-2-flash-360p-draft-upscale-credits-yaha]] — 同頻道:Google Flow 的打樣、對話改片與超分點數算法
+- [[ai-live2d-vtuber-see-through-anime25drig-pipeline-mia]] — AI 影片與動畫的拆層綁骨流程
+- [[stable-diffusion-how-it-draws]] — 影像生成模型的底層原理
+- [[issue-113]] — 同主題:GitHub Weekly 第 113 期:AI 終端機開源、駭客工具箱、Ski
+- [[issue-120]] — 同主題:GitHub Weekly 第 120 期:Agent 影片生產系統、用戶名情報
+- [[issue-133]] — 同主題:第 133 期:給 Agent 開家公司(Paperclip)、讓 Agent
+
 ## 來源
 
 - YAHA学堂〈別再手動整理5T素材!實測用Filmora 16 AI媒體分析直接搜畫面〉2026-10-08:https://www.youtube.com/watch?v=51z1s4rrkdg
@@ -137,13 +147,3 @@ flowchart TD
 - Filmora 16 韓文試用與 AI credits 規則頁:https://filmora.wondershare.kr/upgrade/16-free-download.html 、https://filmora.wondershare.kr/filmora-ai-credits-rule.html
 - PC World(德文)Filmora 16 評測:https://www.pcwelt.de/?p=3270178
 - 以上皆非官方人工字幕:逐字稿為 YouTube 自動字幕,可能有同音字誤差。
-
-## 相關筆記
-
-- [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 本地跑 AI 影片生成的實測
-- [[google-flow-omni-1-2-flash-360p-draft-upscale-credits-yaha]] — 同頻道:Google Flow 的打樣、對話改片與超分點數算法
-- [[ai-live2d-vtuber-see-through-anime25drig-pipeline-mia]] — AI 影片與動畫的拆層綁骨流程
-- [[stable-diffusion-how-it-draws]] — 影像生成模型的底層原理
-- [[issue-113]] — 同主題:GitHub Weekly 第 113 期:AI 終端機開源、駭客工具箱、Ski
-- [[issue-120]] — 同主題:GitHub Weekly 第 120 期:Agent 影片生產系統、用戶名情報
-- [[issue-133]] — 同主題:第 133 期:給 Agent 開家公司(Paperclip)、讓 Agent 

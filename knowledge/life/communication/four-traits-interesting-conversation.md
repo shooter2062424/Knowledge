@@ -246,14 +246,6 @@ flowchart TB
 
 ---
 
-## 來源
-
-- [為什麼跟他們聊天特別有趣? — Ellen 李](https://www.youtube.com/watch?v=gAUvadRNFNE)(2026-03-08,約 13 分鐘)
-  - ⚠️ **該片無字幕,逐字稿以 CPU 版 faster-whisper 轉錄取得、非官方字幕**,可能有少量聽寫誤差(人名、英文術語尤其容易出錯,已依上下文還原)
-- 影片中引用:電影《愛在黎明破曉時》(Before Sunrise)三部曲、小說《Good Material》
-- 心理學概念:**self-concept clarity(自我概念清晰度)** —— 為既有的心理學構念,文中的「與社交焦慮負相關」為影片轉述之研究結論,未逐一查證原始文獻
-- 本倉庫相關筆記:[[context-engineering-processing-vs-thinking]]、[[token-saving-three-moves-context-control]]、[[lisa-su-mit-commencement]]
-
 ## 相關筆記
 
 - [[personality-question-trait-behaviour-evidence]] — 把特質轉成具體行為與例子
@@ -261,3 +253,10 @@ flowchart TB
 - [[sales-power-negotiation-eight-scenarios-boice-celso]] — 溝通與說服中的情緒價值
 - [[unity-principle-five-ways-affinity-fraud-influence-weisway]] — 《影響力》自己人原理:怎麼讓人信任你,與被圈子利用的風險
 
+## 來源
+
+- [為什麼跟他們聊天特別有趣? — Ellen 李](https://www.youtube.com/watch?v=gAUvadRNFNE)(2026-03-08,約 13 分鐘)
+  - ⚠️ **該片無字幕,逐字稿以 CPU 版 faster-whisper 轉錄取得、非官方字幕**,可能有少量聽寫誤差(人名、英文術語尤其容易出錯,已依上下文還原)
+- 影片中引用:電影《愛在黎明破曉時》(Before Sunrise)三部曲、小說《Good Material》
+- 心理學概念:**self-concept clarity(自我概念清晰度)** —— 為既有的心理學構念,文中的「與社交焦慮負相關」為影片轉述之研究結論,未逐一查證原始文獻
+- 本倉庫相關筆記:[[context-engineering-processing-vs-thinking]]、[[token-saving-three-moves-context-control]]、[[lisa-su-mit-commencement]]

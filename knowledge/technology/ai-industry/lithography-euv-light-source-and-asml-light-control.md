@@ -135,6 +135,12 @@ flowchart LR
 - **k1 = 0.27 的畫面(影片 [9:12] 推導、[9:24] 宣稱、[10:43] 乘 0.5)**:畫面上 ASML 公式寫 `CD = 0.27 · λ/NA`,與阿貝 `0.5 · λ/NA × 0.5` 並列,字幕說「相符」。兩者差約 8%,見核實節的修正說明。
 - **延伸自學順序建議**:先看 ASML 的 "Pushing k1 further" 理解 k1 與離軸照明,再讀阿貝原理的斜照明段落,最後回到影片的計算光刻(影片 [12:27]),會比直接看影片更容易分辨哪些是物理定律、哪些是工程手段。
 
+## 相關筆記
+
+- [[xring-o100-tsv-hybrid-bonding-3d-stack]] — 先進製程與封裝的另一端
+- [[ssd-nand-flash-floating-gate-engineering]] — 半導體物理與製程原理的同類拆解
+- [[nvidia-moat-memory-bandwidth-cuda-software]] — 晶片產業鏈的上游與護城河
+
 ## 來源
 
 - 影片:[光刻机制造指南--光源篇(Redknot-乔红,2026-04-18)](https://www.youtube.com/watch?v=BUHHheaKlDY)
@@ -148,9 +154,3 @@ flowchart LR
 - [Asianometry:A Deep Dive into Immersion Lithography](https://www.asianometry.com/p/a-deep-dive-into-immersion-lithography)
 - [Microscopy Research and Technique(斜照明文獻綜述)](https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/jemt.22834)
 - 延伸(本庫):[[advanced-packaging-explained]]、[[hbm-high-bandwidth-memory-principle]]
-
-## 相關筆記
-
-- [[xring-o100-tsv-hybrid-bonding-3d-stack]] — 先進製程與封裝的另一端
-- [[ssd-nand-flash-floating-gate-engineering]] — 半導體物理與製程原理的同類拆解
-- [[nvidia-moat-memory-bandwidth-cuda-software]] — 晶片產業鏈的上游與護城河

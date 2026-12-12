@@ -234,6 +234,12 @@ pipe.fit(X_tr, y_tr)                       # 只重採樣訓練資料
 3. **指標要配合問題**:不平衡看 PR-AUC/recall;醫療看敏感度;推薦看排序指標;摘要看 ROUGE。
 4. 教學專案跑得出來不等於結論可靠,複現時請順手修掉上表的洩漏與錯誤。
 
+## 相關筆記
+
+- [[ml-ten-core-concepts-guide]] — 同系列的機器學習核心概念
+- [[supervised-ml-algorithms-guide]] — 監督式演算法的完整對照
+- [[model-evaluation-techniques-guide]] — 不平衡分類的評估指標
+
 ## 來源
 
 - 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`15_Machine_Learning_Projects_Along_With_Source_Code.pdf`、`Credit_Card_Fraud_Detection_Python_ML.pdf`(作者 Anjana「AI & Tech」@aiwithanju 的社群引流型素材)
@@ -247,9 +253,3 @@ pipe.fit(X_tr, y_tr)                       # 只重採樣訓練資料
 - mlxtend association_rules:https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/
 - PyTorch/text(torchtext)repo:https://github.com/pytorch/text
 - Dash 官方文件:https://dash.plotly.com/dash-core-components
-
-## 相關筆記
-
-- [[ml-ten-core-concepts-guide]] — 同系列的機器學習核心概念
-- [[supervised-ml-algorithms-guide]] — 監督式演算法的完整對照
-- [[model-evaluation-techniques-guide]] — 不平衡分類的評估指標

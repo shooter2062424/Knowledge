@@ -301,6 +301,10 @@ agit cherry-pick try-ratelimit#3..#4 -m "只拿 uid 改名的結論"
 
 ---
 
+## 相關筆記
+
+- [[continue-after-directory-move]] — 同主題:Claude Code:搬移專案目錄後,如何保住 `--continue` 對話
+
 ## 來源
 
 - [This New Open Source Tool Just Fixed Your Claude Code Workflow — AI LABS](https://www.youtube.com/watch?v=CHHEjuNBxoQ)(2026-09-22,約 12.4 分鐘;**自動字幕連續 HTTP 429,逐字稿以 CPU faster-whisper 轉錄英文原音取得**)
@@ -310,7 +314,3 @@ agit cherry-pick try-ratelimit#3..#4 -m "只拿 uid 改名的結論"
   - `docs/05_global_secret_filter.md`(`agit secrets add`)
   - `docs/06_repository_secret_dictionary.md`(可還原佔位符)
 - 延伸:本庫 [[shopify-helix-checkpoints-and-gates]](同一頻道;Stop hook 的另一種用法)、[[supermemory-memory-layer]](跨 session 的記憶層,與「對話版本控制」互補)、[[claude-code-hooks-complete-guide]]。
-
-## 相關筆記
-
-- [[continue-after-directory-move]] — 同主題:Claude Code:搬移專案目錄後,如何保住 `--continue` 對話

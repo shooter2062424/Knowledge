@@ -109,6 +109,13 @@ Anthropic 的 `pptx` Skill(讀 SKILL.md 原文):
 
 **未能核實:** 示例 Excel 內容與 +10%、−9%、14% 三個數字;備註字數;OpenAI 側產出 PPTX 的官方文件;兩家成品檔案本身(我沒有下載)。
 
+## 相關筆記
+
+- [[skywork-research-report-to-slides]] — 同為從查資料到簡報的工具實測
+- [[defining-tasks-not-prompts]] — 把需求寫成 AI 能接的任務定義
+- [[diagram-design-skill-rules-not-model-yaha]] — 簡報與圖表的規則化輸出
+- [[issue-135]] — 同主題:第 135 期:藝術家的 AI IDE(ArtCraft)、互動式技術圖解 Sk
+
 ## 來源
 
 - [影片:我让 Claude 和 GPT 做 PPT,差的就是这几句话(Mia 码上 AI)](https://www.youtube.com/watch?v=Uj8nORSksP8)
@@ -116,10 +123,3 @@ Anthropic 的 `pptx` Skill(讀 SKILL.md 原文):
 - [anthropics/skills — pptx SKILL.md](https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md)
 - 本庫:[[why-llms-hallucinate-benchmarks-reward-guessing]]
 - 逐字稿:faster-whisper `large-v3-turbo` int8,非官方字幕
-
-## 相關筆記
-
-- [[skywork-research-report-to-slides]] — 同為從查資料到簡報的工具實測
-- [[defining-tasks-not-prompts]] — 把需求寫成 AI 能接的任務定義
-- [[diagram-design-skill-rules-not-model-yaha]] — 簡報與圖表的規則化輸出
-- [[issue-135]] — 同主題:第 135 期:藝術家的 AI IDE(ArtCraft)、互動式技術圖解 Sk

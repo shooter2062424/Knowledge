@@ -233,6 +233,11 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 同主題:在 Mac mini 上免費跑 MiniMax H3 影片生成:vpipe 實測
+- [[issue-105]] — 同主題:GitHub Weekly 第 105 期:Rust 版 OpenClaw、本地
+
 ## 來源
 
 - YouTube:[Qwen3.8 27B is something else.. — Caleb Writes Code](https://www.youtube.com/watch?v=3WbXyUolFA0)(2026-08-26)—— **該片無官方字幕,逐字稿以 CPU 版 Whisper 轉錄,可能有同音字誤差**;含 DevRev 業配,未納入。
@@ -246,8 +251,3 @@ flowchart LR
 - 本庫相關:[[nvidia-moat-memory-bandwidth-cuda-software]]、[[rtx-spark-gb10-soc]]、[[inference-engines-llamacpp-vllm-sglang-tensorrt]]、[[xiaomi-mimo-v26-rl-live-dashboard-scaling]]、[[agent-harness-launches-august-2026]]
 
 > ⚠️ 本文涉及的模型價格與跑分變動快速,具體數字以各廠官方頁為準。
-
-## 相關筆記
-
-- [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 同主題:在 Mac mini 上免費跑 MiniMax H3 影片生成:vpipe 實測
-- [[issue-105]] — 同主題:GitHub Weekly 第 105 期:Rust 版 OpenClaw、本地

@@ -217,6 +217,11 @@ Strategic · Calm under pressure · Resourceful · Curious · Straightforward bu
 
 ---
 
+## 相關筆記
+
+- [[sales-power-negotiation-eight-scenarios-boice-celso]] — 面試與業務都要把能力講成具體行為
+- [[four-traits-interesting-conversation]] — 自我覺察與表達,談可被看見的特質
+
 ## 來源
 
 - Instagram 圖文貼文 — **cher.careercrafters**,「面試技巧」系列(7 頁),使用者於 2026-09-07 提供全文
@@ -224,8 +229,3 @@ Strategic · Calm under pressure · Resourceful · Curious · Straightforward bu
 
 > ⚠️ 本文為對一則公開社群貼文的整理與延伸。**§5、§6 為本文補充,非原文內容。**
 > 面試建議因產業、地區與職級而異,請自行判斷適用性。
-
-## 相關筆記
-
-- [[sales-power-negotiation-eight-scenarios-boice-celso]] — 面試與業務都要把能力講成具體行為
-- [[four-traits-interesting-conversation]] — 自我覺察與表達,談可被看見的特質

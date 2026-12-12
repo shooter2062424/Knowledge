@@ -271,6 +271,13 @@ CFO 在電話會開場就說,**FY2028 在最保守(供給受限)的情況下也�
 
 ---
 
+## 相關筆記
+
+- [[tesla-q2-2026-capex-shock-vs-narrative]] — 同主題:特斯拉暴跌 20% 拆解:資本開支才是恐慌根源,以及「大跌後持有半年 9 成賺」
+- [[nvidia-without-jensen-huang-investment-view-meitoujun]] — 黃仁勳 2026-11-12 離職後的投資觀點與 8-K 事件核實(美投君)
+- [[nvidia-ceo-exit-ecosystem-commitments-three-scenarios-why-qq]] — 同事件:Why QQ 的財務與生態結構分析,對官方申報核實並補 11/17 第三季財報
+- [[us-stocks-ai-turning-point-fomo-over-pullback]] — 同主題:美股連漲 13 天還能追嗎?「真實通脹」數據、AI 情緒三大轉向信號,與「踏空風
+
 ## 來源
 
 - [AI 產業巨變!英偉達將迎來二次爆發? — 美投讲美股](https://www.youtube.com/watch?v=yDGpqBKJBpc)(2026-08-30,約 24.9 分鐘)
@@ -305,10 +312,3 @@ CFO 在電話會開場就說,**FY2028 在最保守(供給受限)的情況下也�
 
 > ⚠️ **再次聲明:非投資建議。** 文中除 §7 已核實者外,其餘數字均為**影片轉述、未獨立查證**;
 > 估值倍數區間為影片作者的個人判斷。投資決策請自行研究並承擔風險。
-
-## 相關筆記
-
-- [[tesla-q2-2026-capex-shock-vs-narrative]] — 同主題:特斯拉暴跌 20% 拆解:資本開支才是恐慌根源,以及「大跌後持有半年 9 成賺」
-- [[nvidia-without-jensen-huang-investment-view-meitoujun]] — 黃仁勳 2026-11-12 離職後的投資觀點與 8-K 事件核實(美投君)
-- [[nvidia-ceo-exit-ecosystem-commitments-three-scenarios-why-qq]] — 同事件:Why QQ 的財務與生態結構分析,對官方申報核實並補 11/17 第三季財報
-- [[us-stocks-ai-turning-point-fomo-over-pullback]] — 同主題:美股連漲 13 天還能追嗎?「真實通脹」數據、AI 情緒三大轉向信號,與「踏空風

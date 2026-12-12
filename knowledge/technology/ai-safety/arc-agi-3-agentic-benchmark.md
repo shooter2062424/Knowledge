@@ -327,6 +327,10 @@ ARC-AGI-3 檢查新穎性的方法可以直接借用:
 
 ---
 
+## 相關筆記
+
+- [[karpathy-ai-capability-funnel-perception-gap]] — 同主題:Karpathy 的「能力漏斗」:為什麼你覺得 AI 很蠢,有人卻說已經看到另一
+
 ## 來源
 
 - [ARC-AGI-3: A New Challenge for Frontier Agentic Intelligence](https://arxiv.org/abs/2603.24621)(arXiv:2603.24621v2,2026-04-17)—— ARC Prize Foundation
@@ -335,7 +339,3 @@ ARC-AGI-3 檢查新穎性的方法可以直接借用:
 - 本倉庫相關筆記:[[safety-evaluation-crisis]]、[[rsi-recursive-self-improvement-anthropic]]、[[agentic-harness-engineering-observability-evolution]]、[[recursive-agent-harness-harness-recursion]]
 
 > ⚠️ 本文為論文內容之整理;分數與時間點(如「截至 2026 年 3 月前沿 AI 低於 1%」)均為論文發表當時的狀態,**很可能已經改變**。基準本身也可能有後續版本。
-
-## 相關筆記
-
-- [[karpathy-ai-capability-funnel-perception-gap]] — 同主題:Karpathy 的「能力漏斗」:為什麼你覺得 AI 很蠢,有人卻說已經看到另一

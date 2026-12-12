@@ -157,14 +157,6 @@ flowchart TD
 - 7 個作品成品本身(只看了影片畫面,**沒有自己跑一次**);§3 所有「好不好看」都是影片評審的判斷。
 - frontend-design 的最新星數與內容(只確認它在 anthropics/skills 的路徑為影片連結,未讀)。
 
-## 來源
-
-- [影片:Claude 做網頁該裝哪個 Skill?(P & H)](https://www.youtube.com/watch?v=GfYDsJvDQoc)(說明欄含完整提示詞與 7 個 repo 連結)
-- [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · [SKILL.md](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md)
-- [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) · [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) · [emilkowalski/skills](https://github.com/emilkowalski/skills) · [Nutlope/hallmark](https://github.com/Nutlope/hallmark) · [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) · [anthropics/skills — frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
-- [Claude Code 官方文件:Skills](https://code.claude.com/docs/en/skills)
-- 逐字稿:faster-whisper `large-v3-turbo` int8 轉錄,非官方字幕
-
 ## 相關筆記
 
 - [[brainless-shadcn-registry-fake-claude-code-ui]] — 同主題:用 shadcn registry 做一個「假的 Claude Code」:br
@@ -172,3 +164,11 @@ flowchart TD
 - [[issue-101]] — 同主題:GitHub Weekly 第 101 期:開源版 Cowork、資料工程實戰課
 - [[issue-137]] — 同主題:第 137 期:DeepSeek Super Agent 原型、讓 Agent 
 - [[modern-web-guidance-chrome-agent-skill-why-qq]] — Chrome 官方的現代前端知識庫與評測方法
+
+## 來源
+
+- [影片:Claude 做網頁該裝哪個 Skill?(P & H)](https://www.youtube.com/watch?v=GfYDsJvDQoc)(說明欄含完整提示詞與 7 個 repo 連結)
+- [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · [SKILL.md](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md)
+- [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) · [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) · [emilkowalski/skills](https://github.com/emilkowalski/skills) · [Nutlope/hallmark](https://github.com/Nutlope/hallmark) · [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) · [anthropics/skills — frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
+- [Claude Code 官方文件:Skills](https://code.claude.com/docs/en/skills)
+- 逐字稿:faster-whisper `large-v3-turbo` int8 轉錄,非官方字幕

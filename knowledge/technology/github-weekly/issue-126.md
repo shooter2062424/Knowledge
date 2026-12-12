@@ -233,6 +233,13 @@ bash skills/scripts/refresh-tool-index.sh                # Linux / macOS
 
 ---
 
+## 相關筆記
+
+- [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 同為 MiniMax H3 本地跑影片的實測
+- [[local-ai-every-hardware-size]] — 低顯存與各硬體跑本地模型的背景
+- [[simplerag-pdf-rag]] — PDF 解析後接 RAG 的實作
+- [[mem0-memory-architecture-teardown]] — Agent 記憶系統的架構對照
+
 ## 來源
 
 - 影片:「Github一周热点126期」MiniMax全模态视频模型、PDF解析、团队Agent记忆、低显存跑大模型、逆向工程Skill(2026-08-08,約 8.3 分鐘):<https://www.youtube.com/watch?v=yEQfbuFT3B0>
@@ -244,10 +251,3 @@ bash skills/scripts/refresh-tool-index.sh                # Linux / macOS
   - reverse-skill:<https://github.com/zhaoxuya520/reverse-skill>
   - TencentDB Agent Memory:<https://github.com/TencentCloud/TencentDB-Agent-Memory>
 - 延伸(本庫):[Karpathy 的 LLM Wiki](../ai-agents/memory-retrieval/llm-wiki-karpathy.md) · [Codebase-Memory-MCP vs CodeGraph](../ai-agents/memory-retrieval/codebase-memory-vs-codegraph-two-routes.md) · [Cloudflare 安全稽核 Skill 流水線](../ai-agents/applications/cloudflare-security-audit-skill-pipeline.md)
-
-## 相關筆記
-
-- [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 同為 MiniMax H3 本地跑影片的實測
-- [[local-ai-every-hardware-size]] — 低顯存與各硬體跑本地模型的背景
-- [[simplerag-pdf-rag]] — PDF 解析後接 RAG 的實作
-- [[mem0-memory-architecture-teardown]] — Agent 記憶系統的架構對照

@@ -86,6 +86,12 @@ flowchart TD
 - 規格與設計文件的撰寫責任:[[spec-driven-development-landscape-2026]](Agent 時代由誰寫規格、誰負責)。
 - 「生成程式碼不等於吃透系統」同一思路:[[claude-code-team-code-review-seven-layers]](人類仍須把關的層次)。
 
+## 相關筆記
+
+- [[addy-osmani-critical-thinking-when-agents-do-the-work]] — 代勞後如何保持批判性思考
+- [[defining-tasks-not-prompts]] — 寫清楚任務比寫提示詞重要
+- [[anthropic-html-work-pages]] — 文件形式與理解瓶頸的對照
+
 ## 來源
 
 - Martin Fowler〈LLM Voice〉(2026-10-29)原文:https://martinfowler.com/bliki/LLM-Voice.html
@@ -95,9 +101,3 @@ flowchart TD
 - ACL 2025 Findings 相關研究:https://aclanthology.org/2025.findings-acl.120/ (是否為影片所指的那篇未能確認)
 
 > 備註:本篇的預印本與 Nature 論文數字來自搜尋摘要與新聞稿,**沒有直接讀到論文全文**;引用具體數字前請回到原論文。
-
-## 相關筆記
-
-- [[addy-osmani-critical-thinking-when-agents-do-the-work]] — 代勞後如何保持批判性思考
-- [[defining-tasks-not-prompts]] — 寫清楚任務比寫提示詞重要
-- [[anthropic-html-work-pages]] — 文件形式與理解瓶頸的對照

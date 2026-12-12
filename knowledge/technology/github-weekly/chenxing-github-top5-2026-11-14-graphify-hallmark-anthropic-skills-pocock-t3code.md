@@ -114,6 +114,11 @@ flowchart TD
 4. **需求常被 AI 誤解**:每次開工前先跑 `/grill-me`,逼自己把「到底要什麼」說清楚,再讓 `tdd` 先寫失敗的測試。注意外掛與 skills.sh 擇一安裝。
 5. **離開座位仍要審批**:桌機開著 T3 Code,同時掛 Claude Code 與 Codex,出門時用手機 App 經 Tailscale 連回家裡電腦批准下一步;風險是遠端批准等於把電腦控制權交給行動裝置,先確認連線方式與裝置安全。
 
+## 相關筆記
+
+- [[issue-138]] — IT咖啡馆第 138 期同樣介紹 T3 Code,角度是與 Orca 比較
+- [[t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist]] — 同影片的多機、手機與遙測核實版(Agent 煉金術士)
+
 ## 來源
 
 - 影片:辰星說Github〈Github本周前五名:手機遙控 Claude Code、Codex,AI 做的網頁不再有 AI 味〉 https://www.youtube.com/watch?v=GzzC5tdJzhY
@@ -123,8 +128,3 @@ flowchart TD
 - Matt Pocock skills:https://github.com/mattpocock/skills
 - T3 Code:https://github.com/pingdotgg/t3code
 - 本庫相關:[[graphify-code-knowledge-graph-real-world-test]]、[[matt-pocock-skills-teardown]]、[[claude-web-design-skills-benchmark-pnh]]、[[ai-orchestrators-32-tools-seven-dimensions]]
-
-## 相關筆記
-
-- [[issue-138]] — IT咖啡馆第 138 期同樣介紹 T3 Code,角度是與 Orca 比較
-- [[t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist]] — 同影片的多機、手機與遙測核實版(Agent 煉金術士)

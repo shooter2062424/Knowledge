@@ -227,6 +227,10 @@ lora = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,
 | `evaluation` 的 CI 範例、Langfuse、Qdrant、LangGraph、Neo4j GraphRAG 套件的細節 | **未能核實**(本次未逐一讀其官方文件與原始碼) | — |
 | 24 週時程是否足夠、作品集是否能換到工作 | **未能核實**(作者個人建議,無數據) | — |
 
+## 相關筆記
+
+- [[data-analyst-10-projects-code-review]] — 同主題:資料分析師作品集 10 專案:讀完原始碼、實跑 9 支後的真實評估(Anjana
+
 ## 來源
 
 - 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`7_AI_Projects_Complete_Guide.pdf`(39 頁)、`AI_Projects_From_Scratch_Roadmap.pdf`(28 頁)、`ai-projects` 原始碼 zip(`p1_mcp_assistant` 至 `p7_knowledge_graph` 與 README)。作者:Anjana「AI & Tech」(@aiwithanju),社群引流型素材。
@@ -236,7 +240,3 @@ lora = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,
 - LoRA 論文:https://arxiv.org/abs/2106.09685 ;GraphRAG 論文:https://arxiv.org/abs/2404.16130 ;間接提示注入論文:https://arxiv.org/abs/2302.12173
 - OWASP LLM01:2025:https://genai.owasp.org/llmrisk/llm01-prompt-injection/ ;Presidio:https://presidio.dataprivacystack.org/ ;NeMo Guardrails:https://github.com/NVIDIA-NeMo/Guardrails
 - Ragas 指標:https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/ ;RFC 6962:https://datatracker.ietf.org/doc/html/rfc6962
-
-## 相關筆記
-
-- [[data-analyst-10-projects-code-review]] — 同主題:資料分析師作品集 10 專案:讀完原始碼、實跑 9 支後的真實評估(Anjana

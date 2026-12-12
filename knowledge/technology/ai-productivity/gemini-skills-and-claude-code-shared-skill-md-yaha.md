@@ -96,15 +96,15 @@ flowchart TD
   - 技能資料夾存放名稱(字幕「Minus 資料夾」,推定為 meetings)。
 - **字幕還原(本次校正):** 字幕「Cloud / clotcode / Cloud Code」指 **Claude Code**;「Gemini 的 Jam / Gem」指 **Gem**;「Creator skill」畫面上為 **Create a skill**;「Gemini 技能頁」之「Add 符號」以 `@` 為準(2026-11-07 畫面:輸入框提示「輸入 @ 即可連結應用程式、使用技能和更多功能」)。
 
+## 相關筆記
+
+- [[agent-skill-three-layer-run-do-verify]] — Skill 的跑、做、驗三層拆解
+- [[matt-pocock-skills-teardown]] — 跨平台可用的 Skill 寫法對照
+- [[top-skills-for-agents]] — 各類熱門 Skill 的整理與比較
+
 ## 來源
 
 - 〈Gemini 技能做一次,Claude Code 也能用|同一份 SKILL md 兩邊跑〉YAHA学堂,2026-10-31:https://www.youtube.com/watch?v=zmUbbJYtxmM (自動字幕,非官方人工字幕;畫面截圖於 2026-11-07 核對)
 - 範例包:https://github.com/buildinpublichub/YAHAClass-Document/tree/main/gemini-skill-kit(2026-11-07 clone 讀取 `kit/` 下三個版本)
 - Google Gemini Apps Help〈About the transition from Gems to skills〉:https://support.google.com/gemini/answer/18560919?hl=en
 - Claude Code 官方技能文件(頁面標題未核對):https://code.claude.com/docs/en/skills
-
-## 相關筆記
-
-- [[agent-skill-three-layer-run-do-verify]] — Skill 的跑、做、驗三層拆解
-- [[matt-pocock-skills-teardown]] — 跨平台可用的 Skill 寫法對照
-- [[top-skills-for-agents]] — 各類熱門 Skill 的整理與比較

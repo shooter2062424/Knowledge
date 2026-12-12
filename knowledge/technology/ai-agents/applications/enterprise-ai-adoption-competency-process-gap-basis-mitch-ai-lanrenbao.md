@@ -104,13 +104,6 @@ agent 要擴散必須簡單,團隊要信任必須可靠;做法是對 agent 行�
 
 原演講 Whisper 稿有幾處混入中文與破句(如 4:20、14:00、17:18 附近,以及 18:15 之後原本整段亂碼),我用 `--clip` 加提示詞重轉 18:00–18:50,結果通順(「won't they move 37 your work?」「Nobody wants their agent to move 37 their tax return」)。其餘亂碼處不影響引用的句子。專有名詞「Cloud Code」皆為 Claude Code 的聽寫誤差。
 
-## 七、來源
-
-- 影片:AI懶人報〈EP466 - 個人用 AI 快了 100 倍,公司卻沒感覺?企業導入 AI 卡關的 2 個原因〉<https://www.youtube.com/watch?v=PEUs59xg-uo>(官方繁中字幕)
-- 原演講:AI Engineer〈Why AI Makes You 100x Faster but Not Your Company – Mitchell Troyanovsky, Basis〉<https://www.youtube.com/watch?v=JGtkTjn4120>(無字幕,逐字稿以 CPU 版 faster-whisper large-v3-turbo 轉錄取得,非官方字幕)
-- Basis 官網 <https://www.getbasis.ai>、About <https://www.getbasis.ai/about>(僅能讀到產品描述)
-- Google DeepMind AlphaGo <https://deepmind.google/research/alphago/>
-
 ## 相關筆記
 
 - [[enterprise-ai-adoption-race]] — 同樣談企業導入與只有模型沒用
@@ -118,3 +111,10 @@ agent 要擴散必須簡單,團隊要信任必須可靠;做法是對 agent 行�
 - [[defining-tasks-not-prompts]] — 能力落差的一半是定義任務的能力
 - [[addy-osmani-critical-thinking-when-agents-do-the-work]] — Agent 代勞時的當責與批判思考
 - [[ai-adoption-electricity-revolution-analogy]] — 同主題:AI 像 100 年前的電力革命:真正的商機不在「AI 應用」,而在「AI 採納
+
+## 七、來源
+
+- 影片:AI懶人報〈EP466 - 個人用 AI 快了 100 倍,公司卻沒感覺?企業導入 AI 卡關的 2 個原因〉<https://www.youtube.com/watch?v=PEUs59xg-uo>(官方繁中字幕)
+- 原演講:AI Engineer〈Why AI Makes You 100x Faster but Not Your Company – Mitchell Troyanovsky, Basis〉<https://www.youtube.com/watch?v=JGtkTjn4120>(無字幕,逐字稿以 CPU 版 faster-whisper large-v3-turbo 轉錄取得,非官方字幕)
+- Basis 官網 <https://www.getbasis.ai>、About <https://www.getbasis.ai/about>(僅能讀到產品描述)
+- Google DeepMind AlphaGo <https://deepmind.google/research/alphago/>

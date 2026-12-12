@@ -222,6 +222,12 @@ compliant = graph.check_decision_rules({"category": "vendor_selection"})  # 政�
 
 ---
 
+## 相關筆記
+
+- [[diagram-design-skill-rules-not-model-yaha]] — 同為 diagram-design 圖表 Skill 的拆解
+- [[deepseek-super-agent-router-walker-xuanyuan]] — DeepSeek Super Agent 的 Router/Worker 架構
+- [[is-graphrag-needed-rag-variants-comparison]] — 知識圖譜與檢索增強的方案比較
+
 ## 來源
 
 - 影片:「Github一周热点127期」DeepSeek Agent Harness、AI画图Skill、自进化编程Agent、团队工作台和可审计语义图谱(2026-08-15,約 8.5 分鐘):<https://www.youtube.com/watch?v=TY4JQhwEm1s>
@@ -233,9 +239,3 @@ compliant = graph.check_decision_rules({"category": "vendor_selection"})  # 政�
   - Macro:<https://github.com/macro-inc/macro>
   - Semantica:<https://github.com/semantica-agi/semantica>
 - 延伸(本庫):[DeepSeek Harness 與 Cordis](../ai-agents/foundations/agent-runtime-deepseek-harness-cordis.md) · [Prime Agent:RLM 與 Continual Harness](../ai-agents/foundations/prime-agent-rlm-continual-harness.md) · [本體論邏輯護欄](../ai-agents/foundations/neuro-symbolic-ontology-guardrails-frank-coyle.md)
-
-## 相關筆記
-
-- [[diagram-design-skill-rules-not-model-yaha]] — 同為 diagram-design 圖表 Skill 的拆解
-- [[deepseek-super-agent-router-walker-xuanyuan]] — DeepSeek Super Agent 的 Router/Worker 架構
-- [[is-graphrag-needed-rag-variants-comparison]] — 知識圖譜與檢索增強的方案比較

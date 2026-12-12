@@ -152,6 +152,15 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[chenxing-github-top5-2026-11-14-graphify-hallmark-anthropic-skills-pocock-t3code]] — T3 Code 在另一支週報的介紹與版本差異
+- [[ai-orchestrators-32-tools-seven-dimensions]] — T3 Code、Orca 等編排器的七維度比較
+- [[always-on-agent-grok-bot-lee-robinson]] — Grok Bot 概念與「常駐 Agent」的設計
+- [[issue-137]] — 上一期(DeepSeek Super Agent、agent-desktop 等)
+- [[issue-139]] — 下一期(Sure、AG-UI、EGM、Auto Ontology 等)
+- [[claude-web-design-skills-benchmark-pnh]] — 設計類 Skill 讓 AI 網頁不走樣的實測,與 Astryx 的用途相呼應
+
 ## 來源
 
 - 影片:「Github一周热点138期」開源版Grok Bot、多Agent編程工作台、紫微斗數排盤、現代化爬蟲和Meta設計系統(IT咖啡馆,2026-11-14):<https://www.youtube.com/watch?v=aZOuB8kQ_Yw>
@@ -165,12 +174,3 @@ flowchart TD
   - Astryx:<https://github.com/meta/astryx>(文件 <https://astryx.atmeta.com>)
 - 統計報告(媒體轉述,未讀原文):<https://www.news.cn/tech/20260302/66c4ab06b6f34f8d806b416b3acc9f0b/c.html>、<https://www.cls.cn/detail/2281146>
 - 星數與授權來自 GitHub API(`https://api.github.com/repos/<owner>/<repo>`),2026-11-15 查詢。
-
-## 相關筆記
-
-- [[chenxing-github-top5-2026-11-14-graphify-hallmark-anthropic-skills-pocock-t3code]] — T3 Code 在另一支週報的介紹與版本差異
-- [[ai-orchestrators-32-tools-seven-dimensions]] — T3 Code、Orca 等編排器的七維度比較
-- [[always-on-agent-grok-bot-lee-robinson]] — Grok Bot 概念與「常駐 Agent」的設計
-- [[issue-137]] — 上一期(DeepSeek Super Agent、agent-desktop 等)
-- [[issue-139]] — 下一期(Sure、AG-UI、EGM、Auto Ontology 等)
-- [[claude-web-design-skills-benchmark-pnh]] — 設計類 Skill 讓 AI 網頁不走樣的實測,與 Astryx 的用途相呼應

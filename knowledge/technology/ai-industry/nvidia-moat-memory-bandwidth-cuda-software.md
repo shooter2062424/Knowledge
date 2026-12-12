@@ -271,16 +271,6 @@ Stephen Jones 的話(逐字稿節錄大意):CUDA 的祕密在於**別人在上�
 
 ---
 
-## 來源
-
-- YouTube:[英伟达的护城河究竟是什么?](https://www.youtube.com/watch?v=E7qG6LvyEnc)(程序员老王,2026-07-16)——**該片無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕**
-- NVIDIA:[H100](https://www.nvidia.com/en-us/data-center/h100/)、[Blackwell / B200](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/)、[NVLink](https://www.nvidia.com/en-us/data-center/nvlink/)、[CUDA-X 函式庫](https://developer.nvidia.com/gpu-accelerated-libraries)
-- AMD:[Instinct MI355X](https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html)、[EPYC 9005 系列](https://www.amd.com/en/products/processors/server/epyc/9005-series.html)、[ROCm](https://rocm.docs.amd.com/)
-- Google:[Cloud TPU](https://cloud.google.com/tpu)、[OpenXLA](https://openxla.org/)
-- Meta:[Llama 3.1 介紹](https://ai.meta.com/blog/meta-llama-3-1/)
-
-**Whisper 專有名詞還原對照:** 因为达/英伪达/英估达 → 英偉達(NVIDIA);生疼/生腾 → 昇騰;jamini/Giminite → Gemini;Lama → Llama;IPK / EPYC-CPU → EPYC;枯大/库达/康大 → CUDA;CU Blast → cuBLAS;ROCK M → ROCm;M533X / MI35X → MI355X;Answerpick → Anthropic;T度 → 梯度;互称和/互成盒 → 護城河。
-
 ## 相關筆記
 
 - [[lithography-euv-light-source-and-asml-light-control]] — 同主題:光刻機原理系列:從光的衍射、X 光的死路到 13.5nm EUV,再到 ASML
@@ -291,3 +281,13 @@ Stephen Jones 的話(逐字稿節錄大意):CUDA 的祕密在於**別人在上�
 - [[openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq]] — 算術下界碰不到解碼的帶寬瓶頸(矩陣乘法指數 9/4 案例)
 - [[leopold-situational-awareness-167-page-letter-agent-alchemist]] — SA 基金信主張 RSI 拆掉輝達四道護城河,與影片作者的反駁
 - [[jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist]] — 輝達晶片賣出後的四站與出口管制聽證會
+
+## 來源
+
+- YouTube:[英伟达的护城河究竟是什么?](https://www.youtube.com/watch?v=E7qG6LvyEnc)(程序员老王,2026-07-16)——**該片無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕**
+- NVIDIA:[H100](https://www.nvidia.com/en-us/data-center/h100/)、[Blackwell / B200](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/)、[NVLink](https://www.nvidia.com/en-us/data-center/nvlink/)、[CUDA-X 函式庫](https://developer.nvidia.com/gpu-accelerated-libraries)
+- AMD:[Instinct MI355X](https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html)、[EPYC 9005 系列](https://www.amd.com/en/products/processors/server/epyc/9005-series.html)、[ROCm](https://rocm.docs.amd.com/)
+- Google:[Cloud TPU](https://cloud.google.com/tpu)、[OpenXLA](https://openxla.org/)
+- Meta:[Llama 3.1 介紹](https://ai.meta.com/blog/meta-llama-3-1/)
+
+**Whisper 專有名詞還原對照:** 因为达/英伪达/英估达 → 英偉達(NVIDIA);生疼/生腾 → 昇騰;jamini/Giminite → Gemini;Lama → Llama;IPK / EPYC-CPU → EPYC;枯大/库达/康大 → CUDA;CU Blast → cuBLAS;ROCK M → ROCm;M533X / MI35X → MI355X;Answerpick → Anthropic;T度 → 梯度;互称和/互成盒 → 護城河。

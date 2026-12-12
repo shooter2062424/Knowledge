@@ -141,6 +141,12 @@ python clean_text.py s.txt --stats -o s.out
 - **推定:** Claude 使用 SynthID-Text 或其他同類統計水印演算法(Anthropic 未點名)。
 - **未能核實:** 影片中「用 Claude 寫的 81 字」命中 0 的原始實驗(無樣本);Layer B 對 Claude 真實水印的實際去除率(無官方偵測器,私有預覽中);「Claude Content Checker」工具名稱;SynthID-Text 論文全文的限制段落(僅讀到二手摘要)。
 
+## 相關筆記
+
+- [[flashprove-zk-proof-of-model-identity-api-gateway]] — 同樣驗證 AI 來源與真偽的方法
+- [[llm-api-relay-stations]] — 第三方轉接服務的真偽查核
+- [[anthropic-threat-intelligence-2026-09]] — 蹭流量與濫用情境的威脅情報
+
 ## 來源
 
 - 〈实测1.8万星 Claude 去水印工具:蹭流量的,完全没用〉YAHA学堂,2026-09-01:https://www.youtube.com/watch?v=9leHSMk-9nY (該片為自動字幕,簡體,非官方人工字幕,同音字誤差已校正)
@@ -149,9 +155,3 @@ python clean_text.py s.txt --stats -o s.out
 - Dathathri et al., 〈Scalable watermarking for identifying large language model outputs〉,*Nature* 2024:https://www.nature.com/articles/s41586-024-08025-4(PMC 版:https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11499265/)
 - google-deepmind/synthid-text(參考實作):https://github.com/google-deepmind/synthid-text
 - 相關筆記:[[prompt-injection-5-techniques-defenses]](同屬 AI 安全面向,角度不同)
-
-## 相關筆記
-
-- [[flashprove-zk-proof-of-model-identity-api-gateway]] — 同樣驗證 AI 來源與真偽的方法
-- [[llm-api-relay-stations]] — 第三方轉接服務的真偽查核
-- [[anthropic-threat-intelligence-2026-09]] — 蹭流量與濫用情境的威脅情報

@@ -151,6 +151,12 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[llm-abliteration-refusal-direction]] — 同為直接改權重的技術,批評者類比對象
+- [[lora-fine-tuning-explained]] — 改權重的傳統替代方式對照
+- [[gpt-6-astra-napoleon-marmont-cipher]] — 同一模型 GPT-6 Astra 的其他實驗
+
 ## 來源
 
 - YouTube:[Weight-Space Programming explained in 10min.. — Caleb Writes Code](https://www.youtube.com/watch?v=77hHgDkbtLI)(2026-11-04)—— **該片無官方字幕,逐字稿以 CPU 版 Whisper 轉錄,可能有同音字誤差**;含 DataImpulse 業配,未納入。
@@ -164,9 +170,3 @@ flowchart LR
 - 本庫相關:[[gpt-6-astra-token-efficiency-and-harness]]、[[rl-gains-concentrate-single-middle-layer]]
 
 > ⚠️ 本文基於影片與二手報導,**未直接讀原部落格 / 論文全文**;結論以原作者文章為準。
-
-## 相關筆記
-
-- [[llm-abliteration-refusal-direction]] — 同為直接改權重的技術,批評者類比對象
-- [[lora-fine-tuning-explained]] — 改權重的傳統替代方式對照
-- [[gpt-6-astra-napoleon-marmont-cipher]] — 同一模型 GPT-6 Astra 的其他實驗

@@ -198,6 +198,13 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[dbx-rust-database-client-mcp]] — 同為內建 MCP 的資料庫客戶端
+- [[yaha-video-ai-tools-filmora-topview-flova]] — AI 影音剪輯工具與方法論的對照
+- [[ai-agent-skill-stock-research-workflow]] — AI 看股工具的使用邊界
+- [[ai-orchestrators-32-tools-seven-dimensions]] — 管理多個 Agent 的編排工具選型
+
 ## 來源
 
 - 影片:「Github 一周热点 133 期」給 Agent 開家公司、讓 Agent 剪視頻、開源 workbuddy、資料庫連接器,還有免費的股票看板(2026-10-05,約 7.5 分鐘):<https://www.youtube.com/watch?v=gv9IGo9qqZM>
@@ -209,10 +216,3 @@ flowchart LR
   - OpenStock:<https://github.com/Open-Dev-Society/OpenStock>
   - DBX:<https://github.com/t8y2/dbx>
 - 延伸(本庫):[打造「0 人 AI 公司」:Hermes Agent + Paperclip](../ai-agents/applications/zero-person-ai-company.md) · [第 111 期(提及 Paperclip 類專案)](./issue-111.md) · [用 AI 做股票分析](../../investing/ai-assisted/using-ai-for-stock-analysis.md)
-
-## 相關筆記
-
-- [[dbx-rust-database-client-mcp]] — 同為內建 MCP 的資料庫客戶端
-- [[yaha-video-ai-tools-filmora-topview-flova]] — AI 影音剪輯工具與方法論的對照
-- [[ai-agent-skill-stock-research-workflow]] — AI 看股工具的使用邊界
-- [[ai-orchestrators-32-tools-seven-dimensions]] — 管理多個 Agent 的編排工具選型

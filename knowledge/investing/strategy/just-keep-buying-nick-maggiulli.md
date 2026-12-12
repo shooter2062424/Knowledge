@@ -212,13 +212,6 @@ flowchart TD
 - 《Triumph of the Optimists》— Dimson, Marsh & Staunton
 - 概念出處:Cliff Asness「sinning a little」、Nassim Taleb「火雞問題」
 
-## 來源
-
-- [影片:在當下瘋狂的股市裡,你應該持續買入嗎?(YouTube)](https://www.youtube.com/watch?v=4j1omjaRu0A)
-- 影片完整逐字稿(由使用者提供)
-- [《持續買進》讀後心得(閱讀前哨站)](https://readingoutpost.com/just-keep-buying/)
-- [博客來:持續買進](https://www.books.com.tw/products/0010957881)
-
 ## 相關筆記
 
 - [[thinkers-get-rich-jonathan-clements]] — 長期財富與多看盤不等於多賺
@@ -228,3 +221,9 @@ flowchart TD
 - [[ai-proof-five-moat-stocks-nick]] — 同主題:不靠 AI 也能穩的五家公司:愛馬仕、Costco、Cheesecake Fac
 - [[buffett-five-key-investments-life-lessons-meitoujun-tribute]] — 巴菲特五筆關鍵投資與「簡單但不容易」(美投君悼念篇)
 
+## 來源
+
+- [影片:在當下瘋狂的股市裡,你應該持續買入嗎?(YouTube)](https://www.youtube.com/watch?v=4j1omjaRu0A)
+- 影片完整逐字稿(由使用者提供)
+- [《持續買進》讀後心得(閱讀前哨站)](https://readingoutpost.com/just-keep-buying/)
+- [博客來:持續買進](https://www.books.com.tw/products/0010957881)

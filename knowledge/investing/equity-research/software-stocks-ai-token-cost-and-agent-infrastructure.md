@@ -318,6 +318,10 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[us-stocks-ai-turning-point-fomo-over-pullback]] — 同主題:美股連漲 13 天還能追嗎?「真實通脹」數據、AI 情緒三大轉向信號,與「踏空風
+
 ## 來源
 
 - [为何软件股集体大涨?AI新风口浮出水面!哪些公司能做实反转? — 美投君 / 美投讲美股](https://www.youtube.com/watch?v=01s3YdYUCcU)(2026-09-06,約 22 分鐘)
@@ -341,7 +345,3 @@ flowchart TB
 >
 > ⚠️⚠️ **再次強調:本文為公開資訊整理,非投資建議。** 影片作者經營付費投研服務並自述持有相關看多觀點,
 > 引用時請將其立場一併考慮。
-
-## 相關筆記
-
-- [[us-stocks-ai-turning-point-fomo-over-pullback]] — 同主題:美股連漲 13 天還能追嗎?「真實通脹」數據、AI 情緒三大轉向信號,與「踏空風

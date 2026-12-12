@@ -219,14 +219,6 @@ flowchart LR
 
 ---
 
-## 來源
-
-- YouTube:[怎麼樣做出沒有 AI 味的設計?/impeccable 深度解析!](https://www.youtube.com/watch?v=QuQ2FOznK18)(Gary Chen @garychenai,2026-09-26;官方繁中字幕)
-- GitHub:[pbakaus/impeccable](https://github.com/pbakaus/impeccable)(README、`skill/reference/init.md`、`skill/reference/new-work.md`、`skill/reference/craft-floor.md`、`skill/agents/impeccable-finish-reviewer.md`、`docs/CLI-CONTRACT.md`;commit `9d715cc`)
-- 官網:[impeccable.style](https://impeccable.style)
-- Anthropic 官方起點:[anthropics/skills — frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
-- Claude Code hooks 安全說明:[code.claude.com/docs/en/hooks#security-considerations](https://code.claude.com/docs/en/hooks#security-considerations)
-
 ## 相關筆記
 
 - [[brainless-shadcn-registry-fake-claude-code-ui]] — 同主題:用 shadcn registry 做一個「假的 Claude Code」:br
@@ -236,3 +228,11 @@ flowchart LR
 - [[issue-123]] — 同主題:第 123 期:多說話人 ASR、並行 Agent 工作台、DESIGN.md 
 - [[issue-124]] — 同主題:第 124 期:Kimi K3 與 Kimi Code、AI 網關、開源部署平台
 - [[modern-web-guidance-chrome-agent-skill-why-qq]] — 另一個讓 AI 前端更現代的 Skill,附官方評測
+
+## 來源
+
+- YouTube:[怎麼樣做出沒有 AI 味的設計?/impeccable 深度解析!](https://www.youtube.com/watch?v=QuQ2FOznK18)(Gary Chen @garychenai,2026-09-26;官方繁中字幕)
+- GitHub:[pbakaus/impeccable](https://github.com/pbakaus/impeccable)(README、`skill/reference/init.md`、`skill/reference/new-work.md`、`skill/reference/craft-floor.md`、`skill/agents/impeccable-finish-reviewer.md`、`docs/CLI-CONTRACT.md`;commit `9d715cc`)
+- 官網:[impeccable.style](https://impeccable.style)
+- Anthropic 官方起點:[anthropics/skills — frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
+- Claude Code hooks 安全說明:[code.claude.com/docs/en/hooks#security-considerations](https://code.claude.com/docs/en/hooks#security-considerations)

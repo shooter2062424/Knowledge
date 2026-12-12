@@ -214,13 +214,6 @@ flowchart TD
 
 ---
 
-## 來源
-
-- 白白说大模型,〈[別再搞混了！MCP、Skill、本地 Tools 到底有什麼區別？](https://www.youtube.com/watch?v=nuEYDFfDnOI)〉,YouTube,2026-11-04,約 14.5 分鐘。**該片無字幕,逐字稿以 CPU 版 faster-whisper 轉錄取得,非官方字幕**;投影片畫面已逐張讀取校對。
-- [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)(Anthropic 工程文章,讀取於 2026-11-07;文章發布日期未能從原文核實)
-- [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)(Anthropic 工程文章,讀取於 2026-11-07)
-- [MCP Specification 2025-06-18 · Transports](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports)(讀取於 2026-11-07)
-
 ## 相關筆記
 
 - [[agent-skill-three-layer-run-do-verify]] — Skill 作為能力施工圖的工程拆解
@@ -228,3 +221,10 @@ flowchart TD
 - [[mcp-stateless-migration-guide]] — MCP 協定演進,影響選型判斷
 - [[issue-120]] — 同主題:GitHub Weekly 第 120 期:Agent 影片生產系統、用戶名情報
 - [[issue-122]] — 同主題:第 122 期:AI 求職助手、Photoshop 版 GIMP、Agent 省
+
+## 來源
+
+- 白白说大模型,〈[別再搞混了！MCP、Skill、本地 Tools 到底有什麼區別？](https://www.youtube.com/watch?v=nuEYDFfDnOI)〉,YouTube,2026-11-04,約 14.5 分鐘。**該片無字幕,逐字稿以 CPU 版 faster-whisper 轉錄取得,非官方字幕**;投影片畫面已逐張讀取校對。
+- [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)(Anthropic 工程文章,讀取於 2026-11-07;文章發布日期未能從原文核實)
+- [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)(Anthropic 工程文章,讀取於 2026-11-07)
+- [MCP Specification 2025-06-18 · Transports](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports)(讀取於 2026-11-07)

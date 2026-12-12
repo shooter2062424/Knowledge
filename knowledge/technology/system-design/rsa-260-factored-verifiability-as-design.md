@@ -272,6 +272,11 @@ RSA-250 的帳單以 2.1GHz 的 Xeon 核心折算,算力來自法國與美國的
 
 ---
 
+## 相關筆記
+
+- [[encrypted-reasoning-traces-portable-key-flaw]] — 金鑰管理與加密的實際安全教訓
+- [[flashprove-zk-proof-of-model-identity-api-gateway]] — 可驗證性與零知識證明的應用
+
 ## 來源
 
 - [只发了一串数字,马斯克跑来围观 | RSA-260被破 — Why QQ](https://www.youtube.com/watch?v=pS_P2P0bO48)(2026-09-05,約 11.3 分鐘,官方 zh-Hans 字幕)
@@ -287,8 +292,3 @@ RSA-250 的帳單以 2.1GHz 的 Xeon 核心折算,算力來自法國與美國的
 
 > ⚠️ 本文為對一支公開影片的整理與查證。§9 已逐項標示核實狀態。
 > **密碼學建議請以 NIST 現行標準與你所在組織的合規要求為準,本文不構成安全設計建議。**
-
-## 相關筆記
-
-- [[encrypted-reasoning-traces-portable-key-flaw]] — 金鑰管理與加密的實際安全教訓
-- [[flashprove-zk-proof-of-model-identity-api-gateway]] — 可驗證性與零知識證明的應用

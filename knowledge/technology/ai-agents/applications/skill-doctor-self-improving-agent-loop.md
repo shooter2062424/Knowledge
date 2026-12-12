@@ -289,6 +289,12 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[skill-evaluation-four-layer-checklist-google-qq]] — 同主題:Skill 沒效果?先跑對照實驗:Google 的 Skill 優化實驗與「四層
+- [[issue-110]] — 同主題:GitHub Weekly 第 110 期:史上最快爆紅的 Rust 版 Cla
+- [[anthropic-skills-over-agents-six-levels-andy-lin]] — Andy Lin 整理:Skills 六層級,含每半年清理規則的主張(未能核實)
+
 ## 來源
 
 - [Skill Doctor:会自我改进的 Agent — Why QQ](https://www.youtube.com/watch?v=7eMuxmijN6I)(2026-09-07,約 8.9 分鐘,官方 zh-Hans 字幕)
@@ -300,9 +306,3 @@ flowchart TB
 
 > ⚠️ 本文為對一支公開影片的整理與查證。§10 已逐項標示核實狀態。
 > **§6 的 skill-doctor 細節出自實際讀取的 SKILL.md,§9 的產業推論為影片作者預測。**
-
-## 相關筆記
-
-- [[skill-evaluation-four-layer-checklist-google-qq]] — 同主題:Skill 沒效果?先跑對照實驗:Google 的 Skill 優化實驗與「四層
-- [[issue-110]] — 同主題:GitHub Weekly 第 110 期:史上最快爆紅的 Rust 版 Cla
-- [[anthropic-skills-over-agents-six-levels-andy-lin]] — Andy Lin 整理:Skills 六層級,含每半年清理規則的主張(未能核實)

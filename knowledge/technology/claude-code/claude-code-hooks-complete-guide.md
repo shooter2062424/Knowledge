@@ -657,6 +657,13 @@ Impeccable 的 PostToolUse / Stop 分工是可推廣的模式:
 
 ---
 
+## 相關筆記
+
+- [[claude-code-source-full-map]] — 同主題:Claude Code 原始碼全覽地圖:11 個子系統與它們怎麼咬合
+- [[issue-108]] — 同主題:GitHub Weekly 第 108 期:Claude Code 終極優化、離
+- [[claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil]] — Anthropic 工程師的觀點:零例外規則做成 hook/deny,加檢查點與複審
+- [[claude-code-2-1-335-seven-features-pitfalls-yaha]] — 2.1.333–335 七項功能實測(REVIEW.md 子目錄、Interrupt hook 等)對照官方日誌
+
 ## 來源
 
 - ⭐ [官方隐藏的31个高阶玩法:Claude Code Hooks 自动化实战,少走90%弯路 — YAHA學堂](https://www.youtube.com/watch?v=Y2yElMkwH_A)(2026-09-15,約 23.1 分鐘,無字幕以 CPU faster-whisper 轉錄;**§10 來源**)
@@ -671,10 +678,3 @@ Impeccable 的 PostToolUse / Stop 分工是可推廣的模式:
 - 本倉庫相關筆記:[[claude-md-from-zero-to-mastery]]、[[claude-md-cut-82-percent-and-maintain-it]]、[[cross-model-review-claude-codex-harness]]、[[agent-skill-three-layer-run-do-verify]]
 
 > ⚠️ Hook 的事件清單與支援的 handler 組合**會隨版本變動**。文中數字以整理時的官方文件為準,實際設定前請以你的 Claude Code 版本文件為準。
-
-## 相關筆記
-
-- [[claude-code-source-full-map]] — 同主題:Claude Code 原始碼全覽地圖:11 個子系統與它們怎麼咬合
-- [[issue-108]] — 同主題:GitHub Weekly 第 108 期:Claude Code 終極優化、離
-- [[claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil]] — Anthropic 工程師的觀點:零例外規則做成 hook/deny,加檢查點與複審
-- [[claude-code-2-1-335-seven-features-pitfalls-yaha]] — 2.1.333–335 七項功能實測(REVIEW.md 子目錄、Interrupt hook 等)對照官方日誌

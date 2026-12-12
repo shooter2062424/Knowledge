@@ -233,12 +233,13 @@ claude -w fix-signup-form
 
 ---
 
-## 九、相關筆記
+## 相關筆記
 
 - CLAUDE.md 深入:[[claude-md-from-zero-to-mastery]]、[[claude-md-cut-82-percent-and-maintain-it]]
 - Hooks 深入:[[claude-code-hooks-complete-guide]]
 - 快捷鍵與隱藏功能:[[claude-code-30-hidden-shortcuts]]
 - 2026 年功能時間線:[[claude-code-2026-feature-timeline]]
+- [[issue-109]] — 同主題:GitHub Weekly 第 109 期:被開源的 Claude Code、J
 
 ---
 
@@ -249,7 +250,3 @@ claude -w fix-signup-form
 - Claude Code Checkpointing: https://code.claude.com/docs/en/checkpointing
 - Claude Code Memory(CLAUDE.md 與 auto memory): https://code.claude.com/docs/en/memory
 - Claude Code Permissions: https://code.claude.com/docs/en/permissions
-
-## 相關筆記
-
-- [[issue-109]] — 同主題:GitHub Weekly 第 109 期:被開源的 Claude Code、J
