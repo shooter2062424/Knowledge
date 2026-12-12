@@ -3,6 +3,8 @@
 > 整理自 YouTube 頻道 **Why QQ(為什麼叫 QQ)**〈58 萬瀏覽 6.5 萬人收藏的 Agent 排障表,我抄了〉(2026-07-31,約 12 分鐘,官方簡中字幕)。影片拆解 X 上作者 **beamnxw** 的長文〈Agent Harness Engineering vs Loop Engineering vs [[codex-multi-agent-v2-graph-engineering|Graph Engineering]]〉(58 萬瀏覽、6.5 萬收藏),並從一線工程師視角評估**哪幾條能直接抄、哪幾條要繞坑走**。
 >
 > 核心價值一句話:**這篇文章沒有發明任何新東西,它給的是一張「症狀 → 分層」的排障地圖。**
+>
+> 2026-12-12 增補 §8:X 作者 **Relivs(@Rel1vs337)** 長文〈Harness, Loops and Graphs: How To Setup AI Agents That Really Cooking (full guide)〉(2026-12-11,約 44 萬瀏覽、471 書籤)。用**一個 CSV 匯出 bug** 把三層從頭走到尾,補上本文原本缺的「驗收契約、狀態檔、轉移表、外部副作用恢復」四塊可抄範本。作者自介為「Researching Frontier / Building Agentic Setups」,文末只導流追蹤自己,未見業配。
 
 ---
 
@@ -196,6 +198,229 @@ flowchart LR
 
 ---
 
+## 八、增補:Relivs〈Harness, Loops and Graphs〉用一個 CSV bug 走完三層(2026-12-12)
+
+beamnxw 那篇給的是「症狀 → 分層」的**診斷表**;Relivs 這篇給的是**施工圖**。全文只用一個例子:**資料為零筆時,匯出的 CSV 連表頭都不見了**。開場一句點出痛點:Agent 修好 bug、忘了為什麼修得好,下一輪又要你花一整段對話幫它重找一次。你一直在默默補上下文、抓「假完成」、告訴它哪個檔案才重要、卡住時幫它重開。作者的主張是:**把你手動做的這些事,建成系統。**
+
+![模型只是一層:Harness 包 Graph、Graph 包 Loop、Loop 包模型](assets/harness-loop-graph-troubleshooting-map/relivs-01-three-layers.jpg)
+
+*圖 1(原文配圖):Harness 提供工具、檔案與上下文、狀態與紀錄;Graph 管階段、依賴與退回路線;Loop 負責行動、觀察、調整;最裡面的模型只負責推理和提出行動。三層是重疊的設計概念,不是三個互相競爭的產品,一個 Graph 節點裡可以跑自己的 Loop。*
+
+### 8.1 先把「完成」定義成可檢查的東西
+
+只說「修好匯出」,Agent 可能抄捷徑:把錯誤訊息拿掉,下載下來的檔案照樣不能用。所以**完成要用使用者拿到的行為來定義**。這個例子的驗收只要幾行:
+
+```python
+import csv
+import io
+
+COLUMNS = ["email", "plan"]
+
+def check_empty_export(export_csv):
+    reader = csv.reader(io.StringIO(export_csv([])))
+    assert next(reader, None) == COLUMNS
+    assert list(reader) == []
+```
+
+作者特別說明這個檢查**只證明一件事**:空匯出仍有表頭。它不證明瀏覽器下載正常、有資料時每列正確、權限有擋。那些要寫進範圍更大的工作契約(job contract):
+
+```text
+Deliver a reviewable patch and a sample downloaded CSV.
+Preserve column names and order. Check empty and populated data.
+Reproduce the original failure before changing the implementation.
+Report any part of the actual download path you could not verify.
+```
+
+**修的過程中原始需求要一直放在 Agent 看得到的地方。** 把測試改成「接受壞檔」會讓測試變綠,產品卻變差。這就是第四節實踐 ⑤「確定性檢查優先於模型自評」的具體寫法。
+
+### 8.2 Harness:給它「真正的工作」,而不是工具選單
+
+![真正的工作:材料、工具、狀態三塊,匯到「一個負責人、一條終點線」](assets/harness-loop-graph-troubleshooting-map/relivs-02-actual-job.jpg)
+
+*圖 2:工作材料(失敗的客戶輸入、匯出程式碼與格式規則、預期表頭與資料列)、工作工具(啟動應用、跑聚焦檢查、檢查下載的 CSV)、工作狀態(目前階段與 patch、已做過的檢查、剩下的缺陷與下一步)。終點線只有一條:可用的匯出、可審查的 patch,以及原始失敗已修好的證據。*
+
+「工具出現在選單上」不等於應用跑得起來、依賴都裝好了。作者建議的小工作區:
+
+```text
+export-fix/
+  TASK.md                 goal and acceptance criteria
+  WORKSTATE.md            current stage and next action
+  evidence/
+    failing-input.json    original reproduction data
+    empty-export.csv      inspected output
+  checks/
+    check_export.py       focused acceptance checks
+  delivery/
+    review-notes.md       patch summary and remaining gaps
+```
+
+- **檔名只是慣例,不是魔法記憶**:Agent 必須讀得到這些檔,也要知道什麼時候該讀哪一個。專案地圖要短到真的會被用,並指向權威資料。
+- **工作區要有唯一負責人**:兩個 Agent 同時改同一個 formatter,會得到兩個各自合理的修法,合起來卻是一個不連貫的 patch。專家可以各自調查,整合交給一個人。
+- **存狀態,不存整段對話**:只記「會改變下一步行動」的事實。「快好了」沒有用,要記哪些通過、哪些還沒驗:
+
+```json
+{
+  "job": "csv-export-fix",
+  "stage": "verify",
+  "artifact": "delivery/candidate.patch",
+  "passed": ["empty_headers", "populated_rows"],
+  "remaining": ["browser_download"],
+  "decisions": ["preserve column order"],
+  "next_action": "download and inspect the CSV in the app"
+}
+```
+
+這是**交接格式,不是即時執行 log**。下一個 session 應該從「剩下的那個檢查」接著做,而不是去猜「修好」當初指什麼。這和第四節實踐 ④「進度檔案 + Git 歷史」是同一件事,只是給了欄位範本。
+
+### 8.3 Loop:每一次失敗都要改變下一步
+
+![綠燈測試不等於匯出完成:CHANGE → RUN → INSPECT,缺表頭就回去修根因](assets/harness-loop-graph-troubleshooting-map/relivs-03-green-test-not-done.jpg)
+
+*圖 3:每一輪都要換一個下一步。同樣的指令加同樣的錯誤是停滯,不是進展;回饋來自實際產出,完成以驗收條件為準。*
+
+作者的最小控制結構(虛擬碼,裡面每個具名函式都是你的應用要自己實作的):
+
+```python
+state = restore_job()
+
+while budget_remains():
+    action = choose_next_action(state)
+    observation = execute(action)
+    state = record_observation(state, observation)
+    save_checkpoint(state)
+
+    verdict = check_acceptance(state)
+    if verdict == PASS:
+        return deliver(state)
+    if verdict == BLOCKED:
+        return handoff(state)
+
+    state.next_action = repair_plan(verdict, observation)
+
+return handoff(state)
+```
+
+**關鍵是 `observation` 和 `repair_plan` 之間的連線。** 少了它,Loop 就退化成「換一段鼓勵的話再生成一次」。這個例子的修法很小:表頭來自宣告好的格式,不依賴收到第一列資料。
+
+```python
+def export_csv(rows):
+    output = io.StringIO(newline="")
+    writer = csv.DictWriter(output, fieldnames=["email", "plan"])
+    writer.writeheader()
+    writer.writerows(rows)
+    return output.getvalue()
+```
+
+**停止規則**:
+
+- 網路逾時和邏輯寫錯要分開處理。暫時性連線問題重試可能有用;**壞掉的邏輯要改實作或改假設**。
+- 修復預算一開始給小,記下每一輪排除了什麼。
+- 呼叫次數、時間、資源的硬上限要寫在 runner 裡。在 prompt 裡要求模型「省一點」只是建議,不是執行上的限制。
+- 卡住時保存失敗的驗收條件、目前 patch、觀察結果,以及缺的資訊或能力。**可重現的 blocker 是有用的產出;貼在未完成工作上的自信「完成」訊息,本身就是另一個缺陷。**
+
+這和第四節 ① 證據驅動停止、② 有界重試一致,多了「硬限制要在 runner、不在 prompt」這條。
+
+### 8.4 Graph:讓每種失敗有個回去的地方
+
+Graph 的目的是**讓恢復變便宜**:缺輸入就回「重現」,結果錯就回「實作」,需求本身模糊就回給擁有決策權的人。起步可以只是一張轉移表:
+
+```python
+ROUTES = {
+    ("reproduce", "confirmed"): "patch",
+    ("reproduce", "missing_input"): "intake",
+    ("patch", "candidate_ready"): "verify",
+    ("verify", "wrong_output"): "patch",
+    ("verify", "passed"): "review",
+    ("review", "needs_change"): "patch",
+    ("review", "approved"): "ready",
+}
+
+def next_stage(stage, outcome):
+    try:
+        return ROUTES[stage, outcome]
+    except KeyError:
+        raise ValueError(f"Unhandled transition: {stage}/{outcome}")
+```
+
+**明確拒絕未知的轉移**,意外的結果才不會變成「不小心批准」。作者也說清楚這只是路由邏輯,還需要各階段的 handler、持久化狀態,以及解讀結果的 runner。
+
+```mermaid
+flowchart LR
+    C["contract<br/>定義匯出"] --> R["reproduce<br/>保存失敗輸入"]
+    R -->|"confirmed"| P["patch<br/>改根因"]
+    R -->|"missing_input"| I["intake<br/>補輸入"]
+    P -->|"candidate_ready"| V["verify<br/>打開實際檔案"]
+    V -->|"wrong_output"| P
+    V -->|"passed"| RV["review<br/>對照契約"]
+    RV -->|"needs_change"| P
+    RV -->|"approved"| OK["ready"]
+    X["未列出的 stage/outcome"] -.->|"ValueError"| STOP["停下交人"]
+    style OK fill:#2ecc71,color:#fff
+    style STOP fill:#e74c3c,color:#fff
+```
+
+![拆開調查、合併證據:REPRODUCE → FORMATTER / COMPATIBILITY 並行 → JOIN → PATCH](assets/harness-loop-graph-troubleshooting-map/relivs-04-split-join.jpg)
+
+*圖 4:兩個問題可以並行查:表頭從哪裡產生?哪些既有格式必須繼續相容?兩邊的發現要先在 JOIN 會合、解決衝突,再交給唯一負責人寫 patch。*
+
+- JOIN 要檢查必要分支都做完了,而且輸出彼此不矛盾。例如一個 worker 假設欄位順序固定、另一個提議按字母排序,這個衝突要由負責人**對照契約**來裁決。
+- **並行只在縮短「獨立工作」時才有價值**。每個 worker 都在等同一個缺的輸入、或都在改同一個檔案時,並行就只是額外負擔。
+
+![失敗的檢查需要回郵地址:CONTRACT → REPRODUCE → PATCH → VERIFY → REVIEW → READY](assets/harness-loop-graph-troubleshooting-map/relivs-05-failed-check-return.jpg)
+
+*圖 5:VERIFY 發現輸出錯誤只退回 PATCH,不從頭重來。交接時存「目前階段 + 產出物路徑 + 已接受的決策」,以及做過的檢查、剩下的缺陷、下一個有用的動作。保留有效的工作,只修失敗的那個階段。圖下註明「這是示意的匯出流程,描述的是設計,不是實際部署過的執行」。*
+
+### 8.5 三層合起來,加上「不重複副作用」
+
+- **合體**:Harness 暴露 repo、失敗輸入、瀏覽器、檢查和工作狀態;Graph 標出目前在重現、實作、驗證或審查哪一段;每一段內部由 Loop 處理。
+- **交付物**:patch、實際檢查過的輸出、真的跑過哪些檢查,以及剩下的缺口。formatter 檢查通過是有用的證據,但**不能取代去檢查應用真正的下載路徑**。
+- **續跑前**:存一個一致的 checkpoint,包括目前階段、輸入版本、產出物路徑、已接受的決策、檢查與下一步。重啟時先確認檔案還和紀錄對得上。
+- **外部動作要特別小心**:建立工單後逾時,你並不知道工單到底建了沒有。盲目重試可能建出重複的。要保存操作識別碼,重試前先查外部狀態:
+
+```text
+Operation: create review ticket for export-fix-042
+State: response timed out; result unknown
+Next: search for that operation's ticket before creating another
+```
+
+  這筆紀錄比一律標「failed」有用,因為它把「結果不確定」這件事保留給下一輪去解決。發布、付款、發訊息都適用:重讀一個檔案和重發一則訊息的後果不同,runner 應該分開處理。
+- **作者的速查表**(原文本身就只填了前兩列的修正欄):
+
+| 症狀 | 先查 | 有用的修正 |
+|---|---|---|
+| Agent 改錯模組 | Harness | 修正專案地圖與目前輸入 |
+| 同一個錯誤一再出現 | Loop | 用失敗證據改變下一步 |
+| 一個缺陷讓全部重來 | Graph | (原文空白;依前文應是補「退回到失敗階段」的路由) |
+| 新 session 重做舊工作 | 保存的狀態 | (原文空白;依前文應是補 WORKSTATE 交接檔) |
+| 測試通過、交付的檔案壞掉 | 驗證 | (原文空白;依前文應是改成檢查實際下載的檔案) |
+
+  作者提醒這些只是起始診斷,不證明單一原因;要追到結果**最早偏離契約的那一點**。
+
+- **怎樣才算升級**:從真實需求建一小組案例(原始失敗、正常匯出、空匯出、中斷的執行、缺依賴),每次改動都對同一組案例比較。修好空匯出卻弄壞正常匯出的新 prompt 不算升級;加了 Agent、你自己要做的協調反而變多,也不算。追蹤的指標包括:對照原始條件的完成度、重複被糾正的次數、重試中丟失的有效工作、交付時仍需要的人工介入。時間和用量用實際紀錄,**量不到的就寫未知**。
+- **換題材也通用**:研究任務的產出物變成有證據支撐的簡報,失敗的檢查變成一條有爭議的主張;內容任務則變成對照事實與已採用範例檢查過的草稿。
+
+### 8.6 查證
+
+| 項目 | 結果 | 說明 |
+|---|---|---|
+| 修正後的 `export_csv` 通過 `check_empty_export` | ✅ 已核實 | 本機 Python 實跑:空資料輸出 `'email,plan\r\n'`、有資料輸出 `'email,plan\r\na@b,pro\r\n'`,檢查通過。另寫一個「依第一列推欄位、零筆回空字串」的壞版本,同一檢查會失敗,可見這個驗收真的抓得到原 bug |
+| `next_stage` 拒絕未知轉移 | ✅ 已核實 | `next_stage("verify","timeout")` 丟出 `ValueError: Unhandled transition: verify/timeout` |
+| 轉移表可直接當完整流程用 | ⚠️ 需修正 | 實際檢查 `ROUTES`:`intake` 沒有任何出口(補完輸入後回不到 `reproduce`);`patch` 也沒有 `blocked` 之類的失敗出口。原文說它只是「路由邏輯起點」,照抄時要補這兩條,否則一進 `intake` 就卡死 |
+| 「生產匯出還要處理試算表公式」 | ✅ 已核實並補充 | 範例 formatter 不做任何跳脫:`=HYPERLINK(1)` 會原樣寫進 CSV。OWASP〈CSV Injection〉建議儲存格不可以 `=`、`+`、`-`、`@`、Tab、CR、LF(以及全形 `＝＋－＠`)開頭,並警告 Excel 存檔再開可能把跳脫拿掉 |
+| `DictWriter` 遇到多出來的欄位 | 補充 | 預設 `extrasaction="raise"`,資料列多一個 key 會丟 `ValueError: dict contains fields not in fieldnames`。「欄位名與順序不變」的契約下這反而是好事,但要寫進驗收 |
+| 「保存操作 ID,重試前先查外部狀態」 | ✅ 已核實(業界做法) | Stripe API 文件〈Idempotent requests〉:建立或更新物件時帶 idempotency key,連線錯誤後可安全重試,不會建出第二個物件;建議用 V4 UUID、最長 255 字元、v1 金鑰至少保留 24 小時。作者的寫法是沒有冪等支援時的手動版 |
+| 速查表 | ⚠️ 原文不完整 | 五列中只有兩列填了修正欄,上表補的三格是依前文推定,不是作者原話 |
+| 引用數據、論文 | — | 全文沒有引用任何數據或研究,屬經驗性的實作指南,沒有可查的外部主張 |
+
+### 8.7 應用案例:把本倉庫的排程 A 套上這張施工圖
+
+- **完成定義**:排程 A 現在以「commit 推上去且 `HEAD == origin/main`」當完成,屬於 8.1 說的「可檢查行為」。但它沒檢查「筆記的時間戳連結真的能跳到對的地方」,等於 formatter 通過、下載路徑沒驗。可以補一個 `check_timestamps.py`,抽查筆記內 `t=` 連結與逐字稿 `[m:ss]` 相差是否剛好 10 秒。
+- **狀態檔**:`SCHEDULES.md` §5 的順延清單就是 `WORKSTATE.md`,寫的是「哪支片沒做、為什麼(要 Whisper、要併週報)」,而不是「快好了」,符合 8.2。
+- **外部副作用**:`git push` 遇到 LFS locksverify 錯誤時,改用 `-c lfs...locksverify=false` 重推,並用 `git rev-parse HEAD origin/main` 確認遠端狀態後才把收件匣資料夾改名 `done-`。這正是 8.5 的「先查外部狀態,再做不可逆的下一步」。
+- **轉移表的盲點**:如果把排程 A 寫成 `ROUTES`,「字幕抓不到」要回到 Whisper 階段;「Whisper 名額用完」要走到順延,而不是丟錯。這對應 8.6 抓到的 `intake` 沒出口問題:**每個非成功的結果都要有一條出路,包括「交給人」。**
+
+---
+
 ## 應用案例
 
 ### 案例 1|把決策表貼在團隊的 on-call 手冊裡
@@ -260,6 +485,10 @@ flowchart LR
   - 本文依該片**官方簡體中文字幕**整理並轉寫為繁體中文(非 Whisper 轉錄)。
 - 原始長文:X 上作者 **beamnxw**,〈Agent Harness Engineering vs Loop Engineering vs Graph Engineering〉(約 58 萬瀏覽、6.5 萬收藏)。影片中引用的框架文件包括 LangChain、LangGraph、OpenAI Agents SDK、AutoGen;持久化那條經驗源自 Anthropic 在多會話程式碼生成上的公開踩坑紀錄。
 - 影片另提及的社群討論:Reddit 的「戴帽子的 cron job」之爭、dailydoseofds 的 context rot 分析、從業者用 pgvector 檢索砍掉 5 倍上下文的實操。
+- Relivs(@Rel1vs337,X 長文),〈Harness, Loops and Graphs: How To Setup AI Agents That Really Cooking (full guide)〉(2026-12-11):<https://x.com/Rel1vs337/status/2131402716123406647>(文章 ID 2131333732636262400;全文、程式碼區塊與 5 張配圖經 fxtwitter API 取得,§8 程式碼在本機 Python 實跑)
+- OWASP,〈CSV Injection〉:<https://owasp.org/www-community/attacks/CSV_Injection>
+- Stripe API Reference,〈Idempotent requests〉:<https://docs.stripe.com/api/idempotent_requests>
+- Python 文件,`csv.DictWriter`:<https://docs.python.org/3/library/csv.html#csv.DictWriter>
 - 延伸(本庫):[Loop Engineering 實務:怎麼設計、什麼任務值得](./loop-engineering-when-and-how-gary-chen.md) · [Harness 演進史](./harness-engineering-evolution.md) · [Codex Multi-agent V2 與 Graph Engineering](../applications/codex-multi-agent-v2-graph-engineering.md) · [Bitter Lesson:模型變強後砍舊 prompt](./bitter-lesson-cut-old-patterns.md)
 
 ## 相關筆記
@@ -268,3 +497,5 @@ flowchart LR
 - [[ai-harness-explained]] — 釐清 harness 的兩種含義
 - [[loop-vs-graph-debate-engineering-view]] — Loop 與 Graph 之爭的工程視角
 - [[graph-engineering-node-edge-state]] — Graph 的節點、邊與狀態設計
+- [[long-running-agents-goal-evaluation]] — 長時間 Agent 的目標與獨立評估(對應 §8.1 驗收契約)
+- [[shopify-helix-checkpoints-and-gates]] — checkpoint 與關卡的實務版(對應 §8.5 續跑)
