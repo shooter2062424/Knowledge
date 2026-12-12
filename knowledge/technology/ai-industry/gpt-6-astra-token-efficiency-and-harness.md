@@ -838,6 +838,7 @@ flowchart TD
 ## 相關筆記
 
 - [[gpt-6-2-astra-sol-reliability-regression-theo-system-card-why-qq]] — 後續:GPT-6.2 Astra/Sol 的可靠度退步訊號(Theo、AA、System Card)
+- [[gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia]] — 後續:GPT-6.3 Astra 發布,原生音視訊、持久模式與成本對比(Gary Chen、Why QQ、Mia)
 
 ## 來源
 

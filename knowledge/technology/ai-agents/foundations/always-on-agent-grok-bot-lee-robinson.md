@@ -4,6 +4,7 @@
 > 原課堂:Stanford CS146S《The Modern Software Developer》客座課〈How always-on agents work〉,講者 Lee Robinson(前 Vercel 副總、前 Cursor,Cursor 併入 SpaceX 後做 Grok 模型訓練)——[原始課堂影片](https://www.youtube.com/watch?v=L1OBRtfPS34)。
 > 增補(2026-11-05):§7 加入 Gary Chen〈Grok Bot 新手教學,30 分鐘學會!〉(`nnTqbMhKr3E`)的使用者端實戰與查核。
 > 增補(2026-11-08):§8 加入 YAHA學堂〈Grok Bot 極速入門版教程〉(`8tmDJ9ZuFc8`)的四 Bot 接力示範(Whisper 轉錄,Bot 名稱以畫面核對)。
+> 增補(2026-12-13):§9 加入 Gary Chen〈我最近最愛的 3 隻 Grok Bot,進階玩法一次分享〉(`E13hO2u29wA`,2026-12-12,14 分 8 秒,官方 zh-TW 字幕):MetaBot(Lauren Tan 的 dr eggbot v2)、AI 產品經理 bot、期望值決策顧問,並對照 Grok Bot 官方文件(Pages、Routines、觸發器、模板)。作者推廣自家 Skool 付費社群,付費內容未取得、未轉述。
 > ⚠️ **本文是二手整理**(AI懶人報的中文重述),未逐句對照原課堂英文影片。
 > ⚠️ **設定值(閒置 2 分鐘關機、安全審查 15 秒沒回應就擋、profile 最多 100 條 / 4,000 字元、工具說明 4,000 字元以內)來自講者投影片,是 Grok Bot 一家公司的做法**;**Firecracker、Temporal 的使用與「模型審得比人好」是講者自己的說法,官方文件沒有公開**(影片說明欄原話)。
 
@@ -13,6 +14,8 @@
 
 > ⭐⭐⭐ **Always-on agent 其實大部分時間都在睡覺。** 它厲害的地方不是一直開著,而是**隨時叫得醒、醒來接得上**。
 > 做法的核心只有一條:**把狀態跟運算分開**——agent 的迴圈放在 server,自己的雲端電腦閒置就關機,記憶、排程、技能、對話全部存在資料庫與檔案。
+>
+> 使用者端補充(§9):**一隻 bot 只做一件事,先定目標再定流程,寫清楚不准做的事,再用排程讓它定期自我檢討**。官方文件證實 Routines 最短間隔 5 分鐘、每隻 bot 最多 50 個、每次執行都扣用量;Pages 是 bot 會持續更新的同一頁,可在頁面局部留言送回對話。
 
 ---
 
@@ -421,6 +424,142 @@ flowchart TD
 ### 6. 應用案例:小店「算帳 → 查核 → 人拍板」三棒
 > 情境:你開手搖飲店,每週有銷售匯出表。建三個 Bot:**算帳**(列公式、不動原檔)、**文案**(寫週末活動貼文)、**查核**(只挑沒資料支持的說法,如「全台最低價」)。每週把新表丟給統籌,看交接訊息確認三棒都跑過,結果只當草稿;備貨量仍由你依庫存與人力決定。
 
+## 九、進階玩法:MetaBot、AI 產品經理、期望值決策顧問(2026-12-13 增補)
+
+> 來源:Gary Chen〈我最近最愛的 3 隻 Grok Bot,進階玩法一次分享〉(`E13hO2u29wA`,2026-12-12,848 秒,官方 zh-TW 字幕),是 §7 新手教學的續集([0:00](https://www.youtube.com/watch?v=E13hO2u29wA&t=0s))。
+> ⚠️ **立場:** 說明欄第一行推廣作者的 Skool 社群(「完整文章還有提示詞模板」),片中說 AI PM 的 prompt 放在「Skool AI 實戰營」([9:39](https://www.youtube.com/watch?v=E13hO2u29wA&t=569s)),另有會員影片講其他 bot 的完整提示詞([13:42](https://www.youtube.com/watch?v=E13hO2u29wA&t=812s))。**付費內容本筆記未取得、未轉述**;同日的會員限定影片也沒有納入。
+> 以下 bot 的使用成果(提案內容、期望值結果)是作者自己的實測畫面與口述,無法重現;Grok Bot 的功能與限制已對照官方文件,見本節查證表。
+
+### 1. 三隻 bot 的定位
+
+```mermaid
+flowchart LR
+    M["MetaBot<br/>dr eggbot v2<br/>幫你造其他 bot"] -->|"定目標、劃邊界、<br/>設自我檢查排程"| P["AI 產品經理 bot<br/>每兩天讀資料庫提案"]
+    P -->|"依任務性質派工"| C["Claude Code / Codex /<br/>Antigravity<br/>裝在雲端電腦"]
+    P -->|"狀態寫回"| G["Pages 開發看板<br/>留言送回對話"]
+    D["決策顧問 bot<br/>期望值與機會成本"] -.->|"決定做什麼"| P
+```
+
+作者自己的分法:前兩隻幫你**把事情做出來**,第三隻幫你**決定做什麼**——「當 AI 讓做東西這件事變得幾乎免費,你選擇做什麼這個決策反而變得極其珍貴」([9:45](https://www.youtube.com/watch?v=E13hO2u29wA&t=575s))。
+
+### 2. MetaBot:把「造 bot 的方法論」寫成一隻 bot
+
+作者用的 MetaBot 是 **dr eggbot v2**,作者是 pstack 的 Lauren Tan([0:32](https://www.youtube.com/watch?v=E13hO2u29wA&t=22s);pstack 見 [[pstack-poteto-mode-cursor-plugin]])。模板頁寫的是「Designs tight, single-job Grok Bots」,並註明這是**第三方使用者做的 bot,不是官方出品**,加入時要接受第三方 bot 條款(已核實,見查證表)。
+
+作者說這隻 bot 的價值在於:**之後造出來的每一隻 bot 品質都一致**,不會因為哪天趕時間隨手湊 prompt 就造出難用的 bot([0:21](https://www.youtube.com/watch?v=E13hO2u29wA&t=11s))。他轉述 Lauren 的自動化三關鍵([1:12](https://www.youtube.com/watch?v=E13hO2u29wA&t=62s)):
+
+| 關鍵 | 做法 | 例子 |
+|---|---|---|
+| ① Thinking in goal, not process | 先寫最終目標,不要先寫步驟;沒有非走不可的流程就讓 AI 自己想 | 「寄確認信給客戶」只是手段,目標是「把訂單留住、增加收入」([1:56](https://www.youtube.com/watch?v=E13hO2u29wA&t=106s)) |
+| ② 把隱性知識教給它 | 你試錯很久才磨出的流程才值得教;用語音像帶新人一樣 brain dump,不要逐字修句子(修句子時會漏掉關鍵判斷) | 說出你會看哪些信箱、Slack、開哪些工具、最後怎麼檢查([2:29](https://www.youtube.com/watch?v=E13hO2u29wA&t=139s)) |
+| ③ 劃邊界 | 一隻 bot 一件事、一種風格、不塞多餘工具;**寫清楚絕對不能做的事** | 盯社群熱點的偵察兵 bot 絕不准自己發文([3:21](https://www.youtube.com/watch?v=E13hO2u29wA&t=191s)) |
+
+②的最後一步很實用:brain dump 完一定補一句「**在我點頭確認之前絕對不准動手**,先用白話覆述一遍」,一來確認它懂,二來逼自己再看一次有沒有漏([2:50](https://www.youtube.com/watch?v=E13hO2u29wA&t=160s))。
+
+**迭代機制**([3:53](https://www.youtube.com/watch?v=E13hO2u29wA&t=223s)):多數人建完 bot 就以為結束了。兩種補法:
+1. 請 bot 每次完成任務時跟你要反饋,把做得好、做不好的教訓記下來,下次照新標準做。
+2. 另建一隻檢查用 bot,定期掃你跟其他 bot 的對話紀錄,找出常做歪的地方並提出修正。
+
+作者說 dr eggbot v2 預設帶兩個健康檢查 routine([4:23](https://www.youtube.com/watch?v=E13hO2u29wA&t=253s)):`transcript-healthcheck`(平日早上掃其他 bot 最近的對話,找卡住或要重講的地方)與 `routine-healthcheck`(每週一巡所有 bot 的排程,抓浪費用量、重複或沒用的 routine)。**模板頁沒有列出 routine 清單,這兩個名稱未能核實。**
+
+⚠️ 作者提到有用戶回報 `transcript-healthcheck` 在背景跑時**讀不到別的 bot 的對話,一直失敗**,他的替代方案是讓每隻 bot 自己排程回顧自己的對話([4:43](https://www.youtube.com/watch?v=E13hO2u29wA&t=273s))。官方文件的說法可以解釋這個現象:**各 bot 有各自的角色與對話,只共用電腦**;bot 之間要傳 context 是透過私訊、群組聊天與共用檔案。文件沒有寫 bot 可以直接讀別的 bot 的對話紀錄(見查證表)。所以「每隻 bot 自己反省」才是符合產品設計的做法,不是單純繞過 bug。
+
+**實際對話示範**([4:59](https://www.youtube.com/watch?v=E13hO2u29wA&t=289s)):作者丟一句模糊需求「建一個做產品增長的行銷 bot」,dr eggbot 沒有先問要發幾篇貼文,而是先問「這個 bot 表現很好時,你最想看到哪些指標變好」,列出流量、轉換率、續訂、營收讓他選;接著確認職責範圍與可存取的資料(作者讓它連產品資料庫),最後才建 bot,並**順手把自我對話檢查設成每週排程**。
+
+### 3. AI 產品經理 bot:提案、派工、看板
+
+**派工架構**([5:39](https://www.youtube.com/watch?v=E13hO2u29wA&t=329s)):作者不讓 Grok Bot 把寫程式派到 Cursor,理由是「額度消耗太快」(作者主觀感受);改把 Codex、Claude Code、Antigravity 裝進 Grok Bot 的雲端電腦,再用一個 skill 教 bot 呼叫這些已訂閱的工具。這和 §7.3 的做法一樣。
+
+**目標與節奏**([6:05](https://www.youtube.com/watch?v=E13hO2u29wA&t=355s)):目標是留存、使用時長、增長、營收、系統穩定度、滿意度變好。**每兩天**讀一次產品資料庫,找 bug 或優化點,做成選項讓他點選。示範那天它發現本週活躍與用量下滑,提了四個提案,例如調高免費額度、看能不能提高付費轉換率([6:27](https://www.youtube.com/watch?v=E13hO2u29wA&t=377s))。
+
+**依模型特長分工**([6:52](https://www.youtube.com/watch?v=E13hO2u29wA&t=402s)):
+
+| 任務類型 | 寫的人 | 審的人 |
+|---|---|---|
+| 後端邏輯 | Codex | Claude Code + Antigravity 做 code review |
+| 複雜、需求模糊 | Claude Code 或 Antigravity(字幕寫「Antigravity 的 Neon」,所指模型未能確認) | Codex 把關 |
+
+作者特別聲明這是**主觀感受**,一個模型做到底也可以([7:08](https://www.youtube.com/watch?v=E13hO2u29wA&t=418s))。這就是 [[cross-model-review-claude-codex-harness|cross-model review]] 的思路:讓寫的人和審的人來自不同模型。
+
+**多工後遇到的兩個問題與解法**:
+1. **該回報沒回報、卡在等審核但沒人知道** → 加一個每天早上的 routine,專門巡所有沒收尾的任務,能推進就推進,需要決策的整理成清單逐一批准([7:18](https://www.youtube.com/watch?v=E13hO2u29wA&t=428s))。
+2. **提案、開發中、已完成全擠在聊天室被洗掉** → 用 **Pages** 做開發看板:哪些提案等拍板、哪些開發中、哪些上線一目了然,每跑完一個任務 bot 自己更新狀態([7:42](https://www.youtube.com/watch?v=E13hO2u29wA&t=452s))。要推進時不必回聊天室打字:打開右上角 Commenting、點卡片、留「這個幫我推進」或「這個不處理了」,一次可留好幾張,送出後留言連同卡片回到對話,bot 照每張的指示動工([8:28](https://www.youtube.com/watch?v=E13hO2u29wA&t=498s))。
+
+官方文件對 Pages 的描述(已核實):Pages 可以是報告、儀表板或追蹤表;**聊天回答會被洗掉,Page 留在 bot 的 Library,由 bot 持續更新,而且永遠改同一頁,分享出去的連結一直有效**;能放表格、圖表、篩選器、可執行 routine 的按鈕,以及打開時從已連接 app 讀即時數字的欄位。桌面版點頁面上方的 **Comment**(或 `Cmd/Ctrl+Shift+C`),點選要改的圖表、表格或標題留言,**送出下一則訊息時留言會一起送出,bot 只改你點選的部分**。
+
+**作者建議的建置順序**([8:44](https://www.youtube.com/watch?v=E13hO2u29wA&t=514s)):
+
+```mermaid
+flowchart TD
+    A["1. 用 dr eggbot v2 定目標<br/>留存、營收或其他指標"] --> B["2. 接產品資料庫的唯讀權限<br/>先做分析與提案"]
+    B --> C["3. 提案方向都對了<br/>才轉成每幾天跑的 routine"]
+    C --> D["4. 案子多到一個聊天串管不動<br/>再做 Pages 看板"]
+```
+
+作者不直接給 AI PM 模板,理由是這隻 bot 非常客製化,直接套用會多出很多對你來說是雜訊的功能([9:16](https://www.youtube.com/watch?v=E13hO2u29wA&t=546s))。他建議把影片逐字稿丟給自己的 dr eggbot v2 照著建。
+
+### 4. 決策顧問 bot:用期望值做減法
+
+作者的觀察:AI 讓能做的事暴增,如果每個想法都去做,結果是「滿地的 demo 小工具」,卻沒帶來效益([9:58](https://www.youtube.com/watch?v=E13hO2u29wA&t=588s))。他用**期望值**(Expected Value)做減法:每個結果的機率乘上對應收益或損失,全部加總([10:26](https://www.youtube.com/watch?v=E13hO2u29wA&t=616s))。
+
+作者的例子([10:33](https://www.youtube.com/watch?v=E13hO2u29wA&t=623s)):
+
+| 選項 | 計算 | 期望值 |
+|---|---|---|
+| 顧好現有業務兩個月 | 100% × 20 萬 | 20 萬 |
+| 做新點子 | 30% × 50 萬 | 15 萬 |
+| 換跑道的淨期望值 | 15 萬 − 20 萬 | **−5 萬** |
+
+(算式正確;這個例子把失敗的收益當成 0,實務上還要把失敗時的損失算進去。期望值數學的完整版見 [[trading-math-expectancy-variance-risk]]。)
+
+**生涯選擇示範**([11:10](https://www.youtube.com/watch?v=E13hO2u29wA&t=660s)):作者給 bot 三個選項:出國唸書、直接找國外工作、留台灣把事業做大。bot 沒有直接叫他選,而是:
+1. 先問問題,抓出最在乎的維度:收入、海外生活體驗、陪伴家人([11:34](https://www.youtube.com/watch?v=E13hO2u29wA&t=684s))。
+2. 把不同維度用同一把尺量:每項 0–10 分再乘上權重([11:50](https://www.youtube.com/watch?v=E13hO2u29wA&t=700s))。
+3. 對每個選項估不同結果的機率與收益,例如參考各國移民門檻估留下來的機率、依事業成長趨勢拆解留台灣的幾種結果([11:54](https://www.youtube.com/watch?v=E13hO2u29wA&t=704s))。
+4. 代回公式。結果是出國唸書期望值最低(學費加生活費高、事業暫停的機會成本高、能否留下有變數),最高的是 bot **自己多提的第四個選項**:重心放台灣把事業做大,同時用低成本保留海外發展的選擇權([12:21](https://www.youtube.com/watch?v=E13hO2u29wA&t=731s))。
+
+作者也承認有些決策沒辦法用數字算;他認為這隻 bot 的價值在於幾分鐘內把所有假設與機會成本攤開,提供另一個角度([12:46](https://www.youtube.com/watch?v=E13hO2u29wA&t=756s))。⚠️ 數字是 bot 估的,機率與權重本身就是假設,結果只能拿來檢查自己的思路,不能當成答案。
+
+**結語**([13:19](https://www.youtube.com/watch?v=E13hO2u29wA&t=789s)):三隻 bot 背後都是先有一套方法論、價值觀或思考原則,再寫進 bot,才能放心做到 AI delegation(把任務真的委派給 agent)。
+
+### 5. 和前幾章的對應
+
+| 本節做法 | 對應的前文 |
+|---|---|
+| 一隻 bot 一件事、寫清楚不准做的事 | §三.7 安全四件事;§7.5「讀大方、動手吝嗇」 |
+| 每隻 bot 自己排程回顧對話 | §五 內圈:做錯一件事 → 變成改進 |
+| 每天早上巡沒收尾的任務 | §一.4「值得找你嗎」:把需要決策的事集中送出 |
+| Pages 看板代替聊天紀錄 | §四.3 記憶分層:長期狀態不要留在對話裡 |
+| 寫程式交給自己訂閱的 coding agent | §7.1「總管一個、手腳多個」 |
+
+### 6. 應用案例
+
+**案例 A:接案工作室的「報價追蹤 bot」用 MetaBot 三關鍵設計**
+> 一開始你想說「幫我每週寄報價追蹤信」。照 ① 改寫成目標:「**提高報價成交率**,不要讓報價單超過 7 天沒回應」。照 ② 用語音講出你的判斷:「大客戶我會先打電話不寄信;報價超過 30 萬的要附案例集;對方說在比價就不要催。」最後加「我確認之前不准動手,先覆述一遍」。照 ③ 寫邊界:「只能起草,**不准自己寄信、不准改報價金額**。」再請它設每週一的 routine,整理本週成交與未回應清單,並在每次任務結束時問你哪裡要改。
+
+**案例 B:SaaS 一人開發者的 AI PM 漸進導入**
+> 第 1 週:用 MetaBot 定目標為「7 日留存率」,只給資料庫**唯讀**帳號,請它出一份分析與三個提案。第 2–3 週:你點選的提案方向都對,才請它改成每兩天跑的 routine(官方限制最短 5 分鐘一次、每次執行都扣用量,所以兩天一次很省)。第 4 週:任務多了,請它做一個 Pages 看板,三欄是「待拍板 / 開發中 / 已上線」;每週一早上用 Comment 模式一次點好幾張卡片留「推進」或「不做」,送出一則訊息就全部處理完。
+
+**案例 C:要不要接一個大案子的期望值試算**
+> 你手上有穩定月收 15 萬的維護案。現在有一個 3 個月的新案,成功交付可拿 80 萬,但你估成功率 50%,而且要暫停維護案(損失 45 萬)。請決策顧問 bot 先問你在乎的維度(收入、作品集價值、健康),各打 0–10 分並加權,再算:新案期望收入 50% × 80 萬 = 40 萬,比維護案的 45 萬少 5 萬;如果作品集價值的權重高,也許仍值得接。更好的結果可能像影片一樣出現第四個選項:跟客戶談分期交付,維護案只減量不暫停。
+
+### 7. 查證紀錄
+
+| 主張 | 影片時間 | 一手來源 | 結果 |
+|---|---|---|---|
+| dr eggbot v2 作者為 Lauren,定位是設計單一職責的 bot | [0:32](https://www.youtube.com/watch?v=E13hO2u29wA&t=22s) | [模板頁](https://x.ai/bot/rJW52lmFLtCvy2tSHcIag):「Designs tight, single-job Grok Bots」,作者 Lauren,註明第三方 bot | ✅已核實 |
+| 從連結加入模板 | [4:18](https://www.youtube.com/watch?v=E13hO2u29wA&t=248s) | [Bots 文件](https://docs.grok.com/grok-bot/bots):加入分享的模板會在你的帳號建一份副本,對方拿不到原作者的電腦、登入與對話紀錄;要接受第三方 bot 條款 | ✅已核實 |
+| 預設帶 `transcript-healthcheck`、`routine-healthcheck` 兩個 routine | [4:23](https://www.youtube.com/watch?v=E13hO2u29wA&t=253s) | 模板頁未列 routine | ❓未能核實(需加入模板後才看得到) |
+| 背景排程讀不到別的 bot 的對話 | [4:43](https://www.youtube.com/watch?v=E13hO2u29wA&t=273s) | Bots 文件:bot 各自有角色與對話、共用電腦;透過私訊、群組、共用檔案傳 context。未寫可直接讀他 bot 對話 | ⚠️需修正說法:比較像產品設計,不一定是 bug(作者也說「不知道是不是 bug」) |
+| Routine 可用白話設排程、也可由事件觸發 | [7:29](https://www.youtube.com/watch?v=E13hO2u29wA&t=439s) | [Skills, routines 文件](https://docs.grok.com/grok-bot/skills-routines-and-automations):白話寫「every weekday at 8:00 AM」;新 routine 等下次排定時間才跑;每次執行扣用量,每小時排程可能一天用掉一週額度 | ✅已核實 |
+| 觸發類型與限制 | — | [Routine triggers](https://docs.grok.com/grok-bot/routine-triggers):Schedule、Slack、GitHub、Teams、Linear、Sentry、PagerDuty、Bot email、Gmail、Webhook、Watch an app;最短間隔 5 分鐘、每 bot 50 個 routine、每 routine 8 個觸發器;Webhook 需 `Authorization: Bearer <key>` | ✅已核實(官方補充,影片未講) |
+| Pages 常駐 Library、bot 更新同一頁、可做報告/小工具/儀表板 | [7:51](https://www.youtube.com/watch?v=E13hO2u29wA&t=461s) | [Pages 文件](https://docs.grok.com/grok-bot/pages) | ✅已核實 |
+| Commenting 點卡片留言、一次多張、送回對話 | [8:31](https://www.youtube.com/watch?v=E13hO2u29wA&t=501s) | [Make and share a page](https://docs.grok.com/grok-bot/make-and-share-a-page):Comment 按鈕(`Cmd/Ctrl+Shift+C`),點元件留言,送出下一則訊息時一起送出,只改點選的部分 | ✅已核實 |
+| 把 Codex、Claude Code、Antigravity 裝進雲端電腦 | [5:53](https://www.youtube.com/watch?v=E13hO2u29wA&t=343s) | 官方概覽說支援自訂工具、可接任何 MCP 或 API,未點名這些 CLI | ❓未能核實(作者實作,與 §7.3 一致) |
+| 派到 Cursor 額度消耗太快 | [5:49](https://www.youtube.com/watch?v=E13hO2u29wA&t=339s) | 無 | ❓未能核實(主觀感受) |
+| 「Antigravity 的 Neon」 | [7:00](https://www.youtube.com/watch?v=E13hO2u29wA&t=410s) | 官方字幕原文如此,沒找到對應模型名 | ❓未能核實(推定為字幕誤植) |
+| 期望值算式 30% × 50 萬 = 15 萬、淨 −5 萬 | [10:43](https://www.youtube.com/watch?v=E13hO2u29wA&t=633s) | 自行驗算 | ✅已核實(失敗收益設為 0) |
+
 ## 應用案例
 
 ### 案例 1:本倉庫的 session-only cron 就是「沒有 server 的 always-on」
@@ -485,8 +624,15 @@ flowchart TD
 
 - [[meta-muse-beginner-guide-instagram-threads-gary-chen]] — Gary Chen 新手教學:Muse 註冊、介面、IG/Threads 連接器與權限設定
 - [[issue-102]] — 同主題:GitHub Weekly 第 102 期:個人 AI 助理、React 生成影
+- [[pstack-poteto-mode-cursor-plugin]] — dr eggbot v2 作者 Lauren Tan 的 pstack(§9 MetaBot)
+- [[orca-bots-how-many-bots-to-build-ai-suifeng]] — 要建幾隻 bot、一隻 bot 一件事的分工思路
+- [[trading-math-expectancy-variance-risk]] — §9 決策顧問用到的期望值數學
 
 ## 來源
+
+- Gary Chen:〈我最近最愛的 3 隻 Grok Bot,進階玩法一次分享〉 https://www.youtube.com/watch?v=E13hO2u29wA (2026-12-12,848 秒,官方 zh-TW 字幕;§9 來源,說明欄推廣作者 Skool 付費社群)
+- dr eggbot v2 模板頁(第三方 bot,作者 Lauren) https://x.ai/bot/rJW52lmFLtCvy2tSHcIag
+- Grok Bot 官方文件:Bots https://docs.grok.com/grok-bot/bots 、Pages https://docs.grok.com/grok-bot/pages 、Make and share a page https://docs.grok.com/grok-bot/make-and-share-a-page 、Skills, routines, and automations https://docs.grok.com/grok-bot/skills-routines-and-automations 、Routine triggers https://docs.grok.com/grok-bot/routine-triggers (2026-12-13 讀取;docs.x.ai 已轉址到 docs.grok.com)
 
 - YAHA學堂:〈Grok Bot 極速入門版教程〉 https://www.youtube.com/watch?v=8tmDJ9ZuFc8 (2026-11-06,無字幕,Whisper 轉錄;§8 來源)
 - xAI 官方:Grok Bot 概覽 https://docs.x.ai/grok-bot/overview

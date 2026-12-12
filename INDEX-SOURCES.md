@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**628 個 YouTube video id**、**227 個 arXiv 編號**,涵蓋 **477 篇**筆記。
+> 統計:**632 個 YouTube video id**、**227 個 arXiv 編號**,涵蓋 **478 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(628 部,依 video id 排序)
+## YouTube(632 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -314,6 +314,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `IqvnryFzZD4` | 用 Claude Code + TradingView 蓋一條「盤前交易計畫」流水線(Humbled Trader 實作) | [knowledge/investing/ai-assisted/humbled-trader-claude-tradingview-pipeline.md](./knowledge/investing/ai-assisted/humbled-trader-claude-tradingview-pipeline.md) |
 | `IRNWXRFri2A` | 青安 3.0 上路:為什麼「最高 1500 萬」多半貸不滿?以及財政部繼承數據透露的性別轉變 | [knowledge/investing/personal-finance/qingan-3-0-and-inheritance-gender-gap.md](./knowledge/investing/personal-finance/qingan-3-0-and-inheritance-gender-gap.md) |
 | `ITniwzQy9uc` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
+| `iURy280LsuU` | GPT-6.3 Astra 發布:原生音視訊、持久模式(最長 24 小時)與「分數小贏、成本大降」(Gary Chen × Why QQ × Mia) | [knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md](./knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md) |
 | `iw1VF8HOCrk` | Attention Residuals:把注意力「轉 90 度」用在網路深度上 | [knowledge/technology/llm-internals/architecture/attention-residuals.md](./knowledge/technology/llm-internals/architecture/attention-residuals.md) |
 | `iy9-ab999VA` | 轉做 AI 應用開發的學習路線:從零基礎到 40K 架構的四個階段(白白說大模型 4 支影片合併) | [knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md](./knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md) |
 | `iYtjUFH8xB0` | 黃仁勳 12/3 參議院聽證會:一顆輝達晶片賣出後的四站,與 Megaspeed、走私、租算力新規(Why QQ × Agent 煉金術士,核實版) | [knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md](./knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md) |
@@ -594,6 +595,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `xI3MCSTlCtA` | 為什麼你買什麼跌什麼?台股散戶虧錢的底層邏輯:不是運氣,是「沒有系統」 | [knowledge/investing/strategy/retail-investor-losing-system-not-luck.md](./knowledge/investing/strategy/retail-investor-losing-system-not-luck.md) |
 | `xJ6mPg_hfaE` | 黃仁勳離任後的英偉達:5,305 億承諾與擔保怎麼拆,以及 11/17 第三季財報更新(Why QQ) | [knowledge/investing/equity-research/nvidia-ceo-exit-ecosystem-commitments-three-scenarios-why-qq.md](./knowledge/investing/equity-research/nvidia-ceo-exit-ecosystem-commitments-three-scenarios-why-qq.md) |
 | `XJ9NxOdfwJ0` | 「股價高低點不是猜的」:波段回踩支撐公式 (B−A)÷3＋A 拆解,等於 2/3 回檔位,還沒被驗證 | [knowledge/investing/technical-analysis/swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi.md](./knowledge/investing/technical-analysis/swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi.md) |
+| `XjGJHa7URPQ` | GPT-6.3 Astra 發布:原生音視訊、持久模式(最長 24 小時)與「分數小贏、成本大降」(Gary Chen × Why QQ × Mia) | [knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md](./knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md) |
 | `XJUpuOBpT-4` | DeepSeek V4 的瘋狂工程:用「不夠的資源」做出頂尖模型 | [knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md](./knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md) |
 | `XOpYP4ZTbQA` | Codex 平台化:OpenAI 把 harness 開源、模型留著 —— 以及一個「同模型換 harness 就 13.3% → 38.3%」的數字 | [knowledge/technology/ai-agents/applications/codex-as-a-platform-open-agent-harness.md](./knowledge/technology/ai-agents/applications/codex-as-a-platform-open-agent-harness.md) |
 | `XOyG9mE-6KY` | 特斯拉財報深挖:FSD 拐點、馬斯克造芯片、四象限投資邏輯與 SpaceX 合併的隱藏風險 | [knowledge/investing/equity-research/tesla-earnings-fsd-chip-spacex-four-quadrant.md](./knowledge/investing/equity-research/tesla-earnings-fsd-chip-spacex-four-quadrant.md) |
@@ -603,6 +605,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Xtc4JFO8jPA` | 「不冒險才是最大的風險」?華爾街老將的退休數學、穩定幣收益,與「散戶打不贏機構」的事實 | [knowledge/investing/strategy/retirement-risk-math-john-dagostino-coinbase.md](./knowledge/investing/strategy/retirement-risk-math-john-dagostino-coinbase.md) |
 | `XTCP1qoa3cc` | Google Agentic Engineering 課程 Day 2+3:MCP、A2A、AP2 三協定,與 Skill 上線的四地雷四防線 | [knowledge/technology/ai-agents/foundations/google-agentic-engineering-day2-3.md](./knowledge/technology/ai-agents/foundations/google-agentic-engineering-day2-3.md) |
 | `xu8g7ZhavUc` | 高油價會不會讓通膨失控?油價傳導四步檢查法(2026-10 美股大跌) | [knowledge/investing/strategy/oil-price-pass-through-inflation-checklist.md](./knowledge/investing/strategy/oil-price-pass-through-inflation-checklist.md) |
+| `XUHZnUieOqA` | GPT-6.3 Astra 發布:原生音視訊、持久模式(最長 24 小時)與「分數小贏、成本大降」(Gary Chen × Why QQ × Mia) | [knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md](./knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md) |
 | `xUqhgG2zflE` | AI 開始破解加密了嗎?Anthropic 格密碼論文與 Anthropic×OpenAI 聯合聲明是兩件事(Why QQ、橘鴉) | [knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
 | `XUQo8M5NnAE` | 不靠 AI 也能穩的五家公司:愛馬仕、Costco、Cheesecake Factory、法拉利、Mastercard(Nick 清單與核實) | [knowledge/investing/equity-research/ai-proof-five-moat-stocks-nick.md](./knowledge/investing/equity-research/ai-proof-five-moat-stocks-nick.md) |
 | `XvmixEXPT3Q` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
@@ -630,6 +633,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `YRZnUoGrsh0` | 五個開源英語學習專案:從聽力訓練流程到「把每天看的英文網頁變成教材」 | [knowledge/technology/applied-ai/language-learning/five-open-source-english-learning-tools.md](./knowledge/technology/applied-ai/language-learning/five-open-source-english-learning-tools.md) |
 | `Ysn-gNHi5o8` | Stable Diffusion 是如何畫畫的:U-Net、CLIP、VAE 三個零件與「一路對 AI 說謊」 | [knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md](./knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md) |
 | `ytT4-lGEf6A` | Vibe Coding 全解:模型、Agent、工作流三層,以及「需求 → 設計 → 任務 → 子 Agent」實戰流程(程序员老王) | [knowledge/technology/ai-productivity/vibe-coding-stack-model-agent-workflow.md](./knowledge/technology/ai-productivity/vibe-coding-stack-model-agent-workflow.md) |
+| `yvVo3eq0UKE` | GPT-6.3 Astra 發布:原生音視訊、持久模式(最長 24 小時)與「分數小贏、成本大降」(Gary Chen × Why QQ × Mia) | [knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md](./knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md) |
 | `yVvW0NaWe40` | 現在正在主導的 5 個程式設計概念 | [knowledge/technology/system-design/dominating-programming-concepts.md](./knowledge/technology/system-design/dominating-programming-concepts.md) |
 | `YWUq-yBD_3s` | Nano Banana 3:圖層拆分、透明背景、可編輯 SVG——對照 Google 官方部落格與模型卡(橘鸦 Juya 早報 12/9) | [knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) |
 | `Yzpx4Xaigms` | Task Decomposition:把「給人看的 SOP」拆成「agent 跑得動的工作流」 | [knowledge/technology/ai-agents/foundations/task-decomposition-agentic-workflow.md](./knowledge/technology/ai-agents/foundations/task-decomposition-agentic-workflow.md) |

@@ -161,6 +161,7 @@ flowchart TD
 - [[prompting-claude-fable-5-2-official-guide-checklist-why-qq]] — 同主題:Fable 5.2 該怎麼下提示:Anthropic 官方提示指南的十項調整與影
 - [[blender-threejs-three-ways-glb-mcp-code-only-oceanads]] — Blender MCP 與 Three.js 的三種 3D 做法
 - [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]] — 同一個模型的另一組長時間實驗與 harness
+- [[gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia]] — 後續:GPT-6.3 Astra 發布,原生音視訊、持久模式與成本對比(Gary Chen、Why QQ、Mia)
 
 ## 來源
 

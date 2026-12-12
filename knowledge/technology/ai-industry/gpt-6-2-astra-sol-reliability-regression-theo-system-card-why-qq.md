@@ -132,6 +132,7 @@ flowchart TD
 - [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]] — Fable 5.2 的長任務表現
 - [[agent-verification-before-scale-lauren-tan-reaction]] — 先驗證再放大
 - [[gemini-4-neon-harness-swe-sweep-12-8-vs-39-why-qq]] — 同週 Gemini 4 Neon:換 harness 成績差三倍
+- [[gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia]] — 後續:GPT-6.3 Astra 發布,原生音視訊、持久模式與成本對比(Gary Chen、Why QQ、Mia)
 
 ## 七、來源
 
