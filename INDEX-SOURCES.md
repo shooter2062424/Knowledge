@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**632 個 YouTube video id**、**227 個 arXiv 編號**,涵蓋 **478 篇**筆記。
+> 統計:**633 個 YouTube video id**、**227 個 arXiv 編號**,涵蓋 **478 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(632 部,依 video id 排序)
+## YouTube(633 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -629,6 +629,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Ynv_WYO_slw` | Understand-Anything vs Graphify:把 codebase 變成知識圖譜給 AI 查,實測對比 | [knowledge/technology/dev-tools/understand-anything-vs-graphify.md](./knowledge/technology/dev-tools/understand-anything-vs-graphify.md) |
 | `yOExQX0j19g` | 把訓練過程開源:小米 MiMo-V2.6 的 RL 即時儀表盤,與「RL 的主要矛盾已從演算法轉到工程」 | [knowledge/technology/llm-internals/architecture/xiaomi-mimo-v26-rl-live-dashboard-scaling.md](./knowledge/technology/llm-internals/architecture/xiaomi-mimo-v26-rl-live-dashboard-scaling.md) |
 | `YoQtlLDjk0I` | 自架 Hermes Agent 新手教學:VPS 部署、接模型、記憶與 Skills、排程、Kanban 與 /goal(Gary Chen) | [knowledge/technology/ai-agents/applications/hermes-agent-self-hosted-beginner-guide-gary-chen.md](./knowledge/technology/ai-agents/applications/hermes-agent-self-hosted-beginner-guide-gary-chen.md) |
+| `Yq3Z-LydX0E` | Nano Banana 3:圖層拆分、透明背景、可編輯 SVG——對照 Google 官方部落格與模型卡(橘鸦 Juya 早報 12/9) | [knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) |
 | `yrnGrdPZx_U` | AI 額度老是不夠用?三招省 Token:丟掉、縮減、打折 | [knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md](./knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md) |
 | `YRZnUoGrsh0` | 五個開源英語學習專案:從聽力訓練流程到「把每天看的英文網頁變成教材」 | [knowledge/technology/applied-ai/language-learning/five-open-source-english-learning-tools.md](./knowledge/technology/applied-ai/language-learning/five-open-source-english-learning-tools.md) |
 | `Ysn-gNHi5o8` | Stable Diffusion 是如何畫畫的:U-Net、CLIP、VAE 三個零件與「一路對 AI 說謊」 | [knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md](./knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md) |
