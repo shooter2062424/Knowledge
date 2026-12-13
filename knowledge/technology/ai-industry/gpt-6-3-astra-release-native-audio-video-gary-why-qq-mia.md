@@ -328,6 +328,7 @@ flowchart TD
 - [[gemini-4-neon-harness-swe-sweep-12-8-vs-39-why-qq]] — 同一模型換外殼分數差三倍,對照 AA Coding Agent Index
 - [[long-running-agents-goal-evaluation]] — 長時間 Agent 的目標、驗收與成本,對應持久模式
 - [[openai-devday-2026-dots-sol-codex]] — OpenAI 的 Codex 與模型產品線脈絡
+- [[mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax]] — 後續:Astra 聽鍵盤聲還原打字(未核實)與聲學側通道研究、Gemini 跟進持久模式、Pro 100 月卡
 
 ## 來源
 

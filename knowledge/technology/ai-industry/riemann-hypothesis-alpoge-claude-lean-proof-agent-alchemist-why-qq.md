@@ -186,6 +186,7 @@ flowchart LR
 - [[karpathy-ai-capability-funnel-perception-gap]] — AI 能力與外界認知落差的另一個視角
 - [[matt-pocock-skills-teardown]] — 影片提到的 Data Clumps 指引詞出處
 - [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 另一個 AI 數學成果:整數乘法低於 n log n 與「人類讀不懂、問 Claude」的 Harvey 案例
+- [[mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax]] — 後續:Alpöge 12/7 宣布 abc 與 ERH、OpenAI 12/12 的 Dedekind ERH 證明與 Sutherland 用 Claude Code 檢查
 ## 來源
 
 - 影片:[AI Has Cracked the Riemann Hypothesis: Where Should You Focus(Gary Chen,2026-12)](https://www.youtube.com/watch?v=lAeB3KZljss)(字幕,時間連結見第八節)

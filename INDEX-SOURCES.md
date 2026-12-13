@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**635 個 YouTube video id**、**227 個 arXiv 編號**,涵蓋 **480 篇**筆記。
+> 統計:**636 個 YouTube video id**、**228 個 arXiv 編號**,涵蓋 **481 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(635 部,依 video id 排序)
+## YouTube(636 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -297,6 +297,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `hZ6fSjPGQWM` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `HzvpACdLsms` | 100 萬上下文為什麼貴、又為什麼會變笨?從 MHA、MQA、GQA 到 MLA、DSA、CSA | [knowledge/technology/llm-internals/architecture/long-context-attention-mha-to-csa-xuanyuan.md](./knowledge/technology/llm-internals/architecture/long-context-attention-mha-to-csa-xuanyuan.md) |
 | `I-PMiyYZkrs` | 你以為健康,其實天天慢性發炎:四個敵人與四個對策 | [knowledge/health/wellness/chronic-inflammation-four-enemies.md](./knowledge/health/wellness/chronic-inflammation-four-enemies.md) |
+| `i0gUlZosWJ0` | 碼上 AI 日報 2026-12-13:OpenAI 也證出黎曼猜想(Claude Code 幫忙驗)、Astra 聽鍵盤聲還原打字、Claude 幫人申訴房產稅(Mia + 一手來源核實) | [knowledge/technology/ai-industry/mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax.md](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax.md) |
 | `I3bnBM4vNnY` | LLMentalist 效應:AI 像通靈師一樣「冷讀」你,以及驗證器能管到哪裡為止 | [knowledge/technology/ai-productivity/llmentalist-effect-cold-reading-and-verifiers.md](./knowledge/technology/ai-productivity/llmentalist-effect-cold-reading-and-verifiers.md) |
 | `i6Q7bXnWGlM` | Claude Code 30 個藏得最深的快捷鍵與功能:暫存、插隊、回退與 Agent 視圖 | [knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md](./knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md) |
 | `i6ynxFOfkFU` | Claude Fable 5.2:1000 個 Agent 的兩場實驗(作業系統原型與費馬大定理形式化),以及能搬進專案的四層檢查表(Why QQ) | [knowledge/technology/ai-industry/claude-fable-5-2-1000-agents-os-fermat-harness-why-qq.md](./knowledge/technology/ai-industry/claude-fable-5-2-1000-agents-os-fermat-harness-why-qq.md) |
@@ -666,7 +667,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(227 篇,依編號排序)
+## arXiv(228 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -753,6 +754,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2307.03172` | Agent 長期記憶分層設計:別把一切丟進向量庫(四層記憶 + LVP + 雙時間戳 / 三層記憶 + 影子 Agent) | [knowledge/technology/ai-agents/memory-retrieval/agent-long-term-memory-layered-design-baibai.md](./knowledge/technology/ai-agents/memory-retrieval/agent-long-term-memory-layered-design-baibai.md) |
 | `2307.03172` | 到底需不需要 GraphRAG?9 種 RAG 方案實測對照 + 脈絡優化省 19–53% token | [knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md](./knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md) |
 | `2307.09288` | 一支影片搞懂 LLM 底層邏輯:預訓練、SFT、RLHF,以及 Karpathy 三年前的預言有幾個成真(Gary Chen 導讀) | [knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md](./knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md) |
+| `2308.01074` | 碼上 AI 日報 2026-12-13:OpenAI 也證出黎曼猜想(Claude Code 幫忙驗)、Astra 聽鍵盤聲還原打字、Claude 幫人申訴房產稅(Mia + 一手來源核實) | [knowledge/technology/ai-industry/mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax.md](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax.md) |
 | `2309.06180` | 30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白說大模型 2 支影片合併) | [knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) |
 | `2309.06180` | 推論引擎為什麼有這麼多?llama.cpp、vLLM、SGLang、TensorRT-LLM 各自在解哪個問題 | [knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md](./knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md) |
 | `2309.06180` | vLLM 為什麼能讓同一張 GPU 多扛幾倍請求:KV cache、PagedAttention、連續批處理與常用參數(小白debug) | [knowledge/technology/llm-internals/inference/vllm-pagedattention-engine-parameters-xiaobai-debug.md](./knowledge/technology/llm-internals/inference/vllm-pagedattention-engine-parameters-xiaobai-debug.md) |
