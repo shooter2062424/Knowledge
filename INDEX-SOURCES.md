@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**634 個 YouTube video id**、**227 個 arXiv 編號**,涵蓋 **479 篇**筆記。
+> 統計:**635 個 YouTube video id**、**227 個 arXiv 編號**,涵蓋 **480 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(634 部,依 video id 排序)
+## YouTube(635 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -246,6 +246,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `FESIfabbzy8` | 為什麼 Anthropic 工程師棄 Markdown 改用 HTML:當「理解」變成真正的瓶頸 | [knowledge/technology/ai-productivity/anthropic-html-work-pages.md](./knowledge/technology/ai-productivity/anthropic-html-work-pages.md) |
 | `fHh0y240SMw` | 幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(gdymind,核實版) | [knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) |
 | `FJxgz5pN4wU` | Pi Agent:用「留白」的極簡 harness,對沖 agent 框架的易變 | [knowledge/technology/ai-agents/foundations/pi-agent-minimal-harness.md](./knowledge/technology/ai-agents/foundations/pi-agent-minimal-harness.md) |
+| `fKEzvjY3sDE` | 每個人都有 AI,理財還能靠什麼贏?Morgan Housel:優勢從「資訊」移到「行為」(Agent 煉金術士) | [knowledge/investing/strategy/morgan-housel-ai-everyone-has-ai-edge-behavior-agent-alchemist.md](./knowledge/investing/strategy/morgan-housel-ai-everyone-has-ai-edge-behavior-agent-alchemist.md) |
 | `fKoWrF49Qo8` | 川普第二任期的賺錢秘笈:從地產 IP 到加密貨幣 | [knowledge/investing/strategy/trump-second-term-income-sources-2025.md](./knowledge/investing/strategy/trump-second-term-income-sources-2025.md) |
 | `FmIUUT-TXHs` | 別跟單一模型「結婚」:Model Agnostic 才是槓桿位置 | [knowledge/technology/ai-productivity/model-agnostic-ai-workflow.md](./knowledge/technology/ai-productivity/model-agnostic-ai-workflow.md) |
 | `FmzFqM-kf0A` | AI 算力與 Token 經濟學:當「省錢神話」撞上天價帳單 | [knowledge/technology/ai-industry/ai-compute-token-economics.md](./knowledge/technology/ai-industry/ai-compute-token-economics.md) |

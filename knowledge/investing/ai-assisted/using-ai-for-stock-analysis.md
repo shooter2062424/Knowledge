@@ -50,6 +50,7 @@
 - [[humbled-trader-claude-tradingview-pipeline]] — 盤前計畫流程的實作版本
 - [[ai-algo-trading-claude-jesse]] — 強調驗證流程而非單一策略
 - [[issue-112]] — 同主題:GitHub Weekly 第 112 期:DeepSeek V4 開源、GPT
+- [[morgan-housel-ai-everyone-has-ai-edge-behavior-agent-alchemist]] — AI 會諂媚:Housel 的警告與反諂媚提問範例
 
 ## 來源
 

@@ -220,6 +220,7 @@ flowchart TD
 - [[long-term-investing-six-rules-moboo]] — 長期持有的六條心法:資金期限、賣最差、大船理論
 - [[ai-proof-five-moat-stocks-nick]] — 同主題:不靠 AI 也能穩的五家公司:愛馬仕、Costco、Cheesecake Fac
 - [[buffett-five-key-investments-life-lessons-meitoujun-tribute]] — 巴菲特五筆關鍵投資與「簡單但不容易」(美投君悼念篇)
+- [[morgan-housel-ai-everyone-has-ai-edge-behavior-agent-alchemist]] — Housel:AI 讓資訊與分析普及,優勢只剩「別人恐慌時坐得住」;Morningstar 行為差距 1.2 個百分點
 
 ## 來源
 
