@@ -129,6 +129,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[fed-proactive-tightening-no-look-through-meitoujun-20261213]] — 後續:12/9 FOMC 結果,升息且點陣圖更鷹,聯準會不再 look through 供給衝擊
 - [[us-stocks-freefall-fed-put-ai-demand-meitoujun-20261122]] — 同頻道上一週:Fed Put 會先到、AI 需求決定能否續漲(本篇的前傳)
 - [[us-treasury-selloff-warsh-communication-shift]] — 沃什的溝通方式與美債拋售
 - [[nvidia-without-jensen-huang-investment-view-meitoujun]] — 同頻道:黃仁勳離開與輝達觀點

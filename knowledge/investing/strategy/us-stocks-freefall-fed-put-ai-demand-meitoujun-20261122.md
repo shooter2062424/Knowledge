@@ -125,6 +125,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[fed-proactive-tightening-no-look-through-meitoujun-20261213]] — 同頻道 12/13:12 月 FOMC 沒有轉向,作者改口短期不期待 Fed Put
 - [[nvidia-without-jensen-huang-investment-view-meitoujun]] — 同作者上一支:沒有黃仁勳的英偉達
 - [[us-stocks-five-risks-2026q4-hike-treasury-midterm]] — 2026 Q4 美股五大風險
 - [[us-stocks-rate-hike-risk-2026]] — 同作者:美股升息風險研判
