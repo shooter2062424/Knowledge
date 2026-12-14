@@ -120,6 +120,7 @@ Why QQ 的影片把 GLM-5.4 的循環機制和證據拆開講;我讀了**智譜�
 - [[system-one-models-jev-calibrated-decisions]] — Why QQ 另一篇以「架構決定能力邊界」為主題的筆記
 - [[open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind]] — 2026 開源模型注意力演化:SWA / Linear / Sparse / Compressed 四條省法與 MiniMax 退回 Full 的教訓
 - [[parallel-reconsideration-looped-drafter-speculative-decoding-gdymind]] — 同主題:Parallel Reconsideration:把 Looping 用在 speculative decoding 的 drafter
+- [[ai-morning-news-weekly-2026-12-10-to-12-14-juya]]:循環層一週內進到四個發布(MiMiMo、Inkling 2 Mini Base、Nanbeige4.3-3B、ACE Music)
 
 ## 來源
 

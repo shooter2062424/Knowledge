@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**640 個 YouTube video id**、**231 個 arXiv 編號**,涵蓋 **485 篇**筆記。
+> 統計:**645 個 YouTube video id**、**234 個 arXiv 編號**,涵蓋 **486 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(640 部,依 video id 排序)
+## YouTube(645 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -115,6 +115,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `8BN8p5xDkzw` | 日圓創 40 年新低:主導因素從「利差」換成「財政風險」,以及美日 15 年來首次聯手干預 | [knowledge/investing/strategy/yen-40-year-low-takaichi-trade-and-us-japan-intervention.md](./knowledge/investing/strategy/yen-40-year-low-takaichi-trade-and-us-japan-intervention.md) |
 | `8C4bh59FtsI` | Agent 長期記憶怎麼分:事實進 SQL、理解進向量庫、原始影音不進記憶(Google Cloud Tech) | [knowledge/technology/ai-agents/memory-retrieval/agent-memory-facts-vs-understanding-google-cloud-tech.md](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-facts-vs-understanding-google-cloud-tech.md) |
 | `8ji5vURIllM` | AI 額度老是不夠用?三招省 Token:丟掉、縮減、打折 | [knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md](./knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md) |
+| `8KsYlRUkAI8` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `8tmDJ9ZuFc8` | Always-on Agent 怎麼運作:Lee Robinson 在史丹佛 CS146S 拆解 Grok Bot | [knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md](./knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md) |
 | `8unONuKIaPs` | 給非技術人員的部署:為什麼 localhost 傳給朋友打不開,以及三個問題選平台 | [knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md](./knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md) |
 | `91yRxsdc0gA` | 這次半導體狂歡是 2000 泡沫重演嗎?五個相同、四個不同、兩個要盯的信號 | [knowledge/investing/strategy/semiconductor-2000-bubble-vs-2026-ai.md](./knowledge/investing/strategy/semiconductor-2000-bubble-vs-2026-ai.md) |
@@ -210,6 +211,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `DhZ2F9DI7PY` | 用 AI Agent + Skill 讀財報、做估值:為什麼 AI 分析股票常出錯 | [knowledge/investing/ai-assisted/ai-agent-skill-stock-research-workflow.md](./knowledge/investing/ai-assisted/ai-agent-skill-stock-research-workflow.md) |
 | `diU-Nbb1P_c` | 4 組頂級 Agent Skill:從「自我進化」到「工程／設計／內容」生產力套件 | [knowledge/technology/ai-agents/applications/top-skills-for-agents.md](./knowledge/technology/ai-agents/applications/top-skills-for-agents.md) |
 | `dJc-h7ui8wc` | LeetCode 怎麼刷最有效(上):從 0 刷到 200 題的真實心路歷程與方法 | [knowledge/career/interview-prep/leetcode-0-to-200-grinding-experience.md](./knowledge/career/interview-prep/leetcode-0-to-200-grinding-experience.md) |
+| `dK7djtWhWH0` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `doc0NQas32U` | 雙底雙頂:看的不是形態像不像,而是動能有沒有衰減 | [knowledge/investing/technical-analysis/double-top-bottom-momentum.md](./knowledge/investing/technical-analysis/double-top-bottom-momentum.md) |
 | `dThNVDU64ew` | 普通人的 AI 入局點:FDE(前線部署工程師)與應用層落地(白白說大模型 2 支影片 + Anjana FDE 路線圖 PDF 合併) | [knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md](./knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md) |
 | `dVRFSzbLR7M` | C++ 演進史:複雜性詛咒、記憶體危機,與 AI 時代的絕地反擊 | [knowledge/technology/dev-tools/cpp-evolution-complexity-ai-era.md](./knowledge/technology/dev-tools/cpp-evolution-complexity-ai-era.md) |
@@ -501,6 +503,8 @@ grep -rlF --include=*.md -- "<id>" .
 | `s3yiXTxueoI` | Harness / Loop / Graph 三層排障地圖:把「Agent 又抽風了」翻譯成可執行的排查工單 | [knowledge/technology/ai-agents/foundations/harness-loop-graph-troubleshooting-map.md](./knowledge/technology/ai-agents/foundations/harness-loop-graph-troubleshooting-map.md) |
 | `s48xeUP_2qI` | 英偉達的護城河究竟是什麼?從「CPU 為什麼跑不動大模型」一路算到 CUDA 軟體生態 | [knowledge/technology/ai-industry/nvidia-moat-memory-bandwidth-cuda-software.md](./knowledge/technology/ai-industry/nvidia-moat-memory-bandwidth-cuda-software.md) |
 | `s87lkkWk9rQ` | Claude Sonnet 5.5:價格不變、效率拉高,以及「檔位開最高反而更差」與五個會報 400 的遷移變更 | [knowledge/technology/ai-industry/claude-sonnet-5-5-release-effort-migration.md](./knowledge/technology/ai-industry/claude-sonnet-5-5-release-effort-migration.md) |
+| `SDJAmOW2f_c` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
+| `sdPCdzkPy9Q` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `se-dLUtIrIo` | 什麼是先進封裝?從有機基板到矽中介層、TSV、矽橋、玻璃基板一次看懂 | [knowledge/technology/ai-industry/advanced-packaging-explained.md](./knowledge/technology/ai-industry/advanced-packaging-explained.md) |
 | `SHRkOI0yO4Q` | 好的記憶系統贏在「會忘記」:Supermemory 拆解,與評估任何記憶方案的三個問題 | [knowledge/technology/ai-agents/memory-retrieval/supermemory-memory-layer.md](./knowledge/technology/ai-agents/memory-retrieval/supermemory-memory-layer.md) |
 | `sI_hz1p423M` | AI 寫代碼越快,系統越脆?Merz「脆弱代碼庫」與四項研究核實(Why QQ) | [knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md](./knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md) |
@@ -640,6 +644,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `yrnGrdPZx_U` | AI 額度老是不夠用?三招省 Token:丟掉、縮減、打折 | [knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md](./knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md) |
 | `YRZnUoGrsh0` | 五個開源英語學習專案:從聽力訓練流程到「把每天看的英文網頁變成教材」 | [knowledge/technology/applied-ai/language-learning/five-open-source-english-learning-tools.md](./knowledge/technology/applied-ai/language-learning/five-open-source-english-learning-tools.md) |
 | `Ysn-gNHi5o8` | Stable Diffusion 是如何畫畫的:U-Net、CLIP、VAE 三個零件與「一路對 AI 說謊」 | [knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md](./knowledge/technology/machine-learning/stable-diffusion-how-it-draws.md) |
+| `YTimoVbvA4E` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `ytT4-lGEf6A` | Vibe Coding 全解:模型、Agent、工作流三層,以及「需求 → 設計 → 任務 → 子 Agent」實戰流程(程序员老王) | [knowledge/technology/ai-productivity/vibe-coding-stack-model-agent-workflow.md](./knowledge/technology/ai-productivity/vibe-coding-stack-model-agent-workflow.md) |
 | `yvVo3eq0UKE` | GPT-6.3 Astra 發布:原生音視訊、持久模式(最長 24 小時)與「分數小贏、成本大降」(Gary Chen × Why QQ × Mia) | [knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md](./knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md) |
 | `yVvW0NaWe40` | 現在正在主導的 5 個程式設計概念 | [knowledge/technology/system-design/dominating-programming-concepts.md](./knowledge/technology/system-design/dominating-programming-concepts.md) |
@@ -671,7 +676,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(231 篇,依編號排序)
+## arXiv(234 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -905,6 +910,9 @@ grep -rlF --include=*.md -- "<id>" .
 | `2612.02442` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
 | `2612.02442` | 第 141 期:Freehand、AutoClip、Orca、CrossDesk 與 OpenUI | [knowledge/technology/github-weekly/issue-141.md](./knowledge/technology/github-weekly/issue-141.md) |
 | `2612.11280` | Sakana AutoSim:讓編程 agent 從觀測資料寫出可讀的物理模擬器(程式化回歸;Why QQ + 論文與原始碼核實) | [knowledge/technology/ai-agents/autonomy/sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq.md](./knowledge/technology/ai-agents/autonomy/sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq.md) |
+| `2612.11421` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
+| `2612.11484` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
+| `2612.13385` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `2612.16674` | ErrorBook-RSI:自我改進的 Agent 要分兩本帳,學會的記一本、弄壞的記一本 | [knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
 
 ---

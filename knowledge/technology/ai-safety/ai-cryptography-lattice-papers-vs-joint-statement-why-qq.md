@@ -162,6 +162,7 @@ done
 - [[encrypted-reasoning-traces-portable-key-flaw]]:另一個密碼學與 AI 安全的案例
 - [[flashprove-zk-proof-of-model-identity-api-gateway]]:密碼學技術用於驗證模型身分
 - [[gpt-6-astra-token-efficiency-and-harness]]:同期前沿模型與其安全取向的背景
+- [[ai-morning-news-weekly-2026-12-10-to-12-14-juya]]:後續:密碼學界聯名要求開放受防護的前沿模型存取
 
 ## 來源
 
