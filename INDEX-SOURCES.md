@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**637 個 YouTube video id**、**228 個 arXiv 編號**,涵蓋 **482 篇**筆記。
+> 統計:**638 個 YouTube video id**、**228 個 arXiv 編號**,涵蓋 **483 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(637 部,依 video id 排序)
+## YouTube(638 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -181,6 +181,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `BUHHheaKlDY` | 光刻機原理系列:從光的衍射、X 光的死路到 13.5nm EUV,再到 ASML 如何「繞過」阿貝極限 | [knowledge/technology/ai-industry/lithography-euv-light-source-and-asml-light-control.md](./knowledge/technology/ai-industry/lithography-euv-light-source-and-asml-light-control.md) |
 | `ByBLjNA3MvY` | 海鷗策略(Seagull):牛市中「不踏空又不怕跌」的三腿期權對沖 | [knowledge/investing/derivatives/seagull-options-hedge.md](./knowledge/investing/derivatives/seagull-options-hedge.md) |
 | `byCdyKQRe9A` | Claude 近期十個更新怎麼分:新手只要先做三件事(JayLuxAI + 官方文件核實) | [knowledge/technology/claude-code/claude-code-ten-concepts-three-first-steps-jayluxai.md](./knowledge/technology/claude-code/claude-code-ten-concepts-three-first-steps-jayluxai.md) |
+| `bzuZfso4CHs` | 六個高情商聊天習慣:從開口到說再見,每一步接住對方的期待(維思維 Podcast 第 1 集) | [knowledge/life/communication/six-high-eq-conversation-habits-weisway.md](./knowledge/life/communication/six-high-eq-conversation-habits-weisway.md) |
 | `c1ogFTJnAAo` | Claude Code「不要再問」把密碼寫進設定檔:Apiiro 報告的口徑、官方文件對照與排查清單(Why QQ) | [knowledge/technology/ai-safety/claude-code-dont-ask-again-secrets-leak-checklist-why-qq.md](./knowledge/technology/ai-safety/claude-code-dont-ask-again-secrets-leak-checklist-why-qq.md) |
 | `C2EzJjVpHpw` | OpenAI 用 Agent 流水線審計 Linux 內核:948 個本地提權漏洞、121 萬美元、以及「拿到 root 卻做錯」的 20 次 | [knowledge/technology/ai-safety/openai-linux-kernel-948-lpe-agent-pipeline-why-qq.md](./knowledge/technology/ai-safety/openai-linux-kernel-948-lpe-agent-pipeline-why-qq.md) |
 | `C9XzsJF-FNY` | 別再為每個任務做新 Agent:模型是晶片、Agent 是作業系統、Skill 是 App,以及 Skills 的六個層級(Andy Lin 林玉堂整理 RoboNuggets) | [knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md](./knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md) |
