@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**639 個 YouTube video id**、**231 個 arXiv 編號**,涵蓋 **484 篇**筆記。
+> 統計:**640 個 YouTube video id**、**231 個 arXiv 編號**,涵蓋 **485 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(639 部,依 video id 排序)
+## YouTube(640 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -100,6 +100,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `6Nyqv3XZ-ek` | 內部人買股是訊號不是保證:五家公司的 Form 4 實查(2026-10) | [knowledge/investing/equity-research/insider-buying-signal-five-companies.md](./knowledge/investing/equity-research/insider-buying-signal-five-companies.md) |
 | `6OBtO9niT00` | 一張餐巾紙算完 LLM 訓練成本:Stanford CS336 前六講的三個判斷 | [knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md](./knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md) |
 | `6VmA4x1lh1M` | PHP2Shell:兩個 PHP 核心 RCE、十週修補期,與一次被三方洩漏打穿的協調揭露 | [knowledge/technology/ai-safety/php2shell-cve-2026-109618-embargo-leak.md](./knowledge/technology/ai-safety/php2shell-cve-2026-109618-embargo-leak.md) |
+| `6YIsxfqqMiU` | 政府欠債怎麼辦:緊縮、增長、違約、通膨、圈買家,五條出路與「金融抑制」 | [knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md](./knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md) |
 | `77hHgDkbtLI` | 權重空間編程(Weight-Space Programming):讓 LLM 直接讀寫神經網路權重,它是什麼、不是什麼 | [knowledge/technology/llm-internals/architecture/weight-space-programming-llm-edits-weights.md](./knowledge/technology/llm-internals/architecture/weight-space-programming-llm-edits-weights.md) |
 | `7_kbBlaCQ9k` | 所有程式碼都是垃圾,除了我的:Lauren Tan 把每次糾正變成確定性檢查(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
 | `7_UKPsakszU` | 放量突破前高為什麼一追就被套:四層證據判斷真假突破與破底翻 | [knowledge/investing/technical-analysis/breakout-four-layers-of-evidence.md](./knowledge/investing/technical-analysis/breakout-four-layers-of-evidence.md) |

@@ -351,6 +351,7 @@ flowchart LR
 - [[capital-flows-1990s-crisis-chain-mexico-asia-russia]] — 熱錢撤離與各國干預的歷史案例
 - [[us-treasury-selloff-warsh-communication-shift]] — 美債拋售與美國出手的連動
 - [[us-bond-stock-divergence-valuation-vs-earnings-1994]] — 債市、利率與股市的背離分析
+- [[government-debt-five-ways-out-financial-repression-xiaolin]] — 政府面對債務的五條出路與金融抑制(小Lin说)
 
 ## 來源
 

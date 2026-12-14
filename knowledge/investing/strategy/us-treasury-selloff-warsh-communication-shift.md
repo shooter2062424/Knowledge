@@ -352,6 +352,7 @@ flowchart LR
 
 - [[yen-40-year-low-takaichi-trade-and-us-japan-intervention]] — 同主題:日圓創 40 年新低:主導因素從「利差」換成「財政風險」,以及美日 15 年來首
 - [[us-stocks-2018-analog-december-fed-warsh-meitoujun-20261129]] — 沃什 2018 年呼籲暫停加息(與 Druckenmiller 共同署名)與今年 12/9 會議
+- [[government-debt-five-ways-out-financial-repression-xiaolin]] — 政府面對債務的五條出路與金融抑制(小Lin说)
 
 ## 來源
 
