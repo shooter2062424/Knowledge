@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**638 個 YouTube video id**、**228 個 arXiv 編號**,涵蓋 **483 篇**筆記。
+> 統計:**639 個 YouTube video id**、**231 個 arXiv 編號**,涵蓋 **484 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(638 部,依 video id 排序)
+## YouTube(639 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -261,6 +261,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `fuppI9SkKrs` | Anatomy:一行字造出能上手玩的機器——「物體就是解釋」的 Claude Code 技能(Why QQ + 原始碼) | [knowledge/technology/applied-ai/design/anatomy-skill-object-is-the-explanation.md](./knowledge/technology/applied-ai/design/anatomy-skill-object-is-the-explanation.md) |
 | `FvWfAgNyEWc` | 硬碟陣列 RAID 一次看懂:RAID 0/1/5/6 原理,以及 RAID 5 為什麼「不安全」的真相 | [knowledge/technology/system-design/raid-explained-why-raid5-unsafe.md](./knowledge/technology/system-design/raid-explained-why-raid5-unsafe.md) |
 | `fX0Am0Rhnfg` | 4 隻「無論何時都能安心買入」的 ETF:靠機制賺錢,不靠預測 | [knowledge/investing/strategy/four-buy-anytime-etfs.md](./knowledge/investing/strategy/four-buy-anytime-etfs.md) |
+| `G1yaY4u-vZM` | ErrorBook-RSI:自我改進的 Agent 要分兩本帳,學會的記一本、弄壞的記一本 | [knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
 | `gAUvadRNFNE` | 為什麼跟有些人聊天特別有趣:四個特質,而且都不是話術 | [knowledge/life/communication/four-traits-interesting-conversation.md](./knowledge/life/communication/four-traits-interesting-conversation.md) |
 | `gC76aeibdFA` | DeepSeek V4 的瘋狂工程:用「不夠的資源」做出頂尖模型 | [knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md](./knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md) |
 | `gcCTxeLA6Mg` | NVIDIA N1X 能撞開 x86 四十年的城牆嗎?三個變量決定成敗 | [knowledge/technology/ai-industry/nvidia-n1x-vs-x86.md](./knowledge/technology/ai-industry/nvidia-n1x-vs-x86.md) |
@@ -669,7 +670,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(228 篇,依編號排序)
+## arXiv(231 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -850,6 +851,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2602.16666` | Stanford CS329Z 第 1 講:什麼是 AI Agent——歷史、五大元件、workflow 與 agent 的差別、可靠性挑戰(Diyi Yang) | [knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md](./knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md) |
 | `2602.20021` | Agent Shapes:從長時間任務到開放式研究的八種 Agent 架構與「持續改善迴圈」(Yacine Mahdid,AI Engineer 2026-12-05) | [knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md](./knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md) |
 | `2603.07427` | AI 的安全對齊可能是個幻覺:AutoControl Arena 用「壓力 + 誘惑」測出的三個發現(程序员老王) | [knowledge/technology/ai-safety/alignment-illusion-safety-shallow.md](./knowledge/technology/ai-safety/alignment-illusion-safety-shallow.md) |
+| `2603.19461` | ErrorBook-RSI:自我改進的 Agent 要分兩本帳,學會的記一本、弄壞的記一本 | [knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
 | `2603.22106` | 當 Agent 代勞時,如何保持批判性思考:Addy Osmani 的認知投降、驗證與當責 | [knowledge/technology/software-engineering/addy-osmani-critical-thinking-when-agents-do-the-work.md](./knowledge/technology/software-engineering/addy-osmani-critical-thinking-when-agents-do-the-work.md) |
 | `2603.24621` | ARC-AGI-3:人類 100%、前沿 AI 不到 1% —— 一個用「行動效率」而不是「對不對」計分的 agentic 基準 | [knowledge/technology/ai-safety/arc-agi-3-agentic-benchmark.md](./knowledge/technology/ai-safety/arc-agi-3-agentic-benchmark.md) |
 | `2603.27277` | Codebase-Memory:把程式碼變成「可查詢的知識圖譜」,讓 LLM 探索程式碼省 10 倍 token | [knowledge/technology/ai-agents/memory-retrieval/codebase-memory-treesitter-knowledge-graph-mcp.md](./knowledge/technology/ai-agents/memory-retrieval/codebase-memory-treesitter-knowledge-graph-mcp.md) |
@@ -896,11 +898,13 @@ grep -rlF --include=*.md -- "<id>" .
 | `2610.35138` | AI 日報 2026-11-09:Claude Code「不要再問」外流密碼、純 CPU 跑 284B、寫碼全對只有 26.4%(維維 AI 技術工坊) | [knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md](./knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md) |
 | `2611.00624` | 幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(gdymind,核實版) | [knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) |
 | `2611.05724` | 給草稿模型「再猜一次」的機會:Parallel Reconsideration——把 Looping 用在 speculative decoding 的 drafter(gdymind × Google 論文) | [knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
+| `2611.18856` | ErrorBook-RSI:自我改進的 Agent 要分兩本帳,學會的記一本、弄壞的記一本 | [knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
 | `2611.26358` | 2026 開源大模型注意力演化:為何沒人每層都用 Full Attention?SWA、Linear、Sparse、Compressed 四條省法(gdymind 年終盤點) | [knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) |
 | `2611.30350` | RepoClean:AI 會寫程式卻不會刪程式,最強 Agent 只解決 23%(Why QQ) | [knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md](./knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md) |
 | `2612.02442` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
 | `2612.02442` | 第 141 期:Freehand、AutoClip、Orca、CrossDesk 與 OpenUI | [knowledge/technology/github-weekly/issue-141.md](./knowledge/technology/github-weekly/issue-141.md) |
 | `2612.11280` | Sakana AutoSim:讓編程 agent 從觀測資料寫出可讀的物理模擬器(程式化回歸;Why QQ + 論文與原始碼核實) | [knowledge/technology/ai-agents/autonomy/sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq.md](./knowledge/technology/ai-agents/autonomy/sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq.md) |
+| `2612.16674` | ErrorBook-RSI:自我改進的 Agent 要分兩本帳,學會的記一本、弄壞的記一本 | [knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
 
 ---
 

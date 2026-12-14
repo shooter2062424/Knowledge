@@ -81,6 +81,7 @@ flowchart TD
 ## 相關筆記
 
 - [[issue-110]] — 同主題:GitHub Weekly 第 110 期:史上最快爆紅的 Rust 版 Cla
+- [[errorbook-rsi-gain-loss-two-ledger-why-qq]] — 改自己程式時把新學會與改壞的分兩本帳,修一次再過扣除雜訊的門檻
 
 ## 來源
 
