@@ -329,6 +329,7 @@ flowchart TD
 - [[long-running-agents-goal-evaluation]] — 長時間 Agent 的目標、驗收與成本,對應持久模式
 - [[openai-devday-2026-dots-sol-codex]] — OpenAI 的 Codex 與模型產品線脈絡
 - [[mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax]] — 後續:Astra 聽鍵盤聲還原打字(未核實)與聲學側通道研究、Gemini 跟進持久模式、Pro 100 月卡
+- [[gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao]]:持續模式的實際長跑案例:24 小時用 Blender 重建圓明園
 
 ## 來源
 

@@ -162,7 +162,7 @@ flowchart TD
 - [[ai-orchestrators-32-tools-seven-dimensions]]:Claude Code 與周邊工具的選型
 - [[claude-code-mods-explained]]:Claude Code 擴充機制
 - [[code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq]] — 為什麼用程式畫圖:SVG、Blender 腳本與圖像模型的分工(Why QQ × Simon Willison)
-
+- [[gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao]]:純寫程式建模的大型案例,靠子 agent 當評審提升寫實度
 
 ## 來源
 

@@ -406,6 +406,7 @@ Whisper 轉錄的錯字,依作者英文文章與一手來源還原:
 - [[karpathy-autoresearch]]:§6.1 提到的最小研究外迴圈
 - [[agent-memory-eight-strategies-window-to-memoryos]]:記憶策略的另一種分類
 - [[harness-engineering-evolution]]:harness engineering 的演進脈絡
+- [[gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao]]:驗證器只查「像不像」就抓不到「對不對」的實例
 
 ## 來源
 
