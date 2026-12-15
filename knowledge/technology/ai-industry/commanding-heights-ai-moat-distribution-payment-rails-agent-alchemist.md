@@ -115,6 +115,7 @@ flowchart TB
 - [[ai-compute-token-economics]] — token 與算力經濟
 - [[meta-muse-beginner-guide-instagram-threads-gary-chen]] — Meta Muse 與入口
 - [[personal-agent-muse-meta-google-race]] — 個人 agent 入口之爭
+- [[marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist]] — 獨立開發者如何選「AI 抄不走」的產品(信任、社群)
 
 
 ## 來源

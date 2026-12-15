@@ -102,6 +102,7 @@ flowchart TD
 - [[ai-app-dev-learning-roadmap-four-tiers|轉 AI 應用開發四階段路線]]
 - [[ai-skills-no-raise-nash-bargaining|AI 技能為什麼不加薪(納什議價)]]
 - [[not-maximizing-income-social-assets-nick|為什麼「賺好賺滿」反而會害了你]]
+- [[marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist|Marc Lou:ShipFast 營收掉 99.6% 與產品組合]]
 
 ## 來源
 
