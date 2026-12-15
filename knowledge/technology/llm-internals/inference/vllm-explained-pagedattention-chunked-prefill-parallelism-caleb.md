@@ -3,7 +3,7 @@
 **主題分類:** 科技 / LLM 內部機制 / 推論(inference)
 **來源:** YouTube〈How vLLM helps with inference.. / vLLM explained simply..〉(Caleb Writes Code,2026-12-15 上傳,14:13,英文;**YouTube 自動英文字幕**,含時間)
 **整理日期:** 2026-12-16
-**立場:** 說明欄第一行是 PostHog 追蹤連結,[6:42](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=402)–[7:51](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=461) 為 **PostHog 業配段**(PostHog MCP),本文略過。頻道為個人頻道,無自家產品。
+**立場:** 說明欄第一行是 PostHog 追蹤連結,[6:42](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=392)–[7:51](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=461) 為 **PostHog 業配段**(PostHog MCP),本文略過。頻道為個人頻道,無自家產品。
 **核實依據:** 讀了 vLLM 論文全文(arXiv 2309.06180)、vLLM 官方文件與 V1 部落格,並 `git clone --depth 1` vLLM(`1cc16e7`,2026-12-15)讀 `vllm/v1/core/` 的 scheduler、kv_cache_manager、block_pool、kv_cache_utils 與 `vllm/config/`(已刪除 clone)。GitHub star:98,898(`gh api`,2026-12-16)。
 
 ## 重點整理
@@ -79,7 +79,7 @@ flowchart TD
 
 ## 5. 更高一層:disaggregated inference 與路由([11:22](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=672) 起)
 
-影片說 llm-d(字幕寫 "LLaMA-D",推定)與 NVIDIA Dynamo 是比 vLLM 再高一層的抽象,負責協調跨叢集的多個引擎;並提到「prefill 與 decode 分開、各用專長硬體」([11:57](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=587)),例如 H100 做 prefill、H200 做 decode([12:26](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=736)),甚至本機 RTX 5090 做 prefill、Mac Studio 做 decode([12:57](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=767))。
+影片說 llm-d(字幕寫 "LLaMA-D",推定)與 NVIDIA Dynamo 是比 vLLM 再高一層的抽象,負責協調跨叢集的多個引擎;並提到「prefill 與 decode 分開、各用專長硬體」([11:57](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=707)),例如 H100 做 prefill、H200 做 decode([12:26](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=736)),甚至本機 RTX 5090 做 prefill、Mac Studio 做 decode([12:57](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=767))。
 
 vLLM 官方 `docs/features/disagg_prefill.md` 確實有這個(**標示實驗性**),把 prefill 與 decode 放在不同 vLLM 實例,透過 NixlConnector、MooncakeConnector、LMCache 等傳 KV;好處是分別調 TTFT 與 ITL、控制尾端延遲,**文件明寫「不提升 throughput」**。這和影片「看起來大材小用但可混搭硬體」的說法方向一致,但官方沒有指定 H100/H200 分工,該搭配的理由本次未能核實。`docs/deployment/integrations/dynamo.md` 存在,代表 vLLM 文件有整合 Dynamo 的頁面。
 
@@ -110,18 +110,18 @@ vLLM 官方 `docs/features/disagg_prefill.md` 確實有這個(**標示實驗性*
 | 「虛擬表在 CPU、區塊在 GPU」 | [2:40](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=150) | 論文 §4.2:KV block manager 在 CPU 維護 block table | ✅已核實 |
 | 計算在暫存器、不在記憶體 | [3:00](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=170) | 屬一般 GPU 架構常識,本次未讀專屬一手來源 | ❓未能核實 |
 | 自 2025 年初 vLLM 預設 chunked prefill | [4:28](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=258) | V1 部落格(2025-01-27);`optimization.md`;`config/scheduler.py` | ✅已核實(部落格只談 V1 排程器統一 token 預算,「預設開啟」的證據是文件與現行程式碼) |
-| decode 不能並行單請求、但可批多請求(連續批處理) | [5:10](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=310) | 論文 §2.3/§3 iteration-level scheduling(Orca [60]) | ✅已核實(該技術非 vLLM 原創) |
+| decode 不能並行單請求、但可批多請求(連續批處理) | [5:10](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=300) | 論文 §2.3/§3 iteration-level scheduling(Orca [60]) | ✅已核實(該技術非 vLLM 原創) |
 | 連續批處理與 chunked prefill 合併成統一排程 | [5:42](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=332) | `scheduler.py` `schedule()` 註解與 `token_budget`;V1 部落格 | ✅已核實 |
-| 權重也「轉成小 block」分散到多 GPU | [8:28](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=508) | `parallelism_scaling.md`:TP 依 Megatron 算法切張量、PP 按層切 | ⚠️需修正:是類比,不是 PagedAttention 的分頁 |
+| 權重也「轉成小 block」分散到多 GPU | [8:28](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=498) | `parallelism_scaling.md`:TP 依 Megatron 算法切張量、PP 按層切 | ⚠️需修正:是類比,不是 PagedAttention 的分頁 |
 | TP、PP、DP 三個旋鈕控制切分 | [8:41](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=511) | `config/parallel.py` 三個 size 欄位與預設 1 | ✅已核實 |
 | MoE 專家可分散到多卡,vLLM 支援 | [10:44](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=634) | `config/parallel.py` `enable_expert_parallel` | ✅已核實 |
 | 專家「各有自己的 bias」 | [10:36](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=626) | 未讀任何 MoE 模型一手資料 | ❓未能核實(字幕可能聽錯) |
 | llm-d、NVIDIA Dynamo 是 vLLM 之上的一層 | [11:27](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=677) | vLLM `docs/deployment/integrations/dynamo.md`、`docs/deployment/k8s.md` 提及;未讀 llm-d 與 Dynamo 本身原始碼 | ❓未能核實(僅確認 vLLM 文件有整合頁) |
-| prefill/decode 分離 | [11:57](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=587) | `docs/features/disagg_prefill.md`(實驗性;不提升 throughput) | ✅已核實 |
+| prefill/decode 分離 | [11:57](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=707) | `docs/features/disagg_prefill.md`(實驗性;不提升 throughput) | ✅已核實 |
 | H100 做 prefill、H200 做 decode 各有專長 | [12:26](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=736) | 官方文件沒有指定硬體搭配 | ❓未能核實 |
 | 本機 RTX 5090 做 prefill、Mac Studio 做 decode | [12:57](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=767) | 說明欄與畫面無出處 | ❓未能核實(影片自述「有些人」) |
-| vLLM 的 APC 以 hash table 對應前綴與 block | [13:28](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=808) | `prefix_caching.md`、`kv_cache_utils.py`、`block_pool.py` | ✅已核實 |
-| 依 recency 淘汰、沒有 TTL | [13:31](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=821) | `FreeKVCacheBlockQueue` 註解寫 LRU;`vllm/v1/core/` 內搜尋 ttl 無相關實作 | ✅已核實(對照 Anthropic prompt caching 有 5 分鐘/1 小時 TTL ✅) |
+| vLLM 的 APC 以 hash table 對應前綴與 block | [13:28](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=798) | `prefix_caching.md`、`kv_cache_utils.py`、`block_pool.py` | ✅已核實 |
+| 依 recency 淘汰、沒有 TTL | [13:31](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=801) | `FreeKVCacheBlockQueue` 註解寫 LRU;`vllm/v1/core/` 內搜尋 ttl 無相關實作 | ✅已核實(對照 Anthropic prompt caching 有 5 分鐘/1 小時 TTL ✅) |
 | Anthropic 與 OpenAI 的快取模式與 vLLM 不同 | [13:44](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=814) | Anthropic 官方文件已讀;OpenAI 文件本次未讀 | ❓OpenAI 部分未能核實 |
 | 低階:llama.cpp 把多出的權重溢到 RAM/SSD | [8:03](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=473) | 本次未讀 llama.cpp 原始碼(另見[[inference-engines-llamacpp-vllm-sglang-tensorrt]]) | ❓未能核實 |
 | PostHog MCP 有 1,300+ 工具 | [7:41](https://www.youtube.com/watch?v=_kpG-y6DGWY&t=451) | 業配段、與主題無關,未查 | ❓未能核實 |
