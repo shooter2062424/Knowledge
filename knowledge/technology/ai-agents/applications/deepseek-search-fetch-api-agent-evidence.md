@@ -255,6 +255,8 @@ for (const p of picks) {
 - [[is-graphrag-needed-rag-variants-comparison]] — 檢索方案的實測對照
 - [[vectorless-rag-structure-navigation]] — 不靠相似度的結構導航檢索
 - [[issue-100]] — 同主題:GitHub Weekly 第 100 期:開源程式 Agent、AI 技能框架
+- [[deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq]] — 後續 1214 版:並行工具調用與第三方實測對帳
+
 
 ## 來源
 

@@ -295,6 +295,8 @@ Caleb 的角度和 Why QQ 不同,不談怎麼驗收,而是問:**在算力短缺�
 ---
 - [[issue-102]] — 同主題:GitHub Weekly 第 102 期:個人 AI 助理、React 生成影
 - [[issue-124]] — 同主題:第 124 期:Kimi K3 與 Kimi Code、AI 網關、開源部署平台
+- [[deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq]]:DeepSeek V4.1 Flash 1214 官方表中與 Kimi K3.1 Pro 的對比與口徑
+
 
 ## 來源
 

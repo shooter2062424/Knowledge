@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**646 個 YouTube video id**、**234 個 arXiv 編號**,涵蓋 **487 篇**筆記。
+> 統計:**650 個 YouTube video id**、**235 個 arXiv 編號**,涵蓋 **490 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(646 部,依 video id 排序)
+## YouTube(650 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -131,6 +131,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `9uq4FRJ0oEE` | 一萬個 agent 破解千禧年難題:Navier-Stokes、抄襲指控,與「誰該被署名」 | [knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md](./knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md) |
 | `9v_-p8Z3nC4` | Google、Amazon 財報後大跌:Nick 的「加碼 15 股」邏輯與我的核實 | [knowledge/investing/equity-research/google-amazon-q3-2026-selloff-nick.md](./knowledge/investing/equity-research/google-amazon-q3-2026-selloff-nick.md) |
 | `_1let7Nm0zQ` | Tela:把 MiniMax H3 用 C++/CUDA 重寫,顯存從 23GB 壓到 15GB、最低 6GB?數字逐項核實(AI未來式) | [knowledge/technology/applied-ai/design/tela-cpp-cuda-minimax-h3-6gb-vram-ai-future.md](./knowledge/technology/applied-ai/design/tela-cpp-cuda-minimax-h3-6gb-vram-ai-future.md) |
+| `_kpG-y6DGWY` | vLLM 在做什麼:PagedAttention、chunked prefill、連續批處理、多卡切分與前綴快取(對回論文與原始碼) | [knowledge/technology/llm-internals/inference/vllm-explained-pagedattention-chunked-prefill-parallelism-caleb.md](./knowledge/technology/llm-internals/inference/vllm-explained-pagedattention-chunked-prefill-parallelism-caleb.md) |
 | `_KRb_qV9P4g` | AI 把動畫補到 60 幀為什麼更難看?一拍二、RIFE 與「補得出位置、補不出節奏」(Mia 码上 AI) | [knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md](./knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md) |
 | `_NIE5FS_tF8` | 第 141 期:Freehand、AutoClip、Orca、CrossDesk 與 OpenUI | [knowledge/technology/github-weekly/issue-141.md](./knowledge/technology/github-weekly/issue-141.md) |
 | `_oDISo3B3xw` | 美債史詩級拋售:真正的變量不是 40 兆債務,是新任聯準會主席的「溝通方式」 | [knowledge/investing/strategy/us-treasury-selloff-warsh-communication-shift.md](./knowledge/investing/strategy/us-treasury-selloff-warsh-communication-shift.md) |
@@ -146,6 +147,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `agL7gb_aFEQ` | 自己人原理(Unity):讓人信任你的五個方法與「圈子詐騙」陷阱(維思維〈人性盲點〉EP8) | [knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md](./knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md) |
 | `aHAmg_1q41M` | 用 Hugging Face Transformers 在本機跑 DeepSeek-R1 蒸餾模型:載入、tokenizer、padding、chat template 一次講清(程序员老王) | [knowledge/technology/llm-internals/inference/transformers-local-deepseek-r1-distill.md](./knowledge/technology/llm-internals/inference/transformers-local-deepseek-r1-distill.md) |
 | `ahb8kfsZmIk` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
+| `aHKYWEEB84g` | ShipFast 營收掉 99.6%,Marc Lou 怎麼撐住?獨立開發者的產品組合與「AI 抄不走」的三種押注(Agent 煉金術士) | [knowledge/career/creator-business/marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist.md](./knowledge/career/creator-business/marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist.md) |
 | `ajtCT6jl1Nw` | Viking Holdings(VIK):碼頭權 × 高齡高淨值客群的雙層護城河,與那場被低估的歐洲枯水 | [knowledge/investing/equity-research/viking-holdings-river-cruise-moat.md](./knowledge/investing/equity-research/viking-holdings-river-cruise-moat.md) |
 | `amRPTgPhkaM` | 代碼驅動的 AI 繪圖:讓模型直接寫 SVG、HTML、Blender 腳本,與圖像模型怎麼分工(Why QQ × Simon Willison) | [knowledge/technology/applied-ai/design/code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq.md](./knowledge/technology/applied-ai/design/code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq.md) |
 | `Ane0wdhb4wo` | Looped Transformer:把同一組層重複跑,真的省顯存也更會推理嗎?從 Universal Transformer 到中間層循環(Caleb Writes Code) | [knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md](./knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md) |
@@ -226,6 +228,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Ea1XvVD7GTY` | DeepSeek V4 的瘋狂工程:用「不夠的資源」做出頂尖模型 | [knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md](./knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md) |
 | `Ec1jRVQ_YZU` | 別再相信目標價:前外資分析師拆解法人到底在看什麼 | [knowledge/investing/strategy/target-prices-institutional-secrets.md](./knowledge/investing/strategy/target-prices-institutional-secrets.md) |
 | `EDYSEqb5YeE` | Blender + Three.js 三種玩法:GLB 管線、AI + Blender MCP、AI 直接寫 Three.js(愛文芒果 / oceanads_dev) | [knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md](./knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md) |
+| `Efzph92EDnQ` | DeepSeek V4.1 Flash 1214:價格沒動、並行工具調用成主打,官方自報與第三方實測對帳(Why QQ) | [knowledge/technology/ai-industry/deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq.md](./knowledge/technology/ai-industry/deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq.md) |
 | `EhcRX53sUJk` | DHH 的 16 條並行 Agent:當寫程式幾乎免費,瓶頸遷移到哪裡去了 | [knowledge/technology/ai-agents/autonomy/dhh-16-threads-bottleneck-migration.md](./knowledge/technology/ai-agents/autonomy/dhh-16-threads-bottleneck-migration.md) |
 | `EhMKfG1dvnI` | Obsidian + Claude Code 跨專案知識庫:讓 AI 讀、寫、連結,庫自己長大(AgentCrew Academy) | [knowledge/technology/ai-agents/memory-retrieval/obsidian-claude-code-cross-project-vault-agentcrew.md](./knowledge/technology/ai-agents/memory-retrieval/obsidian-claude-code-cross-project-vault-agentcrew.md) |
 | `eiisw5N2U6w` | 用需求逼出 Agent 的五臟六腑:工作流 vs 智能體的分界,與 LangGraph 只做的三件事 | [knowledge/technology/ai-agents/foundations/agent-five-cores-langgraph-trading-agent.md](./knowledge/technology/ai-agents/foundations/agent-five-cores-langgraph-trading-agent.md) |
@@ -304,6 +307,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `hZ6fSjPGQWM` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `HzvpACdLsms` | 100 萬上下文為什麼貴、又為什麼會變笨?從 MHA、MQA、GQA 到 MLA、DSA、CSA | [knowledge/technology/llm-internals/architecture/long-context-attention-mha-to-csa-xuanyuan.md](./knowledge/technology/llm-internals/architecture/long-context-attention-mha-to-csa-xuanyuan.md) |
 | `I-PMiyYZkrs` | 你以為健康,其實天天慢性發炎:四個敵人與四個對策 | [knowledge/health/wellness/chronic-inflammation-four-enemies.md](./knowledge/health/wellness/chronic-inflammation-four-enemies.md) |
+| `I-pPhs5Qbsk` | ShipFast 營收掉 99.6%,Marc Lou 怎麼撐住?獨立開發者的產品組合與「AI 抄不走」的三種押注(Agent 煉金術士) | [knowledge/career/creator-business/marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist.md](./knowledge/career/creator-business/marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist.md) |
 | `i0gUlZosWJ0` | 碼上 AI 日報 2026-12-13:OpenAI 也證出黎曼猜想(Claude Code 幫忙驗)、Astra 聽鍵盤聲還原打字、Claude 幫人申訴房產稅(Mia + 一手來源核實) | [knowledge/technology/ai-industry/mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax.md](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax.md) |
 | `I3bnBM4vNnY` | LLMentalist 效應:AI 像通靈師一樣「冷讀」你,以及驗證器能管到哪裡為止 | [knowledge/technology/ai-productivity/llmentalist-effect-cold-reading-and-verifiers.md](./knowledge/technology/ai-productivity/llmentalist-effect-cold-reading-and-verifiers.md) |
 | `i6Q7bXnWGlM` | Claude Code 30 個藏得最深的快捷鍵與功能:暫存、插隊、回退與 Agent 視圖 | [knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md](./knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md) |
@@ -677,7 +681,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(234 篇,依編號排序)
+## arXiv(235 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -767,6 +771,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2308.01074` | 碼上 AI 日報 2026-12-13:OpenAI 也證出黎曼猜想(Claude Code 幫忙驗)、Astra 聽鍵盤聲還原打字、Claude 幫人申訴房產稅(Mia + 一手來源核實) | [knowledge/technology/ai-industry/mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax.md](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax.md) |
 | `2309.06180` | 30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白說大模型 2 支影片合併) | [knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) |
 | `2309.06180` | 推論引擎為什麼有這麼多?llama.cpp、vLLM、SGLang、TensorRT-LLM 各自在解哪個問題 | [knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md](./knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md) |
+| `2309.06180` | vLLM 在做什麼:PagedAttention、chunked prefill、連續批處理、多卡切分與前綴快取(對回論文與原始碼) | [knowledge/technology/llm-internals/inference/vllm-explained-pagedattention-chunked-prefill-parallelism-caleb.md](./knowledge/technology/llm-internals/inference/vllm-explained-pagedattention-chunked-prefill-parallelism-caleb.md) |
 | `2309.06180` | vLLM 為什麼能讓同一張 GPU 多扛幾倍請求:KV cache、PagedAttention、連續批處理與常用參數(小白debug) | [knowledge/technology/llm-internals/inference/vllm-pagedattention-engine-parameters-xiaobai-debug.md](./knowledge/technology/llm-internals/inference/vllm-pagedattention-engine-parameters-xiaobai-debug.md) |
 | `2309.07597` | 本庫的混合檢索實測:BM25 + NVIDIA NIM 向量 + 重排,70/30 到底有沒有比較準? | [knowledge/technology/ai-agents/memory-retrieval/hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval.md](./knowledge/technology/ai-agents/memory-retrieval/hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval.md) |
 | `2309.12288` | 一支影片搞懂 LLM 底層邏輯:預訓練、SFT、RLHF,以及 Karpathy 三年前的預言有幾個成真(Gary Chen 導讀) | [knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md](./knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md) |

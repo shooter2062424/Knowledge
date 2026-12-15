@@ -90,6 +90,8 @@ flowchart TD
 - [[issue-136]]:Strata,12GB 顯卡跑 DeepSeek V4.1 Flash 的另一條路
 - [[llmfit-local-model-hardware-fit]]:下載前先算你的機器跑不跑得動
 - [[open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind]]:壓縮與稀疏注意力如何縮小 KV cache
+- [[deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq]] — 同模型家族的後續 1214 小版本
+
 
 ## 來源
 
