@@ -213,6 +213,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[vllm-explained-pagedattention-chunked-prefill-parallelism-caleb]] — 另一支 vLLM 講解:block size 預設已由 16 改 64、V1 排程器統一 token 預算
 - [[defeating-nondeterminism-batch-invariance]] — 批次大小如何影響推論結果
 - [[gpu-unlock-ada-tensor-half-rate-override]] — prefill 與 decode 瓶頸的實際差異
 - [[transformers-local-deepseek-r1-distill]] — 本機推論的另一條實作路線

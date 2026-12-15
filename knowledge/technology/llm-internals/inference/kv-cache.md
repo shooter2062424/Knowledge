@@ -424,6 +424,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[vllm-explained-pagedattention-chunked-prefill-parallelism-caleb]] — vLLM 如何用 PagedAttention 與前綴快取管理 KV cache
 - [[inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia]] — 推理為何比訓練重要:解碼頻寬上限、批次、前綴快取實測與供應商差異(YC Paper Club 核實)
 - [[multi-head-attention-explained]] — 多頭注意力,理解 GQA 為何能共享 K、V
 - [[deepseek-v4-engineering]] — DeepSeek 的 MLA → DSA → V4 記憶體實縮
