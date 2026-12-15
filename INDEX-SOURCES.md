@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**645 個 YouTube video id**、**234 個 arXiv 編號**,涵蓋 **486 篇**筆記。
+> 統計:**646 個 YouTube video id**、**234 個 arXiv 編號**,涵蓋 **487 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(645 部,依 video id 排序)
+## YouTube(646 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -51,6 +51,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `0kvj3lbJqoY` | AI 像 100 年前的電力革命:真正的商機不在「AI 應用」,而在「AI 採納」(美投君) | [knowledge/investing/equity-research/ai-adoption-electricity-revolution-analogy.md](./knowledge/investing/equity-research/ai-adoption-electricity-revolution-analogy.md) |
 | `0RTUj16alAU` | Claude Code Mods:從「調旋鈕」到「改程式本身」——事件關卡、三種動作、會畫介面(howie和小能熊 + 官方文件 + 範例原始碼) | [knowledge/technology/claude-code/claude-code-mods-explained.md](./knowledge/technology/claude-code/claude-code-mods-explained.md) |
 | `0SVpmARc90o` | 為什麼強化學習這麼難:探索與利用、資料要自己生、獎勵難設計,堆 GPU 也救不了 | [knowledge/technology/llm-internals/training/why-reinforcement-learning-is-hard-caleb.md](./knowledge/technology/llm-internals/training/why-reinforcement-learning-is-hard-caleb.md) |
+| `0SXVsOH_HLw` | 靠 AI 賺錢到底靠不靠譜:閒魚數據與五位實戰者的共同點(林亦LYi〈我們起底了AI变现产业〉) | [knowledge/career/ai-transition/ai-monetization-reality-xianyu-data-five-cases-lin-yi.md](./knowledge/career/ai-transition/ai-monetization-reality-xianyu-data-five-cases-lin-yi.md) |
 | `18QEjrwaNVM` | Opus 5 系統提示詞公開之後:五條可直接抄的工程模式,與「提示詞債務」 | [knowledge/technology/ai-agents/foundations/opus5-system-prompt-engineering-patterns.md](./knowledge/technology/ai-agents/foundations/opus5-system-prompt-engineering-patterns.md) |
 | `1a1VXDdIyrk` | Harness Engineering 的演進:從 Prompt → Context → Harness(與 loop 架構) | [knowledge/technology/ai-agents/foundations/harness-engineering-evolution.md](./knowledge/technology/ai-agents/foundations/harness-engineering-evolution.md) |
 | `1eIWOiI2JzY` | 所有程式碼都是垃圾,除了我的:Lauren Tan 把每次糾正變成確定性檢查(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |

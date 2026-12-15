@@ -171,6 +171,11 @@ flowchart LR
 - `wt2kiCU6sA0` 後段提到要借助「專業的持續平台」搭橋、邀請一線研究員分享、並推薦「就業成功再付費」的合作模式:**屬付費培訓/就業服務推廣,未納入**;自行評估這類模式請另看合約條款。
 - `dThNVDU64ew` 未見明確推廣。
 
+## 相關筆記
+
+- [[ai-monetization-reality-xianyu-data-five-cases-lin-yi]] — 閒魚 AI 服務數據與五位實戰者:賺錢靠既有人脈與經驗,不靠一鍵能做的能力
+- [[over-30-developer-ai-career-switch-directions]] — 同主題:30+ 程式設計師轉型方向
+
 ## 來源
 
 - 白白說大模型〈AI時代的新「包工頭」:FDE賽道商業變現全景拆解〉(2026-09-09):https://www.youtube.com/watch?v=dThNVDU64ew

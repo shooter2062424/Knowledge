@@ -301,6 +301,7 @@ flowchart TD
 
 - [[ten-toxic-manager-traits]] — 同主題:十大恐怖主管特質:從竹科裸辭看「只做向上管理」如何逼走一個好員工
 - [[not-maximizing-income-social-assets-nick]] — 同主題:為什麼「賺好賺滿」反而會害了你:社會資產與「不最大化」的選擇
+- [[ai-monetization-reality-xianyu-data-five-cases-lin-yi]] — 同主題:閒魚 AI 服務均值 897 元,一鍵能做的能力標價趨近零
 
 ## 來源
 

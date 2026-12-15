@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-542_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-543_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -105,6 +105,7 @@ flowchart LR
 | Semi AI Radar(增補) | 1 | [先別蓋工廠:Lauren Tan × Matt Palmer 直播的 Software Factory(併入 Lauren Tan 確定性檢查筆記 §八;Whisper 轉錄,逐條對回直播原片英文字幕;更正「她叫它 weasel word」為她否認、「認知複合」為 cognitive load)](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
 | Agent 煉金術士(增補) | 1 | [Nano Banana 3 做 Live2D 能開台嗎:拆件四步、實作案例與工具授權(併入 Nano Banana 3 筆記 §5;讀 Gemini API 文件、Live2D 教學與價格、VTube Studio、ずんだもん原片與五個 repo;See-through 是 23 層、12/9 新 repo 約 30 個、momotomo1 沒用 Live2D、LangCore 示範角色不可商用)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) |
 | Agent 煉金術士(增補) | 1 | [Altman 的「智力上限」與四種煞車方案(併入 OpenAI 困惑度量尺筆記 §7;讀 a16z 訪談全文、OpenAI 11/30 文章、Amodei、Kaplan、Dwarkesh、NSA/CISA、NIST IR 8547;訪談錄於 12/3 早於 12/5 聲明、等待期是 Amodei 提案非回應、Hassabis 演講未找到)](./knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md) |
+| 林亦LYi | 1 | [靠 AI 賺錢到底靠不靠譜:閒魚數據與五位實戰者的共同點](./knowledge/career/ai-transition/ai-monetization-reality-xianyu-data-five-cases-lin-yi.md) |
 | 小Lin说 | 1 | [政府欠債怎麼辦:五條出路與金融抑制](./knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md) |
 | 橘鸦 Juya | 1 | [AI 早報週報(12/10–12/14):循環層進產品、Anthropic 風險上調](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | Why QQ | 1 | [ErrorBook-RSI:自我改進要分兩本帳](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
@@ -223,6 +224,7 @@ flowchart LR
 | 來源 | 篇數 | 筆記 |
 |---|---|---|
 | **Relivs(@Rel1vs337,X 長文,增補)** | 1 | [Harness, Loops and Graphs:用一個 CSV bug 走完三層(併入三層排障地圖 §8;驗收契約、WORKSTATE 交接檔、ROUTES 轉移表、外部副作用恢復;程式碼本機實跑,補 `intake` 沒出口、CSV 公式注入、Stripe 冪等鍵)](./knowledge/technology/ai-agents/foundations/harness-loop-graph-troubleshooting-map.md) |
+| **林亦LYi(@LYi 科技頻道)** | 1 | [靠 AI 賺錢到底靠不靠譜:閒魚數據與五位實戰者的共同點](./knowledge/career/ai-transition/ai-monetization-reality-xianyu-data-five-cases-lin-yi.md) |
 | **Anjana「AI & Tech」(@aiwithanju,社群引流型 PDF,`new/ai-guide/` 批次)** | 17 | [AI/ML 工程師路線圖](./knowledge/career/ai-transition/ai-ml-engineer-learning-roadmaps-anjana.md) · [資料分析師路線](./knowledge/career/data-analyst/data-analyst-roadmap-2027-and-7-day-plan.md) · [DA 10 專案](./knowledge/career/data-analyst/data-analyst-10-projects-code-review.md) · [免費課程核實](./knowledge/career/data-analyst/free-courses-and-job-search-resources-checked.md) · [監督式](./knowledge/technology/machine-learning/supervised-ml-algorithms-guide.md) · [非監督式](./knowledge/technology/machine-learning/unsupervised-ml-algorithms-guide.md) · [模型評估](./knowledge/technology/machine-learning/model-evaluation-techniques-guide.md) · [十大核心概念](./knowledge/technology/machine-learning/ml-ten-core-concepts-guide.md) · [ML 15 實戰專案](./knowledge/technology/machine-learning/ml-practice-projects-fifteen.md) · [Agentic 十概念](./knowledge/technology/ai-agents/foundations/agentic-ai-ten-concepts-interview-map.md) · [12 種架構](./knowledge/technology/ai-agents/foundations/ai-architectures-twelve-patterns-practical-examples.md) · [AI 工程 20 概念](./knowledge/technology/ai-agents/foundations/ai-engineering-twenty-concepts-serving-rag-ops.md) · [AI 入門 13 概念](./knowledge/technology/llm-internals/architecture/ai-essential-13-concepts-beginner-map.md) · [AI 7 專案](./knowledge/technology/ai-agents/applications/ai-engineering-seven-projects-source-review.md) · [雲端 15 概念](./knowledge/technology/system-design/cloud-engineering-fifteen-concepts.md) · 增補:[FDE 入局](./knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md) §3、[AI 應用開發四階段](./knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md) §6 |
 | **Andrej Karpathy(本人著作/repo)** | 4 | [microGPT 200 行](./knowledge/technology/llm-internals/architecture/microgpt-karpathy.md) · [autoresearch 最小 harness](./knowledge/technology/ai-agents/autonomy/karpathy-autoresearch.md) · [LLM Wiki 知識庫模式](./knowledge/technology/ai-agents/memory-retrieval/llm-wiki-karpathy.md) · [How I use LLMs(一般人用 LLM 心智模型)](./knowledge/technology/ai-productivity/karpathy-how-i-use-llms.md) |
 | **Moboo(社群貼文)** | 1 | [長期投資的六條反人性心法](./knowledge/investing/strategy/long-term-investing-six-rules-moboo.md) |
@@ -949,6 +951,7 @@ flowchart LR
 |---|---|
 | [AI / ML 工程師學習路線圖:九個職位、104 主題、24 週計畫(Anjana 5 份 PDF 合併)](./knowledge/career/ai-transition/ai-ml-engineer-learning-roadmaps-anjana.md) | 職位差異表、八類主題優先順序、ML 長短版合併、313/325 連結核實;AutoGen 已封存等需修正處 |
 | [轉做 AI 應用開發的學習路線:從零基礎到 40K 架構的四個階段(白白说大模型)](./knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md) | 不碰訓練大模型,走應用層;薪資等為講者個人說法,筆記已標示核實 |
+| [靠 AI 賺錢到底靠不靠譜:閒魚數據與五位實戰者的共同點(林亦LYi)](./knowledge/career/ai-transition/ai-monetization-reality-xianyu-data-five-cases-lin-yi.md) | 閒魚 AI 服務半年 981.6 萬單、賣家月均 897 元;五位受訪者共同點是放大既有人脈與經驗;⚠️ 案例均為自述未能核實、問卷有倖存者偏差、897 元原文未寫「每位賣家」 |
 | [普通人的 AI 入局點:FDE(前線部署工程師)與應用層落地(白白说大模型)](./knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md) | 機會在把 AI 嵌進行業流程的應用/交付層;年薪與單案金額為講者判斷 |
 | [30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白说大模型)](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) | 技術當底牌、扎進業務、賣判斷而非工時 |
 
