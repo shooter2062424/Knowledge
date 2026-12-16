@@ -322,6 +322,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]] — 同週發布的 Skydive:即時畫面串流操作 Mac,與 Astra 原生音訊/影片同一脈絡
 - [[gpt-6-2-astra-sol-reliability-regression-theo-system-card-why-qq]] — 前一代 6.2 的可靠度退步訊號,也就是本篇「老毛病修好了沒」的背景
 - [[gpt-6-astra-token-efficiency-and-harness]] — GPT-6 Astra 的 token 效率與 harness 爭議、272K 價格懸崖
 - [[claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq]] — 主要對手 Fable 5.2 的長時間 Agent 成本結構

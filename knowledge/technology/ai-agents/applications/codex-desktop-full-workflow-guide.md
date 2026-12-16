@@ -477,6 +477,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]] — Skydive 與 Codex 共用額度,何時該給 Codex、何時才值得用 Skydive
 - [[issue-113]] — 同主題:GitHub Weekly 第 113 期:AI 終端機開源、駭客工具箱、Ski
 - [[issue-99]] — 同主題:GitHub Weekly 第 99 期:AI 程式代理編排、Claude Sk
 
