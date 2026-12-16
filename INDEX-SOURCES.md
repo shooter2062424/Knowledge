@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**650 個 YouTube video id**、**235 個 arXiv 編號**,涵蓋 **490 篇**筆記。
+> 統計:**651 個 YouTube video id**、**235 個 arXiv 編號**,涵蓋 **491 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(650 部,依 video id 排序)
+## YouTube(651 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -342,6 +342,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `jiG3V1WuhM8` | 碼上 AI 日報 2026-12-09:Claude 禁止研究破解加密、5 小時找到矮行星候選、高德納被 AI 勘誤淹沒、NemesIIS 漏洞(Mia + 一手來源核實) | [knowledge/technology/ai-industry/mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis.md](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis.md) |
 | `jJ5WAKs0eGE` | Make 與 n8n 還值得學嗎:當維護的人從你換成 Agent,視覺化就從資產變成阻礙 | [knowledge/technology/ai-productivity/lowcode-automation-vs-agent-first.md](./knowledge/technology/ai-productivity/lowcode-automation-vs-agent-first.md) |
 | `jLeYfSBXG_E` | DeepSeek「Super Agent」是什麼:從 ReAct 單會話,到 Router / Walker 的五個模組 | [knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md](./knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md) |
+| `jmJz4viiTHU` | 12/16 盤中破底、尾盤大漲:黃培碩的「B 波假跌破、C 波啟動」解盤(2026-12-16) | [knowledge/investing/technical-analysis/taiex-wave-b-false-breakdown-c-wave-start-huang-20261216.md](./knowledge/investing/technical-analysis/taiex-wave-b-false-breakdown-c-wave-start-huang-20261216.md) |
 | `jNOQ4yQRn3M` | 進化波浪理論:一套可照做的波浪分析方式(黃培碩「進化波浪實戰教學」全 8 集整理) | [knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
 | `JNVK-fd2pH4` | AI 名詞地圖:從 Token 到 Agent Skills——三種分層框架對照(八概念演進鏈 / 四層技術全景 / 職場四層選型) | [knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md](./knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md) |
 | `JPGo_5fczaA` | 模型越強,Superpowers 和 Matt Skills 該刪掉誰?兩套 AI 編程工作流的選擇框架 | [knowledge/technology/ai-agents/applications/superpowers-vs-matt-skills-strong-model.md](./knowledge/technology/ai-agents/applications/superpowers-vs-matt-skills-strong-model.md) |

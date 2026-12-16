@@ -357,6 +357,7 @@ flowchart LR
 ## 相關筆記
 
 - [[swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi]] — 回檔 2/3 公式 (B−A)÷3＋A 的拆解與回測規格
+- [[taiex-wave-b-false-breakdown-c-wave-start-huang-20261216]]:同分析師用 A-B-C 與量能判斷 B 波回測的實例(12/16)。
 
 ## 來源
 

@@ -192,6 +192,7 @@ flowchart TB
 - [[double-top-bottom-momentum]] — 用動能衰減判斷反彈強弱與中繼
 - [[high-yin-then-yang-low-yang-then-yin]] — 高低檔 K 線口訣的邏輯與限制
 - [[semiconductor-2000-bubble-vs-2026-ai]] — 台積電與費半的半導體循環脈絡
+- [[taiex-wave-b-false-breakdown-c-wave-start-huang-20261216]]:同分析師 12/16 解盤,從偏空轉為「B 波假跌破、C 波啟動」,附證交所資料對帳。
 
 ## 來源
 
