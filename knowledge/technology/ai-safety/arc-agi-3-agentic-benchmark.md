@@ -329,6 +329,7 @@ ARC-AGI-3 檢查新穎性的方法可以直接借用:
 
 ## 相關筆記
 
+- [[jepa-intact-sadl-solved-claim-verification-why-qq]] — 同主題:INTACT、SADL 兩篇前置論文對帳與「已徹底解決 JEPA」聲明查證
 - [[karpathy-ai-capability-funnel-perception-gap]] — 同主題:Karpathy 的「能力漏斗」:為什麼你覺得 AI 很蠢,有人卻說已經看到另一
 
 ## 來源

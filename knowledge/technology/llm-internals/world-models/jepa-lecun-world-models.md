@@ -100,6 +100,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[jepa-intact-sadl-solved-claim-verification-why-qq]] — 同主題:INTACT、SADL 兩篇前置論文對帳與「已徹底解決 JEPA」聲明查證
 - [[issue-119]] — 同主題:GitHub Weekly 第 119 期:生產級 Agent 技能包、蘋果官方
 
 ## 來源
