@@ -135,6 +135,7 @@ Karpathy 建議:用低熵資料集(如 TinyStories)、降 `vocab_size`(8192→10
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]] — hillclimbing 外迴圈、`/goal` 完成判定與防 reward hacking 六條守則
 - [[sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq]] — 同型 harness 用在計算物理:agent 寫模擬器、框架獨立評估、SQLite 分支知識庫(Sakana AutoSim)
 - [[anthropic-art-enzyme-discovery-research-harness]] — 同主題:Anthropic 用 949 個 agent session 找到新酶系統 A
+- [[ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist]] — 沒有量尺的優化迴圈會被鑽漏洞(METR、Sakana 案例)
 
 ## 來源
 

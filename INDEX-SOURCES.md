@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**655 個 YouTube video id**、**239 個 arXiv 編號**,涵蓋 **493 篇**筆記。
+> 統計:**658 個 YouTube video id**、**239 個 arXiv 編號**,涵蓋 **494 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(655 部,依 video id 排序)
+## YouTube(658 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -142,6 +142,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `A2i8D66J83U` | 用 shadcn registry 做一個「假的 Claude Code」:brainless 把終端機介面變成可改的 React 元件 | [knowledge/technology/applied-ai/design/brainless-shadcn-registry-fake-claude-code-ui.md](./knowledge/technology/applied-ai/design/brainless-shadcn-registry-fake-claude-code-ui.md) |
 | `a36Qg9nw8tE` | OpenAI 稱矩陣乘法指數恰為 9/4(2.25):上界、下界、Lean 範圍,與對訓練、推理、晶片的真實影響(Why QQ + 一手來源核實) | [knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md](./knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md) |
 | `a4IoNavG8jI` | Skill 實戰:從製作到維護一份「agent 會自動觸發、產出穩定、人類維護得了」的 skill | [knowledge/technology/ai-agents/applications/building-claude-skills.md](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
+| `AabK-NTWK5s` | 把目標說到不合理,再準備好量尺:Tobi Lütke 的「10 倍」prompt 與 Theo 的 14 個 PR(Agent 煉金術士) | [knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md](./knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md) |
 | `aCvEYczBVSY` | 用 AI 寫程式為什麼要懂 CI/CD:Lint、Typecheck、Test、Build 四道關卡與「CI 全綠只是底線」 | [knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md](./knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md) |
 | `acvK103404s` | Skill 實戰:從製作到維護一份「agent 會自動觸發、產出穩定、人類維護得了」的 skill | [knowledge/technology/ai-agents/applications/building-claude-skills.md](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
 | `agL7gb_aFEQ` | 自己人原理(Unity):讓人信任你的五個方法與「圈子詐騙」陷阱(維思維〈人性盲點〉EP8) | [knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md](./knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md) |
@@ -413,6 +414,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `NkmnP1uJDuU` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
 | `nlNDzop6tBw` | Claude 不是變笨,是講話方式跟你對不上:用 output style 治好 AI 的囉嗦 | [knowledge/technology/claude-code/output-style-communication-not-intelligence.md](./knowledge/technology/claude-code/output-style-communication-not-intelligence.md) |
 | `nLZ-C7bbZzs` | PLTR 財報後大漲 30%:市場真正在交易的不是業績,是「增速見頂」風險的釋放 | [knowledge/investing/equity-research/pltr-earnings-growth-ceiling-and-valuation-digestion.md](./knowledge/investing/equity-research/pltr-earnings-growth-ceiling-and-valuation-digestion.md) |
+| `nMt2mTEnDWE` | 把目標說到不合理,再準備好量尺:Tobi Lütke 的「10 倍」prompt 與 Theo 的 14 個 PR(Agent 煉金術士) | [knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md](./knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md) |
 | `nnTqbMhKr3E` | Always-on Agent 怎麼運作:Lee Robinson 在史丹佛 CS146S 拆解 Grok Bot | [knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md](./knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md) |
 | `noPuRPDiY6k` | Astra 解出十個數學開放問題,然後呢?用「機制」與「能力」兩條軸看 AGI 之爭 | [knowledge/technology/ai-industry/astra-ten-open-problems-and-agi-two-axes-caleb.md](./knowledge/technology/ai-industry/astra-ten-open-problems-and-agi-two-axes-caleb.md) |
 | `nScMXSWz9aE` | Vercel vgpu:讓 Agent 寫的 Shader「畫對了」能被機器驗收(Golden Image 與三道關卡) | [knowledge/technology/ai-agents/applications/vercel-vgpu-agent-shader-verification-golden-image.md](./knowledge/technology/ai-agents/applications/vercel-vgpu-agent-shader-verification-golden-image.md) |
@@ -580,6 +582,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `vZHaSwnJmSk` | 打造「0 人 AI 公司」:用 Hermes Agent + Paperclip 讓 AI 互相協作 | [knowledge/technology/ai-agents/applications/zero-person-ai-company.md](./knowledge/technology/ai-agents/applications/zero-person-ai-company.md) |
 | `VzO6PZeEkT8` | 在 Mac mini 上免費跑 MiniMax H3 影片生成:vpipe 實測、授權陷阱與買機建議(AI 策略室) | [knowledge/technology/applied-ai/design/minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room.md](./knowledge/technology/applied-ai/design/minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room.md) |
 | `W-gdYr3Vj8s` | Agent / RAG 生產級面試題庫:字節 8 題 + 落地十連問 + 履歷五大雷區 | [knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md](./knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md) |
+| `w0oOxs0WKNk` | 把目標說到不合理,再準備好量尺:Tobi Lütke 的「10 倍」prompt 與 Theo 的 14 個 PR(Agent 煉金術士) | [knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md](./knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md) |
 | `W6N8vH14riE` | AI 早報週報(2026-12-01 至 12-08):放慢前沿之爭、Amazon Ergo、MiniMax M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K 自動壓縮(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) |
 | `W973FsTECa8` | to-tickets 深入實操:把 spec 拆成 agent「能穩定開工、單獨驗收、可並行」的工單 | [knowledge/technology/ai-agents/applications/to-tickets-spec-to-agent-workunits.md](./knowledge/technology/ai-agents/applications/to-tickets-spec-to-agent-workunits.md) |
 | `Wah1vdFE92k` | Pi:只有 4 個工具的極簡 Agent —— 雙層循環、對話樹,以及「刻意不做沙箱」 | [knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md](./knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md) |

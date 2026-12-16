@@ -57,6 +57,7 @@ flowchart LR
 - [[ai-orchestrators-32-tools-seven-dimensions]]:控制台類工具的比較
 - [[cross-model-review-claude-codex-harness]]:多 agent、多 worktree 的審查流程
 - [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]]:agent 越多越需要確定性檢查
+- [[ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist]]:Theo 用 T3 Code 跑 10 倍速度 prompt 的實際 PR 與數字核實
 
 ## 來源
 

@@ -133,6 +133,7 @@ Agent 每次驗證都臨時寫腳本、用完就丟、下一個再重寫,既慢�
 ---
 - [[ai-boss-luna-andon-market-fired-human-mia]] — 同主題:AI 老板 Luna 開除了第一個真人:Andon Market 的心軟、健忘與
 - [[enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao]] — 同主題:個人用 AI 快 100 倍、公司卻沒感覺:能力落差與流程落差,以及原演講沒被摘
+- [[ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist]]:Tobi Lütke 的 10 倍 prompt 與 Theo 的 14 個 PR,先做量尺再把目標說大。
 
 ## 來源
 
