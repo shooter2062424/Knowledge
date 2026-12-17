@@ -502,6 +502,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 
 ### 存量清單(2026-09-01 首次巡檢盤點,已完成 1 支)
 
+- ⭐ **2026-12-18 巡檢(排程 A)**:IT咖啡馆、美投君無新片;Gary Chen `Sq1i5HPW3VQ` 會員限定永久跳過。處理三項、Whisper 1 支(Mia)。Gary `n_dhqjyCb-U`(多 Agent vs 單 Agent + Skills,頻道字幕)✅ 新篇;Why QQ `oto5zgSshbc`(微軟 Agensh 1.5)✅ 新篇;Agent 煉金術士 `zhdPha7V1BM` + Mia `7ZxS8htYvxc`(Whisper)併入 Lauren Tan「所有程式碼都是垃圾」筆記 §九。**順延**:橘鴉 `exjG3dQY5o0` `WFoPTz93SWM` `9VNdmL7jG1o`(等同週併週報);Mia `GKZVZJlLKNg` `cVf25CieHsM`(新)+ `DjCY4jcGNA8` `u6LjGABiZ8I` `uneLaGsn0L8` 與更早存量(皆需 Whisper);Why QQ `L39IZQ99KxE`(Brick Siege 遊戲預告,非知識類,略過);YAHA `hxA197QEd1U`(Anthropic 官方 Rust SDK)`YzRgr-pETBk` 等;Nick `EEOixIbThpg` 等;Redknot `blIeGYtV8JQ` `IBC2sW6FP9I`;白白、轩辕、Caleb、小Lin说舊存量;Agent 煉金術士 `EqxlWJijXio`。
 - ⭐ **2026-12-17 巡檢(排程 A)**:IT咖啡馆(週日才出)、美投君無新片;Gary Chen `Sq1i5HPW3VQ` 會員限定永久跳過。處理三篇、Whisper 1 支(Mia)。Gary `DCxDZ84WR0U` + Agent 煉金術士 `Z6uQdViE1Js` + Mia `Qn7TZQn64ig`(Whisper)合寫 OpenAI Skydive 新篇;Agent 煉金術士 `nMt2mTEnDWE`(Shopify 10 倍 prompt)新篇;Why QQ `Bqg1Udg0zwA`(JEPA 宣言)新篇。**順延**:橘鴉 `WFoPTz93SWM`(12/16 dotmail)與 `9VNdmL7jG1o` 等同週併週報;Mia `DjCY4jcGNA8` `u6LjGABiZ8I` `uneLaGsn0L8`(新,需 Whisper)+ 前日 `-nnlexYJmYw` `j9H7rGOSGkM` `JgJ1QNksUVc` 與舊存量;YAHA `YzRgr-pETBk`(新)等;Nick、白白、轩辕、Caleb、小Lin说、Redknot 舊存量;Agent 煉金術士 `EqxlWJijXio`。
 - ⭐ **2026-12-16 巡檢(排程 A)**:IT咖啡馆、美投君無新片;Gary Chen `Sq1i5HPW3VQ` 會員限定,永久跳過。B 組處理三篇、Whisper 0 支。Why QQ `Efzph92EDnQ`(DeepSeek V4.1 Flash 1214,官方字幕)✅ 新篇;Agent 煉金術士 `aHKYWEEB84g`(Marc Lou ShipFast 營收,官方字幕)✅ 新篇;Caleb `_kpG-y6DGWY`(vLLM,自動英文字幕)✅ 新篇。**順延**:橘鴉 `9VNdmL7jG1o`(12/15 早報,等同週併週報);Mia `-nnlexYJmYw` `j9H7rGOSGkM` `JgJ1QNksUVc`(新)+ 舊存量 `KfwF6gvJBFM` `aI6IECRJXtI` `HICIzKFRXKM` `aP-Wp_t4NNA` `xEzurzWvqCY` `q__tH7crJzA` `D4A1JBNQ6lg` `mWnUjxO7PcI`(皆需 Whisper);YAHA `27h5cTnSNi0` `CtKztpfAR_g` `PeLkvtzsC9I` `5TZtmpzfixU` `nIR0tgu7SJY` 等;Nick `TJrhnFCPUvk` 等;Agent 煉金術士 `EqxlWJijXio` `rYmfyqqzU8w`;白白 `MLQIiI_p_rM` 等;轩辕、Caleb、小Lin说、Redknot 舊存量。
 - ⭐ **2026-12-15 巡檢(排程 A)**:IT咖啡馆、美投君無新片;Gary Chen `Sq1i5HPW3VQ` 為會員限定,永久跳過。B 組處理三篇、Whisper 0 支。Why QQ `G1yaY4u-vZM`(ErrorBook-RSI,官方字幕)✅ 新篇;小Lin说 `6YIsxfqqMiU`(政府國債五條出路,官方字幕,moomoo 業配)✅ 新篇;橘鴉 Juya `YTimoVbvA4E` `SDJAmOW2f_c` `8KsYlRUkAI8` `dK7djtWhWH0` `sdPCdzkPy9Q` ✅ 併成 12/10–12/14 週報(橘鴉存量清空)。**順延**:YAHA `27h5cTnSNi0`(Orca 多 agent 教學,自動字幕)、`MgUhzpaUREo`、`D1_rt7ACE4w`、`CwZAb89jgxs`;Nick `TJrhnFCPUvk`(官方 zh-TW,⚠️投資);Mia `KfwF6gvJBFM` `aI6IECRJXtI` `HICIzKFRXKM` `aP-Wp_t4NNA` `xEzurzWvqCY` `q__tH7crJzA` `D4A1JBNQ6lg` `mWnUjxO7PcI`(皆需 Whisper);Agent 煉金術士 `EqxlWJijXio` `rYmfyqqzU8w`(官方字幕);白白 `MLQIiI_p_rM`(需 Whisper)。⚠️ 今日字幕下載多次 HTTP 429。
@@ -643,6 +644,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 
 | 日期 | 事件 |
 |---|---|
+| 2026-12-18(排程 A 巡檢) | 核心三來源無獨立新片以外:Gary 1 篇新篇;Why QQ 1 篇新篇;Agent 煉金術士 + Mia 併入 Lauren Tan 既有筆記;Whisper 1 支(Mia);Mia 2 支新片順延 |
 | 2026-12-17(排程 A 巡檢) | 核心三來源無獨立新篇(Gary Skydive 與 Agent 煉金術士、Mia 合寫 1 篇);Agent 煉金術士、Why QQ 各 1 篇新篇;Whisper 1 支(Mia);Mia 3 支新片、YAHA 1 支順延 |
 | 2026-12-16(排程 A 巡檢) | 核心三來源無新片;Why QQ、Agent 煉金術士、Caleb 各 1 篇新篇;Whisper 0 支;Mia 3 支新片順延 |
 | 2026-12-15(排程 A 巡檢) | 核心三來源無可處理新片(Gary 1 支會員限定);Why QQ、小Lin说 各 1 篇新篇;Juya 12/10–12/14 週報 1 篇;Whisper 0 支 |
