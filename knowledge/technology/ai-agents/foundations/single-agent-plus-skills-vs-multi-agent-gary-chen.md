@@ -146,7 +146,7 @@ flowchart LR
 
 ### 4. 讓 Skill 長期好用:定期瘦身與實測([11:09](https://www.youtube.com/watch?v=n_dhqjyCb-U&t=659))
 
-很多人遇到一次問題就補一條規則,最後又臭又長、前後矛盾。定期檢查重複內容、過時規定、以及根本不影響行為的廢話(例:「實作的時候請小心」),**測試刪掉後產出有沒有變差,沒有就大膽刪**。講者也建議把這支影片丟給你的 AI,請它為你的文件做健檢([11:50](https://www.youtube.com/watch?v=n_dhqjyCb-U&t=640) 為 11:50 句,連結已提前 10 秒)。講者把「寫出乾淨的 agent 文件」稱為 agentic 時代最寶貴的能力之一([11:39](https://www.youtube.com/watch?v=n_dhqjyCb-U&t=709) 起),自己的做法是把本片原則加上先前的 Matt Pocock 心法整理成 **Clean Document Writing skill**([12:03](https://www.youtube.com/watch?v=n_dhqjyCb-U&t=713)),**放在會員文章**([12:19](https://www.youtube.com/watch?v=n_dhqjyCb-U&t=729))。Matt Pocock 的內容見 [[matt-pocock-skills-teardown]]。
+很多人遇到一次問題就補一條規則,最後又臭又長、前後矛盾。定期檢查重複內容、過時規定、以及根本不影響行為的廢話(例:「實作的時候請小心」),**測試刪掉後產出有沒有變差,沒有就大膽刪**。講者也建議把這支影片丟給你的 AI,請它為你的文件做健檢([11:50](https://www.youtube.com/watch?v=n_dhqjyCb-U&t=700))。講者把「寫出乾淨的 agent 文件」稱為 agentic 時代最寶貴的能力之一([11:39](https://www.youtube.com/watch?v=n_dhqjyCb-U&t=689) 起),自己的做法是把本片原則加上先前的 Matt Pocock 心法整理成 **Clean Document Writing skill**([12:03](https://www.youtube.com/watch?v=n_dhqjyCb-U&t=713)),**放在會員文章**([12:19](https://www.youtube.com/watch?v=n_dhqjyCb-U&t=729))。Matt Pocock 的內容見 [[matt-pocock-skills-teardown]]。
 
 ---
 

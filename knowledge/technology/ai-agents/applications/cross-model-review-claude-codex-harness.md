@@ -107,6 +107,7 @@ LLM 有 **sycophancy(討好)傾向**——你請它 review,它就會想辦法挑
 
 - [[antigravity-swarm-board-coordinator-verifier-sdk-source]] — Google Antigravity /swarm:共享看板、coordinator 與 verifier、SDK 原始碼積木
 - [[claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil]] — 官方 /code-review 與「沒參與的 AI 複審」的權限與驗證脈絡
+- [[single-agent-plus-skills-vs-multi-agent-gary-chen]] — 多數人該用一個 Agent + Skills:多 Agent 痛點與 Skill 四個維護問題(含論文數字核實)
 
 ## 來源
 

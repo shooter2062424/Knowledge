@@ -115,6 +115,7 @@ flowchart TB
 - [[skill-doctor-self-improving-agent-loop]] — 用評測決定 Skill 是否保留
 - [[matt-pocock-skills-teardown]] — 實際 Skills 拆解案例
 - [[claude-app-redesign-nested-sessions-projects-side-chat]] — 同作者的另一篇二次整理(RoboNuggets 素材)
+- [[single-agent-plus-skills-vs-multi-agent-gary-chen]] — 多數人該用一個 Agent + Skills:多 Agent 痛點與 Skill 四個維護問題(含論文數字核實)
 
 ## 來源
 

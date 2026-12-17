@@ -299,6 +299,7 @@ flowchart LR
 - [[gemini-skills-and-claude-code-shared-skill-md-yaha]] — 同主題:一份 SKILL.md 兩邊跑:Gemini 技能(Skills)與 Claud
 - [[issue-100]] — 同主題:GitHub Weekly 第 100 期:開源程式 Agent、AI 技能框架
 - [[issue-113]] — 同主題:GitHub Weekly 第 113 期:AI 終端機開源、駭客工具箱、Ski
+- [[single-agent-plus-skills-vs-multi-agent-gary-chen]] — 多數人該用一個 Agent + Skills:多 Agent 痛點與 Skill 四個維護問題(含論文數字核實)
 
 ## 來源
 
