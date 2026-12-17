@@ -407,6 +407,7 @@ Whisper 轉錄的錯字,依作者英文文章與一手來源還原:
 - [[agent-memory-eight-strategies-window-to-memoryos]]:記憶策略的另一種分類
 - [[harness-engineering-evolution]]:harness engineering 的演進脈絡
 - [[gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao]]:獨立審片員當驗證器、主 agent 複核誤判的實例
+- [[agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq]]:無中央調度的 Agent 團隊,Self-Organized Lifecycle 與 Peer Suggestions
 
 ## 來源
 
