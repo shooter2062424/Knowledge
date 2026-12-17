@@ -142,6 +142,44 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 
 **可帶走的**:問自己「現在的迴圈信得過嗎」。信不過就修迴圈(上推檢查、補驗證),不要先買觸發器;信得過了,工廠只是「把觸發接上去」這一步。
 
+## 九、延伸:兩支 12/17 新片(Agent 煉金術士《先別蓋工廠》、Mia《AI 寫的代碼憑什麼敢用》)
+
+> 兩支都是 2026-12-17 上傳。**Agent 煉金術士** [`zhdPha7V1BM`](https://www.youtube.com/watch?v=zhdPha7V1BM)(9:40,官方字幕,說明欄無業配):整理 Matt Palmer 直播(§八同一場原片 `7_kbBlaCQ9k`),比 §八的 Semi AI Radar 版多了「三個證據、三筆錢、回饋週期」的整理。**Mia 码上 AI** [`7ZxS8htYvxc`](https://www.youtube.com/watch?v=7ZxS8htYvxc)(13:26,無字幕,Whisper large-v3-turbo 轉錄,無詞表;說明欄有頻道會員連結):再整理 AIE 演講本身,分「說人話版」與「給寫程式的人版」。兩片的主要數字與 §二~§八、附錄 A 已核實的一致,以下只記**新增**與**差異**。
+
+**1. 她的 12/7 貼文與「weasel word」(Agent 煉金術士)**
+- 影片說該貼文有 302 萬次瀏覽([0:52](https://www.youtube.com/watch?v=zhdPha7V1BM&t=42)),貼文本身(經 fxtwitter 讀到)是 2026-12-07 21:08 UTC、**3,027,450 次瀏覽**、15,338 讚 ✅。貼文原文確實寫「a meaningless weasel word」,並附上「從 AIE 演講抽出、可以叫 agent 去研究的技術清單」:程式碼形狀、靜態分析、測試、形式化方法、執行期、回饋迴圈,最後才是「需要 agent 判斷的規則與 skill」。
+- ⚠️ 這**補充 §八的「需修正」**:直播裡她說「I didn't call it a weasel word」,指的是直播當下的講法;她在 X 貼文中的用詞確實是 weasel word。兩者並不矛盾——貼文用了,直播她說自己事後覺得太重。
+- 「一個月合併約 11,000 個 PR、一天約 350 個」([1:09](https://www.youtube.com/watch?v=zhdPha7V1BM&t=59)):11,000 是她的說法(§附錄 A 已核),**350 是影片自己除的**(10,900 ÷ 31 ≈ 352),不是她說的。
+
+**2. 三筆錢中的「token」(Agent 煉金術士 [4:53](https://www.youtube.com/watch?v=zhdPha7V1BM&t=283))**:Claude Code 把每個 skill 的描述放進每次對話的 context,清單預算約為 context window 的 1%,超過時從最少使用的 skill 開始丟描述。✅ 官方 Skills 文件(讀到的是文件被模型抽取後的摘要段,非逐字;摘要稱預算「scales at 1% of the model's context window」、可用 `skillListingBudgetFraction` 或 `SLASH_COMMAND_TOOL_CHAR_BUDGET` 調整、單條 `description` + `when_to_use` 截斷於 1,536 字元)。這也是為什麼沒使用者回饋時堆 skill 是純成本。
+
+**3. 縮短回饋週期的兩個故事(Agent 煉金術士 [7:31](https://www.youtube.com/watch?v=zhdPha7V1BM&t=441))**:Matt 與同事 Brian 比賽做卡布奇諾、他每天練所以贏;Matt 三年前用二手 MacBook 內建鏡頭每週發一支影片。✅ 兩段都在直播原片(卡布奇諾約 [55:54](https://youtu.be/7_kbBlaCQ9k?t=3344)、MacBook 約 [65:12](https://youtu.be/7_kbBlaCQ9k?t=3902),原片為機翻字幕)。「做到 85% 就發」([8:44](https://www.youtube.com/watch?v=zhdPha7V1BM&t=514))❓ 直播機翻字幕裡搜不到該數字,影片可能引自別處,未能核實。
+
+**4. Mia 的說人話版翻譯**(以 Whisper 稿為準,三招與 §三一致)
+- 第一招「AI 是複讀機」:代碼庫是 AI 讀得最多的提示詞,先拔雜草再給好例子;Cursor 計時器案例(9/9 → 10/3 → 10/17 共 183 個)([4:44](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=274))。同樣只在投影片的細節,見附錄 A ❓。
+- 第二招「光說沒用」:註解 65,000 多條砍到約 1,200 條、lint 規則七月 7 條到十一月 167 條([5:13](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=303)、[6:11](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=361));比喻「微波爐便利貼 vs 門不關就不轉」。數字與附錄 A 一致(皆只見於投影片/二手)。
+- 第三招「讓它交證據」:截圖錄影當證據、每天 AI 用量約 7 成花在驗證(Cindy Sridharan 的數字,Lauren 說自己類似)([9:11](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=541))。
+- 成績單:十月合併約 10,900 個、200 多人、約一天一版、撤回率約千分之五([10:17](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=607))。與附錄 A 的「約 11,000、227 人、約 0.5%」一致(✅ 一手)。
+
+**5. Mia 自己的評論(值得保留的反方)**
+- 她不認同「用交了多少份 PR 當成績」:一件事拆成 10 份交,數字好看 10 倍、活一樣多;也提醒背後是 SpaceX,AI 用量敞開燒([11:06](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=656))。
+- 引原片評論:「從垃圾進步到驗證過的垃圾」「怎麼保證自己還懂這套系統」(影片留言,未讀原留言區 ❓)([10:40](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=630))。
+- 彩蛋:最後一頁標題從「除了我的」改成「除了你的」([12:39](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=749));以及她的結論「以前夸人活幹得好,以後可能夸他說得清楚什麼叫好」。這段屬 Mia 的詮釋,我沒有在原演講核對最後一頁。
+
+**6. 只在 Mia 片出現、未能核實**
+- 小遊戲 tibo.dog「四天上線、第一次只下載 124KB、音樂由代碼當場計算」([6:34](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=384)):官方頁只寫「free 2.5D pixel survivors-like by @poteto,瀏覽器與 X 貼文內可玩,27 種語言」,**沒有**下載大小與音樂的說法 ❓。
+- Lauren「沒讀電腦系、自學、第一次上台前五分鐘一直在抖、Netflix/Facebook React/Cursor 都靠 X 認識的人」([1:28](https://www.youtube.com/watch?v=7ZxS8htYvxc&t=78)):未能核實 ❓。
+
+**Mia 片 Whisper 字幕還原**
+
+| Whisper | 推定 | 依據 |
+|---|---|---|
+| 整式產品 | 正式產品 | 前後文 |
+| Grogbot | Grok Bot | 附錄 A 已核 |
+| 人畫版 | 人話版 | 前後文(每招先講人話) |
+| 爛粒子 | 爛例子 | 「先把爛例子拿走,再給它看好的」推定 |
+| 進了(useEffect) | 禁了 | 附錄 A「產品碼禁 useEffect」 |
+
 ## 附錄:查證紀錄
 
 **核實方式**:一手 = 原演講錄影英文自動字幕(1:00:19–1:18:30)與 [X 貼文](https://x.com/poteto/status/2109110547824378140);二手 = Webreactiva、ai-heartland、AI Engineer Guide 三份整理文章。2026-12-13 用一手重新逐條對過。
@@ -215,6 +253,11 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 - 演講逐字稿(第三方自動轉錄,舊版核對用):https://sozai.app/transcript/all-code-is-slop-lauren-tan-spacexsi/
 - Semi AI Radar〈先別蓋工廠:AI agent 研發團隊該懂的 Software Factory〉(§八;無字幕,Whisper 轉錄):https://www.youtube.com/watch?v=1eIWOiI2JzY
 - Matt Palmer 直播原片〈Software factories, the future of engineering, and mindset with Lauren Tan〉(2026-12-09,英文自動字幕,§八逐條對照):https://youtu.be/7_kbBlaCQ9k
+- Agent 煉金術士〈大家都在講軟體工廠,SpaceX 主任工程師為什麼勸你先別蓋?〉(§九;官方字幕):https://www.youtube.com/watch?v=zhdPha7V1BM
+- Mia 码上 AI〈AI 写的代码凭什么敢用?SpaceX 工程师的三招〉(§九;無字幕,Whisper large-v3-turbo 轉錄,非官方字幕,可能有聽寫誤差):https://www.youtube.com/watch?v=7ZxS8htYvxc
+- Lauren Tan 2026-12-07 X 貼文(fxtwitter 讀取):https://x.com/poteto/status/2130046873268334977
+- Claude Code Skills 文件:https://code.claude.com/docs/en/skills
+- tibo.dog:https://tibo.dog
 - ESLint 設定文件(`noInlineConfig`、`reportUnusedDisableDirectives`):https://eslint.org/docs/latest/use/configure/rules
 - ruff 規則(`RUF100` / `unused-suppression-comment`):https://docs.astral.sh/ruff/rules/
 - Bombadil 專案(MIT):https://github.com/antithesishq/bombadil
