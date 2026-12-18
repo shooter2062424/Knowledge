@@ -91,6 +91,7 @@
 
 - [[harness-learning-proposer-rl]] — 訓練改 harness 的模型
 - [[agentic-harness-engineering-observability-evolution]] — harness 自我演化與可觀測性
+- [[rsi-recursive-self-improvement-anthropic]] — §十四:有界與開放式 RSI、DGM 實作
 
 ## 來源
 

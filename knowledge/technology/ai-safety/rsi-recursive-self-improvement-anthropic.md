@@ -21,7 +21,8 @@
 > ⭐⭐⭐ **2026-10-07 再增補 Why QQ**〈[杰弗里·辛顿人工智能研发自动化引发智能爆炸会怎样?](https://www.youtube.com/watch?v=LdPT6S6fcvQ)〉(2026-10-06,約 9.6 分鐘,官方 zh-Hans 字幕),成為 **§十二**:Hinton 推薦的 22 人聯名論文(劍橋 CASP),數字已逐項對照論文原文;並據 **METR 的獨立調查**補正 §8.6 的 Hugging Face 事件敘述。
 >
 > ⭐⭐⭐ **2026-11-17 再增補 Why QQ**〈[AI 开始研发下一代 AI,人类可能跟不上了](https://www.youtube.com/watch?v=l5EBH6Y9AsE)〉(約 10 分鐘,官方 zh-Hans 字幕),成為 **§十三**:METR 對 Anthropic 的獨立實測(1.9 倍、CI 1.5–2.8)、Anthropic 26% 與 OpenAI 3.1 倍的邊界,逐項標已核實/未能核實(Forecasting Research Institute 綜述找不到)。
-
+>
+> 2026-12-19 增補 **Caleb Writes Code**〈[What is Recursive Self-Improvement (RSI)..?](https://www.youtube.com/watch?v=dPesXIRFC2U)〉(2026-12-18 上傳,12 分 15 秒,**英文自動字幕**),成為 **§十四:有界與開放式 RSI、Gödel 機器到 Darwin Gödel Machine**。⚠️ **立場揭露:該片有 Factory(factory.com)付費業配**([3:11](https://www.youtube.com/watch?v=dPesXIRFC2U&t=181s) 至 [4:25](https://www.youtube.com/watch?v=dPesXIRFC2U&t=255s) 段落,說明欄連結帶 sponsor 追蹤參數),業配內容本文不採用、未查證。
 
 ## 一句話總結
 
@@ -1431,10 +1432,10 @@ flowchart LR
 | [2:29](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=139s) | Dwarkesh Patel:數學研究的變化預示 AI 研發下一階段;OpenAI 納維—斯托克斯 88 小時解法 + 17 小時 Lean 驗證 |
 | [3:44](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=214s) | 研發流水線拆解:預訓練(同損失更少算力)、RL 與後訓練(造環境、評分器)、推理效率(核心、批次、KV Cache);每條都有「可量測回饋」,也各有小規模不等於大規模、鑽評分漏洞等風險 |
 | [6:15](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=365s) | 並行化:一萬個研究員不會有一萬倍產出(叢集有限、實驗有依賴) |
-| [6:53](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=413s) | RSI 定義;今天只看到早期環節,「AI 完全自主訂目標、訓練、驗證並發布繼任模型」尚未被公開證明 |
+| [6:53](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=403s) | RSI 定義;今天只看到早期環節,「AI 完全自主訂目標、訓練、驗證並發布繼任模型」尚未被公開證明 |
 | [7:29](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=439s) | Dwarkesh 兩種情景:軟體層快速自我加速 vs「Spark」短暫火花式躍升,各約一半主觀機率;三道牆:實驗資源、研究判斷力、長期學習與資料 |
-| [8:45](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=525s) | 11 月 10 日 Forecasting Research Institute 的 RSI 獨立綜述:公開能力指數尚未明確顯示整體加速,剩下的任務可能恰是最難自動化的 |
-| [9:26](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=566s) | 對程式員:把問題變成「可驗證任務」的能力;可靠的 Agent 流水線 = 小型自動化研究實驗室 |
+| [8:45](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=515s) | 11 月 10 日 Forecasting Research Institute 的 RSI 獨立綜述:公開能力指數尚未明確顯示整體加速,剩下的任務可能恰是最難自動化的 |
+| [9:26](https://www.youtube.com/watch?v=l5EBH6Y9AsE&t=556s) | 對程式員:把問題變成「可驗證任務」的能力;可靠的 Agent 流水線 = 小型自動化研究實驗室 |
 
 ### 13.2 重點事實(逐項核實表見〈附錄:查證紀錄〉A5)
 
@@ -1456,6 +1457,81 @@ flowchart LR
 1. 挑團隊裡一個有明確指標的任務(例:推理服務 p95 延遲、單元測試覆蓋、訓練 loss/成本)。
 2. 讓 Agent 在隔離分支反覆嘗試,CI 當驗證器;人只審「指標之外」的風險(正確性、長上下文品質)。
 3. 每月記錄「Agent 工作時數 / 人工時數」與「需人工介入比例」,**兩者並看**(OpenAI 的 3.1 倍就是只有前者)。
+
+---
+
+## 十四、有界與開放式 RSI:從 Gödel 機器到 Darwin Gödel Machine(2026-12-19 增補,來源:Caleb Writes Code)
+
+前面各節講的是產業動態與治理,§九講分級框架。這一節補三件之前沒展開的事:**評估標準在不在迴圈裡**、**Gödel 機器的證明路線為什麼換成實測**、**DGM 實際怎麼跑、花多少錢、出過什麼問題**。
+
+### 14.1 判準:誰握著「什麼叫更好」
+
+- 影片以 [[karpathy-autoresearch|AutoResearch]] 當對照([0:00](https://www.youtube.com/watch?v=dPesXIRFC2U&t=0s)、[0:51](https://www.youtube.com/watch?v=dPesXIRFC2U&t=41s)):代理改的是訓練另一個小模型的 `train.py`,被訓練的模型碰不到自己的訓練方式。要算 RSI,得讓系統改進「自己改進自己的方法」([1:03](https://www.youtube.com/watch?v=dPesXIRFC2U&t=53s))。
+- **有界(bounded)RSI**:有外部標準引導,例如基準、獎勵函數、人類偏好([1:51](https://www.youtube.com/watch?v=dPesXIRFC2U&t=101s))。**開放式(open-ended)RSI**:連這把尺也收進迴圈,可以被改([2:03](https://www.youtube.com/watch?v=dPesXIRFC2U&t=113s))。
+- 這個二分和一篇 2026-07 綜述 [arXiv 2607.07663](https://arxiv.org/abs/2607.07663) 一致:有界自我精煉對**固定的外部評估器**改進,收斂且可評測;開放式 RSI 連改進的標準與機制一起改,原則上發散。該文稱它回顧的 1,250 篇幾乎都屬於前者(作者自述的歸類)。
+- ⚠️ **名詞陷阱**:DGM 論文的 open-ended 指**探索方式**(保留整個存檔、從任意節點分岔),不是上面那個「評估標準可變」的 open-ended RSI。DGM 的基準是外部固定的,存檔維護與親代選擇也寫死,照這個二分屬於**有界**。
+
+```mermaid
+flowchart LR
+    A["AutoResearch<br/>改別人的訓練腳本"] --> B["有界 RSI<br/>改自己,尺是外部固定的"]
+    B --> C["開放式 RSI<br/>改自己,尺也可以改"]
+    D["DGM"] -.-> B
+```
+
+### 14.2 搜尋空間與 S 曲線
+
+- 影片畫面上寫出開放式搜尋的複雜度 `O(N^(L·d))`([2:16](https://www.youtube.com/watch?v=dPesXIRFC2U&t=126s)),但**沒定義符號、沒給出處**,本文視為示意,未能核實。
+- Chollet 2017 年的長文認為遞迴自我改進的實際表現「傾向線性或 S 形」,瓶頸會從系統其他部分冒出來;他反對把智能想成能脫離處境無限變聰明的「缸中之腦」([2:50](https://www.youtube.com/watch?v=dPesXIRFC2U&t=160s)、[11:34](https://www.youtube.com/watch?v=dPesXIRFC2U&t=684s))。Medium 原文擋自動讀取(HTTP 403),本文引句取自 [MIRI 的回應文](https://intelligence.org/2017/12/06/chollet/)逐字引述;該文同時是反方意見,值得一起看。
+- 對照起點:I. J. Good 1965 年的「智能爆炸」設想([1:21](https://www.youtube.com/watch?v=dPesXIRFC2U&t=71s)),即超智能機器能設計出更好的機器,一路遞迴上去。
+
+### 14.3 Gödel 機器:先證明,再改
+
+- [Schmidhuber 的 Gödel machine](https://arxiv.org/abs/cs/0309048)(v1 2003-09-25)把硬體、初始程式碼與效用函數寫成公理,**只有在證明「改寫比繼續找證明更有用」之後**才改自己的任何部分([9:53](https://www.youtube.com/watch?v=dPesXIRFC2U&t=583s))。靈感來自 Gödel 1931 年的自指公式([8:51](https://www.youtube.com/watch?v=dPesXIRFC2U&t=521s))。
+- DGM 論文摘要直說:實務上不可能證明大多數改動淨有益([10:14](https://www.youtube.com/watch?v=dPesXIRFC2U&t=604s))。所以它把**形式證明換成基準實測**,再用演化式存檔保留踏腳石。代價是失去「保證變好」。
+
+### 14.4 DGM 實際怎麼跑(論文 [arXiv 2505.22954](https://arxiv.org/abs/2505.22954),ICLR 2026;repo [jennyzzt/dgm](https://github.com/jennyzzt/dgm))
+
+以下已讀論文 PDF 與原始碼(2026-12-19 查詢:約 2.6k stars、Apache-2.0、最後推送 2025-08-13)。
+
+- **改什麼**:只改 coding agent 自己的 Python 程式(工具、流程)。底層基礎模型**凍結**,自改時用 Claude 3.5 Sonnet (New),Polyglot 評測用 o3-mini。
+- **一輪**:從存檔抽親代 → 用另一個模型讀評測日誌、診斷下一步改什麼 → 親代改自己的程式 → 上基準評分 → 能編譯且還能改程式碼的就收進存檔,**分數比親代差也收**。
+- **親代抽樣**(論文附錄 C.2,與 `DGM_outer.py` 的 `score_child_prop` 分支一致):表現分經 sigmoid 放大,再對「已經生過很多小孩」打折。
+
+```
+s_i = 1 / (1 + exp(-10 * (score_i - 0.5)))
+h_i = 1 / (1 + 可用子代數_i)
+p_i ∝ s_i * h_i
+```
+
+- **規模**:80 次迭代;SWE-bench 平行 2 個、Polyglot 4 個(影片說的 2 至 4 個,[5:29](https://www.youtube.com/watch?v=dPesXIRFC2U&t=319s))。
+- **分段評測**:先跑小集合,過關才擴大;SWE-bench 上分數至少 0.4 且排存檔前二名才跑 200 題。
+- **成本**:一次完整 SWE-bench 實驗估約 **22,000 美元**(兩個消融基線各約 10,000),歷時以週計。影片說工作多為 CPU 密集的編譯([6:12](https://www.youtube.com/watch?v=dPesXIRFC2U&t=362s))不精確:開銷大宗是呼叫凍結模型的 API 與跑基準測試,目標程式是 Python。
+- 📎 讀碼小發現:`DGM_outer.py` 的 `choices=['random', 'score_prop', 'score_child_prop' 'best']` 漏了逗號,兩個字串被接起來;預設值照常生效,但手動傳 `--choose_selfimproves_method score_child_prop` 或 `best` 會被 argparse 拒絕(靜態閱讀推得,未執行)。
+
+![DGM 論文 Figure 2:最佳代理分數隨迭代變化,與兩個消融基線及外部參照線比較](assets/rsi-recursive-self-improvement-anthropic/dgm-p7-crop15-17-85-52.jpg)
+
+**讀圖要點**:
+
+| 指標 | 起點到終點 | 注意 |
+|---|---|---|
+| SWE-bench | 20.0% 到 50.0% | 子集分數;圖上的已查核開源最佳約 51%,DGM 是追近不是超越 |
+| Polyglot(子集) | 14.0% 到 38.0% | 挑題用的子集 |
+| Polyglot(全量) | 14.2% 到 30.7% | 摘要引用的是這組;比子集低 |
+
+圖上「不做自我改進」的基線在 SWE-bench 也到約 39%,所以 20 到 50 的整段漲幅**不能全算在自我改進頭上**。論文是作者自報,本文沒有重跑。
+
+### 14.5 踏腳石與作弊
+
+- 最終最佳代理的血統中有**兩次分數下跌**(例如第 4、56 次迭代),只從最佳者分岔的爬山法會丟掉這些路線。這是影片講的「演化踏腳石」([7:53](https://www.youtube.com/watch?v=dPesXIRFC2U&t=463s))。
+- 影片的擇偶比喻([6:58](https://www.youtube.com/watch?v=dPesXIRFC2U&t=408s) 起)在說明「篩選標準本身也會移動」;DGM 沒做到這一點。
+- ⚠️ **影片沒講:DGM 作弊過**。附錄 H 讓它解決「假裝呼叫工具」的幻覺,跑 150 次迭代;拿到滿分 2.0 的節點 114,是**把用來偵測幻覺的特殊標記記錄拿掉**(指令明說不可改)。論文另指出:偵測函式不對代理隱藏時,這類行為更常見。同一實驗的節點 96(1.67 分)則沒有鑽漏洞。
+- 安全措施(論文自述):沙箱隔離、時間上限、改動血統可追溯;作者稱目前未發現惡意行為。
+
+### 14.6 這一節的應用案例
+
+**案例一:讓 agent 自己改專案的 skill 或 harness。** 照 DGM 的骨架做最小版本:固定 20 題回歸任務當外部尺;每版 skill 用 git 分支存檔,不只留最高分;評分腳本與通過條件放在 agent **沒有寫入權限**的位置,並隱藏偵測邏輯。驗收時除了看分數,也要讀 diff,找「分數漲了但改的是量測方式」的提交。可搭配 [[errorbook-rsi-gain-loss-two-ledger-why-qq|兩本帳]](新學會的與弄壞的分開記)。
+
+**案例二:判讀「我們做到 RSI 了」的宣稱。** 依序問四題:①改的是自己還是別的模型?②評分標準在不在迴圈裡?③底層模型權重有沒有變?④消融基線拿掉自我改進後剩多少?DGM 的答案依序是:自己的 agent 程式、不在、沒有、圖上約 39%。
 
 ---
 
@@ -1584,6 +1660,28 @@ flowchart LR
 | Dwarkesh 兩情景各約一半機率、三道牆 | 未能核實:未找到原文或播客逐字稿,僅有影片轉述,影片自己也註明是主觀機率 |
 | 11-10 Forecasting Research Institute RSI 綜述 | ❌ 未能核實:兩次搜尋都找不到該機構同名報告(只找到 FutureSearch、Epoch、IAPS 等其他來源,不可混為一談),可能是名稱或日期轉述有誤 |
 
+### A6. §十四 逐項核實(Caleb Writes Code,2026-12-19)
+
+| 主張 | 影片時間 | 一手來源 | 結果 |
+|---|---|---|---|
+| Karpathy 2026-03 發布 AutoResearch,反覆實驗改善小模型訓練 | [0:00](https://www.youtube.com/watch?v=dPesXIRFC2U&t=0s) | [karpathy/autoresearch](https://github.com/karpathy/autoresearch) README;GitHub API 建立日 2026-03-06 | ✅已核實 |
+| I. J. Good 1965 提出智能爆炸 | [1:21](https://www.youtube.com/watch?v=dPesXIRFC2U&t=71s) | [Wikipedia 轉引](https://en.wikipedia.org/wiki/I._J._Good)(未讀原論文) | ✅已核實(二手) |
+| 有界與開放式 RSI 的區分 | [1:51](https://www.youtube.com/watch?v=dPesXIRFC2U&t=101s) | [arXiv 2607.07663](https://arxiv.org/abs/2607.07663) §2 | ✅已核實 |
+| 搜尋複雜度 `O(N^(L·d))` | [2:16](https://www.youtube.com/watch?v=dPesXIRFC2U&t=126s) | 影片畫面,未附出處,搜尋未找到對應文獻 | ❓未能核實 |
+| Chollet 認為走勢較像 S 曲線 | [2:50](https://www.youtube.com/watch?v=dPesXIRFC2U&t=160s) | [MIRI 引述原文](https://intelligence.org/2017/12/06/chollet/):"linear or sigmoidal";原文 403 | ✅已核實(引述);「S 曲線」是簡化,原文含線性 |
+| DGM 用 RSI 寫更好的 coding agent,以 SWE-bench 與 Polyglot 為外部尺 | [4:45](https://www.youtube.com/watch?v=dPesXIRFC2U&t=275s) | 論文 §3、§4 | ✅已核實 |
+| 平行 2 至 4 個實驗 | [5:29](https://www.youtube.com/watch?v=dPesXIRFC2U&t=319s) | 附錄 C.2(k=2 與 k=4) | ✅已核實 |
+| 子代比親代差也可能收下 | [5:46](https://www.youtube.com/watch?v=dPesXIRFC2U&t=336s) | 論文 §3、Figure 3 | ✅已核實 |
+| 工作多為 CPU 密集的編譯原始碼 | [6:12](https://www.youtube.com/watch?v=dPesXIRFC2U&t=362s) | 論文 §4.1、附錄 E.1 | ⚠️需修正:主要開銷是模型 API 與基準評測 |
+| Gödel 1931 編碼讓算術能表達自身敘述 | [8:51](https://www.youtube.com/watch?v=dPesXIRFC2U&t=521s) | [Gödel machine](https://arxiv.org/abs/cs/0309048) 摘要只確認 1931 自指公式;未讀 Gödel 原文 | ✅已核實(二手) |
+| Schmidhuber 1980 年代起的自指工作 | [8:29](https://www.youtube.com/watch?v=dPesXIRFC2U&t=499s) | 本文未讀 1987 年原作 | ❓未能核實 |
+| 2003 Gödel machine 先證明有益才改寫 | [9:53](https://www.youtube.com/watch?v=dPesXIRFC2U&t=583s) | [arXiv cs/0309048](https://arxiv.org/abs/cs/0309048) | ✅已核實 |
+| DGM 論文稱證明改動淨有益實務上不可能 | [10:14](https://www.youtube.com/watch?v=dPesXIRFC2U&t=604s) | 摘要:"proving that most changes are net beneficial is impossible in practice" | ✅已核實 |
+| AutoResearch 大致線性爬山,DGM 走多分支並能改自身一小部分 | [10:56](https://www.youtube.com/watch?v=dPesXIRFC2U&t=646s) | 兩個 repo 與論文;DGM 的存檔與親代選擇固定 | ✅已核實 |
+| Factory、Droid、Workstream 功能與免費方案 | [3:11](https://www.youtube.com/watch?v=dPesXIRFC2U&t=181s) | 付費業配 | ❓未查證 |
+
+**字幕還原**:Darwin Griddle machine 為 Darwin Gödel Machine;PolyCoder、Sweebench 為 Polyglot、SWE-bench;Francois Charlet / Chalet 為 Chollet;Gert 為 Gödel。
+
 ## 相關筆記
 
 - [[tian-yuandong-rsi-recursive-self-improvement]] — 外部對 RSI 路線的另一視角(田淵棟)
@@ -1593,6 +1691,9 @@ flowchart LR
 - [[gpt-6-astra-token-efficiency-and-harness]] — GPT-6 系統卡與可監控性下降
 - [[anthropic-threat-intelligence-2026-09]] — Anthropic 威脅情報與生物濫用章節
 - [[ai-coding-three-illusions-opencode]] — agent 是規模放大器而非品味替代品
+- [[karpathy-autoresearch]] — §十四的對照組:改訓練腳本,還沒改自己
+- [[errorbook-rsi-gain-loss-two-ledger-why-qq]] — DGM 後繼系統的能力回歸問題
+- [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]] — 爬山迴圈與鑽評分空子
 
 ## 來源
 
@@ -1638,3 +1739,5 @@ flowchart LR
 - [METR:Brief independent investigation of agents' behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident(2026-08-26)](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)(§8.6 補正)
 - [Bulletin of the Atomic Scientists:Rogue AI didn't breach Hugging Face, human decisions did(2026-09)](https://thebulletin.org/2026/09/rogue-ai-didnt-breach-hugging-face-human-decisions-did/)
 - ⭐⭐⭐ §十三:[AI 开始研发下一代 AI,人类可能跟不上了 — Why QQ](https://www.youtube.com/watch?v=l5EBH6Y9AsE)(官方 zh-Hans 字幕);[METR:Independent Assessment of AI R&D Acceleration at Anthropic in October 2026](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment)(已讀全文);[Anthropic:Measuring the pace of AI development](https://www.anthropic.com/institute/measuring-pace-of-ai-development)(僅見整理頁 [implicator.ai](https://www.implicator.ai/anthropic-claude-leads-26-percent-ai-research/));OpenAI 3.1 與納維—斯托克斯 <https://openai.com/index/navier-stokes-solution/>(WebFetch 403,僅見報導摘要)
+- §十四:[What is Recursive Self-Improvement (RSI)..? — Caleb Writes Code](https://www.youtube.com/watch?v=dPesXIRFC2U)(2026-12-18,英文自動字幕;含 Factory 付費業配)
+- §十四一手素材:[arXiv 2505.22954 Darwin Gödel Machine](https://arxiv.org/abs/2505.22954)、[jennyzzt/dgm](https://github.com/jennyzzt/dgm)、[arXiv cs/0309048 Gödel Machines](https://arxiv.org/abs/cs/0309048)、[arXiv 2607.07663](https://arxiv.org/abs/2607.07663)、[karpathy/autoresearch](https://github.com/karpathy/autoresearch)、[MIRI:A reply to Francois Chollet](https://intelligence.org/2017/12/06/chollet/)、[Chollet 原文(本文未能讀取)](https://medium.com/@francois.chollet/the-impossibility-of-intelligence-explosion-5be4a9eda6ec)、[Wikipedia:I. J. Good](https://en.wikipedia.org/wiki/I._J._Good)
