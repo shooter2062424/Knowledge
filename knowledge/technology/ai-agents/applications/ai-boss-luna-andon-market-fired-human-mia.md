@@ -166,6 +166,7 @@ flowchart TD
 - [[agent-verification-before-scale-lauren-tan-reaction]] — 人類抽檢與驗證先於規模
 - [[zero-person-ai-company]] — 無人公司與 AI 管理者的實驗對照
 - [[claude-fable-72-hours-model-dependency]] — 不同事件由不同模型驅動時,模型依賴的風險
+- [[pickle-ai-calls-customer-service-agent-delegation-mia]] — AI 代人打客服、電信拒接,代理授權怎麼驗證
 
 ## 來源
 

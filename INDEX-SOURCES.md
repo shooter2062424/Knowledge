@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**668 個 YouTube video id**、**255 個 arXiv 編號**,涵蓋 **498 篇**筆記。
+> 統計:**670 個 YouTube video id**、**255 個 arXiv 編號**,涵蓋 **499 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(668 部,依 video id 排序)
+## YouTube(670 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -329,6 +329,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `IlSsk4KPgT8` | Google Flow × Omni 1.2 Flash:360p 打樣、720p 定稿、事後超分到 4K 的點數算法(YAHA 教學 + 官方說明頁核實) | [knowledge/technology/applied-ai/design/google-flow-omni-1-2-flash-360p-draft-upscale-credits-yaha.md](./knowledge/technology/applied-ai/design/google-flow-omni-1-2-flash-360p-draft-upscale-credits-yaha.md) |
 | `IMSYKloMFrE` | 別再為每個任務做新 Agent:模型是晶片、Agent 是作業系統、Skill 是 App,以及 Skills 的六個層級(Andy Lin 林玉堂整理 RoboNuggets) | [knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md](./knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md) |
 | `imvTUmRoqK8` | OpenAI DevDay 2026:主角不是模型,是常駐 agent「dots」——以及 Sol、Ultrafast、Decisions API 與 Codex 上雲 | [knowledge/technology/ai-industry/openai-devday-2026-dots-sol-codex.md](./knowledge/technology/ai-industry/openai-devday-2026-dots-sol-codex.md) |
+| `INzmDe0wrGM` | AI 替你打客服,電信卻拒接:Pickle 與「AI 代理人」的授權問題(Mia 码上 AI) | [knowledge/technology/ai-agents/applications/pickle-ai-calls-customer-service-agent-delegation-mia.md](./knowledge/technology/ai-agents/applications/pickle-ai-calls-customer-service-agent-delegation-mia.md) |
 | `ipvuIOaN5wA` | 用 Claude Code 零程式碼做網站:突破 AI 預設風格、捲動動畫、設計策略 | [knowledge/technology/applied-ai/design/ai-website-building-claude-code.md](./knowledge/technology/applied-ai/design/ai-website-building-claude-code.md) |
 | `IqvnryFzZD4` | 用 Claude Code + TradingView 蓋一條「盤前交易計畫」流水線(Humbled Trader 實作) | [knowledge/investing/ai-assisted/humbled-trader-claude-tradingview-pipeline.md](./knowledge/investing/ai-assisted/humbled-trader-claude-tradingview-pipeline.md) |
 | `IRNWXRFri2A` | 青安 3.0 上路:為什麼「最高 1500 萬」多半貸不滿?以及財政部繼承數據透露的性別轉變 | [knowledge/investing/personal-finance/qingan-3-0-and-inheritance-gender-gap.md](./knowledge/investing/personal-finance/qingan-3-0-and-inheritance-gender-gap.md) |
@@ -621,6 +622,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `XDy8topNXcc` | 一張餐巾紙算完 LLM 訓練成本:Stanford CS336 前六講的三個判斷 | [knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md](./knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md) |
 | `xEkNd6xG1qo` | 美股升息風險研判:哪三類股票該避、哪一類反而是機會(美投君) | [knowledge/investing/strategy/us-stocks-rate-hike-risk-2026.md](./knowledge/investing/strategy/us-stocks-rate-hike-risk-2026.md) |
 | `xFPiU5sit7g` | Codex 新手指南:駕馭「會動你檔案的 AI Agent」的四個基本功 | [knowledge/technology/ai-productivity/codex-beginner-guide-four-basics.md](./knowledge/technology/ai-productivity/codex-beginner-guide-four-basics.md) |
+| `xgAcdLYwk1c` | AI 替你打客服,電信卻拒接:Pickle 與「AI 代理人」的授權問題(Mia 码上 AI) | [knowledge/technology/ai-agents/applications/pickle-ai-calls-customer-service-agent-delegation-mia.md](./knowledge/technology/ai-agents/applications/pickle-ai-calls-customer-service-agent-delegation-mia.md) |
 | `XH1G58QqPIM` | CSS View Transitions:用純 CSS 讓「多頁網站」有單頁 App 般的轉場動畫 | [knowledge/technology/web-dev/css-view-transitions.md](./knowledge/technology/web-dev/css-view-transitions.md) |
 | `xI3MCSTlCtA` | 為什麼你買什麼跌什麼?台股散戶虧錢的底層邏輯:不是運氣,是「沒有系統」 | [knowledge/investing/strategy/retail-investor-losing-system-not-luck.md](./knowledge/investing/strategy/retail-investor-losing-system-not-luck.md) |
 | `xJ6mPg_hfaE` | 黃仁勳離任後的英偉達:5,305 億承諾與擔保怎麼拆,以及 11/17 第三季財報更新(Why QQ) | [knowledge/investing/equity-research/nvidia-ceo-exit-ecosystem-commitments-three-scenarios-why-qq.md](./knowledge/investing/equity-research/nvidia-ceo-exit-ecosystem-commitments-three-scenarios-why-qq.md) |
