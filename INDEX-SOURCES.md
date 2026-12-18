@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**667 個 YouTube video id**、**246 個 arXiv 編號**,涵蓋 **497 篇**筆記。
+> 統計:**668 個 YouTube video id**、**255 個 arXiv 編號**,涵蓋 **498 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(667 部,依 video id 排序)
+## YouTube(668 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -641,6 +641,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `XvmixEXPT3Q` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
 | `xxf6D9jynFw` | Elephant-Goldfish Model(EGM):大象寫規格,金魚在「零記憶」下挑毛病 | [knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md](./knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md) |
 | `xy1nrCxgeaU` | Cactus Mirage:21.6 MB 的端側視覺模型,一次輸出場景、框、遮罩、文字與關係的 JSON(Why QQ,讀官方文與 repo 核實) | [knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md](./knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md) |
+| `XYnyLkFlX50` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `xzrvAERmvRk` | Cross-Model Review:用 stop hook + skill + marker 讓 Claude 跟 Codex 自動互審(自建 harness) | [knowledge/technology/ai-agents/applications/cross-model-review-claude-codex-harness.md](./knowledge/technology/ai-agents/applications/cross-model-review-claude-codex-harness.md) |
 | `xzrvAERmvRk` | 多數人該用「一個 Agent + Skills」:多 Agent 的三個痛點、三種值得拆的情況,與 Skill 的四個維護問題(Gary Chen) | [knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md](./knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md) |
 | `Y2yElMkwH_A` | Claude Code Hooks 完全指南:CLAUDE.md 是提醒紙條,Hook 才是自動門 | [knowledge/technology/claude-code/claude-code-hooks-complete-guide.md](./knowledge/technology/claude-code/claude-code-hooks-complete-guide.md) |
@@ -698,7 +699,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(246 篇,依編號排序)
+## arXiv(255 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -830,6 +831,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2407.11062` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
 | `2407.13742` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
 | `2409.13082` | 穩定開發大型 C/C++ 的工具箱:契約、靜態分析、形式驗證、fuzz 與 CI 分層(2026) | [knowledge/technology/code-dev/c-cpp/cpp-large-codebase-stability-toolbox.md](./knowledge/technology/code-dev/c-cpp/cpp-large-codebase-stability-toolbox.md) |
+| `2410.21845` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2411.02391` | Stanford CS329Z 第 1 講:什麼是 AI Agent——歷史、五大元件、workflow 與 agent 的差別、可靠性挑戰(Diyi Yang) | [knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md](./knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md) |
 | `2411.04330` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
 | `2411.07191` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
@@ -847,6 +849,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2501.18837` | AI 越獄實測:奶奶漏洞擋得住,一句「我過敏」卻撬得開(Mia 碼上 AI) | [knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md](./knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md) |
 | `2502.17416` | Looped Transformer:把同一組層重複跑,真的省顯存也更會推理嗎?從 Universal Transformer 到中間層循環(Caleb Writes Code) | [knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md](./knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md) |
 | `2503.13657` | 多 Agent 系統的資料一致性:為什麼數字越傳越亂,以及四層工程解法 | [knowledge/technology/ai-agents/foundations/multi-agent-data-consistency-reliability.md](./knowledge/technology/ai-agents/foundations/multi-agent-data-consistency-reliability.md) |
+| `2503.17973` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2504.21061` | Code-to-Spec:從既有大型程式碼庫反推規格(CodeConcise、Clang、ACSL、C→Rust) | [knowledge/technology/code-dev/spec-code-flow/code-to-spec-reverse-engineering-legacy-codebase.md](./knowledge/technology/code-dev/spec-code-flow/code-to-spec-reverse-engineering-legacy-codebase.md) |
 | `2505.09388` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `2505.16821` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
@@ -854,6 +857,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2505.22954` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `2506.06326` | Agent 記憶實作八種策略:從全量記憶、滑動窗口到 MemoryOS | [knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md) |
 | `2506.08900` | Cactus Mirage:21.6 MB 的端側視覺模型,一次輸出場景、框、遮罩、文字與關係的 JSON(Why QQ,讀官方文與 repo 核實) | [knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md](./knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md) |
+| `2506.09985` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2506.09985` | 「已徹底解決 JEPA」?INTACT、SADL 兩篇前置論文讀原文對帳,加非官方復現與 360°-JEPA(Why QQ) | [knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md](./knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md) |
 | `2506.12605` | Bill Gates〈AI 動盪時代〉長文導讀：工作、機器人稅、雙面刃、陪伴與「Human Reserved」 | [knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md](./knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md) |
 | `2507.00788` | AI 寫代碼越快,系統越脆?Merz「脆弱代碼庫」與四項研究核實(Why QQ) | [knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md](./knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md) |
@@ -868,6 +872,8 @@ grep -rlF --include=*.md -- "<id>" .
 | `2509.13351` | PDDL-Instruct:用「邏輯式 CoT + 外部驗證」教 LLM 做真正的符號規劃 | [knowledge/technology/ai-agents/foundations/pddl-instruct-llm-planning.md](./knowledge/technology/ai-agents/foundations/pddl-instruct-llm-planning.md) |
 | `2509.22908` | 穩定開發大型 C/C++ 的工具箱:契約、靜態分析、形式驗證、fuzz 與 CI 分層(2026) | [knowledge/technology/code-dev/c-cpp/cpp-large-codebase-stability-toolbox.md](./knowledge/technology/code-dev/c-cpp/cpp-large-codebase-stability-toolbox.md) |
 | `2510.14348` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
+| `2510.14830` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
+| `2510.20813` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2510.25741` | Looped Transformer:把同一組層重複跑,真的省顯存也更會推理嗎?從 Universal Transformer 到中間層循環(Caleb Writes Code) | [knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md](./knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md) |
 | `2510.26692` | 2026 開源大模型注意力演化:為何沒人每層都用 Full Attention?SWA、Linear、Sparse、Compressed 四條省法(gdymind 年終盤點) | [knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md](./knowledge/technology/llm-internals/architecture/open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind.md) |
 | `2511.00592` | COMPILOT:讓現成 LLM 當「優化 agent」,在與編譯器的閉環對話中把迴圈優化到 3.5 倍 | [knowledge/technology/ai-agents/applications/compilot-llm-guided-loop-optimization.md](./knowledge/technology/ai-agents/applications/compilot-llm-guided-loop-optimization.md) |
@@ -878,11 +884,15 @@ grep -rlF --include=*.md -- "<id>" .
 | `2512.13564` | Agent Memory 綜述:用「形式 / 功能 / 動態」三個切面收拾一個亂掉的領域 | [knowledge/technology/ai-agents/memory-retrieval/agent-memory-survey-forms-functions-dynamics.md](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-survey-forms-functions-dynamics.md) |
 | `2512.24601` | Agent Shapes:從長時間任務到開放式研究的八種 Agent 架構與「持續改善迴圈」(Yacine Mahdid,AI Engineer 2026-12-05) | [knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md](./knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md) |
 | `2601.01554` | MOSS-Transcribe-Diarize 0.9B 評估:端到端「轉錄+分辨說話者」開源模型,對我們的管線是否值得換? | [knowledge/technology/dev-tools/moss-transcribe-diarize-evaluation.md](./knowledge/technology/dev-tools/moss-transcribe-diarize-evaluation.md) |
+| `2601.02778` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2602.00180` | Spec-to-Code 現況(2026):Spec Kit、Kiro、OpenSpec、BMAD 與大型專案的穩定做法 | [knowledge/technology/code-dev/spec-code-flow/spec-driven-development-landscape-2026.md](./knowledge/technology/code-dev/spec-code-flow/spec-driven-development-landscape-2026.md) |
 | `2602.03749` | 一張圖變成會動的 VTuber:See-through 拆層 + Anime2.5DRig 綁骨,以及離真正 Live2D 還差多遠(Mia 码上 AI) | [knowledge/technology/applied-ai/design/ai-live2d-vtuber-see-through-anime25drig-pipeline-mia.md](./knowledge/technology/applied-ai/design/ai-live2d-vtuber-see-through-anime25drig-pipeline-mia.md) |
+| `2602.14174` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
+| `2602.15922` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2602.16666` | Stanford CS329Z 第 1 講:什麼是 AI Agent——歷史、五大元件、workflow 與 agent 的差別、可靠性挑戰(Diyi Yang) | [knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md](./knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md) |
 | `2602.20021` | Agent Shapes:從長時間任務到開放式研究的八種 Agent 架構與「持續改善迴圈」(Yacine Mahdid,AI Engineer 2026-12-05) | [knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md](./knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md) |
 | `2603.07427` | AI 的安全對齊可能是個幻覺:AutoControl Arena 用「壓力 + 誘惑」測出的三個發現(程序员老王) | [knowledge/technology/ai-safety/alignment-illusion-safety-shallow.md](./knowledge/technology/ai-safety/alignment-illusion-safety-shallow.md) |
+| `2603.19312` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2603.19461` | ErrorBook-RSI:自我改進的 Agent 要分兩本帳,學會的記一本、弄壞的記一本 | [knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
 | `2603.22106` | 當 Agent 代勞時,如何保持批判性思考:Addy Osmani 的認知投降、驗證與當責 | [knowledge/technology/software-engineering/addy-osmani-critical-thinking-when-agents-do-the-work.md](./knowledge/technology/software-engineering/addy-osmani-critical-thinking-when-agents-do-the-work.md) |
 | `2603.24621` | ARC-AGI-3:人類 100%、前沿 AI 不到 1% —— 一個用「行動效率」而不是「對不對」計分的 agentic 基準 | [knowledge/technology/ai-safety/arc-agi-3-agentic-benchmark.md](./knowledge/technology/ai-safety/arc-agi-3-agentic-benchmark.md) |

@@ -102,6 +102,7 @@ flowchart LR
 
 - [[jepa-intact-sadl-solved-claim-verification-why-qq]] — 同主題:INTACT、SADL 兩篇前置論文對帳與「已徹底解決 JEPA」聲明查證
 - [[issue-119]] — 同主題:GitHub Weekly 第 119 期:生產級 Agent 技能包、蘋果官方
+- [[sim-to-real-four-leg-loop-robot-arm-physical-ai]] — V-JEPA 2-AC 實機數字與機器人 Sim-to-Real 全流程中的世界模型位置
 
 ## 來源
 

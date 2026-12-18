@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-553_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-554_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -121,6 +121,7 @@ flowchart LR
 | Mia 码上 AI(增補) | 1 | [Lauren Tan 兩支新整理:先別蓋工廠(12/7 貼文 302 萬瀏覽、Skill 清單 1% 預算)與 Mia 三招說人話版(併入既有筆記 §九)](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
 | Why QQ | 1 | [Perplexity Hydra 1 Flash:用 RL 把延遲罰進多 Agent 編排(讀模型卡、論文與 repo)](./knowledge/technology/ai-agents/foundations/hydra-1-flash-multi-agent-rl-latency-penalty-why-qq.md) |
 | Caleb Writes Code(增補) | 1 | [Caleb:什麼是 RSI——有界與開放式、Darwin Gödel Machine(併入 Anthropic RSI 筆記 §十四)](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
+| Semi AI Radar | 1 | [Sim-to-Real 四棒循環:機械手臂 Physical AI 概論(逐項讀原論文)](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | 小Lin说 | 1 | [政府欠債怎麼辦:五條出路與金融抑制](./knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md) |
 | 橘鸦 Juya | 1 | [AI 早報週報(12/10–12/14):循環層進產品、Anthropic 風險上調](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | Why QQ | 1 | [ErrorBook-RSI:自我改進要分兩本帳](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
@@ -695,6 +696,7 @@ flowchart LR
 ### 🎨 applied-ai(應用)
 | 主題 | 一句話 |
 |---|---|
+| [Sim-to-Real 四棒循環:機械手臂 Physical AI 概論(逐項讀原論文)](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) | 3DGS、GSWorld、GR00T、V-JEPA 2、TDC、HIL-SERL、RL-100 一手核實;⚠️ 影片數處需修正(HIL-SERL 時間、RL-100 1000/1000 組成、Isaac Lab 後端擇一);成功率皆自報 |
 | [Google Flow × Omni 1.2 Flash:360p 打樣、720p 定稿、事後超分到 4K 的點數算法(YAHA + 官方說明頁核實)](./knowledge/technology/applied-ai/design/google-flow-omni-1-2-flash-360p-draft-upscale-credits-yaha.md) | 六步流程與官方點數表;⚠️「降價 30%」是 API 價、15 秒 720p 單支 60 點(第 11–15 秒單價加倍)、參考圖 6 張僅 API 文件有寫;❓ 12/5 停用日與延伸片限 720p 未能核實;免費帳號不能延伸與超分 |
 | [Nano Banana 3:圖層拆分、透明背景、可編輯 SVG(讀 Google 部落格與模型卡全文;顏色/字型控制輸 GPT-Image-2.5、風格化比上代退步)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) | Google 官方部落格 + 模型卡逐項核對:⭐ 模型卡表顯示顏色控制 1033 vs GPT-Image-2.5 的 1146、風格化 1040 vs 前代 1098;透明背景 0.93 vs 0.922 幾乎打平;評測為 Google 自跑;§5 增補 Agent 煉金術士:拿圖層拆分做 Live2D 的四段路、社群拆件四步、PSD2Live 與 Cubism FREE 30 參數上限,⚠️ 文件的「同尺寸原位」有反例、See-through 是 23 層、LangCore 角色不可商用、KomaRig 預設走第三方中轉 |
 | [Tela:把 MiniMax H3 用 C++/CUDA 重寫,顯存 23GB→15GB、最低 6GB?(AI未來式,逐項核實)](./knowledge/technology/applied-ai/design/tela-cpp-cuda-minimax-h3-6gb-vram-ai-future.md) | ✅ 載入 4.41→1.37 s、峰值 23→15GB、串流 6GB/PSNR 21.5 dB、551 萬下載、33B+32B+54B 規格、BSL 1.1 授權(年營收/募資/預算取最高低於 100 萬美元,2030-12-07 轉 Apache-2.0);❓ 48.5/38.7、34.5 秒與「快 81%」現版 README 找不到;⚠️ 全為作者自測、6GB 是在 4090 上設上限非實體小卡、H3 權重授權排除美歐英韓;已讀 Tela repo |

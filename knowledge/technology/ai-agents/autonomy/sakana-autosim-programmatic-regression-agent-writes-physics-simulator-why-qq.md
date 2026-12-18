@@ -170,6 +170,7 @@ autosim viz ui ../runs/first
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]]:外迴圈加驗證器、防 reward hacking 的整理
 - [[freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq]]:同頻道,另一篇讀論文對影片的核實
 - [[rsi-recursive-self-improvement-anthropic]]:AI 自動做研究的更大脈絡
+- [[sim-to-real-four-leg-loop-robot-arm-physical-ai]] — 機器人領域的模擬器、世界模型分工與 sim-to-real 落差
 
 ## 來源
 
