@@ -256,7 +256,7 @@ for (const p of picks) {
 - [[vectorless-rag-structure-navigation]] — 不靠相似度的結構導航檢索
 - [[issue-100]] — 同主題:GitHub Weekly 第 100 期:開源程式 Agent、AI 技能框架
 - [[deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq]] — 後續 1214 版:並行工具調用與第三方實測對帳
-
+- [[hydra-1-flash-multi-agent-rl-latency-penalty-why-qq]] — 用 RL 訓練搜尋抓頁 Agent 團隊的案例
 
 ## 來源
 

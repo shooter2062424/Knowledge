@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**664 個 YouTube video id**、**243 個 arXiv 編號**,涵蓋 **496 篇**筆記。
+> 統計:**667 個 YouTube video id**、**246 個 arXiv 編號**,涵蓋 **497 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(664 部,依 video id 排序)
+## YouTube(667 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -221,6 +221,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `dJc-h7ui8wc` | LeetCode 怎麼刷最有效(上):從 0 刷到 200 題的真實心路歷程與方法 | [knowledge/career/interview-prep/leetcode-0-to-200-grinding-experience.md](./knowledge/career/interview-prep/leetcode-0-to-200-grinding-experience.md) |
 | `dK7djtWhWH0` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `doc0NQas32U` | 雙底雙頂:看的不是形態像不像,而是動能有沒有衰減 | [knowledge/investing/technical-analysis/double-top-bottom-momentum.md](./knowledge/investing/technical-analysis/double-top-bottom-momentum.md) |
+| `dPesXIRFC2U` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `dThNVDU64ew` | 普通人的 AI 入局點:FDE(前線部署工程師)與應用層落地(白白說大模型 2 支影片 + Anjana FDE 路線圖 PDF 合併) | [knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md](./knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md) |
 | `dVRFSzbLR7M` | C++ 演進史:複雜性詛咒、記憶體危機,與 AI 時代的絕地反擊 | [knowledge/technology/dev-tools/cpp-evolution-complexity-ai-era.md](./knowledge/technology/dev-tools/cpp-evolution-complexity-ai-era.md) |
 | `dwGn39M5oX8` | Claude Code 2026 功能演進:從「權限提示」到「agent 艦隊」的半年軌跡 | [knowledge/technology/claude-code/claude-code-2026-feature-timeline.md](./knowledge/technology/claude-code/claude-code-2026-feature-timeline.md) |
@@ -523,6 +524,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `se-dLUtIrIo` | 什麼是先進封裝?從有機基板到矽中介層、TSV、矽橋、玻璃基板一次看懂 | [knowledge/technology/ai-industry/advanced-packaging-explained.md](./knowledge/technology/ai-industry/advanced-packaging-explained.md) |
 | `SHRkOI0yO4Q` | 好的記憶系統贏在「會忘記」:Supermemory 拆解,與評估任何記憶方案的三個問題 | [knowledge/technology/ai-agents/memory-retrieval/supermemory-memory-layer.md](./knowledge/technology/ai-agents/memory-retrieval/supermemory-memory-layer.md) |
 | `sI_hz1p423M` | AI 寫代碼越快,系統越脆?Merz「脆弱代碼庫」與四項研究核實(Why QQ) | [knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md](./knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md) |
+| `SiGpsSgp5eM` | Hydra 1 Flash:用強化學習把「怎麼組隊查資料」訓進權重,延遲懲罰是關鍵 | [knowledge/technology/ai-agents/foundations/hydra-1-flash-multi-agent-rl-latency-penalty-why-qq.md](./knowledge/technology/ai-agents/foundations/hydra-1-flash-multi-agent-rl-latency-penalty-why-qq.md) |
 | `SPyXyB7lgWU` | 加息會引發美股大跌嗎?用 2000 泡沫「三階段」對照 AI 這輪革命(美投君) | [knowledge/investing/strategy/us-stocks-rate-hike-three-stages-ai-vs-2000.md](./knowledge/investing/strategy/us-stocks-rate-hike-three-stages-ai-vs-2000.md) |
 | `SQ3fZ1sAqXI` | 一張餐巾紙算完 LLM 訓練成本:Stanford CS336 前六講的三個判斷 | [knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md](./knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md) |
 | `SQMbCZH_5YY` | 先找規則,再判斷哪個選擇更有利:正期望值、手割分析,與「技術問題被講成心態問題」 | [knowledge/investing/strategy/positive-expectancy-rule-hunting-mark-yang.md](./knowledge/investing/strategy/positive-expectancy-rule-hunting-mark-yang.md) |
@@ -555,6 +557,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `tU_1u8YyVLI` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
 | `tUI3ITjo2Bw` | AI 是威脅還是機遇?軟體股多點開花的選股邏輯 | [knowledge/investing/equity-research/ai-software-stocks-usage-based.md](./knowledge/investing/equity-research/ai-software-stocks-usage-based.md) |
 | `TUlOR1KxQ-k` | 聯準會不再「等一等」:12 月升息後的策略轉向與美股研判(美投君 12/13) | [knowledge/investing/strategy/fed-proactive-tightening-no-look-through-meitoujun-20261213.md](./knowledge/investing/strategy/fed-proactive-tightening-no-look-through-meitoujun-20261213.md) |
+| `TWQ6m6lnH64` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
 | `TY4JQhwEm1s` | 第 127 期:DeepSeek Harness、出版級圖表 Skill、自我進化的 RLM Agent、團隊工作台與可稽核語義圖譜 | [knowledge/technology/github-weekly/issue-127.md](./knowledge/technology/github-weekly/issue-127.md) |
 | `U6DV0MzMBJs` | 個人 Agent 大戰:Meta Muse 為何爆紅、三大困難,以及誰最可能贏 | [knowledge/investing/equity-research/personal-agent-muse-meta-google-race.md](./knowledge/investing/equity-research/personal-agent-muse-meta-google-race.md) |
 | `U9jFYSaalIc` | 7 種主流 Agent 架構選型:從單槍匹馬到工業流水線,以及「多加一層」的真實代價 | [knowledge/technology/ai-agents/foundations/seven-agent-architectures-selection-guide.md](./knowledge/technology/ai-agents/foundations/seven-agent-architectures-selection-guide.md) |
@@ -695,7 +698,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(243 篇,依編號排序)
+## arXiv(246 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -848,6 +851,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2505.09388` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `2505.16821` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
 | `2505.22954` | 幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(gdymind,核實版) | [knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) |
+| `2505.22954` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `2506.06326` | Agent 記憶實作八種策略:從全量記憶、滑動窗口到 MemoryOS | [knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md) |
 | `2506.08900` | Cactus Mirage:21.6 MB 的端側視覺模型,一次輸出場景、框、遮罩、文字與關係的 JSON(Why QQ,讀官方文與 repo 核實) | [knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md](./knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md) |
 | `2506.09985` | 「已徹底解決 JEPA」?INTACT、SADL 兩篇前置論文讀原文對帳,加非官方復現與 360°-JEPA(Why QQ) | [knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md](./knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md) |
@@ -901,6 +905,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2606.27045` | Spec-to-Code 現況(2026):Spec Kit、Kiro、OpenSpec、BMAD 與大型專案的穩定做法 | [knowledge/technology/code-dev/spec-code-flow/spec-driven-development-landscape-2026.md](./knowledge/technology/code-dev/spec-code-flow/spec-driven-development-landscape-2026.md) |
 | `2606.27226` | 你的 AI 變好了?你可能根本測不出來:一套可落地的 LLM 評估(eval)方法(Why QQ) | [knowledge/technology/software-engineering/llm-evals-how-to-know-ai-works.md](./knowledge/technology/software-engineering/llm-evals-how-to-know-ai-works.md) |
 | `2607.01232` | 一層就夠了?RL 後訓練的收益高度集中在單一「中間層」transformer | [knowledge/technology/llm-internals/architecture/rl-gains-concentrate-single-middle-layer.md](./knowledge/technology/llm-internals/architecture/rl-gains-concentrate-single-middle-layer.md) |
+| `2607.07663` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `2607.07946` | Agensh 1.5:16 個 Agent 並行為什麼可能比 1 個更快更省錢——自組織生命週期與跨認領建議 | [knowledge/technology/ai-agents/foundations/agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq.md](./knowledge/technology/ai-agents/foundations/agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq.md) |
 | `2607.26056` | 「已徹底解決 JEPA」?INTACT、SADL 兩篇前置論文讀原文對帳,加非官方復現與 360°-JEPA(Why QQ) | [knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md](./knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md) |
 | `2607.28272` | MemHarness:記憶是「重建」出來的,不是「重播」——用 RL 讓 agent 學會批判自己的經驗 | [knowledge/technology/ai-agents/memory-retrieval/memharness-memory-reconstructed-not-replayed.md](./knowledge/technology/ai-agents/memory-retrieval/memharness-memory-reconstructed-not-replayed.md) |
@@ -909,6 +914,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2608.11668` | HBM 高頻寬記憶體原理:矽中介層、TSV、堆疊鍵合一次看懂 | [knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md](./knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md) |
 | `2608.13868` | HBM 高頻寬記憶體原理:矽中介層、TSV、堆疊鍵合一次看懂 | [knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md](./knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md) |
 | `2608.14333` | HBM 高頻寬記憶體原理:矽中介層、TSV、堆疊鍵合一次看懂 | [knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md](./knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md) |
+| `2608.14747` | Hydra 1 Flash:用強化學習把「怎麼組隊查資料」訓進權重,延遲懲罰是關鍵 | [knowledge/technology/ai-agents/foundations/hydra-1-flash-multi-agent-rl-latency-penalty-why-qq.md](./knowledge/technology/ai-agents/foundations/hydra-1-flash-multi-agent-rl-latency-penalty-why-qq.md) |
 | `2608.17528` | Harnessed Agentic RL:當 harness 而不是訓練器擁有互動迴圈,RL 會壞在哪四個地方 | [knowledge/technology/llm-internals/training/harnessed-agentic-rl-agent-lightning.md](./knowledge/technology/llm-internals/training/harnessed-agentic-rl-agent-lightning.md) |
 | `2609.11873` | Harness Learning:訓練一個「專門改 harness 的模型」,4B 學生贏過 35B 老師 | [knowledge/technology/ai-agents/foundations/harness-learning-proposer-rl.md](./knowledge/technology/ai-agents/foundations/harness-learning-proposer-rl.md) |
 | `2609.11873` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |

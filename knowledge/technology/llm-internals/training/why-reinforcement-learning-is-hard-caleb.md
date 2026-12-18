@@ -161,6 +161,7 @@ flowchart TB
 
 - [[chain-of-thought-history-and-mirage]] — 同主題:AI 思維鏈:它為什麼有用、怎麼一路演進,以及「它是幻象嗎?」
 - [[harnessed-agentic-rl-agent-lightning]] — 同主題:Harnessed Agentic RL:當 harness 而不是訓練器擁有互
+- [[hydra-1-flash-multi-agent-rl-latency-penalty-why-qq]] — 實例:研究型 Agent 的獎勵鑽漏洞與反作弊
 
 ## 來源
 

@@ -161,6 +161,7 @@ flowchart TD
 - [[dhh-16-threads-bottleneck-migration]]:多執行緒並行與瓶頸轉移的類比
 - [[codex-multi-agent-v2-graph-engineering]]:Codex 多 Agent 設計
 - [[multi-agent-data-consistency-reliability]]:多 Agent 的資料一致性
+- [[hydra-1-flash-multi-agent-rl-latency-penalty-why-qq]]:把協作行為用 RL 訓進權重的另一條路線
 
 ## 來源
 
