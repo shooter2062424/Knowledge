@@ -33,7 +33,8 @@
 
 **2026-11-07 合併重建(使用者要求):原 1/2/4/5 四個排程併為 A「YouTube 來源總巡檢」`de94b8cd`(07:03);`new/` 收件匣改規則重建為 B `bf0936ec`(08:37);舊巡檢 `c830c233` 已刪。約 11-14 到期。**
 **2026-11-03 局部重建:巡檢排程(⑤)因使用者要求加入「轩辕的编程宇宙」改為八個頻道,舊 `d7df861d` 刪除,新 job id `c830c233`(08:12;其餘四個不變,約 11-04 到期,屆時整批重建)。**
-**最近一次重建:2026-12-13(使用者要求「rebuild cronlist」;A、B 兩個全刪重建,CronCreate 現為 30 天到期,約 2027-01-12)。** job id:A 排程(YouTube 總巡檢 07:03)`409557e0`、B 排程(`new/` 收件匣 08:37)`ec110053`;上一輪 `9f590117`、`3c0706b3` 已刪。prompt 原文照第 5、6 節。
+**最近一次重建:2026-12-19(使用者要求「重建 CronList」;A、B 全刪重建,30 天到期,約 2027-01-18)。** job id:A 排程(YouTube 總巡檢 07:03)`d497b341`、B 排程(`new/` 收件匣 08:37)`d826b006`;舊 `409557e0`、`ec110053` 已刪。prompt 原文照第 5、6 節。
+**前一次重建:2026-12-13(使用者要求「rebuild cronlist」;A、B 兩個全刪重建,CronCreate 現為 30 天到期,約 2027-01-12)。** job id:A 排程(YouTube 總巡檢 07:03)`409557e0`、B 排程(`new/` 收件匣 08:37)`ec110053`;上一輪 `9f590117`、`3c0706b3` 已刪。prompt 原文照第 5、6 節。
 舊紀錄:2026-10-28 重建(當時五個排程,已於 2026-11-07 合併為 A、B 兩個)。
 本 session job id:①`933e4954`(GitHub Weekly 06:33) ②`fc522f3e`(Gary Chen 07:10) ④`327cd9c9`(美投君 07:50) ⑤`0834d5c8`(巡檢 08:12) ⑥`8835b076`(`new/` 收件匣 08:37)。③ gooaye 已停用。
 
@@ -406,7 +407,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 - 每個來源各自 commit(訊息標頻道名),更新 README 表格與 badge、作者索引、python scripts/knowledge/build_source_index.py;精準 git add 不用 -A;push 遇 LFS locksverify 錯誤改用 git -c lfs.https://github.com/shooter2062424/Knowledge.git/info/lfs.locksverify=false push;用 git rev-parse HEAD origin/main 判斷成敗。.claude/scheduled_tasks.lock 絕不 commit。
 - 完成後更新 SCHEDULES.md 第 5 節存量清單與「變更歷程」最上方一列,與筆記同 commit。
 ⚠️ commit 訊息:標題用 [feat] 或 [fix] 前綴,寫入 $TEMP/msg.txt 後 git commit -F;⛔ 不加 Co-Authored-By / Claude-Session 署名(使用者 2026-11-09 規則)。
-無新片只回報、不空 commit。回報列出各頻道(中文名)新增/略過/順延哪些影片,以及各頻道剩餘存量。(session-only 每日排程,7 天後自動到期,到期前請依 SCHEDULES.md 重建;完整規則備份在 SCHEDULES.md。)
+無新片只回報、不空 commit。回報列出各頻道(中文名)新增/略過/順延哪些影片,以及各頻道剩餘存量。(session-only 每日排程,30 天後自動到期,到期前請依 SCHEDULES.md 重建;完整規則備份在 SCHEDULES.md。)
 ```
 
 ### 八頻道細則(排程 A 的 B 組作業流程;2026-09-28 版,持續更新)
@@ -636,7 +637,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 9. commit 並 push 成功後,才 mv "new/<名稱>" "new/done-<名稱>"。若有檔案讀不了:其餘照常整理、INBOX-LOG 註明,資料夾仍改名 done-,但在回報中明確列出讀不了的檔與原因請使用者處理;若整批失敗(例如轉錄全部失敗)就不改名。
 10. 清暫存(逐字稿、clone、解壓目錄),並在 SCHEDULES.md「變更歷程」最上方加一列(同一 commit)。
 ⚠️ commit 訊息:標題用 [feat] 或 [fix] 前綴,寫入 $TEMP/msg.txt 後 git commit -F;⛔ 不加 Co-Authored-By / Claude-Session 署名(使用者 2026-11-09 規則)。
-沒有新素材就只回報、不空 commit。回報處理了哪個批次、產出哪些筆記、哪些檔讀不了、改名結果。(session-only 每日排程,7 天後自動到期,到期前請依 SCHEDULES.md 重建;完整 prompt 備份在 SCHEDULES.md 第 6 節。)
+沒有新素材就只回報、不空 commit。回報處理了哪個批次、產出哪些筆記、哪些檔讀不了、改名結果。(session-only 每日排程,30 天後自動到期,到期前請依 SCHEDULES.md 重建;完整 prompt 備份在 SCHEDULES.md 第 6 節。)
 ```
 
 ---
@@ -645,6 +646,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 
 | 日期 | 事件 |
 |---|---|
+| 2026-12-19(重建排程) | 使用者要求「重建 CronList」:依第 5、6 節 prompt 重建 A `d497b341`(07:03)、B `d826b006`(08:37),刪 `409557e0`、`ec110053`;prompt 內到期天數改為 30 天;到期約 2027-01-18。A、B 今日皆已跑過,不另補檢 |
 | 2026-12-19(排程 A 巡檢) | IT咖啡馆 142 期、Why QQ、Mia 各 1 篇新篇;Caleb 併入 RSI 筆記;使用者連結另出 Sim-to-Real 新篇、Freehand 增補 |
 | 2026-12-18(排程 A 巡檢) | 核心三來源無獨立新片以外:Gary 1 篇新篇;Why QQ 1 篇新篇;Agent 煉金術士 + Mia 併入 Lauren Tan 既有筆記;Whisper 1 支(Mia);Mia 2 支新片順延 |
 | 2026-12-17(排程 A 巡檢) | 核心三來源無獨立新篇(Gary Skydive 與 Agent 煉金術士、Mia 合寫 1 篇);Agent 煉金術士、Why QQ 各 1 篇新篇;Whisper 1 支(Mia);Mia 3 支新片、YAHA 1 支順延 |
