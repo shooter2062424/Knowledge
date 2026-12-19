@@ -301,6 +301,10 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[molmoweb2-ollama-local-browser-agent-benchmark-why-qq|MolmoWeb2 本機瀏覽器 agent 實測]] — 同樣用瀏覽器擴充功能代操作,改用本機開放權重模型
+
 ## 來源
 
 - [ChatGPT Chrome 擴充功能到底有多強?幫你接手所有在瀏覽器裡的雜事! — Gary Chen(@garytalksstuff)](https://www.youtube.com/watch?v=Mhq6IS2vSQM)(2026-08-26,約 10.5 分鐘,官方 zh-TW 字幕)

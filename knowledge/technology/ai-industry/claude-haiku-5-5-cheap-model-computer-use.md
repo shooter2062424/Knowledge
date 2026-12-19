@@ -209,6 +209,7 @@ flowchart TD
 ## 相關筆記
 
 - [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]] — 對照:OpenAI Skydive 用即時串流取代截圖迴圈,反應快 17–26 倍但額度吃緊
+- [[molmoweb2-ollama-local-browser-agent-benchmark-why-qq|MolmoWeb2 本機瀏覽器 agent 實測]]:開放權重小模型在本機做瀏覽器操作,T4 上 2B 通過 26/30
 - [[anthropic-s1-ipo-claude-code-unit-economics]] — 同主題:Anthropic S-1 從工程師視角讀:807 億虧損、經營現金流轉正,與 
 - [[claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq]] — 同主題:Claude Fable 5.2 用三行提示詞做遊戲:Saltline、Gear
 
