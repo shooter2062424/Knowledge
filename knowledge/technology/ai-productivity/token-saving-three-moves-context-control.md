@@ -449,6 +449,7 @@ ChatGPT / Claude / Gemini 的訂閱讓使用者不必每次擔心 agent 花多�
 
 ## 相關筆記
 
+- [[issue-142]] — Context Mode:把工具輸出留在本機索引,只讓需要的部分進 context
 - [[issue-117]] — 同主題:GitHub Weekly 第 117 期:開源 Claude Design、上
 - [[issue-122]] — 同主題:第 122 期:AI 求職助手、Photoshop 版 GIMP、Agent 省
 - [[ai-quota-management-five-stage-reading-map-agentcrew]] — 同主題:AgentCrew 額度管理五關地圖(買對方案、止血、瘦身、分工、調度)

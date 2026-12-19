@@ -273,6 +273,7 @@ const systemPrompt = library.prompt({ examples: [`root = Greeting("Alice", "happ
 ## 相關筆記
 
 - [[issue-140]]:上一期
+- [[issue-142]]:下一期(Freefall、Ponytail、Context Mode 等)
 - [[issue-123]]:第一次介紹 Orca 的那期
 - [[freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq]]:同一個 Freehand 專案的論文級核實
 - [[agentic-harness-engineering-observability-evolution]]:harness 工程與可觀測性的演進

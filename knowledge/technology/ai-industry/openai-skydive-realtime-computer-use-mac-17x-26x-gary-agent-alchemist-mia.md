@@ -120,6 +120,7 @@ flowchart LR
 - [[openai-devday-2026-dots-sol-codex]]:DevDay 的 Codex 與 dots,Skydive 與 Codex 共用額度
 - [[claude-haiku-5-5-cheap-model-computer-use]]:另一家的電腦操作路線(便宜模型 + 截圖式)
 - [[codex-desktop-full-workflow-guide]]:Codex 桌面版完整流程,可判斷哪些工作該給 Codex 而非 Skydive
+- [[issue-142]]:GitHub 週報第 142 期,開源替代品 Freefall 的架構與限制
 - [[chatgpt-browser-extension-agent]]:ChatGPT 瀏覽器擴充,與 Skydive 的「看畫面做事」定位比較
 
 ## 來源

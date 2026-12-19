@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**670 個 YouTube video id**、**255 個 arXiv 編號**,涵蓋 **499 篇**筆記。
+> 統計:**671 個 YouTube video id**、**255 個 arXiv 編號**,涵蓋 **500 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(670 部,依 video id 排序)
+## YouTube(671 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -629,6 +629,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `XJ9NxOdfwJ0` | 「股價高低點不是猜的」:波段回踩支撐公式 (B−A)÷3＋A 拆解,等於 2/3 回檔位,還沒被驗證 | [knowledge/investing/technical-analysis/swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi.md](./knowledge/investing/technical-analysis/swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi.md) |
 | `XjGJHa7URPQ` | GPT-6.3 Astra 發布:原生音視訊、持久模式(最長 24 小時)與「分數小贏、成本大降」(Gary Chen × Why QQ × Mia) | [knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md](./knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md) |
 | `XJUpuOBpT-4` | DeepSeek V4 的瘋狂工程:用「不夠的資源」做出頂尖模型 | [knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md](./knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md) |
+| `xmRKlzMYS_w` | 第 142 期:Freefall、Decepticon、Ponytail、Context Mode 與 Horizon | [knowledge/technology/github-weekly/issue-142.md](./knowledge/technology/github-weekly/issue-142.md) |
 | `XOpYP4ZTbQA` | Codex 平台化:OpenAI 把 harness 開源、模型留著 —— 以及一個「同模型換 harness 就 13.3% → 38.3%」的數字 | [knowledge/technology/ai-agents/applications/codex-as-a-platform-open-agent-harness.md](./knowledge/technology/ai-agents/applications/codex-as-a-platform-open-agent-harness.md) |
 | `XOyG9mE-6KY` | 特斯拉財報深挖:FSD 拐點、馬斯克造芯片、四象限投資邏輯與 SpaceX 合併的隱藏風險 | [knowledge/investing/equity-research/tesla-earnings-fsd-chip-spacex-four-quadrant.md](./knowledge/investing/equity-research/tesla-earnings-fsd-chip-spacex-four-quadrant.md) |
 | `xqP_4umh55I` | Linus 用 Claude Code 寫內核補丁、GCC 劃下 15 行紅線:AI 寫的程式碼能不能進專案,看兩個維度 | [knowledge/technology/software-engineering/linus-llm-kernel-patch-vs-gcc-ai-policy.md](./knowledge/technology/software-engineering/linus-llm-kernel-patch-vs-gcc-ai-policy.md) |
