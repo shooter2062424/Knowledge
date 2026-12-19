@@ -175,6 +175,7 @@ flowchart TD
 - [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]]:把糾正變成確定性檢查。
 - [[t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist]]:T3 Code 工具本身。
 - [[karpathy-autoresearch]]:有量尺的自主優化迴圈。
+- [[more-ambitious-with-models-altitude-depth-range-rieseberg]]:§十 有「妄想式提示詞」的三個寫法與適用任務判斷。
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]]:hillclimbing 與防 reward hacking 守則。
 
 ## 來源

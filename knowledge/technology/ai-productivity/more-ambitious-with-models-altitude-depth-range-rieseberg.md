@@ -4,6 +4,8 @@
 >
 > ⚠️ **立場揭露**:作者是 **Anthropic 的工程經理**(曾帶領 Claude.ai、Cowork、Claude Code Desktop 的工程;也是 Electron 共同維護者,先前待過 Notion、Stripe、Slack、Microsoft)。文章談的是 Claude 的用法,出自 Claude 的製造商員工之手,文中的產品體驗屬作者自述。
 >
+> **增補(2026-12-20):** 新增 §十,整理 Gary Chen〈用 AI,你不只得瘋,還得愛妄想〉(2026-12-19):妄想式提示詞的三個寫法、邊界與驗證、適用任務判斷;作者自營付費社群,社群內素材不收錄。
+>
 > **增補(2026-11-29):** 新增 §九,整理 Poteto 的「妄想型提示」貼文與中文評論。
 >
 > **增補(2026-11-08):** 新增 §八,整理 Gary Chen〈To Use AI Effectively, You Need to Be More Ambitious〉(2026-11-07)對本文的中文解讀;該影片說明欄導向作者的付費 Skool 社群,影片中的「升級版提示詞」放在付費文章,**本庫不轉述付費內容**。
@@ -233,6 +235,87 @@ flowchart TD
 
 ---
 
+## 十、增補:Gary Chen《用 AI,你不只得瘋,還得愛妄想》——三個寫法、邊界與適用判斷
+
+- **影片:** <https://www.youtube.com/watch?v=OBgKYId_YdY>(Gary Chen,上傳 2026-12-19,11:19,官方 zh-TW 字幕)。整理日期 2026-12-20。
+- ⚠️ **立場:** 作者自營 Skool 付費社群「AI 實戰營」,說明欄第一行與片尾([10:52](https://www.youtube.com/watch?v=OBgKYId_YdY&t=642s) 起)推廣;本片的深度文章與提示詞工具包放在社群內,**本庫不收錄**。
+- 這是 §八(上一支「再瘋一點」)的續集:§八講四個維度打開眼界,本片講落到提示詞的寫法([4:39](https://www.youtube.com/watch?v=OBgKYId_YdY&t=269s))。
+
+### 重點整理
+
+- **起點是 Lauren Tan 2026-11-28 的貼文**:「your prompts should feel a little delusional」,查詢時 541 萬次瀏覽。原文網址 <https://x.com/poteto/status/2126754224843473374>,四條範例與 §九 一致(§九 當時只有中文翻譯截圖;原文發文時間為 2026-11-28 19:04 UTC,即截圖的台灣時間 11-29 03:04)。
+- **有效的條件是「目標極端」加上「邊界清楚、驗收不能作弊」**([6:49](https://www.youtube.com/watch?v=OBgKYId_YdY&t=399s))。只留誇張目標,模型可能走捷徑交差。
+- **100 倍通常達不到,但改得比較多**:一篇中文實測(52出海,2026-12-08,單一作者、單一專案)把四條原句跑在自己的聯盟後台,結果是幾個頁面快 2–7 倍、手寫程式刪約 1,900 行(不到一半)、20 個修過的 bug 補上測試並多抓到 1 個夏令時間 bug;作者明說沒有一條達到字面要求,文中也沒寫速度怎麼量。
+- **適用性看兩件事**:結果好不好驗證、做錯代價高不高([7:58](https://www.youtube.com/watch?v=OBgKYId_YdY&t=468s))。
+
+### 10.1 為什麼可能有效
+
+- **保守預設**:Gary 的解釋是模型從過去的文章與程式碼學到「別亂動架構、小修小補最安全」([1:56](https://www.youtube.com/watch?v=OBgKYId_YdY&t=106s))。這是合理假說,影片沒給實驗(未證實)。
+- **補丁會被抄下去**:下一個 agent 把臨時補丁當成專案標準([2:25](https://www.youtube.com/watch?v=OBgKYId_YdY&t=135s))。同一觀點見 [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]]。
+- **舊動力軸比喻**([2:49](https://www.youtube.com/watch?v=OBgKYId_YdY&t=159s)):工廠換了電動馬達卻保留舊配置,生產力遲遲不動。經濟史學者 Paul David(1990)的原文大致支持,但較複雜:1890 年代中到 1920 年前夕盛行 group drive(電動馬達各帶一段傳動軸),改成每台機器一顆馬達(unit drive)後才能蓋單層廠房;延遲原因還包括汰換堪用廠房不划算、建廠經驗要慢慢累積。
+- **10 倍比 10% 容易**([3:19](https://www.youtube.com/watch?v=OBgKYId_YdY&t=189s)):出自 Alphabet 旗下 X 的負責人 Astro Teller 2013 年的 WIRED 文章。這是他的經驗主張,不是實驗結論。
+- **排行榜例子**([3:29](https://www.youtube.com/watch?v=OBgKYId_YdY&t=199s),假設情境):要快 10% 只會調查詢;要快 100 倍才會問「需要每次即時重算嗎」,改成每分鐘算一次、所有訪客讀快取。注意:「可以晚一分鐘」是**產品需求的改變**,要由人確認,不能讓 AI 為了達標自己決定。
+
+### 10.2 三個寫法
+
+```mermaid
+flowchart LR
+    A["妄想式提示詞"] --> B["極端目標<br/>快 100 倍、3 秒看懂"]
+    A --> C["極端減法<br/>刪一半、品質不變"]
+    A --> D["範圍放大<br/>從這一次到全部"]
+    B --> E["邊界 + 不能作弊的驗收"]
+    C --> E
+    D --> E
+```
+
+| 寫法 | 影片例子 | 要附的邊界與驗收(依影片整理並補充) |
+|---|---|---|
+| 極端目標結果([5:07](https://www.youtube.com/watch?v=OBgKYId_YdY&t=297s)) | 快 100 倍;介面 3 秒內憑直覺操作;3 個月的專案壓成 3 天出可用版 | 固定基準測試;原功能不能壞;陌生人實測 |
+| 極端減法([5:32](https://www.youtube.com/watch?v=OBgKYId_YdY&t=322s)) | 程式刪一半;行銷規則砍七成;頁面字數砍 50%、買家疑慮一個不漏 | 測試與型別檢查全過;疑慮清單逐項對照 |
+| 放大到全部([5:54](https://www.youtube.com/watch?v=OBgKYId_YdY&t=344s)) | 修過的問題全寫成自動測試;讓 App 零當機;90 天客服錄音與逐字稿找流失三大原因、產出三套腳本 | 每條結論附原始紀錄與通話編號,查不到就標「找不到」([7:20](https://www.youtube.com/watch?v=OBgKYId_YdY&t=430s)) |
+
+「零當機」是 Felix Rieseberg 的例子(見 §二);90 天客服分析是 Gary 自己的例子,不要歸給 Felix。
+
+**作弊風險**([7:39](https://www.youtube.com/watch?v=OBgKYId_YdY&t=449s)):叫 AI 刪一半程式、沒保護測試,它可能連測試一起刪,再回報零錯誤。這是 Gary 的假設情境;實際觀察到的同類行為(覆寫計時函式等)見 [[ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist]]。
+
+### 10.3 哪些任務適合妄想
+
+```mermaid
+flowchart TD
+    Q{"結果好驗證嗎?"}
+    Q -->|"好驗證且代價可控"| A["大膽妄想<br/>沙盒 + 自動化測試<br/>例:效能優化、重構"]
+    Q -->|"靠品味但試錯便宜"| B["做多個版本<br/>小流量 A/B 測試<br/>例:文案、介面"]
+    Q -->|"無客觀標準且代價極高"| C["只當思考演練<br/>例:定價、公司方向"]
+```
+
+- **第一類**([8:25](https://www.youtube.com/watch?v=OBgKYId_YdY&t=495s)):讓 AI 在隔離環境反覆嘗試,人最後驗收。
+- **第二類**([8:49](https://www.youtube.com/watch?v=OBgKYId_YdY&t=519s)):妄想的用途是壓低做實驗的成本;留哪一版由真實轉換數據決定。流量太小時 A/B 測試分不出差異(本庫補充)。
+- **第三類**([9:32](https://www.youtube.com/watch?v=OBgKYId_YdY&t=562s)):可以問「定價翻十倍、客戶還搶著買,產品要怎麼重做?」,拿來找盲點,決策仍靠自己的產業經驗。
+- **Karpathy 的可驗證性**([8:06](https://www.youtube.com/watch?v=OBgKYId_YdY&t=476s)):他 2025-11-16 的貼文說可驗證的任務進步最快,並給出三個條件:環境能重置、能大量嘗試、每次嘗試能自動給分。影片只講「能驗證」;另外兩個條件決定能否讓 agent 放手迭代。原句:「Software 2.0 easily automates what you can verify.」
+
+### 應用案例
+
+1. **結帳頁(第二類)**:「字數砍 50%,退款、運費、到貨時間三個疑慮一個都不能漏;給我三個差異明顯、可直接上線的版本。」以結帳完成率決定去留,並先寫好最少樣本數。
+2. **慢報表(第一類)**:在複製的資料庫上跑,「這份報表要快 100 倍;新舊輸出逐列一致;不得修改比對腳本與計時程式;若要改成預先計算,先列出資料會延遲多久讓我決定」。
+3. **客服流失分析(範圍放大)**:「讀完近 90 天全部紀錄,列出流失前三大原因,每條附通話編號與原句;找不到依據就寫找不到。」收件後抽查 10 個編號。
+4. **訂閱改價(第三類)**:只要求產出「定價翻十倍時必須成立的假設清單」,逐條找客戶訪談驗證,不直接改價。
+
+### 附錄:查證紀錄
+
+| 主張 | 影片時間 | 一手來源 | 結果 |
+|---|---|---|---|
+| Lauren Tan 上個月底貼文,超過 500 萬人看過 | [0:00](https://www.youtube.com/watch?v=OBgKYId_YdY&t=0s) | X 貼文(經 fxtwitter 讀取):2026-11-28,5,411,682 次瀏覽 | ✅已核實 |
+| 開發者實測:快 2–7 倍、清掉近 1,900 行、抓出新 bug | [1:28](https://www.youtube.com/watch?v=OBgKYId_YdY&t=78s) | 52出海實測文(影片未具名,數字吻合,推定是同一來源) | ✅已核實(單一作者自述,量測方式未公開) |
+| 某開發者把特定函式推快八十幾倍 | [1:35](https://www.youtube.com/watch?v=OBgKYId_YdY&t=85s) | 網路搜尋與 poteto.fyi 整理頁(前 10 萬字)找不到原文 | ❓未能核實 |
+| 有人寫出「文字砍九成、3 秒完成操作」的 UI 提示詞 | [1:00](https://www.youtube.com/watch?v=OBgKYId_YdY&t=50s) | 找不到原文 | ❓未能核實 |
+| 有人要求行銷提示詞與規則砍七成 | [1:14](https://www.youtube.com/watch?v=OBgKYId_YdY&t=64s) | 找不到原文 | ❓未能核實 |
+| 換電動馬達產量幾乎沒變,1920 年代改建單層廠房才爆發 | [2:49](https://www.youtube.com/watch?v=OBgKYId_YdY&t=159s) | David,"The Dynamo and the Computer",AEA P&P 1990,頁 357–359 | ⚠️需修正:方向正確但簡化;中間有 group drive 階段,延遲原因不只沒拆廠房 |
+| Astro Teller:進步十倍有時比 10% 容易 | [3:19](https://www.youtube.com/watch?v=OBgKYId_YdY&t=189s) | Teller 的 2013-02-11 WIRED 文章(讀到的是鏡像頁) | ✅已核實(原句用「often」) |
+| Felix Rieseberg:從逐一修當機改成要求零當機 | [6:12](https://www.youtube.com/watch?v=OBgKYId_YdY&t=362s) | Rieseberg 原文(§二) | ✅已核實 |
+| Karpathy:AI 最擅長做完能馬上對答案的事 | [8:06](https://www.youtube.com/watch?v=OBgKYId_YdY&t=476s) | X `karpathy/status/1990116666194456651`(2025-11-16) | ✅已核實(影片為意譯) |
+
+---
+
 ## 相關筆記
 
 - [[defining-tasks-not-prompts]]:定義任務而非寫提示詞。
@@ -242,6 +325,7 @@ flowchart TD
 - [[agent-verification-before-scale-lauren-tan-reaction]]:先給 Agent 驗證,再談規模。
 - [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]]:Lauren Tan 把糾正變成確定性檢查(§九 對照)。
 - [[repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq]]:刪舊程式的實測難度(§九 對照)。
+- [[ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist]]:目標說大之前先備量尺,含 reward hacking 實例(§十 對照)。
 
 ---
 - [[opus-5-5-prompting-guide-13-points]] — 同樣講如何對新模型下指令
@@ -252,8 +336,13 @@ flowchart TD
 
 - Felix Rieseberg,〈How to be more ambitious: A tutorial for humans with models〉(2026-10-13): https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ (以擷取摘要工具讀取,非逐字全文)
 - Gary Chen,〈To Use AI Effectively, You Need to Be More Ambitious〉(2026-11-07,官方 zh 字幕):https://www.youtube.com/watch?v=MzklWMQ87Yw
-- Poteto(Lauren Tan)X 貼文「你的提示應該感覺有點妄想」,2026-11-29(使用者提供截圖,Grok 中文翻譯;原貼文網址未取得)與一則未署名中文評論(使用者貼文字,無網址)。§九 引用。
+- Poteto(Lauren Tan)X 貼文「你的提示應該感覺有點妄想」,台灣時間 2026-11-29(使用者提供截圖,Grok 中文翻譯;原貼文後已取得:https://x.com/poteto/status/2126754224843473374)與一則未署名中文評論(使用者貼文字,無網址)。§九 引用。
 - Sam Altman,〈How to Be Successful〉第 5 節:https://blog.samaltman.com/how-to-be-successful
 - 太空候選天體二手報導:https://cybernews.com/tech/claude-code-possible-exoplanet-found-in-nasa-data/ 、 https://egamers.io/amateur-uses-claude-code-codex-and-nasa-data-to-flag-a-possible-exoplanet-and-tess-will-test-it-in-november.md
+- Gary Chen,〈用 AI,你不只得瘋,還得愛妄想〉(2026-12-19,官方 zh-TW 字幕),§十:https://www.youtube.com/watch?v=OBgKYId_YdY
+- 52出海,妄想式提示詞實測(2026-12-08):https://woaichuhai.com/blog/delusional-prompting-ai-coding-agent/
+- Paul A. David,"The Dynamo and the Computer"(1990):https://www.gwern.net/doc/economics/automation/1990-david.pdf
+- Astro Teller 2013 年 WIRED 文章(鏡像):https://wirednews.pages.dev/2013/02/moonshots-matter-heres-how-to-make-them-happen
+- Andrej Karpathy 談可驗證性:https://x.com/karpathy/status/1990116666194456651
 - LIFT 模型六因素:https://conversion.com/blog/the-six-landing-page-conversion-rate-factors/
 - Sawe 倫敦馬拉松 1:59:30 報導: https://marathonhandbook.com/sabastian-sawe-wins-2026-london-marathon-in-15930-to-set-first-sub-two-hour-marathon-world-record/ 、 https://athleticsweekly.com/news/sub-2hr-marathon-in-london-for-history-maker-sabastian-sawe-1040010985/
