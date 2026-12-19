@@ -71,6 +71,7 @@ flowchart LR
 - [[encrypted-reasoning-traces-portable-key-flaw]] — 可攜載體與金鑰架構的安全教訓
 - [[rsa-260-factored-verifiability-as-design]] — 同主題:RSA-260 被分解:一條推文、一次除法,全世界同時確認 —— 以及「可驗證性
 - [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]] — AI 與密碼學:格密碼論文與聯合聲明的對照
+- [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]] — 週報 §4.2:FlashProve 吞吐量 30 倍更新與限制
 
 ## 來源
 - Why QQ:〈你调用的 Claude，真的是 Claude 吗？〉 https://www.youtube.com/watch?v=v0tNOeirrO0 (2026-11-07,官方 zh-Hans 字幕)

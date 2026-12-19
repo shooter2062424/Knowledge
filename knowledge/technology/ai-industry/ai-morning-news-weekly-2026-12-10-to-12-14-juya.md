@@ -246,6 +246,7 @@ Mazda 的車頭案例:把「局部壓力損失」當目標,局部變好、整車
 - [[claude-code-team-code-review-seven-layers]]:Claude Code 團隊審查七層,本篇補 Claude Approvals 與免人審比例
 - [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]]:密碼學限制的起因,本篇補聯名信
 - [[rsi-recursive-self-improvement-anthropic]]:風險評估與能力加速的上游脈絡
+- [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]:下一篇週報,Antigravity 寫盤修正與模型藏匿行為
 
 ## 來源
 

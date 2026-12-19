@@ -503,6 +503,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 
 ### 存量清單(2026-09-01 首次巡檢盤點,已完成 1 支)
 
+- ⭐ **2026-12-20 巡檢(排程 A)**:IT咖啡馆(143 期尚未上架)、美投君無新片。Gary Chen `OBgKYId_YdY` 併入 Rieseberg「對模型更有野心」筆記 §十;Why QQ `nYMURfBExRo`(MolmoWeb2)✅ 新篇;橘鴉 `9VNdmL7jG1o` `WFoPTz93SWM` `exjG3dQY5o0` `a-mt_WCZwZ4` `oZ_E4cnmTyg` ✅ 併成 12/15–12/19 週報(僅 12/18 讀到字幕;橘鴉存量清空)。Whisper 0 支。**順延**:YAHA `-WVNwcl1wRM`(SleepyToken,新,⚠️ 先判定是否推廣);Mia `9SVUhkzNlPc` `930Is-102Qk`(新,需 Whisper)+ `nnULn3qGHd0` `EW5U_NEHi24` `GKZVZJlLKNg` 與更早存量;其餘舊存量同 12-19 條。
 - ⭐ **2026-12-19 巡檢(排程 A)**:IT咖啡馆 142 期 `xmRKlzMYS_w`(首播後 Whisper/字幕)✅;美投君無新片;Gary Chen 無新片(`Sq1i5HPW3VQ` 會員限定永久跳過)。B 組:Why QQ `SiGpsSgp5eM`(Hydra 1 Flash)✅ 新篇;Caleb `dPesXIRFC2U`(RSI)併入 Anthropic RSI 筆記 §十四;Mia `xgAcdLYwk1c`(Pickle,Whisper)✅ 新篇。另併使用者丟的連結:老王 `TWQ6m6lnH64` + arXiv 2612.02442 併入 Freehand 筆記、Semi AI Radar `XYnyLkFlX50`(Whisper)Sim-to-Real 新篇。**順延**:橘鴉 `a-mt_WCZwZ4` 等併週報;白白 `I9h42ul4dTI`;Alchemist `30KGy9zVDRg`;YAHA `DvIrxlswkxc`;Caleb `PD7CSTQSFI0`;Mia `nnULn3qGHd0` `EW5U_NEHi24` 與更早存量;其餘舊存量。
 - ⭐ **2026-12-18 巡檢(排程 A)**:IT咖啡馆、美投君無新片;Gary Chen `Sq1i5HPW3VQ` 會員限定永久跳過。處理三項、Whisper 1 支(Mia)。Gary `n_dhqjyCb-U`(多 Agent vs 單 Agent + Skills,頻道字幕)✅ 新篇;Why QQ `oto5zgSshbc`(微軟 Agensh 1.5)✅ 新篇;Agent 煉金術士 `zhdPha7V1BM` + Mia `7ZxS8htYvxc`(Whisper)併入 Lauren Tan「所有程式碼都是垃圾」筆記 §九。**順延**:橘鴉 `exjG3dQY5o0` `WFoPTz93SWM` `9VNdmL7jG1o`(等同週併週報);Mia `GKZVZJlLKNg` `cVf25CieHsM`(新)+ `DjCY4jcGNA8` `u6LjGABiZ8I` `uneLaGsn0L8` 與更早存量(皆需 Whisper);Why QQ `L39IZQ99KxE`(Brick Siege 遊戲預告,非知識類,略過);YAHA `hxA197QEd1U`(Anthropic 官方 Rust SDK)`YzRgr-pETBk` 等;Nick `EEOixIbThpg` 等;Redknot `blIeGYtV8JQ` `IBC2sW6FP9I`;白白、轩辕、Caleb、小Lin说舊存量;Agent 煉金術士 `EqxlWJijXio`。
 - ⭐ **2026-12-17 巡檢(排程 A)**:IT咖啡馆(週日才出)、美投君無新片;Gary Chen `Sq1i5HPW3VQ` 會員限定永久跳過。處理三篇、Whisper 1 支(Mia)。Gary `DCxDZ84WR0U` + Agent 煉金術士 `Z6uQdViE1Js` + Mia `Qn7TZQn64ig`(Whisper)合寫 OpenAI Skydive 新篇;Agent 煉金術士 `nMt2mTEnDWE`(Shopify 10 倍 prompt)新篇;Why QQ `Bqg1Udg0zwA`(JEPA 宣言)新篇。**順延**:橘鴉 `WFoPTz93SWM`(12/16 dotmail)與 `9VNdmL7jG1o` 等同週併週報;Mia `DjCY4jcGNA8` `u6LjGABiZ8I` `uneLaGsn0L8`(新,需 Whisper)+ 前日 `-nnlexYJmYw` `j9H7rGOSGkM` `JgJ1QNksUVc` 與舊存量;YAHA `YzRgr-pETBk`(新)等;Nick、白白、轩辕、Caleb、小Lin说、Redknot 舊存量;Agent 煉金術士 `EqxlWJijXio`。
@@ -646,6 +647,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 
 | 日期 | 事件 |
 |---|---|
+| 2026-12-20(排程 A 巡檢) | 核心三來源:Gary 1 支增補;Why QQ 1 篇新篇;橘鴉 12/15–12/19 週報 1 篇;Whisper 0 支;YAHA 1 支、Mia 2 支新片順延 |
 | 2026-12-19(重建排程) | 使用者要求「重建 CronList」:依第 5、6 節 prompt 重建 A `d497b341`(07:03)、B `d826b006`(08:37),刪 `409557e0`、`ec110053`;prompt 內到期天數改為 30 天;到期約 2027-01-18。A、B 今日皆已跑過,不另補檢 |
 | 2026-12-19(排程 A 巡檢) | IT咖啡馆 142 期、Why QQ、Mia 各 1 篇新篇;Caleb 併入 RSI 筆記;使用者連結另出 Sim-to-Real 新篇、Freehand 增補 |
 | 2026-12-18(排程 A 巡檢) | 核心三來源無獨立新片以外:Gary 1 篇新篇;Why QQ 1 篇新篇;Agent 煉金術士 + Mia 併入 Lauren Tan 既有筆記;Whisper 1 支(Mia);Mia 2 支新片順延 |

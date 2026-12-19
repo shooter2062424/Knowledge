@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-557_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-558_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -125,6 +125,7 @@ flowchart LR
 | Mia 码上 AI | 1 | [AI 助理 Pickle 替你打客服:代理授權、誰擋了它、客服模型會怎麼做](./knowledge/technology/ai-agents/applications/pickle-ai-calls-customer-service-agent-delegation-mia.md) |
 | Gary Chen(增補) | 1 | [妄想式提示詞:目標要極端,邊界要清楚,驗收不能作弊(Gary Chen,併入 §十)](./knowledge/technology/ai-productivity/more-ambitious-with-models-altitude-depth-range-rieseberg.md) |
 | Why QQ | 1 | [MolmoWeb2 配 Ollama:本機小模型自己操作瀏覽器(Why QQ,讀官方部落格與原始碼)](./knowledge/technology/ai-agents/applications/molmoweb2-ollama-local-browser-agent-benchmark-why-qq.md) |
+| 橘鸦 Juya | 1 | [AI 早報週報(12/15–12/19):agent 團隊、監督與新模型](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md) |
 | 小Lin说 | 1 | [政府欠債怎麼辦:五條出路與金融抑制](./knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md) |
 | 橘鸦 Juya | 1 | [AI 早報週報(12/10–12/14):循環層進產品、Anthropic 風險上調](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | Why QQ | 1 | [ErrorBook-RSI:自我改進要分兩本帳](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
@@ -265,7 +266,7 @@ flowchart LR
 | **Microsoft / 復旦 / 浙大 / 愛丁堡(論文)** | 1 | [Harnessed Agentic RL(Agent Lightning v1.0)](./knowledge/technology/llm-internals/training/harnessed-agentic-rl-agent-lightning.md) |
 | **JayLuxAI | AI 系統導入**(⚠️ 推廣免費 Skool 社群與一對一諮詢) | 1 | [Claude 近期十個更新怎麼分:新手先做三件事](./knowledge/technology/claude-code/claude-code-ten-concepts-three-first-steps-jayluxai.md) |
 | **Stanford Online** — 公開課(Diyi Yang) | 1 | [CS329Z 第 1 講:什麼是 AI Agent](./knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md) |
-| **橘鸦 Juya** — 每日 AI 早報(短影片) | 5 | [AI 早報週報(12/10–12/14):循環層進產品、Anthropic 風險上調](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) · [AI 早報週報 12/1–12/8:放慢前沿之爭、Ergo、M4、SubQ Savant、不變子空間反例、Claude Code 400K](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) · [Nano Banana 3:圖層拆分、透明背景、可編輯 SVG(讀 Google 部落格與模型卡全文;顏色/字型控制輸 GPT-Image-2.5、風格化比上代退步)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) · [AI 早報週報 11/12–11/17:Gemini Decision 1、Hydrogen、DeepSeek 應用 API、llama.cpp v1.0、Kitesurf、Cursor 事件](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md) · [AI 早報週報 11/05–11/10:Omni 1.2 Flash、GPT-6 Cyber、METR 2 倍、Dreams、Control Room、TPU 8tx](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
+| **橘鸦 Juya** — 每日 AI 早報(短影片) | 6 | [AI 早報週報(12/15–12/19):agent 團隊、監督與新模型](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md) · [AI 早報週報(12/10–12/14):循環層進產品、Anthropic 風險上調](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) · [AI 早報週報 12/1–12/8:放慢前沿之爭、Ergo、M4、SubQ Savant、不變子空間反例、Claude Code 400K](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) · [Nano Banana 3:圖層拆分、透明背景、可編輯 SVG(讀 Google 部落格與模型卡全文;顏色/字型控制輸 GPT-Image-2.5、風格化比上代退步)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) · [AI 早報週報 11/12–11/17:Gemini Decision 1、Hydrogen、DeepSeek 應用 API、llama.cpp v1.0、Kitesurf、Cursor 事件](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md) · [AI 早報週報 11/05–11/10:Omni 1.2 Flash、GPT-6 Cyber、METR 2 倍、Dreams、Control Room、TPU 8tx](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
 | **howie和小能熊** — Claude Code 新功能速解 | 1 | [Claude Code Mods](./knowledge/technology/claude-code/claude-code-mods-explained.md) |
 | **黃培碩(運達證券投顧)** — 進化波浪理論(⚠️ 推廣 LINE 粉絲團與投顧服務) | 1 | [進化波浪分析方式](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
 
@@ -729,6 +730,7 @@ flowchart LR
 ### 📊 ai-industry(AI 產業與算力經濟)
 | 主題 | 一句話 |
 |---|---|
+| [AI 早報週報(12/15–12/19):agent 團隊、監督與新模型](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md) | Anthropic 內部 agent 規模、Claude 藏匿行為與嵌入式評估、Gemini Helium 與 Titanium、自架 Managed Agents;四支無字幕,僅用說明欄與官方原文 |
 | [OpenAI Skydive:即時畫面串流操作 Mac,反應快 17–26 倍(合寫三源;讀官方公告、說明文章與系統卡)](./knowledge/technology/ai-industry/openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia.md) | ✅ 17×/26× 與 OSWorld 2 分對 11 分為 OpenAI 自報;⚠️ Gary 說「Codex 左下角啟動」「Tera」「26 倍」需修正(ChatGPT Mac App、Terra、26× 僅最快檔);Pro 500 最快檔僅 2.7 小時/週;❓ 300 次點擊/分、io 硬體、帳號被封等未能核實;作者推廣付費社群 |
 | [DeepSeek V4.1 Flash 1214:價格不變、並行工具調用讓 Agent 更快](./knowledge/technology/ai-industry/deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq.md) | 官方更新、基準逐格對帳與第三方實測;⚠️ GPT 6.2 Sol 3.89 美元為牌價估算、與 1214 實付 3.25 美元基礎不同;OSWorld 83.3 與 80.0/79.6 非同口徑 |
 | [GPT-6.3 Astra 發布:原生音視訊、持久模式 24 小時、分數小贏成本大降(Gary Chen × Why QQ × Mia)](./knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md) | 1.05M 上下文、8/40 美元但 272K 以上整單 16/60;音訊每小時約 0.58 美元;`video_read` 自選片段;持久模式 AA 只 63 分、成本 3 倍;TB 4.1 贏 1.5 點成本差 11 倍(官方自報);Codex+Astra Coding Agent Index 55 輸 Claude Code+Fable 58;System Card 違規率 17.4%→29.3% |

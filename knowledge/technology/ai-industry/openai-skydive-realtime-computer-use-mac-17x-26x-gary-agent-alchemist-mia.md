@@ -122,6 +122,7 @@ flowchart LR
 - [[codex-desktop-full-workflow-guide]]:Codex 桌面版完整流程,可判斷哪些工作該給 Codex 而非 Skydive
 - [[issue-142]]:GitHub 週報第 142 期,開源替代品 Freefall 的架構與限制
 - [[chatgpt-browser-extension-agent]]:ChatGPT 瀏覽器擴充,與 Skydive 的「看畫面做事」定位比較
+- [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]:週報 §4.5,Skydive 上 Windows 與限時免費
 
 ## 來源
 
