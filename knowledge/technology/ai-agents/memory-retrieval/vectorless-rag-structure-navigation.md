@@ -94,6 +94,7 @@ Vectorless RAG 是「**用結構/索引取代吞整包或盲比相似度**」這
 
 ## 相關筆記
 
+- [[agentic-retrieval-grep-vector-hybrid-2026-deep-report]] — grep、vector、hybrid 的證據整理
 - [[deepseek-search-fetch-api-agent-evidence]] — 同主題:DeepSeek 開賣搜尋:Search / Fetch API 每千次 0.7
 - [[issue-102]] — 同主題:GitHub Weekly 第 102 期:個人 AI 助理、React 生成影
 

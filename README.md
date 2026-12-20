@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-561_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-563_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -408,6 +408,8 @@ flowchart LR
 **foundations — 基礎概念**
 | 主題 | 一句話 |
 |---|---|
+| [GraphRAG 到 2026 年底](./knowledge/technology/ai-agents/memory-retrieval/graphrag-evolution-2026-graphrag-zero-independent-benchmarks.md) | graphrag 進維護模式、GraphRAG Zero、零 LLM 建圖的路線、獨立基準(token 對齊後差距幾乎消失) |
+| [Grep、Vector、Hybrid:半年後的證據總整理](./knowledge/technology/ai-agents/memory-retrieval/agentic-retrieval-grep-vector-hybrid-2026-deep-report.md) | 原論文引用追蹤、支持與反證、語料放大後的掉分與 token 成本、選型決策圖;附 5 張重畫圖表 |
 | [8 種多 Agent 編排模式與 Orca 實作](./knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md) | 串行/並行/路由/主管/交接/群聊/黑板/動態規劃圖解與選型;Orca 上串行、並行、主管、黑板的實際 prompt(黑板就是一個資料夾);對照 Microsoft、Anthropic:單一 agent 做得到就別編排 |
 | [MolmoWeb2 配 Ollama:本機小模型自己操作瀏覽器(Why QQ,讀官方部落格與原始碼)](./knowledge/technology/ai-agents/applications/molmoweb2-ollama-local-browser-agent-benchmark-why-qq.md) | 控制迴圈、四種尺寸與硬體、90 輪實測判讀;座標是 0–1000 正規化、上下文只有一張截圖、9B 輸 2B 主因 90 秒時限 |
 | [AI 助理 Pickle 替你打客服:代理授權、誰擋了它、客服模型會怎麼做](./knowledge/technology/ai-agents/applications/pickle-ai-calls-customer-service-agent-delegation-mia.md) | 讀開源 README、RFC 8693、各家公告;⚠️ 三大電信非一律拒 AI、宣傳圖是 KT M mobile 示意、Amazon v. Perplexity 禁令已撤;片中通話為自編劇本 |

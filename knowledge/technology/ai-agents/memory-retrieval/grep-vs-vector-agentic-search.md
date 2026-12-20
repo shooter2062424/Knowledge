@@ -186,8 +186,17 @@ flowchart BT
 
 ---
 
+## 9. 半年後追蹤(2026-12-20)
+
+- **只有 v1**;約 30 篇 arXiv 引用,沒看到明確反駁或獨立複現。
+- **原文兩張主表對不上**:Claude Code + Opus 4.6 的 grep,Table 1 為 76.7,Table 2 的 full 為 94.0(§8.2 只提到 Chronos 那組較小的差距)。
+- 後續研究顯示:語料變大後逐檔 grep 掉得快,BM25 或 hybrid 較穩。完整整理見 [[agentic-retrieval-grep-vector-hybrid-2026-deep-report]]。
+
+---
+
 ## 相關筆記
 
+- [[agentic-retrieval-grep-vector-hybrid-2026-deep-report]] — 半年後的引用追蹤與反證總整理
 - [[deepseek-search-fetch-api-agent-evidence]] — 同主題:DeepSeek 開賣搜尋:Search / Fetch API 每千次 0.7
 - [[issue-111]] — 同主題:GitHub Weekly 第 111 期:Karpathy 經驗的 Claud
 - [[hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval]] — 本庫實測:BM25 + NIM 向量(70/30)+ 重排,困難題庫 R@1 0.96 → 1.00

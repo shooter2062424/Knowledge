@@ -2,7 +2,7 @@
 
 > 整理自論文〈Is GraphRAG Needed? From Basic RAG to Graph-/Agentic Solutions with Context Optimization〉(Long Chen 等,**AWS Generative AI Innovation Center** + Cisco,2026-06-24,arXiv:2606.25656)。當 GraphRAG、Agentic RAG 這些進階變體紛紛出現,實務最大的問題是:**到底什麼時候該用、怎麼用?值不值得?** 這篇在「半結構化知識庫(文字 + 關係圖)」上,實作 **9 種標準化 RAG 方案**做 head-to-head 比較,並提出一套**脈絡工程(context engineering)** 方法把 token 砍 **19–53%**,還揭露一個對「怎麼評估 RAG」很關鍵的現象:**檢索–生成落差(retrieval-generation gap)**。
 >
-> 一句話結論先講:**「需不需要 GraphRAG」沒有絕對答案——簡單的 RAG(把 1-hop 關係併進文件)常常就打贏精心設計的 GraphRAG;而「給最少工具、讓 agent 自己想」的自主 Agentic RAG 反而全面最好。**
+> 一句話結論先講:**「需不需要 GraphRAG」沒有絕對答案——簡單的 RAG(把 1-hop 關係併進文件)常常就打贏精心設計的 GraphRAG;而「給最少工具、讓 agent 自己想」的自主 Agentic RAG 在多數指標最好(Hit@1 仍是 S2 較高)。**
 
 ---
 
@@ -15,7 +15,7 @@ flowchart TD
     Q --> A["Modular & Agentic<br/>S6 固定流程 / S7 元件當工具 / S8 極簡工具自主 / S9 +KG 工具"]
     R --> W1["S2(簡單)= 基本 RAG 最佳<br/>還勝過 S5 GraphRAG"]
     G --> W2["純 KG(S3)慘敗;<br/>算出來的 KG(S4)品質差會扯後腿"]
-    A --> W3["S8 極簡工具自主 agent<br/>= 全場最佳"]
+    A --> W3["S8 極簡工具自主 agent<br/>= Hit@5、R@20、MRR 最高"]
 ```
 
 - **資料集**:STaRK-Prime(精準醫療,12.9 萬實體、810 萬關係,來自 PrimeKG)。**核心 LLM**:Claude 3.7 Sonnet。
@@ -48,12 +48,12 @@ flowchart TD
 |---|---|---|---|---|
 | Regular | **S2**(文件+1-hop 關係) | **0.6972** | **0.7531** | 基本 RAG 最佳,**還勝過 S5 GraphRAG** |
 | GraphRAG | S5(向量+預定義 KG) | 0.6514 | 0.7072 | GraphRAG 內最佳但**仍輸 S2** |
-| Modular/Agentic | **S8**(極簡工具自主 agent) | **0.6881** | **0.7549** | **全場最佳** |
+| Modular/Agentic | **S8**(極簡工具自主 agent) | **0.6881** | **0.7549** | Hit@5 / R@20 / MRR 最高;**Hit@1 略低於 S2** |
 
 - **「簡單把 1-hop 關係併進文件」打贏精緻 GraphRAG(S2 > S5)**:論文推測的原因之一是 S5 的子圖用**三元組格式**容易很長,LLM 可能落入「lost in the middle」;S2 把 1-hop 按關係類型分組、更精簡。(論文同時列出超參數、子圖表示法等其他可能因素,並未單獨實驗驗證這個解釋。)**精緻 ≠ 更好。**
 - **純圖搜尋(S3)慘敗**(Hit@1 0.1376):沒有語意資訊、只靠圖遍歷不行。
 - **自動算出來的 KG(S4)會扯後腿**:品質難比預定義 KG,低品質 KG 甚至讓表現**比 S1 還差**。
-- **agent 自主性的價值**:S7(元件當工具)> S6(固定流程);而 **S8(只給檢索工具、其餘自己想)全場最佳**——顯示強模型能**內化複雜檢索推理**,不需預先特化的工具。**但 S9 加了 KG 工具或開 thinking 反而沒幫助。**
+- **agent 自主性的價值**:S7(元件當工具)> S6(固定流程);而 **S8(只給檢索工具、其餘自己想)多數指標最好**(Hit@1 0.6881,低於 S2 的 0.6972)——顯示強模型能**內化複雜檢索推理**,不需預先特化的工具。**但 S9 加了 KG 工具或開 thinking 反而沒幫助。**
 - **但 agent 會撞上下文牆**:trace 顯示幾次檢索後,**累積的對話歷史反覆觸發 context window overflow**,逼 agent 越搜越窄、最後回不完整 → 這正是下面脈絡優化要解的。
 
 ---
@@ -196,7 +196,7 @@ flowchart TB
 
 - **別預設 GraphRAG 一定比較強**:先試「**把 1-hop 關係按類型分組併進文件(S2)**」這種最簡單的關係增強——本文裡它就打贏精緻 GraphRAG,且成本低、無需圖基礎設施。**精緻方案要能贏過你「調好的簡單 baseline」才值得上。**
 - **要上 GraphRAG 就用「向量+預定義 KG 混合(S5)」,別用純圖或自動算的 KG**:純圖搜尋(S3)沒語意會慘敗;自動抽出的 KG(S4)品質不穩**反而扯後腿**。預定義、高品質的 KG 才有價值。
-- **Agentic RAG 給「最少工具 + 好的系統提示」常勝過堆一堆特化工具**:S8 全場最佳。讓強模型自己內化改寫/重排/挑實體,比硬塞 KG 工具(S9)更好。
+- **Agentic RAG 給「最少工具 + 好的系統提示」常勝過堆一堆特化工具**:S8 多數指標最好(Hit@1 仍是 S2 較高)。讓強模型自己內化改寫/重排/挑實體,比硬塞 KG 工具(S9)更好。
 - **agent 多步檢索一定要做脈絡優化**:否則 session 歷史累積會撞 context window。照搬本文四招——**關係分組表示、圖去重(單一統一子圖)、文件 content-hash 去重、批次檢索(ReAct+ReWOO 一次發多個子查詢)**——可省下大量 token,但要逐項量精度:S5 類(100 paths / 5 subgraphs)精度大致持平,S8 全部降、S9 的批次版本降,**不要照單全收**。
 - **改你評估 RAG 的方式**:不要只看 Hit@k/MRR 這種**檢索排名**指標(會高估進階檢索);要**端到端看 LLM 最終用了哪些實體**,並**分開報「檢索覆蓋率 vs 生成利用率」**。
 - **對抗「lost in the middle」**:把最關鍵的證據放在脈絡**前面**;用 prompt 鼓勵窮舉抽取、別讓查詢字面暗示壓低數量。控制脈絡長度比一味擴大檢索更重要。
@@ -207,6 +207,7 @@ flowchart TB
 
 ## 相關筆記
 
+- [[graphrag-evolution-2026-graphrag-zero-independent-benchmarks]] — 2026 年 GraphRAG 的演進與獨立基準
 - [[deepseek-search-fetch-api-agent-evidence]] — 同主題:DeepSeek 開賣搜尋:Search / Fetch API 每千次 0.7
 - [[issue-127]] — 同主題:第 127 期:DeepSeek Harness、出版級圖表 Skill、自我進
 

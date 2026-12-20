@@ -187,6 +187,7 @@ python scripts/knowledge/hybrid_search.py eval --gold research/knowledge-search/
 
 ## 相關筆記
 
+- [[agentic-retrieval-grep-vector-hybrid-2026-deep-report]] — 外部研究對 hybrid 的證據整理
 - [[ai-engineering-twenty-concepts-serving-rag-ops]] — 20 個 AI 工程概念,含 BM25、Hybrid Search、Reranking、RRF 的查證
 - [[ai-engineering-five-cards-llm-rag-agents-evals-finetune]] — 「多數 RAG 問題是檢索問題」「單獨測檢索」的原則,本篇就是照做
 - [[token-vs-embedding-llm-and-rag]] — Embedding 與 RAG 的基本觀念
