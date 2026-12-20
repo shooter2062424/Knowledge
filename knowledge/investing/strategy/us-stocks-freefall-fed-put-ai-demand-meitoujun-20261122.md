@@ -44,13 +44,13 @@ flowchart TD
 - Anthropic:發行價 $83.00 屬實;「上市第二天差點跌破」([0:52](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=42s))未能核實。10/14 外洩 Q3 收入 168 億、環比增速 147% → 45%([3:26](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=196s)),與 424B4 定案數字接近但不同(定案 +144.2%、+46.7%),見 [[anthropic-ipo-compute-bill-vs-growth-424b4-agent-alchemist]]。
 - OpenAI:10/8 報導年化收入約 500 億,比流傳的 700 億少 200 億([3:06](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=176s)),二手交叉屬實,但影片沒提差距可能來自會計口徑。
 - 資本開支:BofA 調查 52% 預期有大雲廠削減([3:58](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=228s)),二手交叉屬實;費半二季度單季 +87.8%([16:21](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=971s))與五大廠自由現金流 327 億 vs 2,011 億、資本開支占經營現金流 95.5%、前十個月發債 1,820 億([17:30](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=1040s))均未能核實。
-- 黃仁勳離開英偉達([4:28](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=268s)):事件有報導(見 [[nvidia-without-jensen-huang-investment-view-meitoujun]]);「AI 央行」「信用擔保人退出」是作者詮釋。
+- 黃仁勳離開英偉達([4:28](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=258s)):事件有報導(見 [[nvidia-without-jensen-huang-investment-view-meitoujun]]);「AI 央行」「信用擔保人退出」是作者詮釋。
 
 ### Fed、政策與總經
 
 - 紀要與沃勒([5:03](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=293s)):影片說「10 月 18 日」公布 10 月會議紀要,實為 11 月 18 日;紀要為 10 月會議(10–2 維持不變),幾乎所有與會者認為加息合適、有「一些人對 25 基點以上開放」。
 - 升息([5:29](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=319s)):9/16 升息 25 基點至 3.75–4%,2023 年 7 月以來首次、沃什任內第一次;其後到 10 月標普與納指漲約 5% 未能核實。
-- 對中晶片規則([6:14](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=374s)):BIS 臨時最終規則存在,報導日期 11/16,含對印尼、馬來西亞、新加坡、泰國、巴西加晶片許可;影片說「本周五」與日期不符,未能確定。「華盛頓調查英偉達與 AMD 文件與財務」([6:30](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=380s))未能核實。
+- 對中晶片規則([6:14](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=364s)):BIS 臨時最終規則存在,報導日期 11/16,含對印尼、馬來西亞、新加坡、泰國、巴西加晶片許可;影片說「本周五」與日期不符,未能確定。「華盛頓調查英偉達與 AMD 文件與財務」([6:30](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=380s))未能核實。
 - 消費與高收入:穆迪(前 10% 家庭貢獻逾半消費,[9:00](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=530s))、摩根大通(前 10% 高收入者提款比例 2015 年 6.6% → 2026 年 20.3%,[14:18](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=848s))均未能核實;布蘭特原油 117 → 90 美元([12:49](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=759s))未能核實。
 
 ### 作者的論點
@@ -92,10 +92,10 @@ flowchart TD
 | [3:06](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=176s) | 10/8 報導 OpenAI 年化收入約 500 億,比流傳的 700 億少 200 億 | ✅ 二手交叉:FT 10/8 報導 run rate 近 $50B;Axios 9/29 曾報近 $70B。⚠️ **影片沒提差距主因是會計口徑**(雲端夥伴銷售算法不同,700 億是拉齊 Anthropic 口徑的調整值),不等於銷售變弱 |
 | [3:26](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=196s) | 10/14 Anthropic 外洩 Q3 收入 168 億美元,環比增速 147% → 45% | 與 424B4 定案數字**接近但不同**:Q3 營收 $16,956M,Q2 $11,555M、Q1 $4,731M,環比 +144.2%、+46.7%(147%、45% 為外洩版本,以 424B4 為準)。見 [[anthropic-ipo-compute-bill-vs-growth-424b4-agent-alchemist]] |
 | [3:58](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=228s) | 美銀 11/12 調查:52% 基金經理預期未來 6 個月至少一家大雲廠削減資本開支 | ✅ 二手交叉:BofA 調查期間 11/6–11/12,52% 預期有超大型雲端公司宣布削減;另有科技淨加碼從 37% 降到 12%(2006 年 6 月以來最大月降幅)。**彭博「資本開支增速 26 年 100%、27 年不到 60%、28 年無一超過 20%」未能核實** |
-| [4:28](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=268s) | 黃仁勳離開英偉達,「AI 央行」信用擔保人退出 | 事件有報導(離任與事件經過見 [[nvidia-without-jensen-huang-investment-view-meitoujun]]);「AI 央行」「信用擔保人退出」是**作者詮釋** |
+| [4:28](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=258s) | 黃仁勳離開英偉達,「AI 央行」信用擔保人退出 | 事件有報導(離任與事件經過見 [[nvidia-without-jensen-huang-investment-view-meitoujun]]);「AI 央行」「信用擔保人退出」是**作者詮釋** |
 | [5:03](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=293s) | 「10 月 18 日」公布 10 月會議紀要:幾乎所有人認為加息合適;同日沃勒呼籲 12 月加 50 基點 | ⚠️ **日期需修正為 11 月 18 日**(二手:investingLive 11/18「Waller/Fed minutes 把更大幅度 12 月加息帶進討論」);「幾乎所有與會者」「沃勒要 shock 市場」二手一致;紀要為 10 月會議(10–2 維持不變),也有「一些人對 25 基點以上開放」的說法 |
 | [5:29](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=319s) | 8 月底 Jackson Hole、9/16 加息 25 基點,三年來首次 | ✅ 二手交叉:9/16 升息 25 基點至 3.75–4%,是 2023 年 7 月以來首次、Warsh 任內第一次;之後到 10 月標普與納指反而漲約 5% **未能核實** |
-| [6:14](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=374s) | 「本周五」商務部新規堵死中國企業遠端使用美國先進晶片 | 規則**有**:BIS 臨時最終規則,**報導日期為 11/16**(含對印尼、馬來西亞、新加坡、泰國、巴西加晶片許可);影片說「本周五」與報導日期不符,可能是指同一規則的後續動作,**未能確定** |
+| [6:14](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=364s) | 「本周五」商務部新規堵死中國企業遠端使用美國先進晶片 | 規則**有**:BIS 臨時最終規則,**報導日期為 11/16**(含對印尼、馬來西亞、新加坡、泰國、巴西加晶片許可);影片說「本周五」與報導日期不符,可能是指同一規則的後續動作,**未能確定** |
 | [6:30](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=380s) | 華盛頓翻舊帳,調查英偉達與 AMD 文件與財務 | **未能核實** |
 | [9:00](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=530s) | 穆迪:收入前 10% 家庭貢獻全美逾半消費;後 80% 消費年增 4.5% vs 通脹 3.9% | **未能核實** |
 | [12:06](https://www.youtube.com/watch?v=v_2Q_rdJPf0&t=716s) | 提出 Fed Put:股市是經濟支柱,Fed 會轉向 | **作者推論**。依據之一:10/16 Warsh 在舊金山聯儲說明內部三種情境,只有「AI 不及預期、股市跌致失業上升」是壞情境(**我沒查到這場談話,未能核實**) |
@@ -132,6 +132,7 @@ flowchart TD
 - [[us-treasury-selloff-warsh-communication-shift]] — Warsh 溝通方式與美債拋售
 - [[anthropic-ipo-compute-bill-vs-growth-424b4-agent-alchemist]] — Anthropic 424B4 帳單 vs 成長
 - [[us-stocks-2018-analog-december-fed-warsh-meitoujun-20261129]] — 下一週:以 2018 年為鏡,重算當年漲跌幅並看 12/9 FOMC
+- [[ai-monetization-reality-enterprise-agents-cloud-analogy-meitoujun-20261220]] — 12/20 影片:企業 Agent 變現現況與數字核實
 
 ## 來源
 

@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**684 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **511 篇**筆記。
+> 統計:**685 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **512 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(684 部,依 video id 排序)
+## YouTube(685 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -571,6 +571,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `TUlOR1KxQ-k` | 聯準會不再「等一等」:12 月升息後的策略轉向與美股研判(美投君 12/13) | [knowledge/investing/strategy/fed-proactive-tightening-no-look-through-meitoujun-20261213.md](./knowledge/investing/strategy/fed-proactive-tightening-no-look-through-meitoujun-20261213.md) |
 | `TWQ6m6lnH64` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
 | `TY4JQhwEm1s` | 第 127 期:DeepSeek Harness、出版級圖表 Skill、自我進化的 RLM Agent、團隊工作台與可稽核語義圖譜 | [knowledge/technology/github-weekly/issue-127.md](./knowledge/technology/github-weekly/issue-127.md) |
+| `U05l0SFTgWw` | AI 到底賺不賺錢:企業 Agent 變現的現況、兩道阻力與「像雲端」的類比(美投君,核實版) | [knowledge/investing/strategy/ai-monetization-reality-enterprise-agents-cloud-analogy-meitoujun-20261220.md](./knowledge/investing/strategy/ai-monetization-reality-enterprise-agents-cloud-analogy-meitoujun-20261220.md) |
 | `U6DV0MzMBJs` | 個人 Agent 大戰:Meta Muse 為何爆紅、三大困難,以及誰最可能贏 | [knowledge/investing/equity-research/personal-agent-muse-meta-google-race.md](./knowledge/investing/equity-research/personal-agent-muse-meta-google-race.md) |
 | `U9jFYSaalIc` | 7 種主流 Agent 架構選型:從單槍匹馬到工業流水線,以及「多加一層」的真實代價 | [knowledge/technology/ai-agents/foundations/seven-agent-architectures-selection-guide.md](./knowledge/technology/ai-agents/foundations/seven-agent-architectures-selection-guide.md) |
 | `uBuBebzHd-U` | 第 130 期:可驗證的架構圖 Skill、即時 3D 地球觀測台、多智能體 AI 課堂、科研 Agent 技能庫與本地語音工作台 | [knowledge/technology/github-weekly/issue-130.md](./knowledge/technology/github-weekly/issue-130.md) |

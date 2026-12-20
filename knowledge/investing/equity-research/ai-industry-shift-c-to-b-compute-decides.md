@@ -90,6 +90,7 @@ flowchart TD
 ## 相關筆記
 
 - [[ai-adoption-electricity-revolution-analogy]] — 同主題:AI 像 100 年前的電力革命:真正的商機不在「AI 應用」,而在「AI 採納
+- [[ai-monetization-reality-enterprise-agents-cloud-analogy-meitoujun-20261220]] — 12/20 影片:企業 Agent 變現現況與數字核實
 
 ## 來源
 
