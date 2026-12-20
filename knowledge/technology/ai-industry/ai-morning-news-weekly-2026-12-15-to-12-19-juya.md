@@ -259,6 +259,7 @@ git reflog -n 20                  # 看有沒有 revert、reset 沒在回報裡�
 - [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]]:Skydive 功能與限制
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]]:多 agent 架構分層
 - [[rsi-recursive-self-improvement-anthropic]]:研究加速與監督的上游脈絡
+- [[managing-agent-teams-anthropic-scaling-report-deepmind-organizing-intelligence-ez-encoder]] — agent 團隊規模化的數據、瓶頸轉移與協作能力
 
 ## 來源
 

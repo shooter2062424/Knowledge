@@ -434,6 +434,7 @@ flowchart LR
 ## 相關筆記
 
 - [[issue-123]] — 同主題:第 123 期:多說話人 ASR、並行 Agent 工作台、DESIGN.md
+- [[managing-agent-teams-anthropic-scaling-report-deepmind-organizing-intelligence-ez-encoder]] — agent 團隊規模化的數據、瓶頸轉移與協作能力
 
 ## 來源
 

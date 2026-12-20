@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**679 個 YouTube video id**、**255 個 arXiv 編號**,涵蓋 **503 篇**筆記。
+> 統計:**680 個 YouTube video id**、**256 個 arXiv 編號**,涵蓋 **504 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(679 部,依 video id 排序)
+## YouTube(680 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -400,6 +400,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `m6U_TGf9Z_M` | 新版 Codex 全流程實戰:從資料夾、辦公文件、生圖,到 Skill / Hook / Worktree / 一鍵部署 | [knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md](./knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md) |
 | `mAoXktiOhWY` | 找 Bug 第一名的模型,修 Bug 卻墊底:GPT-6 Astra 與 Claude Fable 5.1 的分工式選型 | [knowledge/technology/ai-productivity/astra-vs-fable-find-bugs-vs-fix-bugs.md](./knowledge/technology/ai-productivity/astra-vs-fable-find-bugs-vs-fix-bugs.md) |
 | `mBePcvqLX88` | Graph Engineering 八分鐘講清楚:從 1736 年的柯尼斯堡七橋,到 108 個 agent 的 DAG | [knowledge/technology/ai-agents/foundations/graph-engineering-explained-euler-to-agents.md](./knowledge/technology/ai-agents/foundations/graph-engineering-explained-euler-to-agents.md) |
+| `MckZDhetbVo` | 人人都會用 AI 之後比什麼:Anthropic agent 團隊報告與 DeepMind《Organizing Intelligence》 | [knowledge/technology/ai-productivity/managing-agent-teams-anthropic-scaling-report-deepmind-organizing-intelligence-ez-encoder.md](./knowledge/technology/ai-productivity/managing-agent-teams-anthropic-scaling-report-deepmind-organizing-intelligence-ez-encoder.md) |
 | `mcTAHffEkIw` | 存儲還能漲嗎?用 1995、2018 兩輪暴漲對照 AI 這一輪的記憶體週期 | [knowledge/investing/equity-research/memory-cycle-history-1995-2018-vs-ai.md](./knowledge/investing/equity-research/memory-cycle-history-1995-2018-vs-ai.md) |
 | `MdZWB8eC83Q` | Bitter Lesson:模型變強後,你的舊 prompt 正在拖垮新模型 | [knowledge/technology/ai-agents/foundations/bitter-lesson-cut-old-patterns.md](./knowledge/technology/ai-agents/foundations/bitter-lesson-cut-old-patterns.md) |
 | `mHNKuH-9OxU` | 推理比訓練重要 12 倍?輸出為何比輸入貴、拼車(批次)、KV Cache 與「同一模型換家店就變笨」(Mia 码上 AI × YC Paper Club,核實版) | [knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md](./knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md) |
@@ -710,7 +711,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(255 篇,依編號排序)
+## arXiv(256 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -956,6 +957,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2610.31125` | Qwen4 的 N-Gram 表不只是「肥」:拿來寫入與刪除記憶(Mubit Labs 實驗核實) | [knowledge/technology/llm-internals/architecture/qwen4-ngram-table-editable-memory-write-delete-mubit.md](./knowledge/technology/llm-internals/architecture/qwen4-ngram-table-editable-memory-write-delete-mubit.md) |
 | `2610.35138` | AI 日報 2026-11-09:Claude Code「不要再問」外流密碼、純 CPU 跑 284B、寫碼全對只有 26.4%(維維 AI 技術工坊) | [knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md](./knowledge/technology/ai-industry/ai-daily-2026-11-09-claude-code-secrets-modchip-co-design-bench-weiwei.md) |
 | `2611.00624` | 幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(gdymind,核實版) | [knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) |
+| `2611.05417` | 人人都會用 AI 之後比什麼:Anthropic agent 團隊報告與 DeepMind《Organizing Intelligence》 | [knowledge/technology/ai-productivity/managing-agent-teams-anthropic-scaling-report-deepmind-organizing-intelligence-ez-encoder.md](./knowledge/technology/ai-productivity/managing-agent-teams-anthropic-scaling-report-deepmind-organizing-intelligence-ez-encoder.md) |
 | `2611.05724` | 給草稿模型「再猜一次」的機會:Parallel Reconsideration——把 Looping 用在 speculative decoding 的 drafter(gdymind × Google 論文) | [knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md](./knowledge/technology/llm-internals/inference/parallel-reconsideration-looped-drafter-speculative-decoding-gdymind.md) |
 | `2611.18856` | ErrorBook-RSI:自我改進的 Agent 要分兩本帳,學會的記一本、弄壞的記一本 | [knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
 | `2611.21596` | 「已徹底解決 JEPA」?INTACT、SADL 兩篇前置論文讀原文對帳,加非官方復現與 360°-JEPA(Why QQ) | [knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md](./knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md) |
