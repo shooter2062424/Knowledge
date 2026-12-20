@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**680 個 YouTube video id**、**256 個 arXiv 編號**,涵蓋 **504 篇**筆記。
+> 統計:**681 個 YouTube video id**、**257 個 arXiv 編號**,涵蓋 **505 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(680 部,依 video id 排序)
+## YouTube(681 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -575,6 +575,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `uflbrOB9ujQ` | AI 時代最被低估的技能:語音輸入,以及「把世界看成一場 context 轉換遊戲」 | [knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md](./knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md) |
 | `UG_IiOPAWng` | Sell Put 不必放到到期:提前買回、把資金換到下一張合約(Nick 美股咖啡館) | [knowledge/investing/derivatives/sell-put-early-close-roll-delta-nick.md](./knowledge/investing/derivatives/sell-put-early-close-roll-delta-nick.md) |
 | `Uj8nORSksP8` | 讓 Claude 和 GPT 做 PPT:差的是那幾句話——從「一句話」到能上台的四步提示法 | [knowledge/technology/ai-productivity/ai-ppt-claude-vs-gpt-four-prompt-steps-mia.md](./knowledge/technology/ai-productivity/ai-ppt-claude-vs-gpt-four-prompt-steps-mia.md) |
+| `undgVBOeTrQ` | 8 種多 Agent 編排模式,與 Orca 上的 4 種實作 | [knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md](./knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md) |
 | `UoLqNKs0_n0` | AI 早報週報(2026-11-05 至 11-10):Gemini Omni 1.2 Flash、GPT-6 Cyber、METR 的 2 倍加速、Claude Dreams、OpenAI Control Room、TPU 8tx(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
 | `UPF9Ogid4N0` | 黃仁勳談生死與接班:不做「接班計畫」,而是不停傳遞知識 | [knowledge/technology/ai-industry/jensen-huang-succession-and-vision.md](./knowledge/technology/ai-industry/jensen-huang-succession-and-vision.md) |
 | `upKBNp7ZdE0` | AI 早報週報(2026-12-01 至 12-08):放慢前沿之爭、Amazon Ergo、MiniMax M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K 自動壓縮(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) |
@@ -711,7 +712,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(256 篇,依編號排序)
+## arXiv(257 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -873,6 +874,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2506.09985` | 「已徹底解決 JEPA」?INTACT、SADL 兩篇前置論文讀原文對帳,加非官方復現與 360°-JEPA(Why QQ) | [knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md](./knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md) |
 | `2506.12605` | Bill Gates〈AI 動盪時代〉長文導讀：工作、機器人稅、雙面刃、陪伴與「Human Reserved」 | [knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md](./knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md) |
 | `2507.00788` | AI 寫代碼越快,系統越脆?Merz「脆弱代碼庫」與四項研究核實(Why QQ) | [knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md](./knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md) |
+| `2507.01701` | 8 種多 Agent 編排模式,與 Orca 上的 4 種實作 | [knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md](./knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md) |
 | `2507.04214` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
 | `2507.18538` | 5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼,以及反過來 | [knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) |
 | `2507.19457` | GRPO vs GEPA:同一條 rollout,兩種完全不同的「學習訊號」 | [knowledge/technology/ai-agents/foundations/grpo-vs-gepa.md](./knowledge/technology/ai-agents/foundations/grpo-vs-gepa.md) |

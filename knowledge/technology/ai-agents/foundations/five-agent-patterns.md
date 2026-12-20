@@ -121,6 +121,7 @@ flowchart LR
 ## 相關筆記
 
 - [[issue-106]] — 同主題:GitHub Weekly 第 106 期:阿里 OpenClaw 替代、WiF
+- [[eight-multi-agent-orchestration-patterns-orca-flow-stage]] — 多 Agent 編排的 8 種模式與 Orca 實作
 
 ## 來源
 

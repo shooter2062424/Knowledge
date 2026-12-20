@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-560_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-561_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -206,7 +206,7 @@ flowchart LR
 | **可樂 AI 實驗室** — AI 編程落地與量化系統架構 | 2 | [Agent 五大核心與 LangGraph](./knowledge/technology/ai-agents/foundations/agent-five-cores-langgraph-trading-agent.md) · [所有程式碼都是垃圾:Lauren Tan 確定性檢查(補充:一次性初始化 skill 與註解禁用)](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
 | **三少科技** — Orca / Codex 多 Bot 實戰教學、AI + Blender / Three.js | 3 | [Astra 24 小時用 Blender 重建圓明園:子 agent 當評審到底怎麼評(核實作者提示詞原文、審片紀錄與史實)](./knowledge/technology/ai-agents/applications/gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao.md) · [Orca Bots 怎麼建、該建幾個(補充:無人值守夜班實測)](./knowledge/technology/ai-agents/applications/orca-bots-how-many-bots-to-build-ai-suifeng.md)、[Blender + Three.js 三種玩法(補充:畫面在哪算)](./knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md) |
 | **HolomorphicLabs** — 機器學習數學與演算法導讀 | 1 | [蒙特卡羅方法:維數災難、重要性採樣、MCMC 到 VAE 與強化學習](./knowledge/technology/machine-learning/monte-carlo-method-curse-of-dimensionality-mcmc-holomorphiclabs.md) |
-| **畅的科技工坊** — AI Coding Agent 上手實戰 | 1 | [Pi Agent 完整上手指南(與技術爬爬蝦版合併)](./knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md) |
+| **畅的科技工坊** — AI Coding Agent 上手實戰 | 2 | [8 種多 Agent 編排模式與 Orca 實作](./knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md) · [Pi Agent 完整上手指南(與技術爬爬蝦版合併)](./knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md) |
 | **暮闲** — Agent 定制開發實戰 | 1 | [Pi 擴充開發全流程(併入 Pi 拆解筆記)](./knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md) |
 | **技術爬爬蝦 TechShrimp** — AI 工具保姆級教學與實測 | 1 | [Pi 極簡 Agent 完整拆解](./knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md) |
 | **Kelly Tsai** — AI 工具與投資理財 | 1 | [Pi 的 Databricks 基準與 Harness 成本(併入 Pi 拆解筆記)](./knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md) |
@@ -408,6 +408,7 @@ flowchart LR
 **foundations — 基礎概念**
 | 主題 | 一句話 |
 |---|---|
+| [8 種多 Agent 編排模式與 Orca 實作](./knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md) | 串行/並行/路由/主管/交接/群聊/黑板/動態規劃圖解與選型;Orca 上串行、並行、主管、黑板的實際 prompt(黑板就是一個資料夾);對照 Microsoft、Anthropic:單一 agent 做得到就別編排 |
 | [MolmoWeb2 配 Ollama:本機小模型自己操作瀏覽器(Why QQ,讀官方部落格與原始碼)](./knowledge/technology/ai-agents/applications/molmoweb2-ollama-local-browser-agent-benchmark-why-qq.md) | 控制迴圈、四種尺寸與硬體、90 輪實測判讀;座標是 0–1000 正規化、上下文只有一張截圖、9B 輸 2B 主因 90 秒時限 |
 | [AI 助理 Pickle 替你打客服:代理授權、誰擋了它、客服模型會怎麼做](./knowledge/technology/ai-agents/applications/pickle-ai-calls-customer-service-agent-delegation-mia.md) | 讀開源 README、RFC 8693、各家公告;⚠️ 三大電信非一律拒 AI、宣傳圖是 KT M mobile 示意、Amazon v. Perplexity 禁令已撤;片中通話為自編劇本 |
 | [Perplexity Hydra 1 Flash:用 RL 把延遲罰進多 Agent 編排(讀模型卡、論文與 repo)](./knowledge/technology/ai-agents/foundations/hydra-1-flash-multi-agent-rl-latency-penalty-why-qq.md) | ⚠️ Vals 比較兩邊檔位不對等(high 對 max);影片「反作弊 RL」「Opus 成本比例」等需修正;❓ 官方部落格 403、本地核驗未公開 |

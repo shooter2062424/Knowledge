@@ -56,7 +56,7 @@ flowchart LR
 |---|---|---|
 | 模板 | 有預設模板(例:PR 評審),也可空白開始 | [2:36](https://youtu.be/CsyDVkVUp9E?t=146) |
 | 名稱與職責 | 取名「代碼編寫」,職責:修 bug、寫單元測試、管分支 | [2:56](https://youtu.be/CsyDVkVUp9E?t=166) |
-| 審批規則 | 寫進提示詞:PR 合併要我審批;改資料庫配置等也要問我 | [3:23](https://youtu.be/CsyDVkVUp9E?t=213) |
+| 審批規則 | 寫進提示詞:PR 合併要我審批;改資料庫配置等也要問我 | [3:23](https://youtu.be/CsyDVkVUp9E?t=193) |
 | 定時匯報 | 每天 18:00 匯報:今天學了什麼、修了哪些 bug、提了哪些 PR | [3:31](https://youtu.be/CsyDVkVUp9E?t=201) |
 | 電腦 | 選「本地」(自己的電腦) | [3:40](https://youtu.be/CsyDVkVUp9E?t=210) |
 | 智能體 | 支援 Claude Code、Pi、OpenCode 等,在「設定 → 代理」打開 | [3:49](https://youtu.be/CsyDVkVUp9E?t=219) |
@@ -245,6 +245,7 @@ flowchart TD
 - [[herdr-terminal-runtime-agent-to-agent]] — 同一頻道的另一款編排工具:讓 Agent 互相指揮
 - [[hermes-main-agent-orchestration]] — 用主 Agent 當調度者的另一種分工
 - [[superpowers-vs-matt-skills-strong-model]] — 同一頻道:精簡 Skills 的取捨
+- [[eight-multi-agent-orchestration-patterns-orca-flow-stage]] — 在 Orca 裡實作串行、並行、主管、黑板
 
 ## 來源
 

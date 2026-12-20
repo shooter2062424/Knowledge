@@ -319,6 +319,7 @@ Q2:出錯的代價有多大?
 ## 相關筆記
 
 - [[stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang]] — 同主題:Stanford CS329Z 第 1 講:什麼是 AI Agent——歷史、五
+- [[eight-multi-agent-orchestration-patterns-orca-flow-stage]] — 從「編排模式」角度看的 8 種做法,含黑板的資料夾實作
 
 ## 來源
 
