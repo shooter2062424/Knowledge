@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**681 個 YouTube video id**、**304 個 arXiv 編號**,涵蓋 **509 篇**筆記。
+> 統計:**684 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **511 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(681 部,依 video id 排序)
+## YouTube(684 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -134,6 +134,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `9v_-p8Z3nC4` | Google、Amazon 財報後大跌:Nick 的「加碼 15 股」邏輯與我的核實 | [knowledge/investing/equity-research/google-amazon-q3-2026-selloff-nick.md](./knowledge/investing/equity-research/google-amazon-q3-2026-selloff-nick.md) |
 | `9VNdmL7jG1o` | AI 早報週報(2026-12-15 至 12-19):agent 團隊的規模化數據、模型藏匿行為、自架 Managed Agents、Gemini Helium 與 Titanium(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md) |
 | `_1let7Nm0zQ` | Tela:把 MiniMax H3 用 C++/CUDA 重寫,顯存從 23GB 壓到 15GB、最低 6GB?數字逐項核實(AI未來式) | [knowledge/technology/applied-ai/design/tela-cpp-cuda-minimax-h3-6gb-vram-ai-future.md](./knowledge/technology/applied-ai/design/tela-cpp-cuda-minimax-h3-6gb-vram-ai-future.md) |
+| `_AoPxjRtPh8` | TinkerBench:考 AI Agent 自己訓練小模型,與一次不能當成官方成績的復現(Why QQ) | [knowledge/technology/ai-agents/autonomy/tinkerbench-agents-fine-tune-small-models-pareto-lift-why-qq.md](./knowledge/technology/ai-agents/autonomy/tinkerbench-agents-fine-tune-small-models-pareto-lift-why-qq.md) |
 | `_kpG-y6DGWY` | vLLM 在做什麼:PagedAttention、chunked prefill、連續批處理、多卡切分與前綴快取(對回論文與原始碼) | [knowledge/technology/llm-internals/inference/vllm-explained-pagedattention-chunked-prefill-parallelism-caleb.md](./knowledge/technology/llm-internals/inference/vllm-explained-pagedattention-chunked-prefill-parallelism-caleb.md) |
 | `_KRb_qV9P4g` | AI 把動畫補到 60 幀為什麼更難看?一拍二、RIFE 與「補得出位置、補不出節奏」(Mia 码上 AI) | [knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md](./knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md) |
 | `_NIE5FS_tF8` | 第 141 期:Freehand、AutoClip、Orca、CrossDesk 與 OpenUI | [knowledge/technology/github-weekly/issue-141.md](./knowledge/technology/github-weekly/issue-141.md) |
@@ -249,6 +250,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `eoDylD3NYXc` | Claude Code 官方定義的四種 Loop:Turn-based / Goal-based / Time-based / Proactive | [knowledge/technology/ai-agents/foundations/claude-code-loop-types-official.md](./knowledge/technology/ai-agents/foundations/claude-code-loop-types-official.md) |
 | `EOg4gY0Yln0` | 讓訊號自己交易:Man Group 用 Claude Skills 治理打通系統化交易 | [knowledge/technology/ai-agents/applications/claude-skills-governance-man-group.md](./knowledge/technology/ai-agents/applications/claude-skills-governance-man-group.md) |
 | `eorQWlYarJY` | KV Cache:每個 LLM 背後那個看不見的把戲 | [knowledge/technology/llm-internals/inference/kv-cache.md](./knowledge/technology/llm-internals/inference/kv-cache.md) |
+| `EqxlWJijXio` | 在家用 PPO 練跑跑卡丁車 AI:19 小時、Claude 當教練(Agent 煉金術士) | [knowledge/technology/machine-learning/kartsim-ppo-racing-ai-claude-coach-home-5090-19-hours-agent-alchemist.md](./knowledge/technology/machine-learning/kartsim-ppo-racing-ai-claude-coach-home-5090-19-hours-agent-alchemist.md) |
 | `EsJKkDbHsec` | 光刻機原理系列:從光的衍射、X 光的死路到 13.5nm EUV,再到 ASML 如何「繞過」阿貝極限 | [knowledge/technology/ai-industry/lithography-euv-light-source-and-asml-light-control.md](./knowledge/technology/ai-industry/lithography-euv-light-source-and-asml-light-control.md) |
 | `EUYt0Q-hPeo` | Vibe Coding 全解:模型、Agent、工作流三層,以及「需求 → 設計 → 任務 → 子 Agent」實戰流程(程序员老王) | [knowledge/technology/ai-productivity/vibe-coding-stack-model-agent-workflow.md](./knowledge/technology/ai-productivity/vibe-coding-stack-model-agent-workflow.md) |
 | `EVHyF_dhWDo` | Harness²:不換模型、不訓練,讓 agent 遞迴改自己的配置檔,弱模型反超強模型 | [knowledge/technology/ai-agents/foundations/harness2-recursive-agent-harnessing-google.md](./knowledge/technology/ai-agents/foundations/harness2-recursive-agent-harnessing-google.md) |
@@ -361,6 +363,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `JZcIzxi3zwk` | 第 140 期:MAGI-2 Preview、Claude-BugHunter、ffmpeg-skill、Ghost Downloader 3 與 PaperOrchestra | [knowledge/technology/github-weekly/issue-140.md](./knowledge/technology/github-weekly/issue-140.md) |
 | `K9kk0e5xgCI` | REA:讓 Claude Code 帶著證據做逆向工程——分工、三類成品、四個案例與五個新手坑(YAHA學堂 + 原始碼) | [knowledge/technology/software-engineering/rea-ai-reverse-engineering-claude-code.md](./knowledge/technology/software-engineering/rea-ai-reverse-engineering-claude-code.md) |
 | `K_2Lu41SEuw` | 第 134 期:WebGPU 特效元件庫(Shaders)、PS5 遊戲移植到電腦(AnyPS5)、讓 Agent 逆向一切(REA)、提升 AI 前端設計的 Skill(Impeccable)與自架健身紀錄(openGym) | [knowledge/technology/github-weekly/issue-134.md](./knowledge/technology/github-weekly/issue-134.md) |
+| `KaOfvz3tlcg` | 在家用 PPO 練跑跑卡丁車 AI:19 小時、Claude 當教練(Agent 煉金術士) | [knowledge/technology/machine-learning/kartsim-ppo-racing-ai-claude-coach-home-5090-19-hours-agent-alchemist.md](./knowledge/technology/machine-learning/kartsim-ppo-racing-ai-claude-coach-home-5090-19-hours-agent-alchemist.md) |
 | `KDz1RpudZ1o` | 第 129 期:Agent 辦公室、GPT-Image-2 提示詞庫、Codex Harness、Apache Maka 與免費模型路由 | [knowledge/technology/github-weekly/issue-129.md](./knowledge/technology/github-weekly/issue-129.md) |
 | `KeRBNTOITEo` | 十大恐怖主管特質:從竹科裸辭看「只做向上管理」如何逼走一個好員工 | [knowledge/career/workplace/ten-toxic-manager-traits.md](./knowledge/career/workplace/ten-toxic-manager-traits.md) |
 | `KG9M-8mvq7Q` | 五大風險集中爆發?把「真風險」和「導火線」分開:加息、美債、資料中心、中美談判、Anthropic 上市 | [knowledge/investing/strategy/us-stocks-five-risks-2026q4-hike-treasury-midterm.md](./knowledge/investing/strategy/us-stocks-five-risks-2026q4-hike-treasury-midterm.md) |
@@ -712,7 +715,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(304 篇,依編號排序)
+## arXiv(305 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -728,6 +731,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `1706.03762` | AI Engineering 五頁速查卡:LLM、RAG、Agent、Evals、微調與推論成本 | [knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md](./knowledge/technology/ai-agents/foundations/ai-engineering-five-cards-llm-rag-agents-evals-finetune.md) |
 | `1706.03762` | 多頭注意力(Multi-Head Attention)用人話講:「語法表、需求表、內容表」就是 K、Q、V(程序员老王) | [knowledge/technology/llm-internals/architecture/multi-head-attention-explained.md](./knowledge/technology/llm-internals/architecture/multi-head-attention-explained.md) |
 | `1706.03762` | 從零看懂神經網路與 Transformer:程序员老王「Transformer 結構拆解」系列五講 | [knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md](./knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md) |
+| `1707.06347` | 在家用 PPO 練跑跑卡丁車 AI:19 小時、Claude 當教練(Agent 煉金術士) | [knowledge/technology/machine-learning/kartsim-ppo-racing-ai-claude-coach-home-5090-19-hours-agent-alchemist.md](./knowledge/technology/machine-learning/kartsim-ppo-racing-ai-claude-coach-home-5090-19-hours-agent-alchemist.md) |
 | `1712.05877` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
 | `1712.05877` | TinyML 與高效 AI 運算:MIT 6.5940 課程地圖與核心技術 | [knowledge/technology/llm-internals/inference/tinyml-efficient-ai-mit-6-5940-course-map.md](./knowledge/technology/llm-internals/inference/tinyml-efficient-ai-mit-6-5940-course-map.md) |
 | `1807.03819` | Looped Transformer:把同一組層重複跑,真的省顯存也更會推理嗎?從 Universal Transformer 到中間層循環(Caleb Writes Code) | [knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md](./knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md) |

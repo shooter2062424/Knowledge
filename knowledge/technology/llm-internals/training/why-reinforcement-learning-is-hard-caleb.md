@@ -163,6 +163,7 @@ flowchart TB
 - [[harnessed-agentic-rl-agent-lightning]] — 同主題:Harnessed Agentic RL:當 harness 而不是訓練器擁有互
 - [[hydra-1-flash-multi-agent-rl-latency-penalty-why-qq]] — 實例:研究型 Agent 的獎勵鑽漏洞與反作弊
 - [[sim-to-real-four-leg-loop-robot-arm-physical-ai]] — 實機 RL(HIL-SERL、RL-100)如何用人工介入與示範處理樣本效率
+- [[kartsim-ppo-racing-ai-claude-coach-home-5090-19-hours-agent-alchemist]] — 在家用 PPO 練賽車 AI 的實作與獎勵設計
 
 ## 來源
 

@@ -222,6 +222,7 @@ node ledger.mjs parent1.json parent2.json parent3.json -- cand.json
 - [[skill-doctor-self-improving-agent-loop]] — Agent 改自己的說明書時走 PR、CI 與人工審查
 - [[skill-evaluation-four-layer-checklist-google-qq]] — Skill 改版前後要跑對照實驗
 - [[rsi-recursive-self-improvement-anthropic]] — RSI 的風險與治理面
+- [[tinkerbench-agents-fine-tune-small-models-pareto-lift-why-qq]] — TinkerBench:Agent 自己訓練小模型的評測設計與復現限制
 
 ## 來源
 
