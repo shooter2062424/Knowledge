@@ -222,6 +222,7 @@ flowchart LR
 - [[ai-live2d-vtuber-see-through-anime25drig-pipeline-mia]] — 同主題:一張圖變成會動的 VTuber:See-through 拆層 + Anime2.
 - [[vhs-terminal-recording-tape-script]] — 同主題:VHS:把終端機操作寫成腳本,改一行就重新生成 GIF 和 MP4
 - [[issue-135]] — 同主題:第 135 期:藝術家的 AI IDE(ArtCraft)、互動式技術圖解 Sk
+- [[unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm]] — UE5 渲染底層(Nanite、Lumen、VSM)研究入口
 
 ## 來源
 

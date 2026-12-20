@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-558_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-559_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -126,6 +126,7 @@ flowchart LR
 | Gary Chen(增補) | 1 | [妄想式提示詞:目標要極端,邊界要清楚,驗收不能作弊(Gary Chen,併入 §十)](./knowledge/technology/ai-productivity/more-ambitious-with-models-altitude-depth-range-rieseberg.md) |
 | Why QQ | 1 | [MolmoWeb2 配 Ollama:本機小模型自己操作瀏覽器(Why QQ,讀官方部落格與原始碼)](./knowledge/technology/ai-agents/applications/molmoweb2-ollama-local-browser-agent-benchmark-why-qq.md) |
 | 橘鸦 Juya | 1 | [AI 早報週報(12/15–12/19):agent 團隊、監督與新模型](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md) |
+| 阿氢HYDROGEN | 1 | [UE4 到 UE5 渲染深度研究:Nanite、Lumen、VSM 與優化](./knowledge/technology/game-dev/unreal-engine/unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm.md) |
 | 小Lin说 | 1 | [政府欠債怎麼辦:五條出路與金融抑制](./knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md) |
 | 橘鸦 Juya | 1 | [AI 早報週報(12/10–12/14):循環層進產品、Anthropic 風險上調](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | Why QQ | 1 | [ErrorBook-RSI:自我改進要分兩本帳](./knowledge/technology/ai-agents/foundations/errorbook-rsi-gain-loss-two-ledger-why-qq.md) |
@@ -913,6 +914,12 @@ flowchart LR
 | [多層規格並存的程式演進:3GPP 公定 spec + 內部 spec + 既有 code(5G → 6G 保留舊版)](./knowledge/technology/code-dev/spec-code-flow/multi-spec-layered-evolution-modem-5g-to-6g.md) | 規格三層+Release/產品雙版本軸;3GPP ASN.1 擴充機制本身累加向下相容;Release 能力表取代散落 #ifdef(Linux 變異性 bug 實證);delta spec+追溯矩陣+舊版回歸;⚠️ 架構建議為推論 |
 | [5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) | Rel-21 首個 6G 規範(Stage-3 2028-12、ASN.1 2029-03);ASN.1→codec 成熟、TTCN-3 人工;CellularLint 157 項、SpecLens 185/197 與 60 項實作分歧;⚠️ modem 韌體實務皆推論 |
 | [穩定開發大型 C/C++ 的工具箱](./knowledge/technology/code-dev/c-cpp/cpp-large-codebase-stability-toolbox.md) | C++26 Contracts 留下(114/12/3)、Profiles 延 C++29;CBMC 有界證明;libFuzzer 維護模式;clang-tidy diff 模式限制;CI 三層分工;OSS-Fuzz-gen 30 vs 26 差異未解 |
+
+### 🎮 game-dev(遊戲開發與即時渲染)
+
+| 筆記 | 重點 |
+|---|---|
+| [UE4 到 UE5 渲染深度研究:Nanite、Lumen、VSM 與優化](./knowledge/technology/game-dev/unreal-engine/unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm.md) | 多頁 HTML 報告:UE5 把幾何、間接光、陰影搬到執行期;Nanite、Lumen、VSM 底層與優化,含版本演進與查證紀錄 |
 
 ### 🗞️ github-weekly(GitHub 週報)
 | 期數 | 主題 |

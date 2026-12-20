@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE4 到 UE5 渲染深度研究</title>
+<meta name="claude:search" content="Unreal Engine 4 與 Unreal Engine 5 渲染技術的繁體中文研究筆記,分五章說明渲染管線、Nanite 幾何、Lumen 全局光照、效能優化與版本演進。含自繪架構圖與查證紀錄。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="章節"></nav>
+<main>
+<h1>UE4 到 UE5 渲染深度研究</h1>
+<p class="lede">「遊戲真實畫面開發」子知識庫的第一篇。回答三件事:UE5 比 UE4 進步在哪、底層怎麼做到、代價是什麼。查證日 2026-12-20,版本基準 UE 5.9(2026-12-10)。</p>
+
+<h2 id="core">一句話結論</h2>
+<p>UE5 的改變不是「畫質參數調高」,而是把三件原本靠<strong>事前製作</strong>的事搬到<strong>執行期</strong>:幾何細節(美術做 LOD → Nanite 即時挑 cluster)、間接光(烘焙 → Lumen 即時估算)、陰影解析度(分級貼圖 → Virtual Shadow Maps 按需配頁)。換來製作彈性與動態世界,代價是每一幀的 GPU 時間,需要時間性超解析(TSR、DLSS、FSR)補回來。</p>
+
+<figure><div class="scroll"><svg viewBox="0 0 800 330" role="img" aria-label="UE4 以事前製作處理幾何、光照、陰影,UE5 改在執行期處理,再由時間性超解析補回效能">
+<defs><marker id="i-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<text x="140" y="20" text-anchor="middle">UE4:事前製作</text><text x="520" y="20" text-anchor="middle">UE5:執行期決定</text>
+<rect class="box" x="20" y="36" width="240" height="60" rx="6"/><text x="140" y="62" text-anchor="middle">美術製作多層 LOD / HLOD</text><text class="dim" x="140" y="82" text-anchor="middle">以整顆物件為單位切換</text>
+<rect class="box" x="20" y="116" width="240" height="60" rx="6"/><text x="140" y="142" text-anchor="middle">Lightmass 烘焙間接光</text><text class="dim" x="140" y="162" text-anchor="middle">改燈要重建</text>
+<rect class="box" x="20" y="196" width="240" height="60" rx="6"/><text x="140" y="222" text-anchor="middle">CSM 與多套陰影技術</text><text class="dim" x="140" y="242" text-anchor="middle">固定解析度分級</text>
+<rect class="hi" x="400" y="36" width="240" height="60" rx="6"/><text x="520" y="62" text-anchor="middle">Nanite</text><text class="dim" x="520" y="82" text-anchor="middle">GPU 逐 cluster 挑細節</text>
+<rect class="hi" x="400" y="116" width="240" height="60" rx="6"/><text x="520" y="142" text-anchor="middle">Lumen</text><text class="dim" x="520" y="162" text-anchor="middle">快取加追蹤,跨幀累積</text>
+<rect class="hi" x="400" y="196" width="240" height="60" rx="6"/><text x="520" y="222" text-anchor="middle">Virtual Shadow Maps</text><text class="dim" x="520" y="242" text-anchor="middle">只配置用到的 page 並快取</text>
+<path class="ln" d="M260 66H398" marker-end="url(#i-ar)"/><path class="ln" d="M260 146H398" marker-end="url(#i-ar)"/><path class="ln" d="M260 226H398" marker-end="url(#i-ar)"/>
+<text class="dim" x="330" y="58" text-anchor="middle">幾何</text><text class="dim" x="330" y="138" text-anchor="middle">光照</text><text class="dim" x="330" y="218" text-anchor="middle">陰影</text>
+<rect class="box" x="670" y="116" width="110" height="60" rx="6"/><text x="725" y="142" text-anchor="middle">TSR 等</text><text class="dim" x="725" y="162" text-anchor="middle">低解析放大</text>
+<path class="ln" d="M640 66C700 66 725 80 725 114" marker-end="url(#i-ar)"/><path class="ln" d="M640 146H668" marker-end="url(#i-ar)"/><path class="ln" d="M640 226C700 226 725 212 725 178" marker-end="url(#i-ar)"/>
+<text class="dim" x="520" y="290" text-anchor="middle">成本從製作時間與磁碟,移到每一幀的 GPU 時間</text>
+</svg></div><figcaption>三條主線各自對應一章;右端的超解析是讓三者跑得動的共同前提。</figcaption></figure>
+
+<h2 id="compare">UE4 對 UE5 速查</h2>
+<div class="tw"><table>
+<thead><tr><th>面向</th><th>UE4 常見做法</th><th>UE5 做法</th><th>新的代價或限制</th><th>章節</th></tr></thead>
+<tbody>
+<tr><td>模型複雜度</td><td>離散 LOD、HLOD、impostor</td><td>Nanite:約 128 三角形的 cluster DAG,GPU 選取與剔除</td><td>overdraw、植被類 aggregate geometry、WPO/masked、材質 bin 數</td><td><a href="02-geometry.html">2</a></td></tr>
+<tr><td>全局光照</td><td>Lightmass、SSGI、LPV、RTGI</td><td>Lumen:Surface Cache、Screen Probe、World Radiance Cache</td><td>收斂延遲、ghosting、漏光;近版主線轉向 HWRT</td><td><a href="03-lighting-gi.html">3</a></td></tr>
+<tr><td>反射</td><td>Reflection Capture、SSR、RT reflections</td><td>Lumen Reflections</td><td>螢幕外物體靠簡化場景表示,精度有限</td><td><a href="03-lighting-gi.html#reflections">3</a></td></tr>
+<tr><td>陰影</td><td>CSM、distance field shadows 等</td><td>Virtual Shadow Maps(5.3 起 Production-ready)</td><td>效能看快取命中率</td><td><a href="01-rendering-pipeline.html#shadows">1</a></td></tr>
+<tr><td>多光源直接光</td><td>限制投影燈數量</td><td>MegaLights(5.8 起 Production-ready)</td><td>需要硬體 ray tracing</td><td><a href="03-lighting-gi.html#megalights">3</a></td></tr>
+<tr><td>反鋸齒與放大</td><td>TAA、TAAU</td><td>TSR 預設;DLSS、FSR、XeSS 接同一位置</td><td>時間性瑕疵</td><td><a href="01-rendering-pipeline.html#tsr">1</a></td></tr>
+<tr><td>材質</td><td>固定 shading model</td><td>Substrate(5.7 起 Production-ready)</td><td>GBuffer 配置與成本需選擇</td><td><a href="01-rendering-pipeline.html#substrate">1</a></td></tr>
+<tr><td>大世界</td><td>World Composition、手動分區</td><td>World Partition、串流</td><td>traversal stutter 要控管</td><td><a href="04-optimization.html#stutter">4</a></td></tr>
+</tbody></table></div>
+
+<h2 id="route">怎麼讀</h2>
+<div class="tw"><table>
+<thead><tr><th>你想知道</th><th>從這裡開始</th></tr></thead>
+<tbody>
+<tr><td>一幀畫面怎麼畫出來</td><td><a href="01-rendering-pipeline.html">第 1 章 渲染管線</a></td></tr>
+<tr><td>模型面數怎麼控制、Nanite 底層</td><td><a href="02-geometry.html">第 2 章 幾何複雜度控制</a></td></tr>
+<tr><td>光照為什麼看起來真、Lumen 底層</td><td><a href="03-lighting-gi.html">第 3 章 全局光照與反射</a></td></tr>
+<tr><td>跑不動、卡頓怎麼查</td><td><a href="04-optimization.html">第 4 章 效能與優化</a></td></tr>
+<tr><td>版本歷史、遊戲案例、學習路線、起點影片哪裡講錯</td><td><a href="05-history-practice.html">第 5 章</a></td></tr>
+</tbody></table></div>
+
+<h2 id="next">後續可延伸的題目</h2>
+<ul>
+<li>引擎原始碼級分析:Nanite、Lumen、VSM 對到實際 C++ 與 shader(本版未讀原始碼,依據是官方文件、簡報與論文)。</li>
+<li>實機實驗:各章「動手實驗」都還沒跑過。</li>
+<li>寫實美術流程:PBR 量測、攝影測量、MetaHuman、曝光與調色(入口在<a href="05-history-practice.html#realism">第 5 章知識地圖</a>)。</li>
+</ul>
+
+<h2 id="scope">這份研究的邊界</h2>
+<div class="callout">各章末尾有查證紀錄,分 <span class="tag ok">已核實</span> <span class="tag fix">需修正</span> <span class="tag unk">未能核實</span>。由五個研究代理分章撰寫,總覽頁依各章重點整理,沒有逐條重讀一手來源。起點影片為阿氢HYDROGEN 的 <a href="https://youtu.be/63KFrstqZf4">YouTube 63KFrstqZf4</a>,4:31–5:28 是 MSI 筆電業配。</div>
+</main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

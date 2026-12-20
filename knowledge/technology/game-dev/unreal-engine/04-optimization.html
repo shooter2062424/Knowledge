@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. 效能與優化</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="章節"></nav>
+<main>
+<h1>4. 效能與優化</h1>
+<p class="lede">本章回答三個問題:一幀的時間花在哪裡、怎麼判斷該優化哪一端,以及 UE5 的各大功能各自要付出多少、能用哪些開關調回來。最後整理「UE5 遊戲優化差」的爭議與一份可照做的 checklist。</p>
+<p>版本基準(查於 2026-12-20):最新正式版是 <strong>UE 5.9</strong>(<a href="https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274">2026-12-10 發布公告</a>)。本章的功能說明以 5.8 release notes 與現行官方文件(已顯示 5.9)為基礎。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9">5.9 release notes</a> 讀到的相關變更是增量改善:Nanite culling 效能改善(大場景尤其);新增 <code>r.Shadow.Virtual.AsyncProjection</code>(預設 0),可把 VSM projection 放到 async compute;移除實驗性的 <code>r.LumenScene.GPUDrivenUpdate</code> 路徑,並提到 <code>LumenWorldCache</code> 是更有希望的方向;MegaLights 移除 Global SDF tracing、legacy RT shadows 正式 deprecated;PSO precaching 有 cloth、depth pass 與 mobile 的補強。讀到的部分沒有推翻本章結論,但頁面很長、只能分段摘錄,不保證沒有遺漏。</p>
+
+<h2 id="summary">重點整理</h2>
+<ul>
+<li>先用 <code>stat unit</code> 分出瓶頸在 Game、Draw/RHI 還是 GPU,再開對應的工具。瓶頸判斷錯,之後的調整全部白做。</li>
+<li>Epic 公開的最明確預算是 Lumen:主機 30 fps 給 8 ms、60 fps 給 4 ms,皆以 1080p 內部解析度計,再由 TSR 放大到 4K。</li>
+<li>Scalability 的 <code>Epic</code> 級對應主機 30 fps,<code>High</code> 級對應主機 60 fps。拿 Epic 畫質跑主機 60 fps,一開始就超支。</li>
+<li>Stutter 要分類處理。shader/PSO 卡頓靠 PSO precaching;traversal 卡頓靠 streaming 分幀與內容控管;兩者與平均 fps 是不同的問題。</li>
+<li>Incremental GC 仍是 Experimental,官方文件要求只在單執行緒建置(如 dedicated server)啟用。</li>
+<li>「UE5 優化差」裡有引擎面的限制,也有專案面的取捨。Epic 的說法、實測媒體與社群抱怨要分開看。</li>
+</ul>
+
+<h2 id="budget">Frame budget:先把毫秒分好</h2>
+<p>目標 fps 換成每幀時間:30 fps 是 33.3 ms,60 fps 是 16.7 ms,120 fps 是 8.3 ms(單純換算)。CPU 各執行緒與 GPU 是管線化並行的,所以每一端都要各自壓在這個時間內,而不是加總。</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 210" role="img" aria-label="30、60 fps 的幀時間與官方 Lumen 預算比例">
+<text x="10" y="40">30 fps</text>
+<rect class="box" x="90" y="20" width="660" height="32"/>
+<rect class="hi" x="90" y="20" width="158" height="32"/>
+<text x="100" y="41" class="fa">Lumen 8 ms</text>
+<text x="262" y="41">其餘約 25.3 ms:幾何、陰影、直接光、後處理、TSR</text>
+<text x="762" y="41">33.3 ms</text>
+<text x="10" y="100">60 fps</text>
+<rect class="box" x="90" y="80" width="330" height="32"/>
+<rect class="hi" x="90" y="80" width="79" height="32"/>
+<text x="94" y="101" class="fa">4 ms</text>
+<text x="180" y="101">其餘約 12.7 ms</text>
+<text x="432" y="101">16.7 ms</text>
+<text x="10" y="160">120 fps</text>
+<rect class="box" x="90" y="140" width="165" height="32"/>
+<text x="100" y="161">全部共 8.3 ms</text>
+<text x="90" y="198" class="dim">長度按毫秒等比例。Lumen 預算含 GI、反射與 volumetric fog,以 1080p 內部解析度為前提。</text>
+</svg></div>
+<figcaption>圖 1:同一套 Lumen 在 60 fps 下只有 30 fps 一半的時間。120 fps 沒有查到官方的 Lumen 分配數字。</figcaption></figure>
+<div class="tw"><table>
+<tr><th>項目</th><th>公開數字</th><th>條件與出處</th></tr>
+<tr><td>Lumen(30 fps 主機)</td><td>8 ms</td><td>1080p 內部解析度,<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine">Lumen Performance Guide</a></td></tr>
+<tr><td>Lumen(60 fps 主機)</td><td>4 ms</td><td>同上</td></tr>
+<tr><td>Lumen 每降一級品質</td><td>成本約減半</td><td>同上</td></tr>
+<tr><td>TSR(Fortnite Ch4,PS5/XSX)</td><td>有效成本約 1.5 ms,critical path 約 1.1 ms</td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine">TSR 文件</a></td></tr>
+<tr><td>原生 4K 對 1080p 放大到 4K</td><td>57.50 ms 對 33.37 ms(GPU)</td><td>TSR 文件的示範情境,不能當一般硬體預期</td></tr>
+<tr><td>主機 Ray Tracing Scene</td><td>culling 後少於 100,000 instances</td><td>Lumen 指南,針對 current-gen 主機</td></tr>
+</table></div>
+
+<h2 id="triage">CPU bound 還是 GPU bound</h2>
+<p><code>stat unit</code> 顯示 Frame、Game、Draw、GPU、RHIT 與 DynRes(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine">Stat Commands</a>)。哪一項最接近 Frame,就先查哪一項。量測要在打包版做:避免 Debug build,Development build 的 CPU 負擔比 Test/Shipping 高;關掉 VSync 與 frame rate smoothing(<a href="https://gpuopen.com/learn/unreal-engine-performance-guide/">AMD GPUOpen 指南</a>)。</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 190" role="img" aria-label="一幀在 Game、Render、RHI、GPU 間的管線">
+<defs><marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="50" width="170" height="70"/><text x="22" y="76">Game thread</text><text x="22" y="98" class="dim">Tick、動畫、物理、GC</text>
+<rect class="box" x="240" y="50" width="170" height="70"/><text x="252" y="76">Render thread(Draw)</text><text x="252" y="98" class="dim">可見性、建立繪製指令</text>
+<rect class="box" x="470" y="50" width="150" height="70"/><text x="482" y="76">RHI thread(RHIT)</text><text x="482" y="98" class="dim">轉成圖形 API 呼叫</text>
+<rect class="hi" x="680" y="50" width="170" height="70"/><text x="692" y="76">GPU</text><text x="692" y="98" class="dim">Nanite、Lumen、VSM、TSR</text>
+<path class="ln" d="M180 85H238" marker-end="url(#m4a)"/><path class="ln" d="M410 85H468" marker-end="url(#m4a)"/><path class="ln" d="M620 85H678" marker-end="url(#m4a)"/>
+<text x="183" y="76" class="dim">場景狀態</text><text x="414" y="76" class="dim">指令</text><text x="624" y="76" class="dim">提交</text>
+<text x="10" y="150">任何一段慢,下游就得等,Frame 會被最慢的那一段撐大。</text>
+<text x="10" y="172" class="dim">另有 display-bound:VSync 開啟且兩端都快過螢幕更新率時,Frame 被螢幕鎖住。</text>
+</svg></div>
+<figcaption>圖 2:stat unit 各行對應的管線段落(示意)。</figcaption></figure>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 500" role="img" aria-label="CPU 或 GPU 瓶頸判斷決策樹">
+<defs><marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="250" y="10" width="360" height="42"/><text x="430" y="36" text-anchor="middle">打包版、關 VSync,輸入 stat unit</text>
+<path class="ln" d="M430 52V76" marker-end="url(#m4b)"/>
+<rect class="hi" x="280" y="78" width="300" height="42"/><text x="430" y="104" text-anchor="middle">Frame 最接近哪一行?</text>
+<path class="ln" d="M330 120L150 176" marker-end="url(#m4b)"/><path class="ln" d="M430 120V176" marker-end="url(#m4b)"/><path class="ln" d="M530 120L710 176" marker-end="url(#m4b)"/>
+<text x="180" y="145">Game</text><text x="438" y="152">Draw 或 RHIT</text><text x="650" y="145">GPU</text>
+<rect class="box" x="10" y="178" width="270" height="110"/>
+<text x="22" y="202">CPU:遊戲邏輯</text><text x="22" y="226" class="dim">stat game 看 Tick 分布</text><text x="22" y="246" class="dim">Unreal Insights 找長事件</text><text x="22" y="266" class="dim">stat gc 看回收尖峰</text>
+<rect class="box" x="295" y="178" width="270" height="110"/>
+<text x="307" y="202">CPU:渲染提交</text><text x="307" y="226" class="dim">stat scenerendering 看 draw call</text><text x="307" y="246" class="dim">Nanite、instancing、HLOD 併批</text><text x="307" y="266" class="dim">減少 RT scene instance 數</text>
+<rect class="box" x="580" y="178" width="270" height="110"/>
+<text x="592" y="202">GPU:先確認</text><text x="592" y="226" class="dim">把 r.ScreenPercentage 調高或調低</text><text x="592" y="246" class="dim">看 Frame 是否跟著明顯變動</text><text x="592" y="266" class="dim">(跟著變就是解析度敏感)</text>
+<path class="ln" d="M650 288L520 346" marker-end="url(#m4b)"/><path class="ln" d="M715 288V346" marker-end="url(#m4b)"/>
+<text x="520" y="315">幾乎不變</text><text x="725" y="320">明顯變動</text>
+<rect class="box" x="330" y="348" width="270" height="90"/>
+<text x="342" y="372">非像素瓶頸</text><text x="342" y="396" class="dim">幾何、陰影深度、BVH 更新</text><text x="342" y="416" class="dim">或其實是 CPU bound</text>
+<rect class="box" x="615" y="348" width="235" height="90"/>
+<text x="627" y="372">像素瓶頸</text><text x="627" y="396" class="dim">ProfileGPU / stat gpu</text><text x="627" y="416" class="dim">找最貴的 pass</text>
+<text x="10" y="470" class="dim">三行都明顯小於 Frame:檢查 VSync、t.MaxFPS 等幀率上限。</text>
+<text x="10" y="490" class="dim">修完一項就重量一次;瓶頸常常換到另一端。</text>
+</svg></div>
+<figcaption>圖 3:判斷流程。解析度測試的方法取自 AMD 與 Intel 的 UE profiling 指南。</figcaption></figure>
+<p><a href="https://www.intel.com/content/www/us/en/developer/articles/technical/unreal-engine-optimization-profiling-fundamentals.html">Intel 指南</a>的做法是固定解析度(<code>r.SetRes</code> + <code>r.ScreenPercentage 100</code>)後把 screen percentage 拉高 25–50%,效能幾乎沒變就偏向 CPU bound;結果不明確時可用 <code>pause</code> 停住 game thread 再看。取樣要跨多個地點,不要只看一小段。</p>
+
+<h2 id="tools">量測工具</h2>
+<div class="tw"><table>
+<tr><th>工具</th><th>用法</th><th>回答什麼</th></tr>
+<tr><td><code>stat unit</code> / <code>stat unitgraph</code></td><td>console;graph 版可配 <code>stat raw</code> 看未平滑值</td><td>哪一端是瓶頸、有沒有尖峰</td></tr>
+<tr><td><code>stat gpu</code></td><td>需要時設 <code>r.GPUStatsEnabled 1</code></td><td>各 GPU 類別的持續成本</td></tr>
+<tr><td><code>ProfileGPU</code></td><td>輸出單幀 pass 明細到 log;編輯器可用 Ctrl+,</td><td>最貴的 pass</td></tr>
+<tr><td><code>stat scenerendering</code> / <code>stat rhi</code></td><td>console</td><td>draw call、場景統計、RHI 記憶體</td></tr>
+<tr><td><code>stat nanite</code>、<code>NaniteStats</code></td><td><code>NaniteStats List</code> 列出可看的 view(Primary、VirtualShadowMaps 等)</td><td>culling 與 cluster 數量</td></tr>
+<tr><td>Unreal Insights</td><td><code>-trace=cpu,gpu,frame,bookmark -statnamedevents</code>,或執行中 <code>Trace.File</code> / <code>Trace.Stop</code></td><td>跨執行緒時間軸,抓 hitch 的主要工具</td></tr>
+<tr><td>RenderDoc、Radeon GPU Profiler</td><td>外部工具</td><td>單一 draw / shader 層級</td></tr>
+</table></div>
+<p><strong>5.6 起的變化(二手)</strong>:GPU profiler 改版,Insights 分出 Graphics 與 Compute 軌道,編輯器內的 ProfileGPU 彈出視窗被移除、改以更詳細的 log 輸出(<a href="https://tomlooman.com/unreal-engine-5-6-performance-highlights/">Tom Looman 的 5.6 整理</a>)。Epic 論壇上另有「編輯器仍開舊 UI」的回覆,兩者說法不一,以你手上版本實測為準。<code>r.ProfileGPU.ShowUI</code> 控制的是舊版 UI。</p>
+<p>量 pass 時間時,async compute 會讓各 pass 重疊而難以歸屬。可暫時用 <code>r.RDG.AsyncCompute 0</code>(或 <code>r.Lumen.AsyncCompute 0</code>)隔離,量完開回來。專案是 CPU bound 時,GPU stat 的時間可能不可靠(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine">VSM 文件</a>)。</p>
+
+<h2 id="features">UE5 大功能的成本與旋鈕</h2>
+<h3 id="nanite">Nanite</h3>
+<p>Nanite 把幾何成本從「三角形數」轉向「像素與材質」,原理見第 2 章。效能上要注意的是:緊密堆疊的小物件會產生較多 overdraw,被 mask 掉的像素也算在內;使用 WPO 時必須限制位移量,才能控制 culling 成本(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-technical-details">Nanite Technical Details</a>)。</p>
+<ul>
+<li><code>r.Nanite.Streaming.StreamingPoolSize</code>:串流資料的記憶體池。太小會 cache thrashing,靜止畫面也一直串流;太大吃 VRAM。</li>
+<li>Nanite Visualization:Overdraw、Triangles、Clusters、Evaluate WPO、Tessellation;<code>r.Nanite.Visualize.Advanced 1</code> 開進階模式。</li>
+<li>AMD 指南建議 material 種類要少(該文以 RDNA 3 為對象)。</li>
+</ul>
+<h3 id="lumen">Lumen(GI 與反射)</h3>
+<div class="tw"><table>
+<tr><th>旋鈕</th><th>效果與代價</th></tr>
+<tr><td><code>sg.GlobalIlluminationQuality=2</code>、<code>sg.ReflectionQuality=2</code></td><td>High 級,主機 60 fps 的官方起點(寫在 console Device Profile)</td></tr>
+<tr><td>兩者設 1(Lumen Lite / Medium)</td><td>GI 改走 Irradiance Field Gather,Lumen 反射關閉改用 SSR。5.8 release notes 標 Beta,稱比 High 快約兩倍</td></tr>
+<tr><td><code>r.Lumen.Reflections.Allow=0</code></td><td>反射退回 SSR;指南舉 Xbox Series S 約省 1 ms</td></tr>
+<tr><td><code>r.Lumen.Reflections.DownsampleFactor 2</code></td><td>一條 ray 蓋 2×2 像素,較快較糊</td></tr>
+<tr><td><code>r.Lumen.Reflections.MaxRoughnessToTraceForFoliage 0</code></td><td>植被不追反射 ray,指南稱視覺損失小</td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.DownsampleFactor</code></td><td>probe 間距拉大省成本,間接光與間接陰影變糊</td></tr>
+<tr><td><code>r.LumenScene.DirectLighting.UpdateFactor</code>、<code>r.LumenScene.Radiosity.UpdateFactor</code></td><td>每幀更新多少 surface cache,降更新量換反應速度</td></tr>
+<tr><td><code>r.Lumen.HardwareRayTracing</code></td><td>Software RT 最快,成本與 instance 數關係小;HWRT 品質高,但 TLAS 每幀重建,隨 instance 數增加。Epic 指南建議主機預設用 HWRT;AMD 指南提到在 7900 XTX 上改 SWRT 可省到 1.2 ms</td></tr>
+</table></div>
+<p>HWRT 場景要清掉不需要的 instance:天空盒、草、kit-bash 重疊網格關掉 <code>Visible In Ray Tracing</code>,用 <code>stat SceneRendering</code> 看 active instances。SWRT 則要避免移動 static actor,否則靜態快取失效(<code>r.GlobalDistanceField.Debug.LogModifiedPrimitives</code> 可抓兇手)。</p>
+<h3 id="vsm">Virtual Shadow Maps</h3>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 230" role="img" aria-label="VSM 的兩類成本">
+<defs><marker id="m4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="20" width="250" height="90"/><text x="22" y="46">快取失效來源</text><text x="22" y="70" class="dim">光源移動或旋轉</text><text x="22" y="90" class="dim">投影物移動、WPO、PDO、骨架</text>
+<rect class="hi" x="340" y="30" width="200" height="70"/><text x="352" y="56">Shadow Depths</text><text x="352" y="80" class="dim">重畫 128×128 page 的幾何</text>
+<rect class="hi" x="340" y="140" width="200" height="70"/><text x="352" y="166">Shadow Projection</text><text x="352" y="190" class="dim">SMRT 取樣陰影</text>
+<rect class="box" x="610" y="140" width="240" height="70"/><text x="622" y="166">成本隨:每像素燈數</text><text x="622" y="190" class="dim">× rays × samples per ray</text>
+<path class="ln" d="M260 65H338" marker-end="url(#m4c)"/><text x="272" y="56" class="dim">弄髒 page</text>
+<path class="ln" d="M610 175H542" marker-end="url(#m4c)"/><text x="556" y="166" class="dim">決定</text>
+<text x="10" y="166">兩類要分開治:</text><text x="10" y="190" class="dim">快取只影響上面那類,不影響投影。</text>
+</svg></div>
+<figcaption>圖 4:VSM 成本分成「重畫 page」與「取樣陰影」兩類。</figcaption></figure>
+<ul>
+<li>深度端:大型投影物盡量用 Nanite;非 Nanite 要有完整 LOD 鏈;遠距離停用 WPO 與骨架變形;<code>r.Shadow.RadiusThreshold</code> 做 CPU culling。</li>
+<li>投影端:<code>r.Shadow.Virtual.SMRT.RayCountLocal</code> / <code>...Directional</code>、<code>...SamplesPerRayLocal</code> / <code>...Directional</code>。</li>
+<li>解析度與記憶體:<code>r.Shadow.Virtual.ResolutionLodBiasLocal</code> / <code>...Directional</code>、<code>r.Shadow.Virtual.MaxPhysicalPages</code>(超出池子可能出現陰影毀損)。</li>
+<li>診斷:<code>r.Shadow.Virtual.Stats 1</code>、<code>r.Shadow.Virtual.Visualize cache</code>(綠=快取、紅=重畫)。量測前關掉 visualization。</li>
+</ul>
+<h3 id="tsr">TSR 與解析度</h3>
+<p><code>r.ScreenPercentage</code> 是最大的單一旋鈕。TSR 裡最貴的是 history update:Epic 級把 <code>r.TSR.History.ScreenPercentage</code> 設 200,讓該步驟約貴 4 倍;降回 100 是常見的取捨(AMD 指南稱 4K 下最多省 1.2 ms)。<code>sg.AntiAliasingQuality</code> 0–4 一次套一組設定。50% screen percentage 在 60 Hz 約要 66.6 ms 才累積到每像素一個樣本,所以快速移動與剛露出的區域品質最差。</p>
+<h3 id="megalights">MegaLights</h3>
+<p>5.8 release notes 宣布進入 Production-Ready 並以 60 fps 為目標。需要 hardware ray tracing。成本大致固定、不隨燈數線性增加,代價是每像素燈光複雜度越高、雜訊越多(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/megalights-in-unreal-engine">文件</a>)。主要旋鈕是 <code>r.MegaLights.NumSamplesPerPixel</code> 與 <code>r.MegaLights.DownsampleMode</code>;用 <code>r.MegaLights.Visualize.LightComplexity</code> 找燈光重疊熱點。內容面:縮小衰減半徑與錐角、把一串小燈併成一盞面光、不要把燈塞進幾何內部。</p>
+
+<h2 id="scalability">Scalability 分級</h2>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 260" role="img" aria-label="Scalability 級別與 Lumen 目標平台">
+<defs><marker id="m4d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="30" width="150" height="100"/><text x="22" y="56">Low (0)</text><text x="22" y="82" class="dim">Lumen 關閉</text><text x="22" y="102" class="dim">無陰影 skylight</text>
+<rect class="box" x="180" y="30" width="150" height="100"/><text x="192" y="56">Medium (1)</text><text x="192" y="82" class="dim">Lumen Lite</text><text x="192" y="102" class="dim">Switch 2 / 中階 PC 60</text>
+<rect class="hi" x="350" y="30" width="150" height="100"/><text x="362" y="56">High (2)</text><text x="362" y="82" class="dim">主機 60 fps</text><text x="362" y="102" class="dim">Lumen 約 4 ms</text>
+<rect class="hi" x="520" y="30" width="150" height="100"/><text x="532" y="56">Epic (3)</text><text x="532" y="82" class="dim">主機 30 fps</text><text x="532" y="102" class="dim">Lumen 約 8 ms</text>
+<rect class="box" x="690" y="30" width="160" height="100"/><text x="702" y="56">Cinematic (4)</text><text x="702" y="82" class="dim">Movie Render Queue</text><text x="702" y="102" class="dim">非即時用途</text>
+<path class="ln" d="M20 160H830" marker-end="url(#m4d)"/><text x="20" y="182" class="dim">品質與成本遞增</text>
+<text x="10" y="215">BaseScalability.ini(引擎預設)→ DefaultScalability.ini(專案覆寫)</text>
+<text x="10" y="240">→ Device Profiles(各平台指定 sg 級別與個別 cvar)</text>
+</svg></div>
+<figcaption>圖 5:級別與目標平台(依 Lumen 指南;其他 group 的對應可能不同)。</figcaption></figure>
+<p>常用 group 包括 <code>sg.PostProcessQuality</code>、<code>sg.ShadowQuality</code>、<code>sg.TextureQuality</code>、<code>sg.EffectsQuality</code>、<code>sg.GlobalIlluminationQuality</code>、<code>sg.ReflectionQuality</code>、<code>sg.AntiAliasingQuality</code>,植被用 <code>[FoliageQuality@N]</code> 段落控制 <code>foliage.DensityScale</code>。PC 版要讓玩家能分別調這些,並確認每一級真的有差(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/scalability-reference-for-unreal-engine">Scalability Reference</a>)。</p>
+
+<h2 id="stutter">Stutter:PSO、traversal 與其他尖峰</h2>
+<p>平均 60 fps 的遊戲仍可能每幾秒頓一下。要看的是 frame time 曲線上的尖峰。</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 300" role="img" aria-label="Stutter 原因分類">
+<rect class="hi" x="330" y="10" width="200" height="40"/><text x="430" y="35" text-anchor="middle">frame time 尖峰</text>
+<path class="ln" d="M380 50L110 90M430 50L320 90M430 50L540 90M480 50L750 90"/>
+<rect class="box" x="10" y="92" width="200" height="190"/><text x="22" y="118">Shader / PSO</text><text x="22" y="146" class="dim">首次畫某組狀態時</text><text x="22" y="166" class="dim">驅動現場編譯</text><text x="22" y="200" class="fa">PSO precaching</text><text x="22" y="220" class="fa">bundled cache、ASD</text>
+<rect class="box" x="225" y="92" width="200" height="190"/><text x="237" y="118">Traversal / streaming</text><text x="237" y="146" class="dim">cell 載入、元件註冊</text><text x="237" y="166" class="dim">actor 初始化、卸載</text><text x="237" y="200" class="fa">分幀時間預算</text><text x="237" y="220" class="fa">ISM、HLOD、FastGeo</text>
+<rect class="box" x="440" y="92" width="200" height="190"/><text x="452" y="118">Gameplay</text><text x="452" y="146" class="dim">同步載入、大量 spawn</text><text x="452" y="166" class="dim">物理、過多 Tick</text><text x="452" y="200" class="fa">async load、pooling</text><text x="452" y="220" class="fa">簡化碰撞</text>
+<rect class="box" x="655" y="92" width="195" height="190"/><text x="667" y="118">GC</text><text x="667" y="146" class="dim">UObject 太多時</text><text x="667" y="166" class="dim">reachability 一次做完</text><text x="667" y="200" class="fa">控制物件數</text><text x="667" y="220" class="fa">安排回收時機</text>
+</svg></div>
+<figcaption>圖 6:四大類尖峰與主要對策。分類參考 Unreal Fest 2025「The Great Hitch Hunt」的二手摘要(原講題列七項:level streaming、physics、actor spawning、PSO、GC、同步載入、Blueprint/內容)。</figcaption></figure>
+<h3 id="pso">PSO precaching</h3>
+<p>PSO(Pipeline State Object)把 shader 與渲染狀態綁成一個物件,第一次建立可能花數十毫秒。舊做法是靠試玩錄下 <strong>Bundled PSO Cache</strong>;precaching(Epic 部落格稱 5.2 起;另有二手摘要寫 5.3)則在物件載入時自動推算可能用到的 PSO 並非同步編譯,不需要試玩蒐集。</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 300" role="img" aria-label="PSO precaching 流程">
+<defs><marker id="m4e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="30" width="180" height="60"/><text x="22" y="55">元件載入</text><text x="22" y="76" class="dim">材質 + mesh + pass</text>
+<rect class="box" x="240" y="30" width="180" height="60"/><text x="252" y="55">蒐集可能的 PSO</text><text x="252" y="76" class="dim">背景執行緒</text>
+<rect class="box" x="470" y="30" width="180" height="60"/><text x="482" y="55">PSO 編譯 pool</text><text x="482" y="76" class="dim">非同步、寫入驅動快取</text>
+<rect class="hi" x="690" y="30" width="160" height="60"/><text x="702" y="55">需要畫時</text><text x="702" y="76" class="dim">PSO 好了嗎?</text>
+<path class="ln" d="M190 60H238" marker-end="url(#m4e)"/><path class="ln" d="M420 60H468" marker-end="url(#m4e)"/><path class="ln" d="M650 60H688" marker-end="url(#m4e)"/>
+<path class="ln" d="M730 90L520 168" marker-end="url(#m4e)"/><path class="ln" d="M790 90V168" marker-end="url(#m4e)"/>
+<text x="580" y="125">還沒</text><text x="800" y="132">好了</text>
+<rect class="box" x="330" y="170" width="300" height="80"/><text x="342" y="196">延後建立 proxy(提高編譯優先權)</text><text x="342" y="220" class="dim">策略 0:先不畫(預設)</text><text x="342" y="240" class="dim">策略 1:先用預設材質</text>
+<rect class="box" x="700" y="170" width="150" height="80"/><text x="712" y="196">正常繪製</text><text x="712" y="220" class="dim">無編譯卡頓</text>
+<text x="10" y="284" class="dim">代價:換成短暫 pop-in。不能接受缺件的(如 landscape)要靠 loading screen 等編譯完成。</text>
+</svg></div>
+<figcaption>圖 7:依 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine">PSO Precaching 文件</a>繪製。</figcaption></figure>
+<div class="tw"><table>
+<tr><th>cvar / 指令</th><th>作用(預設)</th></tr>
+<tr><td><code>r.PSOPrecaching</code></td><td>總開關(開,視 RHI 支援)</td></tr>
+<tr><td><code>r.PSOPrecache.ProxyCreationWhenPSOReady</code></td><td>PSO 好了才建 proxy(開)</td></tr>
+<tr><td><code>r.PSOPrecache.ProxyCreationDelayStrategy</code></td><td>0 跳過、1 預設材質(0)</td></tr>
+<tr><td><code>r.PSOPrecache.GlobalShaders</code></td><td>啟動時預編 global PSO(開)</td></tr>
+<tr><td><code>r.pso.PrecompileThreadPoolPercentOfHardwareThreads</code></td><td>編譯執行緒比例(75)。每條可能用到約 2 GB,核心多記憶體少的機器要壓低</td></tr>
+<tr><td><code>r.PSOPrecache.Validation</code></td><td>1 輕量(可出貨)、2 詳細記錄 miss</td></tr>
+<tr><td><code>r.PSO.RuntimeCreationHitchThreshold</code></td><td>runtime 建立超過幾 ms 算 hitch(20)</td></tr>
+<tr><td><code>stat PSOPrecache</code></td><td>看 Missed、Too late、Untracked、Hit</td></tr>
+<tr><td><code>-clearPSODriverCache</code></td><td>每次評估順暢度都要加,否則驅動快取會掩蓋問題;再用 <code>-corelimit=n</code> 模擬消費級 CPU</td></tr>
+</table></div>
+<p>載入畫面可用 <code>FShaderPipelineCache::NumPrecompilesRemaining()</code> 等 bundled cache 與 precaching 一起完成。文件也提醒 shipping build 中未追蹤的 PSO 會顯示成 miss,所以「開了」不等於「全覆蓋」。</p>
+<p><strong>Advanced Shader Delivery(5.8)</strong>:由 cooked D3D12 build 產生 State Object Database,交給支援的商店替特定 GPU 與驅動預先編譯、隨遊戲下載。依 <a href="https://wccftech.com/unreal-engine-5-8-adds-microsoft-advanced-shader-delivery-support-potentially-addressing-one-of-ue5s-biggest-pc-gaming-problems-shader-compilation-stutter/">Wccftech 轉述</a>,它不取代 precaching、graphics PSO 仍要靠 pipeline cache 蒐集、不支援 ray tracing PSO;Epic Games Store 支援目標為 2027 年初。</p>
+<h3 id="traversal">Traversal stutter 與 streaming</h3>
+<p>開放世界邊走邊載,尖峰多半在 game thread:元件註冊、actor 初始化、卸載與阻塞載入。Project Settings 的 Level Streaming 有幾個分幀預算(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-settings-of-the-unreal-engine-project-settings">Streaming Settings</a>):Async Loading Time Limit、Actor Initialization Update Time Limit、Component Unregister Update Time Limit,以及兩個 Granularity(做幾個元件後回頭檢查時間)。預算太小載不及,太大就卡。</p>
+<ul>
+<li>靜態內容用 ISM/HISM 或 Packed Level Actor,減少 actor 數。</li>
+<li>World Partition 追不上時的行為由 <code>wp.Runtime.BlockOnSlowStreaming</code> 相關邏輯控制;阻塞載入就是玩家看到的長頓。用 <code>stat levels</code> 觀察各 level 狀態與載入時間。</li>
+<li><strong>Fast Geometry Streaming(FastGeo)</strong>:與 CD Projekt Red 共同開發,5.6 引入,<strong>Experimental</strong>(5.8 release notes 仍如此標示,並新增 decal 與燈光元件支援)。</li>
+<li>5.8 在 Insights 與編輯器加入 World Partition per-cell 除錯工具,Horde 可追蹤自動化效能測試的趨勢。</li>
+</ul>
+<h3 id="gc">GC 與 game thread</h3>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 220" role="img" aria-label="一次完成與 incremental reachability 的時間軸比較">
+<text x="10" y="45">一般 GC</text>
+<rect class="box" x="150" y="25" width="90" height="34"/><rect class="hi" x="240" y="25" width="240" height="34"/><rect class="box" x="480" y="25" width="90" height="34"/><rect class="box" x="570" y="25" width="90" height="34"/>
+<text x="175" y="47">frame</text><text x="260" y="47">reachability 一次做完</text><text x="505" y="47">frame</text><text x="595" y="47">frame</text>
+<text x="250" y="80" class="fx">長幀:玩家看到頓一下</text>
+<text x="10" y="135">Incremental</text>
+<rect class="box" x="150" y="115" width="90" height="34"/><rect class="hi" x="240" y="115" width="24" height="34"/><rect class="box" x="264" y="115" width="90" height="34"/><rect class="hi" x="354" y="115" width="24" height="34"/><rect class="box" x="378" y="115" width="90" height="34"/><rect class="hi" x="468" y="115" width="24" height="34"/><rect class="box" x="492" y="115" width="90" height="34"/>
+<text x="240" y="170" class="fa">每幀只做一小片(示例軟上限 2 ms)</text>
+<text x="10" y="205" class="dim">示意圖,長度不代表實測。軟上限仍可能超時;需要 write barrier(TObjectPtr)。</text>
+</svg></div>
+<figcaption>圖 8:GC 尖峰與分幀回收的差別。</figcaption></figure>
+<p><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/incremental-garbage-collection-in-unreal-engine">Incremental GC</a>(<strong>Experimental</strong>)設定:<code>gc.AllowIncrementalReachability=1</code>、<code>gc.AllowIncrementalGather=1</code>、<code>gc.IncrementalReachabilityTimeLimit=0.002</code>。所有 <code>UPROPERTY</code> 物件指標要改 <code>TObjectPtr</code>;它不是完全 thread-safe,官方要求只在單執行緒建置啟用。所以一般遊戲客戶端的務實做法仍是:減少 UObject 數量、用 pooling、善用 GC cluster(Project Settings 內有 cluster 與 parallel GC 選項)、把回收排在過場或載入畫面。用 <code>stat gc</code> 追蹤。</p>
+
+<h2 id="memory">記憶體、VRAM 與串流池</h2>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 210" role="img" aria-label="VRAM 中可調整的主要池子">
+<rect class="box" x="10" y="20" width="840" height="100"/><text x="22" y="42">VRAM(示意,比例不代表實際)</text>
+<rect class="hi" x="22" y="55" width="200" height="52"/><text x="32" y="77">貼圖串流池</text><text x="32" y="97" class="dim">r.Streaming.PoolSize</text>
+<rect class="hi" x="232" y="55" width="200" height="52"/><text x="242" y="77">Nanite 串流池</text><text x="242" y="97" class="dim">StreamingPoolSize</text>
+<rect class="hi" x="442" y="55" width="200" height="52"/><text x="452" y="77">VSM page 池</text><text x="452" y="97" class="dim">MaxPhysicalPages</text>
+<rect class="box" x="652" y="55" width="188" height="52"/><text x="662" y="77">render target、BVH</text><text x="662" y="97" class="dim">隨解析度與 instance</text>
+<text x="10" y="150">任一池太小:模糊、反覆串流、陰影毀損;全部開大:超出 VRAM,驅動換頁而爆尖峰。</text>
+<text x="10" y="175" class="dim">盤點工具:stat streaming、stat rhi、stat memory、-llm 搭配 stat LLM / LLMFULL、-llmcsv。</text>
+</svg></div>
+<figcaption>圖 9:幾個固定預算的池子要一起算。</figcaption></figure>
+<p>看到 texture streaming pool over budget,先查貼圖尺寸、LOD group 與重複資產,再考慮加大池子。相關設定(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-configuration-in-unreal-engine">Texture Streaming Configuration</a>):<code>r.Streaming.PoolSize</code>(MB,0 為不限)、<code>r.Streaming.LimitPoolSizeToVRAM</code>、<code>r.Streaming.MipBias</code>、<code>r.Streaming.MaxTempMemoryAllowed</code>。</p>
+
+<h2 id="controversy">UE5 為何常被罵優化差</h2>
+<h3 id="epic-view">官方說法</h3>
+<p>Tim Sweeney 在 Unreal Fest Seoul 2025 受訪(韓媒 This Is Game,經機器翻譯轉述)表示,主要原因是開發流程:先對高階硬體開發,最後才做低階優化;Epic 的回應是加強自動化的跨裝置優化、擴大開發者教育,並把 Fortnite 的優化經驗帶回引擎(<a href="https://www.pcgamer.com/hardware/epics-ceo-tim-sweeney-wades-in-on-the-ue-performance-debate-the-primary-reason-unreal-engine-5-based-games-dont-run-smoothly-on-certain-pcs-or-gpus-is-the-development-process/">PC Gamer</a>)。同時,Epic 這幾版持續在改引擎本身(5.6 的平行化與 Lumen/VSM 成本、5.8 的 Lumen Lite 與 ASD),可見並非全是使用端的問題。這句是本章的推論。</p>
+<h3 id="measured">實測(經二手轉述)</h3>
+<ul>
+<li>Digital Foundry 對 <em>Oblivion Remastered</em> PC 版:開放世界持續 hitch,鎖 60 fps 也無法消除,弱 CPU 更嚴重(R5 3600 的 hitch 約為 9800X3D 的 2–2.5 倍),關硬體 Lumen 只能略減(<a href="https://wccftech.com/oblivion-remastered-is-an-impressive-remaster-with-dire-performance-problems-says-digital-foundry">Wccftech 摘要</a>)。這是單一作品,也混有原版遊戲架構的因素,不能外推到所有 UE5 遊戲。</li>
+<li>Digital Foundry 對 <em>ARC Raiders</em>:沒有 shader compilation stutter,但仍有 CPU 受限時的 traversal 頓挫(<a href="https://en.techinbengali.com/arc-raiders-unreal-engine-5-performance-digital-foundry/">轉述</a>,僅看到搜尋摘要)。</li>
+</ul>
+<h3 id="community">社群意見與本章判讀</h3>
+<p>常見抱怨是 stutter、需要升頻才跑得動、畫面糊。以下是依本章資料整理的推論,不是任何單一來源的結論:</p>
+<div class="tw"><table>
+<tr><th>成因</th><th>屬性</th><th>可否由專案處理</th></tr>
+<tr><td>Epic 級畫質以 30 fps 為目標,卻拿來要求 60</td><td>預期落差</td><td>可,分級與預設值要做對</td></tr>
+<tr><td>Nanite/Lumen/VSM 有較高固定成本,弱硬體吃虧</td><td>引擎取捨</td><td>部分,可改用傳統路徑</td></tr>
+<tr><td>專案停在舊引擎版本,吃不到後續改善</td><td>生產現實</td><td>升版風險高</td></tr>
+<tr><td>game thread 與 render thread 的平行度限制</td><td>引擎限制(5.6 起陸續改善)</td><td>部分</td></tr>
+<tr><td>PSO 覆蓋不足、同步載入、過多 actor</td><td>專案工作為主</td><td>可</td></tr>
+</table></div>
+<div class="callout">CD Projekt Red 與 Epic 的 The Witcher 4 技術展示在基本版 PS5 上以 60 fps 執行並開硬體 ray tracing,用到 FastGeo、Nanite Foliage、Mass、ML Deformer 等,Unreal Fest 2025 有專場「Road to 60FPS」(<a href="https://www.cdprojektred.com/en/blog/149/working-with-epic-to-debut-the-witcher-4-unreal-engine-5-tech-demo-at-unreal-fest">CDPR 部落格</a>)。它是技術展示、有引擎團隊協作,不是成品遊戲的效能保證。</div>
+
+<h2 id="checklist">優化 checklist</h2>
+<figure><div class="scroll">
+<svg viewBox="0 0 860 170" role="img" aria-label="優化循環">
+<defs><marker id="m4f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="30" width="130" height="50"/><text x="75" y="60" text-anchor="middle">定預算</text>
+<rect class="box" x="185" y="30" width="130" height="50"/><text x="250" y="60" text-anchor="middle">固定路徑量測</text>
+<rect class="box" x="360" y="30" width="130" height="50"/><text x="425" y="60" text-anchor="middle">找瓶頸</text>
+<rect class="box" x="535" y="30" width="130" height="50"/><text x="600" y="60" text-anchor="middle">一次改一項</text>
+<rect class="hi" x="710" y="30" width="130" height="50"/><text x="775" y="60" text-anchor="middle">重量與比對</text>
+<path class="ln" d="M140 55H183" marker-end="url(#m4f)"/><path class="ln" d="M315 55H358" marker-end="url(#m4f)"/><path class="ln" d="M490 55H533" marker-end="url(#m4f)"/><path class="ln" d="M665 55H708" marker-end="url(#m4f)"/>
+<path class="ln dash" d="M775 80V130H250V82" marker-end="url(#m4f)"/><text x="430" y="152">未達標或出現回歸,回到量測</text>
+</svg></div>
+<figcaption>圖 10:優化是循環,最好接進自動化效能測試。</figcaption></figure>
+<ol>
+<li><strong>專案開始</strong>:寫下目標平台、fps、內部解析度,以及 Game / Draw / GPU 各自的毫秒預算。選定最低規格機並從第一天就在上面測。</li>
+<li>建立 Device Profiles 與 scalability 分級;主機 60 fps 從 GI/Reflections = High 起步。</li>
+<li>做固定的量測路徑(Sequencer 飛行或固定傳送點),打包版、關 VSync,用 <code>-benchmark -deterministic</code> 降低雜訊。</li>
+<li><code>stat unit</code> 分流(圖 3)。</li>
+<li>GPU:<code>ProfileGPU</code> 排序 → 解析度/TSR → Lumen → VSM → 幾何與材質。</li>
+<li>CPU:Insights 找長事件 → Tick、動畫、物理 → draw call 與 instance 數。</li>
+<li>Hitch:開 <code>r.PSOPrecache.Validation</code>、加 <code>-clearPSODriverCache</code>,走完整個串流路徑;清掉同步載入。</li>
+<li>記憶體:用 <code>-llm</code> 盤點,三個池子(貼圖、Nanite、VSM)一起調。</li>
+<li>每週自動跑一次並比較趨勢(5.8 的 Horde 有對應檢視)。</li>
+<li>出貨前在低規硬體、清空驅動快取、限核心數的條件下完整走一遍。</li>
+</ol>
+
+<h2 id="practice">應用案例與動手實驗</h2>
+<p><strong>情境</strong>(虛構示例,數字為說明用):主機 60 fps 專案,<code>stat unit</code> 顯示 Frame 22 ms、Game 9、Draw 11、GPU 21.8。GPU 最接近 Frame。把 <code>r.ScreenPercentage</code> 降低後 GPU 明顯下降,屬像素瓶頸。ProfileGPU 顯示 Lumen 7 ms,超過 4 ms 預算;先確認 GI/Reflections 是否誤用 Epic 級,改 High 後重量,再看是否還要動 VSM 或解析度。</p>
+<h3>實驗 1:量自己的 Lumen 分級曲線</h3>
+<pre><code>stat unit
+stat gpu
+sg.GlobalIlluminationQuality 3
+sg.ReflectionQuality 3
+ProfileGPU
+sg.GlobalIlluminationQuality 2
+sg.ReflectionQuality 2
+ProfileGPU
+sg.GlobalIlluminationQuality 1
+sg.ReflectionQuality 1
+ProfileGPU</code></pre>
+<p>同一相機位置記下 Lumen 相關 pass 的總和,檢查是否接近「每級約一半」,並截圖比較間接陰影與反射。</p>
+<h3>實驗 2:重現並消除 PSO hitch</h3>
+<p>打包版以 <code>-clearPSODriverCache</code> 啟動,console 開 <code>stat PSOPrecache</code> 與 <code>stat unitgraph</code>。比較 <code>r.PSOPrecaching</code> 開與關(文件提醒 precompile 類 cvar 不支援執行中切換,請用 ini 或啟動參數設定後重啟)。用 Insights 加上 <code>PSOPrecache: Missed</code> 與 <code>Too Late</code> 計時器定位尖峰。</p>
+<h3>實驗 3:VSM 快取失效</h3>
+<p>場景放大量帶 WPO 風吹的植被,開 <code>r.Shadow.Virtual.Visualize cache</code> 看紅色區域;限制 WPO 距離後再比 <code>r.Shadow.Virtual.Stats 1</code> 的 Invalidated page 數。</p>
+
+<h2 id="verify">查證紀錄</h2>
+<div class="tw"><table>
+<tr><th>主張</th><th>結果</th><th>依據</th></tr>
+<tr><td>Lumen 30/60 fps 預算 8/4 ms @1080p、Epic/High 對應 30/60</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine">Lumen 指南</a></td></tr>
+<tr><td>PSO precaching cvar、預設值、限制</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine">PSO 文件</a></td></tr>
+<tr><td>MegaLights 5.8 Production-Ready;Lumen Lite Beta;FastGeo Experimental</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8">5.8 release notes</a>(只讀了部分段落)</td></tr>
+<tr><td>MegaLights 文件頁(顯示 5.9)是否仍標 experimental</td><td><span class="tag unk">未能核實</span></td><td>擷取結果稱有 experimental 標籤,與 5.8 release notes 不一致,請開頁面確認</td></tr>
+<tr><td>5.8 發布日 2026-06-23</td><td><span class="tag unk">未能核實</span></td><td>僅搜尋摘要;unrealengine.com 回 403</td></tr>
+<tr><td>最新正式版為 5.9(2026-12-10)</td><td><span class="tag ok">已核實</span></td><td><a href="https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274">Epic 論壇發布公告</a>(先前依 11 月的 Preview 報導寫成 Preview,<span class="tag fix">需修正</span>,已改)</td></tr>
+<tr><td>5.9 是否改變本章的效能、stutter、Lumen、MegaLights 結論</td><td><span class="tag unk">未能核實</span></td><td>讀到的變更清單與主要功能段落未見推翻之處;未讀到 Lumen / MegaLights 專節內文與 stutter 相關新功能,<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9">5.9 release notes</a> 僅部分讀到</td></tr>
+<tr><td>PSO precaching 引入版本</td><td><span class="tag unk">未能核實</span></td><td>Epic 部落格(僅搜尋摘要)稱 5.2;Hitch Hunt 二手摘要稱 5.3</td></tr>
+<tr><td>Epic 部落格 shader stutter 全文</td><td><span class="tag unk">未能核實</span></td><td>403,本章機制說明改依官方文件</td></tr>
+<tr><td>「Great Hitch Hunt」與 Level Streaming Hitching Guide 原文、cvar 值</td><td><span class="tag unk">未能核實</span></td><td>頁面無內文;只用二手摘要,未寫任何建議值</td></tr>
+<tr><td>CDPR「Road to 60FPS」的 GPU 各 pass 毫秒、內部解析度</td><td><span class="tag unk">未能核實</span></td><td>未取得簡報,故不列</td></tr>
+<tr><td>Digital Foundry 原始評測</td><td><span class="tag unk">未能核實</span></td><td>只讀到媒體轉述</td></tr>
+<tr><td><code>wp.Runtime.BlockOnSlowStreaming</code> 的行為、Epic 論壇的 ProfileGPU 回覆</td><td><span class="tag unk">未能核實</span></td><td>僅搜尋摘要(論壇/社群)</td></tr>
+<tr><td>PSO/VRAM/GC 段落中的一般性建議(如超出 VRAM 造成尖峰、pooling、過場時回收)、圖 2 管線分工、圖 6 對策歸類</td><td><span class="tag unk">未能核實</span></td><td>背景知識與本章整理,非逐條查證</td></tr>
+<tr><td>GC 各 project setting 的 cvar 名與預設值</td><td><span class="tag unk">未能核實</span></td><td>官方設定頁未列,故不寫</td></tr>
+<tr><td>5.6 起 ProfileGPU UI 是否移除</td><td><span class="tag unk">未能核實</span></td><td>二手來源互有出入</td></tr>
+</table></div>
+
+<h2 id="sources">來源</h2>
+<p>實際讀過內文(經網頁擷取工具,長頁可能只讀到部分):</p>
+<ol class="sources">
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/megalights-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/megalights-in-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-technical-details">https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-technical-details</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-reference-in-unreal-engine-5">https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-reference-in-unreal-engine-5</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/scalability-reference-for-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/scalability-reference-for-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/incremental-garbage-collection-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/incremental-garbage-collection-in-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/garbage-collection-settings-in-the-unreal-engine-project-settings">https://dev.epicgames.com/documentation/en-us/unreal-engine/garbage-collection-settings-in-the-unreal-engine-project-settings</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-settings-of-the-unreal-engine-project-settings">https://dev.epicgames.com/documentation/en-us/unreal-engine/streaming-settings-of-the-unreal-engine-project-settings</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-configuration-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-configuration-in-unreal-engine</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-low-level-memory-tracker-in-unreal-engine">https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-low-level-memory-tracker-in-unreal-engine</a>(只取得目錄層級)</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8">https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8</a>(部分)</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9">https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9</a>(部分)</li>
+<li><a href="https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274">https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274</a></li>
+<li><a href="https://www.cdprojektred.com/en/blog/149/working-with-epic-to-debut-the-witcher-4-unreal-engine-5-tech-demo-at-unreal-fest">https://www.cdprojektred.com/en/blog/149/working-with-epic-to-debut-the-witcher-4-unreal-engine-5-tech-demo-at-unreal-fest</a></li>
+<li><a href="https://gpuopen.com/learn/unreal-engine-performance-guide/">https://gpuopen.com/learn/unreal-engine-performance-guide/</a>(AMD)</li>
+<li><a href="https://www.intel.com/content/www/us/en/developer/articles/technical/unreal-engine-optimization-profiling-fundamentals.html">https://www.intel.com/content/www/us/en/developer/articles/technical/unreal-engine-optimization-profiling-fundamentals.html</a></li>
+<li><a href="https://tomlooman.com/unreal-engine-5-6-performance-highlights/">https://tomlooman.com/unreal-engine-5-6-performance-highlights/</a>(二手)</li>
+<li><a href="https://wccftech.com/unreal-engine-declares-great-hitch-hunt-rid-games-stutters/">https://wccftech.com/unreal-engine-declares-great-hitch-hunt-rid-games-stutters/</a>(二手)</li>
+<li><a href="https://wccftech.com/unreal-engine-5-8-adds-microsoft-advanced-shader-delivery-support-potentially-addressing-one-of-ue5s-biggest-pc-gaming-problems-shader-compilation-stutter/">https://wccftech.com/unreal-engine-5-8-adds-microsoft-advanced-shader-delivery-support-potentially-addressing-one-of-ue5s-biggest-pc-gaming-problems-shader-compilation-stutter/</a>(二手)</li>
+<li><a href="https://wccftech.com/oblivion-remastered-is-an-impressive-remaster-with-dire-performance-problems-says-digital-foundry">https://wccftech.com/oblivion-remastered-is-an-impressive-remaster-with-dire-performance-problems-says-digital-foundry</a>(二手)</li>
+<li><a href="https://www.pcgamer.com/hardware/epics-ceo-tim-sweeney-wades-in-on-the-ue-performance-debate-the-primary-reason-unreal-engine-5-based-games-dont-run-smoothly-on-certain-pcs-or-gpus-is-the-development-process/">https://www.pcgamer.com/hardware/epics-ceo-tim-sweeney-wades-in-on-the-ue-performance-debate-the-primary-reason-unreal-engine-5-based-games-dont-run-smoothly-on-certain-pcs-or-gpus-is-the-development-process/</a>(內文截斷,引述另參照搜尋摘要)</li>
+</ol>
+</main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

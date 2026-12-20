@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. 幾何複雜度控制</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="章節"></nav>
+<main>
+<h1>2. 幾何複雜度控制:從 LOD 到 Nanite</h1>
+<p class="lede">場景裡的三角形比螢幕像素多幾個數量級時,引擎怎麼決定「畫哪些、畫多細」?本章先講 UE4 的工具箱(LOD、HLOD、impostor、instancing、culling),再拆解 UE5 Nanite 的資料結構與每幀演算法,最後回到限制與美術實務。版本基準:UE 5.9(2026-12-10 發布)。</p>
+
+<h2 id="summary">重點整理</h2>
+<ul>
+<li>傳統做法的單位是<b>整顆物件</b>:離散 LOD、整顆剔除、CPU 發 draw call。Nanite 的單位是<b>約 128 三角形的 cluster</b>,決策全在 GPU。</li>
+<li>Nanite 不裂縫的關鍵:簡化時鎖住 <b>group 外框</b>,每層重新分 group 讓鎖邊交錯;同一 group 的 cluster 共用同一份誤差,一起切換。</li>
+<li>執行期不走 DAG:每個 cluster 只問「我的誤差夠小、而父代誤差不夠小嗎?」</li>
+<li>遮蔽剔除用 two-pass HZB;小三角形用 compute 軟體光柵化;材質在 visibility buffer 之後才算。</li>
+<li>Nanite 讓成本大致跟解析度走,但 <b>overdraw、aggregate geometry、WPO/masked、instance 數量、材質 bin 數量</b>仍會打破這個性質。</li>
+<li>美術預算沒有消失,只是從「三角形數」改成磁碟/串流大小、overdraw、材質數、instance 數。</li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>功能</th><th>引入版本</th><th>目前狀態(本章查得的範圍)</th></tr></thead>
+<tbody>
+<tr><td>Nanite(靜態 mesh)</td><td>5.0</td><td>出貨功能;官方主頁未標實驗字樣</td></tr>
+<tr><td>Programmable Raster(masked、WPO、PDO、two-sided)</td><td>5.1</td><td><a href="https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf">GDC 2024 簡報</a> 記載於 5.1 出貨</td></tr>
+<tr><td>Nanite Tessellation / 動態位移</td><td>5.4(2024)</td><td><a href="https://graphicrants.blogspot.com/2026/02/nanite-tessellation.html">作者部落格</a> 記載 5.4 出貨;官方主頁未標實驗字樣</td></tr>
+<tr><td>Nanite Skeletal Mesh</td><td>引入版本未能核實</td><td>5.9 官方主頁列為支援元件,未標 Experimental/Beta</td></tr>
+<tr><td>Nanite Foliage(Assemblies、Voxels、Skinning)</td><td>5.7(2025-11)</td><td><b>Experimental</b>(5.9 文件)</td></tr>
+<tr><td>Nanite 原生 ray tracing(<code>r.RayTracing.Nanite.Mode 1</code>)</td><td>未查</td><td><b>Experimental</b></td></tr>
+<tr><td>Mesh Terrain(非高度場地形)</td><td>5.8(2026-06)</td><td>5.8 公告首次推出;社群回覆稱 Experimental</td></tr>
+</tbody>
+</table></div>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 330" role="img" aria-label="UE4 與 UE5 Nanite 的幾何管線對照">
+<defs><marker id="g1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text x="10" y="22" text-anchor="start" class="fx">UE4:CPU 逐物件決定,硬體光柵化</text>
+<rect class="box" x="10" y="36" width="152" height="58" rx="6"/>
+<text x="86.0" y="61.0" text-anchor="middle">美術做 LOD0~3</text>
+<text x="86.0" y="78.0" text-anchor="middle" class="dim">匯入或自動簡化</text>
+<rect class="box" x="182" y="36" width="152" height="58" rx="6"/>
+<text x="258.0" y="61.0" text-anchor="middle">CPU 剔除</text>
+<text x="258.0" y="78.0" text-anchor="middle" class="dim">逐 primitive</text>
+<rect class="box" x="354" y="36" width="152" height="58" rx="6"/>
+<text x="430.0" y="61.0" text-anchor="middle">依螢幕大小</text>
+<text x="430.0" y="78.0" text-anchor="middle" class="dim">選整顆 mesh 的 LOD</text>
+<rect class="box" x="526" y="36" width="152" height="58" rx="6"/>
+<text x="602.0" y="61.0" text-anchor="middle">每物件每材質</text>
+<text x="602.0" y="78.0" text-anchor="middle" class="dim">一次 draw call</text>
+<rect class="box" x="698" y="36" width="152" height="58" rx="6"/>
+<text x="774.0" y="61.0" text-anchor="middle">硬體 raster</text>
+<text x="774.0" y="78.0" text-anchor="middle" class="dim">PS 寫 GBuffer</text>
+<path class="ln" d="M162 65 L181 65" marker-end="url(#g1-a)"/>
+<path class="ln" d="M334 65 L353 65" marker-end="url(#g1-a)"/>
+<path class="ln" d="M506 65 L525 65" marker-end="url(#g1-a)"/>
+<path class="ln" d="M678 65 L697 65" marker-end="url(#g1-a)"/>
+<text x="10" y="152" text-anchor="start" class="fy">UE5 Nanite:GPU 逐 cluster 決定,軟硬體混合光柵化</text>
+<rect class="hi" x="10" y="166" width="152" height="58" rx="6"/>
+<text x="86.0" y="191.0" text-anchor="middle">匯入時建</text>
+<text x="86.0" y="208.0" text-anchor="middle" class="dim">cluster DAG</text>
+<rect class="hi" x="182" y="166" width="152" height="58" rx="6"/>
+<text x="258.0" y="191.0" text-anchor="middle">GPU instance cull</text>
+<text x="258.0" y="208.0" text-anchor="middle" class="dim">常駐 GPUScene</text>
+<rect class="hi" x="354" y="166" width="152" height="58" rx="6"/>
+<text x="430.0" y="191.0" text-anchor="middle">cluster 層級</text>
+<text x="430.0" y="208.0" text-anchor="middle" class="dim">LOD 加遮蔽剔除</text>
+<rect class="hi" x="526" y="166" width="152" height="58" rx="6"/>
+<text x="602.0" y="191.0" text-anchor="middle">SW 或 HW raster</text>
+<text x="602.0" y="208.0" text-anchor="middle" class="dim">寫 VisBuffer</text>
+<rect class="hi" x="698" y="166" width="152" height="58" rx="6"/>
+<text x="774.0" y="191.0" text-anchor="middle">材質 compute pass</text>
+<text x="774.0" y="208.0" text-anchor="middle" class="dim">寫 GBuffer</text>
+<path class="ln" d="M162 195 L181 195" marker-end="url(#g1-a)"/>
+<path class="ln" d="M334 195 L353 195" marker-end="url(#g1-a)"/>
+<path class="ln" d="M506 195 L525 195" marker-end="url(#g1-a)"/>
+<path class="ln" d="M678 195 L697 195" marker-end="url(#g1-a)"/>
+<rect class="box" x="182" y="258" width="324" height="58" rx="6"/>
+<text x="344.0" y="283.0" text-anchor="middle">SSD 上的 page</text>
+<text x="344.0" y="300.0" text-anchor="middle" class="dim">用到才串流進 GPU buffer</text>
+<path class="ln" d="M430 258 L430 224" marker-end="url(#g1-a)"/>
+<text x="438" y="245" text-anchor="start" class="dim">page 請求與安裝</text>
+<rect class="box" x="526" y="258" width="324" height="58" rx="6"/>
+<text x="688.0" y="283.0" text-anchor="middle">成本主要跟螢幕解析度走</text>
+<text x="688.0" y="300.0" text-anchor="middle" class="dim">而不是場景三角形總數</text>
+</svg>
+</div>
+<figcaption>圖 1:差別不只是「三角形更多」,而是 LOD 與剔除的單位從整顆物件換成約 128 三角形的 cluster,決策者從 CPU 換成 GPU。</figcaption>
+</figure>
+
+<h2 id="problem">為什麼三角形會是問題</h2>
+<p>(本節為圖學背景知識。)一個三角形要付頂點轉換與 triangle setup;硬體以 2×2 pixel quad 著色,三角形小到只蓋一個像素時,pixel shader 仍要跑滿整個 quad,浪費最多到 4 倍。物件越多,CPU 準備 draw call 的成本也越高。所以要同時控制三件事:<b>每幀處理多少三角形、每個像素被蓋幾次、CPU 要管多少物件</b>。</p>
+
+<h2 id="lod">UE4 做法一:離散 LOD</h2>
+<p>每顆 mesh 準備數個簡化版本。UE 依<b>螢幕占比(screen size)而非距離</b>切換:大物件會比小物件晚降級,改解析度或 FOV 也會影響占比。預設可自動平均分配門檻,也可手動填每層的 Screen Size(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-lods-in-unreal-engine">官方</a>)。Skeletal mesh LOD 除了減三角形,通常也減骨骼與材質 section(背景知識)。</p>
+<p>痛點:要製作與檢查每一層;整顆一起切,大型物件近端太粗、遠端太細;切換會 popping;簡化版還要處理 UV、法線烘焙。</p>
+
+<h2 id="hlod">UE4 做法二:HLOD</h2>
+<p>把一群 static mesh actor 合併成單一 proxy mesh 與材質,遠距離整群替換,主要省 draw call 與物件數(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/hierarchical-level-of-detail-in-unreal-engine">官方</a>)。代價是產生獨有資料、建置時間與記憶體。UE5 的 World Partition 版本見後文。</p>
+
+<h2 id="impostor">UE4 做法三:Impostor</h2>
+<p>把物件從許多視角預拍成一張 atlas,執行期用單一卡片,材質找出最接近目前視線的三個 frame 混合。官方 <a href="https://dev.epicgames.com/documentation/unreal-engine/impostor-baker-plugin-in-unreal-engine">Impostor Baker</a> 有 Full Sphere 與 Upper Hemisphere 兩型;Epic 在 Fortnite 多數遠景植被用 12×12 = 144 個 frame(傳統 billboard 是 3×3 = 9)。parallax 有 None、Single Sample、Iterative 三種。原理上的取捨是貼圖記憶體換三角形,且輪廓與自陰影不精確。</p>
+<p>Nanite 自己也用 impostor:每顆 mesh 常駐一張 12×12 視角、每視角 12×12 像素、只存 depth 與 triangle ID 的 atlas(2021 簡報寫 40.5 KB/mesh),直接由 instance culling 寫進 visibility buffer,用來應付「整顆只剩幾個像素」時 DAG 已到根、無法再簡化的情況(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P95–P97</a>)。</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 250" role="img" aria-label="傳統做法依距離替換表示法">
+<defs><marker id="g3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<path class="ln" d="M20 200 L840 200" marker-end="url(#g3-a)"/>
+<text x="20" y="222" text-anchor="start" class="dim">相機</text>
+<text x="840" y="222" text-anchor="end" class="dim">距離越遠(螢幕占比越小)</text>
+<rect class="box" x="20" y="80" width="156" height="70" rx="6"/>
+<text x="98.0" y="111.0" text-anchor="middle">LOD0</text>
+<text x="98.0" y="128.0" text-anchor="middle" class="dim">原始精度</text>
+<path class="ln dash" d="M98 150 L98 196"/>
+<rect class="box" x="186" y="80" width="156" height="70" rx="6"/>
+<text x="264.0" y="111.0" text-anchor="middle">LOD1~n</text>
+<text x="264.0" y="128.0" text-anchor="middle" class="dim">離散簡化 mesh</text>
+<path class="ln dash" d="M264 150 L264 196"/>
+<rect class="hi" x="352" y="80" width="156" height="70" rx="6"/>
+<text x="430.0" y="111.0" text-anchor="middle">Impostor</text>
+<text x="430.0" y="128.0" text-anchor="middle" class="dim">多視角貼圖卡片</text>
+<path class="ln dash" d="M430 150 L430 196"/>
+<rect class="hi" x="518" y="80" width="156" height="70" rx="6"/>
+<text x="596.0" y="111.0" text-anchor="middle">HLOD proxy</text>
+<text x="596.0" y="128.0" text-anchor="middle" class="dim">多物件併一顆</text>
+<path class="ln dash" d="M596 150 L596 196"/>
+<rect class="hi" x="684" y="80" width="156" height="70" rx="6"/>
+<text x="762.0" y="111.0" text-anchor="middle">卸載 cell</text>
+<text x="762.0" y="128.0" text-anchor="middle" class="dim">只留 HLOD</text>
+<path class="ln dash" d="M762 150 L762 196"/>
+<text x="98" y="58" text-anchor="middle" class="dim">每顆 mesh 各自處理</text>
+<path class="ln" d="M20 66 L342 66"/>
+<text x="430" y="58" text-anchor="middle" class="dim">一顆變一張卡</text>
+<text x="680" y="58" text-anchor="middle" class="dim">多顆變一顆,減少物件數</text>
+<path class="ln" d="M518 66 L840 66"/>
+</svg>
+</div>
+<figcaption>圖 2:離散 LOD、impostor、HLOD 解的是不同問題:前兩者降單顆成本,HLOD 降物件數與 draw call。順序為示意,實際門檻由專案設定。</figcaption>
+</figure>
+
+<h2 id="instancing">UE4 做法四:Instancing</h2>
+<p>相同 mesh 與材質合成一次繪製。官方文件(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine">ISM/HISM</a>):ISM 把多個 instance 併成一個 component,省 draw call 與 <code>UObject</code> 記憶體;HISM 多一棵靜態階層加速剔除與 LOD,適合數千個不移動的 instance。現版 ISM 也支援逐 instance LOD;用 Nanite 時預設選 ISM,因為剔除與 LOD 由 Nanite 處理。材質差異用 Per Instance Custom Data。</p>
+<p>注意:instancing 省的是 CPU 提交與記憶體,<b>不省三角形</b>。</p>
+
+<h2 id="culling">UE4 做法五:Culling</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 250" role="img" aria-label="UE4 傳統可見性剔除順序">
+<defs><marker id="g2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="10" y="50" width="148" height="60" rx="6"/>
+<text x="84.0" y="76.0" text-anchor="middle">Distance</text>
+<text x="84.0" y="93.0" text-anchor="middle" class="dim">Cull Distance Volume</text>
+<rect class="box" x="184" y="50" width="148" height="60" rx="6"/>
+<text x="258.0" y="76.0" text-anchor="middle">View Frustum</text>
+<text x="258.0" y="93.0" text-anchor="middle" class="dim">視錐外丟掉</text>
+<rect class="box" x="358" y="50" width="148" height="60" rx="6"/>
+<text x="432.0" y="76.0" text-anchor="middle">Precomputed</text>
+<text x="432.0" y="93.0" text-anchor="middle" class="dim">Visibility(烘焙)</text>
+<rect class="box" x="532" y="50" width="148" height="60" rx="6"/>
+<text x="606.0" y="76.0" text-anchor="middle">Dynamic Occlusion</text>
+<text x="606.0" y="93.0" text-anchor="middle" class="dim">query 或 HZB</text>
+<path class="ln" d="M158 80 L184 80" marker-end="url(#g2-a)"/>
+<path class="ln" d="M332 80 L358 80" marker-end="url(#g2-a)"/>
+<path class="ln" d="M506 80 L532 80" marker-end="url(#g2-a)"/>
+<path class="ln" d="M680 80 L710 80" marker-end="url(#g2-a)"/>
+<rect class="hi" x="710" y="50" width="140" height="60" rx="6"/>
+<text x="780.0" y="84.5" text-anchor="middle">送出 draw call</text>
+<text x="10" y="30" text-anchor="start">由便宜到貴:前面丟掉越多,後面查詢越少</text>
+<rect class="box" x="358" y="160" width="322" height="62" rx="6"/>
+<text x="519.0" y="187.0" text-anchor="middle">hardware occlusion query</text>
+<text x="519.0" y="204.0" text-anchor="middle" class="dim">GPU 查詢,結果晚一幀回讀</text>
+<path class="ln" d="M606 110 L606 160" marker-end="url(#g2-a)"/>
+<text x="614" y="140" text-anchor="start" class="dim">預設做法</text>
+<rect class="box" x="10" y="160" width="322" height="62" rx="6"/>
+<text x="171.0" y="187.0" text-anchor="middle">粒度:整個 primitive(或 HISM 節點)</text>
+<text x="171.0" y="204.0" text-anchor="middle" class="dim">露出一角就整顆畫</text>
+</svg>
+</div>
+<figcaption>圖 3:UE4(以及 UE5 的非 Nanite 物件)的剔除鏈。瓶頸在粒度與 CPU 端的逐物件成本。</figcaption>
+</figure>
+<p>官方列出的方法由便宜到貴:distance、view frustum、precomputed visibility、dynamic occlusion(hardware occlusion query 為預設,結果晚一幀;<code>r.HZBOcclusion=1</code> 改用 HZB,較保守)。VR 另有 round robin occlusion(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine">官方</a>)。除錯:<code>stat initviews</code>、<code>FreezeRendering</code>、<code>r.VisualizeOccludedPrimitives 1</code>、<code>r.AllowOcclusionQueries=0</code>。</p>
+
+<h2 id="nanite">Nanite 總覽:虛擬化幾何</h2>
+<p>目標是像 virtual texturing 一樣把幾何虛擬化:直接用影視級來源模型,不再手做 LOD,記憶體與每幀成本大致固定(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">Karis P2</a>)。作者評估過 voxel、subdivision、displacement map、point 之後仍選三角形:voxel 是均勻重取樣,硬表面會糊且資料暴增;subdivision 只能放大不能簡化;displacement 不能改變拓撲(球變不成甜甜圈)。</p>
+<p>整套可分離線(建 DAG、壓縮)與執行期(剔除、選 LOD、光柵化、材質、串流)兩半。前置條件是 GPU-driven:場景常駐 GPU(GPUScene),所有 Nanite 幾何放在少數大 buffer,所以只畫深度時理論上一個 indirect draw 就能畫完整個場景。</p>
+
+<h2 id="build">匯入建置:cluster、group、DAG</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 300" role="img" aria-label="Nanite 建置迴圈:分群、合併、簡化、再切分">
+<defs><marker id="g4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="10" y="30" width="160" height="62" rx="6"/>
+<text x="90.0" y="57.0" text-anchor="middle">原始 mesh</text>
+<text x="90.0" y="74.0" text-anchor="middle" class="dim">任意三角形數</text>
+<rect class="hi" x="230" y="30" width="180" height="62" rx="6"/>
+<text x="320.0" y="57.0" text-anchor="middle">切成 leaf cluster</text>
+<text x="320.0" y="74.0" text-anchor="middle" class="dim">每個最多 128 三角形</text>
+<path class="ln" d="M170 61 L230 61" marker-end="url(#g4-a)"/>
+<rect class="box" x="230" y="180" width="180" height="62" rx="6"/>
+<text x="320.0" y="207.0" text-anchor="middle">1. Group</text>
+<text x="320.0" y="224.0" text-anchor="middle" class="dim">挑共享邊最多的鄰居</text>
+<rect class="box" x="450" y="180" width="120" height="62" rx="6"/>
+<text x="510.0" y="207.0" text-anchor="middle">2. Merge</text>
+<text x="510.0" y="224.0" text-anchor="middle" class="dim">併成一包</text>
+<rect class="box" x="610" y="180" width="110" height="62" rx="6"/>
+<text x="665.0" y="207.0" text-anchor="middle">3. Simplify</text>
+<text x="665.0" y="224.0" text-anchor="middle" class="dim">砍到約 50%</text>
+<rect class="box" x="730" y="30" width="120" height="62" rx="6"/>
+<text x="790.0" y="57.0" text-anchor="middle">4. Split</text>
+<text x="790.0" y="74.0" text-anchor="middle" class="dim">再切成 cluster</text>
+<path class="ln" d="M320 92 L320 180" marker-end="url(#g4-a)"/>
+<path class="ln" d="M410 211 L450 211" marker-end="url(#g4-a)"/>
+<path class="ln" d="M570 211 L610 211" marker-end="url(#g4-a)"/>
+<path class="ln" d="M720 211 L790 211 L790 92" marker-end="url(#g4-a)"/>
+<path class="ln" d="M730 61 L480 61 L480 140 L380 140 L380 180" marker-end="url(#g4-a)"/>
+<text x="605" y="52" text-anchor="middle" class="dim">還有超過 1 個 cluster 就回圈</text>
+<text x="665" y="262" text-anchor="middle" class="dim">群組外框的邊鎖住不動</text>
+<text x="320" y="262" text-anchor="middle" class="dim">METIS 圖分割</text>
+<text x="430" y="132" text-anchor="middle" class="dim">下一層</text>
+</svg>
+</div>
+<figcaption>圖 4:建置迴圈(依 <a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">Karis 2021</a> 的 build operations 重畫)。Split 與最初的切 cluster 是同一件事。</figcaption>
+</figure>
+<h3>第一步:切 leaf cluster</h3>
+<p>每個 cluster 128 三角形。切法是多目標最佳化:包圍盒小(剔除效率)、三角形數盡量接近但不超過 128(填滿 wave)、頂點數有上限、邊界邊越少越好。Epic 只直接最佳化「邊界邊數」與「三角形數」,做法是在 mesh 的 dual graph 上做圖分割(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P50–P51</a>)。</p>
+<h3>第二步:迴圈往上建</h3>
+<ol>
+<li><b>Group</b>:把共享邊最多的 cluster 分在一組(簡報稱 group 大小 8–32 個 cluster)。圖的節點是 cluster、邊權重是共享的三角形邊數,另加空間鄰近邊避免孤島,交給 METIS 求最小 edge cut。</li>
+<li><b>Merge</b>:組內三角形併成一份。</li>
+<li><b>Simplify</b>:QEM edge collapse 砍到約一半,<b>group 外框鎖住</b>;回傳引入的誤差。</li>
+<li><b>Split</b>:結果重新切成約一半數量的 cluster,丟回池子。</li>
+</ol>
+<p>直到只剩一個 root cluster。因為 N 個子 cluster 合併後切出約 N/2 個父 cluster,<b>每個子代同時連到每個父代</b>,結構是 DAG 不是樹。粗估:100 萬三角形約 7,800 個 leaf cluster、約 13 層,所有層加起來約原始的 2 倍三角形(Epic demo 實測 4.33 億輸入變 8.82 億 Nanite 三角形,<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P144</a>)。</p>
+
+<h3 id="crack">為什麼簡化不會裂</h3>
+<p>相鄰 cluster 若各自選 LOD,共享邊對不上就破洞。天真解法是永遠鎖住 cluster 邊界,但固定樹狀結構下同一條邊會從 LOD0 鎖到根,細碎三角形堆在那裡,連「每層減半」都做不到。</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 300" role="img" aria-label="群組邊界逐層交錯,鎖住的邊在下一層解鎖">
+<defs><marker id="g5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="110" y="40" width="90" height="40" rx="6"/>
+<rect class="box" x="200" y="40" width="90" height="40" rx="6"/>
+<rect class="box" x="290" y="40" width="90" height="40" rx="6"/>
+<rect class="box" x="380" y="40" width="90" height="40" rx="6"/>
+<rect class="box" x="470" y="40" width="90" height="40" rx="6"/>
+<rect class="box" x="560" y="40" width="90" height="40" rx="6"/>
+<rect class="box" x="650" y="40" width="90" height="40" rx="6"/>
+<rect class="box" x="740" y="40" width="90" height="40" rx="6"/>
+<text x="10" y="65" text-anchor="start">LOD0</text>
+<path class="ln" style="stroke-width:5" d="M110 32 L110 88"/>
+<path class="ln" style="stroke-width:5" d="M470 32 L470 88"/>
+<path class="ln" style="stroke-width:5" d="M830 32 L830 88"/>
+<rect class="box" x="110" y="130" width="180" height="40" rx="6"/>
+<rect class="box" x="290" y="130" width="180" height="40" rx="6"/>
+<rect class="box" x="470" y="130" width="180" height="40" rx="6"/>
+<rect class="box" x="650" y="130" width="180" height="40" rx="6"/>
+<text x="10" y="155" text-anchor="start">LOD1</text>
+<path class="ln" style="stroke-width:5" d="M110 122 L110 178"/>
+<path class="ln" style="stroke-width:5" d="M290 122 L290 178"/>
+<path class="ln" style="stroke-width:5" d="M650 122 L650 178"/>
+<path class="ln" style="stroke-width:5" d="M830 122 L830 178"/>
+<rect class="hi" x="110" y="220" width="360" height="40" rx="6"/>
+<rect class="hi" x="470" y="220" width="360" height="40" rx="6"/>
+<text x="10" y="245" text-anchor="start">LOD2</text>
+<path class="ln" style="stroke-width:5" d="M110 212 L110 268"/>
+<path class="ln" style="stroke-width:5" d="M830 212 L830 268"/>
+<text x="470" y="24" text-anchor="middle" class="dim">LOD0→1 時鎖住這條邊</text>
+<text x="470" y="116" text-anchor="middle" class="dim">上一層的鎖邊現在在群組內部,可簡化</text>
+<text x="290" y="196" text-anchor="middle" class="dim">新的鎖邊換位置</text>
+<text x="470" y="288" text-anchor="middle">沒有任何一條邊能一路鎖到根,所以不會堆積細碎三角形</text>
+</svg>
+</div>
+<figcaption>圖 5:把 2D 表面壓成 1D 示意。格子是 cluster,粗線是群組邊界(簡化時鎖住)。每層重新分群,讓邊界位置交錯。</figcaption>
+</figure>
+<p>兩個條件合起來才成立:(1) 同一 group 一定做相同 LOD 決定,所以組內邊可以自由簡化;(2) group 對外的邊在這一層不動,所以 group 選粗或選細,與鄰居的接縫都是同一串頂點。下一層重新分組,原本的外框大多落到新 group 內部而解鎖。</p>
+<p>跨物件的裂縫另外處理:頂點位置量化到以物件原點為中心、2 的次方步距的格點,不依包圍盒正規化;模組化零件只要量化級別相同、位移是步距整數倍就能對齊。但這只保證 leaf 層(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P132–P133</a>)。</p>
+<p>開源實作把同樣的邏輯寫得很直接:</p>
+<pre><code>// meshoptimizer demo/clusterlod.h(節錄,MIT License)
+// 分群後:被兩個以上 group 用到的頂點(群組邊界)一律 lock
+lockBoundary(locks, clusters.data(), group_offsets.data(), group_offsets.size() - 1,
+             cluster_indices, remap, mesh.vertex_lock);
+...
+// 合併整個 group,目標砍到 simplify_ratio(預設 0.5)
+size_t target_size = size_t((merged.size() / 3) * config.simplify_ratio) * 3;
+// 包圍球與誤差由子代合併而來,保證單調
+clodBounds bounds = boundsMerge(&amp;group[0].bounds, group_size, sizeof(Cluster));
+simplify(simplified, config, mesh, merged, locks, target_size, &amp;error);
+if (simplified.size() &gt; merged.size() * config.simplify_threshold) // 預設 0.85
+{
+    bounds.error = FLT_MAX;   // 簡化卡住:這群就是終點
+    ...
+    continue;
+}
+bounds.error = std::max(bounds.error * config.simplify_error_merge_previous, error)
+             + error * config.simplify_error_merge_additive;</code></pre>
+
+<h2 id="error">誤差度量與執行期 cut 選擇</h2>
+<h3>誤差從哪來</h3>
+<p>簡化器用 Quadric Error Metric;位置與屬性(normal、UV)誤差以權重混在一起,作者直言這是沒有理論基礎的啟發式。為了尺度無關,丟進簡化器前先把 mesh 重新縮放,使<b>平均每三角形表面積</b>約為固定值(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P55–P59</a>)。執行期把 object space 誤差投影成螢幕像素,取包圍球內最糟的點,並考慮距離與投影角度扭曲。</p>
+<h3>單調性</h3>
+<p>要讓 cut 唯一,從任一 leaf 走到 root,「誤差是否超過門檻」只能翻轉一次。做法是離線時強制父代的誤差與包圍球都不小於子代,執行期投影公式也要保持單調。</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 330" role="img" aria-label="DAG 與以螢幕誤差決定的 cut">
+<defs><marker id="g6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="70" y="250" width="130" height="50" rx="6"/>
+<text x="135.0" y="271.0" text-anchor="middle">cluster A</text>
+<text x="135.0" y="288.0" text-anchor="middle" class="dim">誤差 0</text>
+<rect class="box" x="230" y="250" width="130" height="50" rx="6"/>
+<text x="295.0" y="271.0" text-anchor="middle">cluster B</text>
+<text x="295.0" y="288.0" text-anchor="middle" class="dim">誤差 0</text>
+<rect class="box" x="390" y="250" width="130" height="50" rx="6"/>
+<text x="455.0" y="271.0" text-anchor="middle">cluster C</text>
+<text x="455.0" y="288.0" text-anchor="middle" class="dim">誤差 0</text>
+<rect class="box" x="550" y="250" width="130" height="50" rx="6"/>
+<text x="615.0" y="271.0" text-anchor="middle">cluster D</text>
+<text x="615.0" y="288.0" text-anchor="middle" class="dim">誤差 0</text>
+<rect class="hi" x="150" y="140" width="130" height="50" rx="6"/>
+<text x="215.0" y="161.0" text-anchor="middle">cluster E</text>
+<text x="215.0" y="178.0" text-anchor="middle" class="dim">誤差 0.6 px</text>
+<rect class="hi" x="470" y="140" width="130" height="50" rx="6"/>
+<text x="535.0" y="161.0" text-anchor="middle">cluster F</text>
+<text x="535.0" y="178.0" text-anchor="middle" class="dim">誤差 0.6 px</text>
+<rect class="box" x="310" y="30" width="130" height="50" rx="6"/>
+<text x="375.0" y="51.0" text-anchor="middle">cluster G</text>
+<text x="375.0" y="68.0" text-anchor="middle" class="dim">誤差 2.4 px</text>
+<path class="ln" d="M135 250 L215 190"/>
+<path class="ln" d="M135 250 L535 190"/>
+<path class="ln" d="M295 250 L215 190"/>
+<path class="ln" d="M295 250 L535 190"/>
+<path class="ln" d="M455 250 L215 190"/>
+<path class="ln" d="M455 250 L535 190"/>
+<path class="ln" d="M615 250 L215 190"/>
+<path class="ln" d="M615 250 L535 190"/>
+<path class="ln" d="M215 140 L375 80"/>
+<path class="ln" d="M535 140 L375 80"/>
+<path class="ln dash" d="M40 112 L700 112"/>
+<text x="708" y="110" text-anchor="start" class="fa">cut(門檻 1 px)</text>
+<text x="708" y="160" text-anchor="start">畫 E、F</text>
+<text x="708" y="180" text-anchor="start" class="dim">自身 ≤ 1 且父 &gt; 1</text>
+<text x="708" y="60" text-anchor="start" class="dim">G 太粗:不畫</text>
+<text x="708" y="275" text-anchor="start" class="dim">A~D 太細:不畫</text>
+<text x="375" y="322" text-anchor="middle" class="dim">E、F 是同一群 A~D 的兩個父節點:共用同一份誤差與包圍球,一起換</text>
+</svg>
+</div>
+<figcaption>圖 6:「自己夠好、父代不夠好」就畫。條件只用本地資料,所有 cluster 可平行判斷。數值為示意。</figcaption>
+</figure>
+<p>繪製條件:<code>ParentError &gt; threshold &amp;&amp; ClusterError &lt;= threshold</code>。誤差小於約 1 像素時父子切換看不出來,殘餘差異由 temporal AA 抹掉,所以不需要 geomorph 或 cross-fade。</p>
+<pre><code>// meshoptimizer demo/nanite.cpp(節錄)
+static float boundsError(const clodBounds&amp; bounds, float camera_x, float camera_y,
+                         float camera_z, float camera_proj, float camera_znear)
+{
+    float dx = bounds.center[0] - camera_x, dy = bounds.center[1] - camera_y,
+          dz = bounds.center[2] - camera_z;
+    float d = sqrtf(dx * dx + dy * dy + dz * dz) - bounds.radius;
+    return bounds.error / (d &gt; camera_znear ? d : camera_znear) * (camera_proj * 0.5f);
+}
+// 回傳值是「占螢幕高度的比例」,乘上解析度高度就是像素
+// 畫這個 cluster 的條件:
+//   boundsError(自己的來源 group) &lt;= threshold  (或它是原始 leaf)
+//   &amp;&amp; boundsError(自己所屬 group 簡化後) &gt; threshold</code></pre>
+<p><b>手算例</b>(用上面的公式,垂直 FOV 60°、1080p,忽略包圍球半徑):像素誤差 ≈ e/d × 0.866 × 1080 ≈ 935 × e/d。某層引入 e = 1 cm 的誤差,在 2 m 是約 4.7 px(必須用更細層),10 m 是約 0.94 px(可以用),50 m 是約 0.19 px(應該再換更粗層)。解析度降一半,切換距離也減半,這就是「成本跟解析度走」的來源。</p>
+
+<h2 id="hierarchy">persistent hierarchy culling</h2>
+<p>大場景裡絕大多數 cluster 都「太細」,逐一測很浪費。因為判斷只看本地數值,加速結構不必沿用 DAG:Epic 另建一棵 BVH8,內部節點記子代 <b>ParentError 的最大值</b>;只要它已低於門檻,整棵子樹丟掉(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P69–P74</a>)。meshoptimizer 的 <code>clodBuildHierarchy</code> 是同型設計(每個 DAG 層一棵樹)。</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 300" role="img" aria-label="persistent hierarchy culling 的工作佇列">
+<defs><marker id="g7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="10" y="40" width="170" height="60" rx="6"/>
+<text x="95.0" y="66.0" text-anchor="middle">BVH8 節點</text>
+<text x="95.0" y="83.0" text-anchor="middle" class="dim">鍵值:子代最大 ParentError</text>
+<rect class="box" x="10" y="180" width="170" height="60" rx="6"/>
+<text x="95.0" y="206.0" text-anchor="middle">葉節點</text>
+<text x="95.0" y="223.0" text-anchor="middle" class="dim">一個 group 的 cluster 清單</text>
+<path class="ln" d="M95 100 L95 180" marker-end="url(#g7-a)"/>
+<rect class="hi" x="290" y="40" width="170" height="60" rx="6"/>
+<text x="375.0" y="66.0" text-anchor="middle">Node queue</text>
+<text x="375.0" y="83.0" text-anchor="middle" class="dim">待測節點</text>
+<rect class="hi" x="290" y="180" width="170" height="60" rx="6"/>
+<text x="375.0" y="206.0" text-anchor="middle">Cluster queue</text>
+<text x="375.0" y="223.0" text-anchor="middle" class="dim">64 個一批</text>
+<rect class="box" x="570" y="110" width="170" height="60" rx="6"/>
+<text x="655.0" y="136.0" text-anchor="middle">worker threads</text>
+<text x="655.0" y="153.0" text-anchor="middle" class="dim">一次 dispatch 重複取工作</text>
+<path class="ln" d="M180 70 L290 70" marker-end="url(#g7-a)"/>
+<text x="235" y="62" text-anchor="middle" class="dim">根節點</text>
+<path class="ln" d="M460 70 L655 70 L655 110" marker-end="url(#g7-a)"/>
+<text x="560" y="62" text-anchor="middle" class="dim">dequeue 後測試</text>
+<path class="ln" d="M600 110 L460 90" marker-end="url(#g7-a)"/>
+<text x="505" y="122" text-anchor="middle" class="dim">通過的子節點回填</text>
+<path class="ln" d="M600 170 L460 200" marker-end="url(#g7-a)"/>
+<text x="520" y="175" text-anchor="middle" class="dim">通過的葉</text>
+<path class="ln" d="M460 222 L655 222 L655 170" marker-end="url(#g7-a)"/>
+<text x="560" y="238" text-anchor="middle" class="dim">沒節點可做時先做 cluster</text>
+<path class="ln" d="M740 140 L790 140 L790 250" marker-end="url(#g7-a)"/>
+<rect class="box" x="690" y="250" width="160" height="40" rx="6"/>
+<text x="770.0" y="274.5" text-anchor="middle">可見 cluster 清單</text>
+</svg>
+</div>
+<figcaption>圖 7:ParentError 已經夠小的整棵子樹直接丟掉(代表「太細,不需要」)。2021 年版用單次 dispatch 的 persistent threads;PC 上後來改回 multipass,見內文。</figcaption>
+</figure>
+<p>逐層 indirect dispatch 要在每層之間排空 GPU。2021 版改用「persistent threads」:一次 dispatch 足夠多的 thread,自己維護 MPMC job queue,簡報稱省 10–60%(典型約 25%)。這依賴 D3D/HLSL 沒有保證的排程行為。<a href="https://graphicrants.blogspot.com/2026/02/nanite-reyes.html">2026 年 Karis 補充</a>:PC 上已不再用於 cluster culling(支援負擔不划算),固定平台如主機仍使用。</p>
+
+<h2 id="occlusion">two-pass HZB occlusion</h2>
+<p>遮蔽測試是把 bounds 投成螢幕矩形,找矩形不超過 4×4 texel 的 HZB mip 做深度比較。問題是本幀還沒畫任何東西,HZB 從哪來?(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P17–P19、P75–P77</a>)</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 290" role="img" aria-label="Nanite two-pass HZB occlusion culling">
+<defs><marker id="g8-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text x="10" y="24" text-anchor="start" class="fa">Main pass</text>
+<rect class="box" x="10" y="36" width="190" height="62" rx="6"/>
+<text x="105.0" y="63.0" text-anchor="middle">用上一幀 HZB</text>
+<text x="105.0" y="80.0" text-anchor="middle" class="dim">搭配上一幀 transform 測</text>
+<rect class="hi" x="250" y="36" width="160" height="62" rx="6"/>
+<text x="330.0" y="63.0" text-anchor="middle">通過者 raster</text>
+<text x="330.0" y="80.0" text-anchor="middle" class="dim">寫 VisBuffer</text>
+<rect class="box" x="460" y="36" width="170" height="62" rx="6"/>
+<text x="545.0" y="63.0" text-anchor="middle">用目前深度</text>
+<text x="545.0" y="80.0" text-anchor="middle" class="dim">重建 HZB</text>
+<path class="ln" d="M200 67 L250 67" marker-end="url(#g8-a)"/>
+<text x="225" y="58" text-anchor="middle" class="dim">可見</text>
+<path class="ln" d="M410 67 L460 67" marker-end="url(#g8-a)"/>
+<text x="10" y="172" text-anchor="start" class="fa">Post pass</text>
+<rect class="box" x="10" y="184" width="190" height="62" rx="6"/>
+<text x="105.0" y="211.0" text-anchor="middle">剛才被判遮蔽的</text>
+<text x="105.0" y="228.0" text-anchor="middle" class="dim">instance/node/cluster</text>
+<rect class="box" x="250" y="184" width="160" height="62" rx="6"/>
+<text x="330.0" y="211.0" text-anchor="middle">用新 HZB 重測</text>
+<text x="330.0" y="228.0" text-anchor="middle" class="dim">目前 transform</text>
+<rect class="hi" x="460" y="184" width="170" height="62" rx="6"/>
+<text x="545.0" y="211.0" text-anchor="middle">新露出者 raster</text>
+<text x="545.0" y="228.0" text-anchor="middle" class="dim">補進 VisBuffer</text>
+<rect class="box" x="680" y="184" width="170" height="62" rx="6"/>
+<text x="765.0" y="211.0" text-anchor="middle">建完整 HZB</text>
+<text x="765.0" y="228.0" text-anchor="middle" class="dim">留給下一幀</text>
+<path class="ln" d="M105 98 L105 184" marker-end="url(#g8-a)"/>
+<text x="113" y="140" text-anchor="start" class="dim">遮蔽清單</text>
+<path class="ln" d="M200 215 L250 215" marker-end="url(#g8-a)"/>
+<path class="ln" d="M410 215 L460 215" marker-end="url(#g8-a)"/>
+<path class="ln" d="M630 215 L680 215" marker-end="url(#g8-a)"/>
+<path class="ln" d="M545 98 L545 140 L330 140 L330 184" marker-end="url(#g8-a)"/>
+<text x="437" y="132" text-anchor="middle" class="dim">新 HZB</text>
+<path class="ln dash" d="M765 184 L765 14 L105 14 L105 36" marker-end="url(#g8-a)"/>
+<text x="690" y="34" text-anchor="middle" class="dim">下一幀</text>
+</svg>
+</div>
+<figcaption>圖 8:不重投影舊深度(會破洞),而是拿「現在選到的 cluster」用舊矩陣測舊 HZB,再用新 HZB 補救誤判。frustum 與 LOD 剔除只在第一輪做。</figcaption>
+</figure>
+<p>假設「上一幀看得到的,這一幀大多仍看得到」。因 LOD 與串流會讓上一幀的 cluster 清單失效,Nanite 不追蹤清單,而是直接問「這個 cluster 在上一幀會不會可見」。第二輪通常只占很小工作量;鏡頭瞬切或劇烈變化時最差。作者也指出依賴上一幀深度是 Nanite 的一大缺點,且沒有逐三角形或逐像素的遮蔽剔除。</p>
+
+<h2 id="raster">軟體 rasterizer 與硬體 rasterizer</h2>
+<p>硬體光柵化器為「大三角形、像素並行」設計(tile binning、2×2 quad、triangle setup 約每 clock 4 個),對微三角形很不利。Nanite 用 compute shader 反過來做「三角形並行」:threadgroup 128,先每 thread 一個頂點轉換存 groupshared,再每 thread 一個三角形直接掃 bounding rect(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P80–P90</a>)。</p>
+<pre><code>// Karis 2021 簡報 P86 的 micropolygon 內迴圈(略簡)
+for (uint y = MinPixel.y; y &lt; MaxPixel.y; y++) {
+    float CX0 = CY0, CX1 = CY1, CX2 = CY2, ZX = ZY;
+    for (uint x = MinPixel.x; x &lt; MaxPixel.x; x++) {
+        if (min3(CX0, CX1, CX2) &gt;= 0)
+            WritePixel(PixelValue, uint2(x, y), ZX);   // InterlockedMax 64-bit
+        CX0 -= Edge01.y; CX1 -= Edge12.y; CX2 -= Edge20.y; ZX += GradZ.x;
+    }
+    CY0 += Edge01.x; CY1 += Edge12.x; CY2 += Edge20.x; ZY += GradZ.y;
+}</code></pre>
+<ul>
+<li>沒有 ROP 與 depth test,改用 64-bit <code>InterlockedMax</code>:深度放高位元,最大值勝出同時完成深度測試與寫入(reversed-Z)。</li>
+<li>逐 cluster 選 SW 或 HW:三角形邊長小於約 32 px 走 SW(大一點時改用解 x 區間的 scanline 版);大三角形與需要 near-plane clipping 的走 HW。2021 量測 SW 平均比當時最快的 primitive shader 路徑快 3 倍。</li>
+<li>HW 路徑也不綁 render target,一樣用 atomic 寫 UAV,兩者 raster 規則一致,接縫不漏像素。</li>
+<li>為什麼快?<a href="https://graphicrants.blogspot.com/2026/03/variable-sized-work.html">作者 2026 年的解釋</a>:核心是資料搬移。硬體要把 setup 結果存起來再 binning 分派;SW 版像素工作太少,直接寫完,狀態不離開暫存器。</li>
+</ul>
+
+<h2 id="visbuffer">visibility buffer 與 deferred material</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 300" role="img" aria-label="visibility buffer 的 64 位元格式與解碼流程">
+<defs><marker id="g9-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text x="10" y="24" text-anchor="start">每像素一個 64-bit 值,用 atomic max 寫入</text>
+<rect class="hi" x="10" y="36" width="360" height="50" rx="6"/>
+<text x="190.0" y="65.5" text-anchor="middle">depth(高位元,決定誰贏)</text>
+<rect class="box" x="370" y="36" width="300" height="50" rx="6"/>
+<text x="520.0" y="65.5" text-anchor="middle">visible cluster index</text>
+<rect class="box" x="670" y="36" width="180" height="50" rx="6"/>
+<text x="760.0" y="65.5" text-anchor="middle">triangle index</text>
+<text x="100" y="106" text-anchor="start" class="dim">2021 簡報切法 30 + 27 + 7 bits;2024 簡報描述為 32-bit depth + 32-bit ID</text>
+<rect class="box" x="10" y="140" width="148" height="60" rx="6"/>
+<text x="84.0" y="166.0" text-anchor="middle">讀 VisBuffer</text>
+<text x="84.0" y="183.0" text-anchor="middle" class="dim">像素座標</text>
+<rect class="box" x="184" y="140" width="148" height="60" rx="6"/>
+<text x="258.0" y="166.0" text-anchor="middle">查 cluster</text>
+<text x="258.0" y="183.0" text-anchor="middle" class="dim">得 instance 與材質</text>
+<rect class="box" x="358" y="140" width="148" height="60" rx="6"/>
+<text x="432.0" y="166.0" text-anchor="middle">取 3 個頂點</text>
+<text x="432.0" y="183.0" text-anchor="middle" class="dim">轉到螢幕空間</text>
+<rect class="box" x="532" y="140" width="148" height="60" rx="6"/>
+<text x="606.0" y="166.0" text-anchor="middle">算重心座標</text>
+<text x="606.0" y="183.0" text-anchor="middle" class="dim">與解析 UV 導數</text>
+<path class="ln" d="M158 170 L184 170" marker-end="url(#g9-a)"/>
+<path class="ln" d="M332 170 L358 170" marker-end="url(#g9-a)"/>
+<path class="ln" d="M506 170 L532 170" marker-end="url(#g9-a)"/>
+<rect class="hi" x="706" y="140" width="144" height="60" rx="6"/>
+<text x="778.0" y="166.0" text-anchor="middle">跑材質圖</text>
+<text x="778.0" y="183.0" text-anchor="middle" class="dim">寫 GBuffer</text>
+<path class="ln" d="M680 170 L706 170" marker-end="url(#g9-a)"/>
+<path class="ln" d="M84 86 L84 140" marker-end="url(#g9-a)"/>
+<rect class="box" x="184" y="230" width="470" height="50" rx="6"/>
+<text x="419.0" y="259.5" text-anchor="middle">材質只算「最後可見」的像素,與 raster 時的重疊無關</text>
+</svg>
+</div>
+<figcaption>圖 9:可見性與材質解耦。raster 階段只回答「這個像素看到哪個三角形」。</figcaption>
+</figure>
+<p>好處:raster 期間不切 shader、材質零 overdraw、不需 depth prepass、沒有微三角形的材質 quad overdraw。UE 仍寫進 GBuffer,讓既有 deferred renderer 不必知道 Nanite(<a href="https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf">Wihlidal P11</a>)。材質 pass 不能用硬體 ddx/ddy 跨三角形(會跨到深度斷層與 UV seam),所以沿材質圖用 chain rule 算<b>解析導數</b>改用 <code>SampleGrad</code>,額外成本約 2%;Custom HLSL、相依貼圖讀取、顯式 ddx/ddy 退回 finite difference。</p>
+<p>材質派發演進:5.0 是每種材質一個全螢幕(分 tile)draw,用 material depth 做 depth-equal 測試;後來改為 <b>shading bin</b>,以 count/reserve/scatter 三步把像素依材質分堆,再每個 bin 一次 indirect compute dispatch(<a href="https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf">GDC 2024</a>)。結論:<b>材質種類數仍有成本</b>,因為每個場景內活躍的 bin 都要由 CPU 發出 dispatch。</p>
+
+<h2 id="programmable">programmable raster:masked、WPO 等</h2>
+<p>5.0 的 rasterizer 是寫死的,所以 masked、two-sided、PDO、WPO 都不能用。5.1 起讓 raster 也能執行材質圖:可見 cluster 先做 <b>raster binning</b>(classify、reserve、scatter),每個「shader + state」組合一個 raster bin;一個 cluster 含多材質時會被光柵化多次並各自過濾三角形(<a href="https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf">P28–P45</a>)。</p>
+<ul>
+<li>Masked:在 compute 裡呼叫材質的 mask 函式,被裁掉就跳過 atomic write。官方指引:比 opaque 貴很多,被遮掉的像素成本幾乎等同畫出來的;Nanite 下<b>實體葉片幾何常勝過 alpha 卡片</b>(<a href="https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content">內容指引</a>)。</li>
+<li>WPO:逐 cluster 剔除需要 bounds,材質要設 <b>Max World Position Offset Displacement</b> 夾住位移;設太大剔除就失效。頂點越多 WPO 越貴。可用 Evaluate WPO 視覺化查誰在算。</li>
+<li>Vertex Interpolator 與 Custom UVs 可用,但每像素會算三次(官方主頁)。</li>
+</ul>
+
+<h2 id="streaming">streaming 與壓縮</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 300" role="img" aria-label="Nanite page 串流迴圈">
+<defs><marker id="g10-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="hi" x="10" y="30" width="200" height="62" rx="6"/>
+<text x="110.0" y="57.0" text-anchor="middle">GPU 剔除遍歷</text>
+<text x="110.0" y="74.0" text-anchor="middle" class="dim">full hierarchy 常駐</text>
+<rect class="box" x="330" y="30" width="200" height="62" rx="6"/>
+<text x="430.0" y="57.0" text-anchor="middle">CPU 非同步回讀</text>
+<text x="430.0" y="74.0" text-anchor="middle" class="dim">補 DAG 依賴、排優先序</text>
+<rect class="box" x="650" y="30" width="200" height="62" rx="6"/>
+<text x="750.0" y="57.0" text-anchor="middle">磁碟(SSD)</text>
+<text x="750.0" y="74.0" text-anchor="middle" class="dim">固定大小 page</text>
+<path class="ln" d="M210 61 L330 61" marker-end="url(#g10-a)"/>
+<text x="270" y="52" text-anchor="middle" class="dim">請求+LOD error</text>
+<path class="ln" d="M530 61 L650 61" marker-end="url(#g10-a)"/>
+<text x="590" y="52" text-anchor="middle" class="dim">IO 請求</text>
+<rect class="box" x="650" y="190" width="200" height="62" rx="6"/>
+<text x="750.0" y="217.0" text-anchor="middle">解壓與 transcode</text>
+<text x="750.0" y="234.0" text-anchor="middle" class="dim">LZ 再 GPU compute</text>
+<path class="ln" d="M750 92 L750 190" marker-end="url(#g10-a)"/>
+<text x="742" y="145" text-anchor="end" class="dim">讀入</text>
+<rect class="box" x="330" y="190" width="200" height="62" rx="6"/>
+<text x="430.0" y="217.0" text-anchor="middle">安裝 page、修指標</text>
+<text x="430.0" y="234.0" text-anchor="middle" class="dim">標記/取消 leaf</text>
+<path class="ln" d="M650 221 L530 221" marker-end="url(#g10-a)"/>
+<rect class="hi" x="10" y="190" width="200" height="62" rx="6"/>
+<text x="110.0" y="217.0" text-anchor="middle">GPU page buffer</text>
+<text x="110.0" y="234.0" text-anchor="middle" class="dim">root page 永遠常駐</text>
+<path class="ln" d="M330 221 L210 221" marker-end="url(#g10-a)"/>
+<path class="ln" d="M110 190 L110 92" marker-end="url(#g10-a)"/>
+<text x="118" y="145" text-anchor="start" class="dim">下一次遍歷看得到</text>
+<text x="430" y="285" text-anchor="middle">任何時刻已載入的部分都必須是 DAG 的合法 cut,否則會破面</text>
+</svg>
+</div>
+<figcaption>圖 10:概念類似 virtual texturing,但最小可啟用單位是整個 cluster group,且要維持父子依賴。</figcaption>
+</figure>
+<ul>
+<li>串流粒度:group(子代要整組到齊才能取代父代)。page 固定大小避免碎片;group 可拆 part 跨連續 page,128 KB page 平均浪費約 1 KB。</li>
+<li>cluster hierarchy 中介資料常駐,所以遍歷能看到「還沒載入的層」,一次請求到目標層,不必逐層等 IO。</li>
+<li>池大小:<code>r.Nanite.Streaming.StreamingPoolSize</code>。官方建議執行期放在 SSD。</li>
+<li><b>記憶體格式</b>(可隨機存取):每 cluster 自訂位元寬的量化頂點、三角形約 17 bits、normal 用 octahedral、tangent 0 bit(從 UV 梯度推;官方有 Explicit Tangents 選項,約多 10%)。</li>
+<li><b>磁碟格式</b>:假設再經 LZ,先做 byte 對齊與重排;約 30% 頂點改成參照同頁或父頁;拓撲用 generalized triangle strip 約 5 bits/三角形;載入時由 GPU transcode(2021:PS5 約 50 GB/s)。</li>
+<li>大小:2021 demo 原始浮點 25.90 GB → 記憶體格式 7.67 GB → 磁碟 4.61 GB,即 5.6 B/Nanite 三角形、11.4 B/輸入三角形(100 萬輸入三角形約 10.9 MB)。官方文件另一樣本(Valley of the Ancients)平均約 14.4 B/輸入三角形。</li>
+<li><b>Fallback mesh</b>:不支援 Nanite 的平台、complex collision、lightmap、預設的 ray tracing 都用這顆簡化版,由 Fallback Triangle Percent / Fallback Relative Error 控制。<code>Keep Triangle Percent</code>、<code>Trim Relative Error</code> 只省磁碟,不是執行期效能旋鈕。</li>
+</ul>
+<p>2021 demo 的效能參考(約 1400p 內部解析度、PS5):4.33 億三角形場景每幀實際光柵化約 2,500 萬,VisBuffer 約 2.5 ms、材質約 2 ms,CPU 幾乎為零(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P109–P110</a>)。那是靜態不透明場景,不能直接外推。</p>
+<p>陰影:Virtual Shadow Maps 以 Nanite 的 multi-view 一次畫多個 shadow view,只畫螢幕會取樣到的 page,LOD 依 shadow texel 決定(詳見光照章)。</p>
+
+<h2 id="tess">Nanite Tessellation 與 displacement</h2>
+<p>官方有兩條路:<b>static displacement</b>(匯入/建置時離線自適應細分後烘進 Nanite mesh)與 <b>tessellation</b>(執行期依材質 Displacement 輸出動態細分)。後者等於一個即時 Reyes。</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 320" role="img" aria-label="Nanite Tessellation 在既有管線後追加的階段">
+<defs><marker id="g11-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="10" y="30" width="170" height="62" rx="6"/>
+<text x="95.0" y="57.0" text-anchor="middle">Cluster cull</text>
+<text x="95.0" y="74.0" text-anchor="middle" class="dim">與原本相同</text>
+<rect class="hi" x="250" y="30" width="190" height="62" rx="6"/>
+<text x="345.0" y="57.0" text-anchor="middle">ClusterRasterize</text>
+<text x="345.0" y="74.0" text-anchor="middle" class="dim">逐三角形算 TessFactor</text>
+<path class="ln" d="M180 61 L250 61" marker-end="url(#g11-a)"/>
+<rect class="box" x="660" y="30" width="190" height="62" rx="6"/>
+<text x="755.0" y="57.0" text-anchor="middle">直接光柵化</text>
+<text x="755.0" y="74.0" text-anchor="middle" class="dim">位移後的原三角形</text>
+<path class="ln" d="M440 61 L660 61" marker-end="url(#g11-a)"/>
+<text x="550" y="52" text-anchor="middle" class="dim">TessFactor ≤ 1</text>
+<rect class="hi" x="250" y="180" width="190" height="62" rx="6"/>
+<text x="345.0" y="207.0" text-anchor="middle">PatchSplit</text>
+<text x="345.0" y="224.0" text-anchor="middle" class="dim">剔除並遞迴切分</text>
+<rect class="hi" x="660" y="180" width="190" height="62" rx="6"/>
+<text x="755.0" y="207.0" text-anchor="middle">PatchRasterize</text>
+<text x="755.0" y="224.0" text-anchor="middle" class="dim">查表 dice、算位移</text>
+<path class="ln" d="M345 92 L345 180" marker-end="url(#g11-a)"/>
+<text x="337" y="140" text-anchor="end" class="dim">太大:split</text>
+<path class="ln" d="M440 75 L700 180" marker-end="url(#g11-a)"/>
+<text x="595" y="120" text-anchor="start" class="dim">可直接 dice</text>
+<path class="ln" d="M440 211 L660 211" marker-end="url(#g11-a)"/>
+<text x="550" y="202" text-anchor="middle" class="dim">夠小:dice</text>
+<path class="ln" d="M390 242 L390 272 L300 272 L300 242" marker-end="url(#g11-a)"/>
+<text x="345" y="290" text-anchor="middle" class="dim">仍太大就再切</text>
+<text x="755" y="268" text-anchor="middle" class="dim">只走軟體光柵化</text>
+<text x="755" y="288" text-anchor="middle" class="dim">預設 DiceRate 2 px</text>
+</svg>
+</div>
+<figcaption>圖 11:依 <a href="https://graphicrants.blogspot.com/2026/02/nanite-reyes.html">Nanite + Reyes</a>(Karis, 2026)重畫。Nanite 的簡化與這裡的放大同時作用在同一顆 mesh。</figcaption>
+</figure>
+<ul>
+<li><b>為什麼不合成 cluster 快取起來</b>:位移函式是任意 shader,誤差無法預知,也失去 QEM 依內容調整三角形密度的優勢(<a href="https://graphicrants.blogspot.com/2026/02/possible-approaches-for-tessellation.html">作者說明</a>)。</li>
+<li><b>不裂</b>:每條邊的 TessFactor 只由該邊資料決定(投影後的未位移長度除以 DiceRate);細分拓撲查預先用 remeshing 算好的 Tessellation Table,邊界重心座標做對稱量化(<a href="https://graphicrants.blogspot.com/2026/02/how-to-tessellate.html">How to tessellate</a>)。作者量測 dice 出的三角形只有 D3D 式均勻拓撲的 69%。</li>
+<li>但<b>位移訊號本身不連續</b>(UV seam、非平滑頂點屬性)仍會裂,官方指引寫明目前沒有 crack-free displacement 解法。兩者是不同層次的裂縫。</li>
+<li>啟用:<code>r.Nanite.AllowTessellation=1</code>(專案 ini,唯讀),再用 <code>r.Nanite.Tessellation</code> 切換,mesh 端開啟 tessellation。</li>
+<li>材質:<b>Magnitude</b> 同時決定剔除 bounds,越小越好,讓 Displacement 用滿 0–1;<b>Center</b> 0.5 表雙向、0 表只往外推。bounds 灌水是最常見的效能錯誤。</li>
+<li>位移不改著色法線,要配 normal map;opacity mask 只在 dice 後三角形的解析度生效。</li>
+<li>只走 SW raster:near plane 交叉的三角形直接剔除;位移劇烈、拉長超過 64 px 的三角形會被夾住而看到撕裂。</li>
+</ul>
+
+<h2 id="foliage">植被:aggregate geometry 與 Nanite Foliage</h2>
+<p>草、葉、毛髮是大量小而不相連的東西:簡化器很難在不掉面積的前提下合併(遠看樹冠變稀)、孔洞讓 cluster 級遮蔽剔除失效、overdraw 上升。官方指引直接說密林可能比同三角形數的實心形狀慢。</p>
+<ul>
+<li>基本做法:開 <b>Preserve Area</b>(只給植被;把簡化損失的面積分回開放邊界)、用幾何葉片取代 masked 卡片、限制 WPO 距離。</li>
+<li>meshoptimizer 的 <code>simplify_dilate_borders</code> 是同一想法的公開實作:外推開放邊界補面積。</li>
+</ul>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 290" role="img" aria-label="Nanite Foliage 的三個組成">
+<defs><marker id="g12-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="hi" x="10" y="40" width="250" height="70" rx="6"/>
+<text x="135.0" y="71.0" text-anchor="middle">Nanite Assemblies</text>
+<text x="135.0" y="88.0" text-anchor="middle" class="dim">枝葉零件在樹上做 instancing</text>
+<rect class="hi" x="305" y="40" width="250" height="70" rx="6"/>
+<text x="430.0" y="71.0" text-anchor="middle">Nanite Skinning</text>
+<text x="430.0" y="88.0" text-anchor="middle" class="dim">骨架驅動風,取代 WPO</text>
+<rect class="hi" x="600" y="40" width="250" height="70" rx="6"/>
+<text x="725.0" y="71.0" text-anchor="middle">Nanite Voxels</text>
+<text x="725.0" y="88.0" text-anchor="middle" class="dim">遠處三角形改成 voxel</text>
+<rect class="box" x="10" y="180" width="250" height="60" rx="6"/>
+<text x="135.0" y="206.0" text-anchor="middle">解決:磁碟與串流體積</text>
+<text x="135.0" y="223.0" text-anchor="middle" class="dim">零件幾何不重複儲存</text>
+<rect class="box" x="305" y="180" width="250" height="60" rx="6"/>
+<text x="430.0" y="206.0" text-anchor="middle">解決:bounds 膨脹</text>
+<text x="430.0" y="223.0" text-anchor="middle" class="dim">不需 programmable raster bin</text>
+<rect class="box" x="600" y="180" width="250" height="60" rx="6"/>
+<text x="725.0" y="206.0" text-anchor="middle">解決:樹冠遠看變稀疏</text>
+<text x="725.0" y="223.0" text-anchor="middle" class="dim">保留覆蓋率與法線分布</text>
+<path class="ln" d="M135 110 L135 180" marker-end="url(#g12-a)"/>
+<path class="ln" d="M430 110 L430 180" marker-end="url(#g12-a)"/>
+<path class="ln" d="M725 110 L725 180" marker-end="url(#g12-a)"/>
+<text x="430" y="274" text-anchor="middle" class="fx">狀態:UE 5.7 引入,5.9 文件仍標 Experimental</text>
+</svg>
+</div>
+<figcaption>圖 12:aggregate geometry(葉、草)是原版 Nanite 的弱項,Foliage 用三個機制分別補。</figcaption>
+</figure>
+<p>Nanite Foliage(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage">官方</a>,Project Settings &gt; Rendering 開啟後重啟編輯器):</p>
+<ul>
+<li><b>Assemblies</b>:最多 65k 個零件 instance,transform 在 cluster culling 時計算。Witcher 4 demo 數字:最大樹的 UASSET 約 3.5 GB → 29 MB,單一視角串流 36 MB → 2.7 MB,約 50 萬棵、每棵 100 萬到 1,000 萬多邊形。不支援巢狀;跨 assembly 不共享零件資料;skeletal 零件只以 bind pose 呈現(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-assemblies">官方</a>)。</li>
+<li><b>Voxels</b>:mesh 設定 Shape Preservation 選 Voxelize;cluster 最多 128 個 4×4×4 brick,當 voxel 的簡化誤差比三角形小時自動切換。著色用 voxel 內法線分布做隨機取樣,分布暫存在 vertex color alpha(會覆蓋原資料)。</li>
+<li><b>Skinning</b>:風改由骨架驅動,約 10 萬根更新中的骨頭約 0.1 ms GPU;<code>r.Skinning.DefaultAnimationMinScreenSize</code> 預設 0.1,小於此螢幕比例停動畫。Dynamic Wind plugin 目前只有全域風向、無碰撞互動。VSM 下遠處一定要停動畫。</li>
+</ul>
+
+<h2 id="skeletal">Skeletal mesh 支援現況</h2>
+<p>5.9 官方主頁列出 Nanite Skeletal Mesh:支援 VSM、每 mesh 一次 draw call、搭配 animation bank 做 instancing;<b>沒有幾何 LOD 手動層(由 Nanite 處理),但仍用 animation LOD</b>;morph target 不支援。5.8 公告回覆中有使用者回報 hardware ray tracing 下 skinned mesh 不進 Lumen scene(社群回報,未經 Epic 確認),導入前要實測。</p>
+
+<h2 id="limits">限制、不適用情境與 overdraw</h2>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th>現況(5.9 官方文件)</th></tr></thead>
+<tbody>
+<tr><td>Blend mode</td><td>只有 Opaque、Masked;translucent 與 mesh decal 不行(projected decal 可)</td></tr>
+<tr><td>Rendering path</td><td>不支援 forward、VR stereo、MSAA、lighting channels</td></tr>
+<tr><td>剔除設定</td><td>不支援 distance culling 與 minimum screen radius</td></tr>
+<tr><td>變形</td><td>剛體變換可;WPO 有限制;morph target 不支援</td></tr>
+<tr><td>數量</td><td>串流中 instance 硬上限 1,600 萬</td></tr>
+<tr><td>平台</td><td>現行主機與桌機、DirectX 12 SM6;5.9 實驗性的 Web 平台不支援</td></tr>
+<tr><td>Ray tracing</td><td>預設用 fallback mesh;原生 Nanite RT 實驗中,<code>r.RayTracing.Nanite.CLASBufferSize</code> 預設 512 MB</td></tr>
+<tr><td>其他</td><td>Wireframe 勾選不支援;Custom expression 可能因沒有解析導數而出現瑕疵</td></tr>
+</tbody>
+</table></div>
+<h3>overdraw 為什麼還是敵人</h3>
+<p>剔除只到 cluster 級,且沒有逐像素 early-Z。以下情況成本上升(<a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P93–P94</a>):彼此距離小於 cluster 包圍盒的重疊表面、滿是小孔的表面、很大的三角形(大 cluster 剔除粗)、快速移動。典型內容錯誤是「把很多片貼在一起的石塊互相穿插堆牆」,遠處深度分不開就兩層都畫。反直覺:低面數大三角形有時比細分過的更慢。</p>
+<h3>其他容易踩的坑</h3>
+<ul>
+<li><b>硬邊/faceted normal</b>:頂點無法共享,資料與成本上升;官方建議注意 vertex 對 triangle 比達 2:1 以上的資產。硬表面刻意的硬邊沒問題。</li>
+<li><b>instance 數</b>:遠處每個 instance 至少一個 root cluster;記憶體線性成長(1,000 萬個 float4x3 約 457 MB)。仍需要合併的遠景代理。</li>
+<li><b>spline/變形 mesh</b>:用 Max Edge Length Factor 避免簡化後三角形太長。</li>
+</ul>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 420" role="img" aria-label="是否使用 Nanite 的決策樹">
+<defs><marker id="g13-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="20" y="14" width="380" height="44" rx="6"/>
+<text x="210.0" y="40.5" text-anchor="middle">需要 translucent、forward、MSAA 或 VR stereo?</text>
+<rect class="box" x="500" y="14" width="340" height="44" rx="6"/>
+<text x="670.0" y="40.5" text-anchor="middle">改走傳統 LOD 管線</text>
+<path class="ln" d="M400 36 L500 36" marker-end="url(#g13-a)"/>
+<text x="450" y="28" text-anchor="middle" class="fx">是</text>
+<path class="ln" d="M210 58 L210 82" marker-end="url(#g13-a)"/>
+<text x="220" y="75" text-anchor="start" class="dim">否</text>
+<rect class="box" x="20" y="82" width="380" height="44" rx="6"/>
+<text x="210.0" y="108.5" text-anchor="middle">靠 morph target 變形?</text>
+<rect class="box" x="500" y="82" width="340" height="44" rx="6"/>
+<text x="670.0" y="108.5" text-anchor="middle">該 mesh 保留 skeletal mesh LOD</text>
+<path class="ln" d="M400 104 L500 104" marker-end="url(#g13-a)"/>
+<text x="450" y="96" text-anchor="middle" class="fx">是</text>
+<path class="ln" d="M210 126 L210 150" marker-end="url(#g13-a)"/>
+<text x="220" y="143" text-anchor="start" class="dim">否</text>
+<rect class="box" x="20" y="150" width="380" height="44" rx="6"/>
+<text x="210.0" y="176.5" text-anchor="middle">大片 masked 卡片葉子或多層貼近表面?</text>
+<rect class="box" x="500" y="150" width="340" height="44" rx="6"/>
+<text x="670.0" y="176.5" text-anchor="middle">改用幾何葉片或 Foliage,量 Overdraw</text>
+<path class="ln" d="M400 172 L500 172" marker-end="url(#g13-a)"/>
+<text x="450" y="164" text-anchor="middle" class="fx">是</text>
+<path class="ln" d="M210 194 L210 218" marker-end="url(#g13-a)"/>
+<text x="220" y="211" text-anchor="start" class="dim">否</text>
+<rect class="box" x="20" y="218" width="380" height="44" rx="6"/>
+<text x="210.0" y="244.5" text-anchor="middle">大幅 WPO 或位移?</text>
+<rect class="box" x="500" y="218" width="340" height="44" rx="6"/>
+<text x="670.0" y="244.5" text-anchor="middle">壓低 Max Displacement 再量測</text>
+<path class="ln" d="M400 240 L500 240" marker-end="url(#g13-a)"/>
+<text x="450" y="232" text-anchor="middle" class="fx">是</text>
+<path class="ln" d="M210 262 L210 286" marker-end="url(#g13-a)"/>
+<text x="220" y="279" text-anchor="start" class="dim">否</text>
+<rect class="box" x="20" y="286" width="380" height="44" rx="6"/>
+<text x="210.0" y="312.5" text-anchor="middle">目標硬體不支援 DX12 SM6 等級功能?</text>
+<rect class="box" x="500" y="286" width="340" height="44" rx="6"/>
+<text x="670.0" y="312.5" text-anchor="middle">靠 fallback mesh 或傳統 LOD</text>
+<path class="ln" d="M400 308 L500 308" marker-end="url(#g13-a)"/>
+<text x="450" y="300" text-anchor="middle" class="fx">是</text>
+<path class="ln" d="M210 330 L210 354" marker-end="url(#g13-a)"/>
+<text x="220" y="347" text-anchor="start" class="dim">否</text>
+<rect class="hi" x="20" y="354" width="380" height="50" rx="6"/>
+<text x="210.0" y="383.5" text-anchor="middle">開 Nanite,用 Visualize 與 GPU profiler 驗證</text>
+</svg>
+</div>
+<figcaption>圖 13:起手判斷用的決策樹,綜合官方限制與內容指引;最後一律以量測為準。</figcaption>
+</figure>
+
+<h2 id="worldpartition">World Partition 與 HLOD</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 320" role="img" aria-label="World Partition 的格子、載入範圍與 HLOD">
+<defs><marker id="g14-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="20" y="20" width="52" height="52" rx="6"/>
+<rect class="box" x="20" y="76" width="52" height="52" rx="6"/>
+<rect class="hi" x="20" y="132" width="52" height="52" rx="6"/>
+<rect class="box" x="20" y="188" width="52" height="52" rx="6"/>
+<rect class="box" x="20" y="244" width="52" height="52" rx="6"/>
+<rect class="box" x="76" y="20" width="52" height="52" rx="6"/>
+<rect class="hi" x="76" y="76" width="52" height="52" rx="6"/>
+<rect class="hi" x="76" y="132" width="52" height="52" rx="6"/>
+<rect class="hi" x="76" y="188" width="52" height="52" rx="6"/>
+<rect class="box" x="76" y="244" width="52" height="52" rx="6"/>
+<rect class="hi" x="132" y="20" width="52" height="52" rx="6"/>
+<rect class="hi" x="132" y="76" width="52" height="52" rx="6"/>
+<rect class="hi" x="132" y="132" width="52" height="52" rx="6"/>
+<rect class="hi" x="132" y="188" width="52" height="52" rx="6"/>
+<rect class="hi" x="132" y="244" width="52" height="52" rx="6"/>
+<rect class="box" x="188" y="20" width="52" height="52" rx="6"/>
+<rect class="hi" x="188" y="76" width="52" height="52" rx="6"/>
+<rect class="hi" x="188" y="132" width="52" height="52" rx="6"/>
+<rect class="hi" x="188" y="188" width="52" height="52" rx="6"/>
+<rect class="box" x="188" y="244" width="52" height="52" rx="6"/>
+<rect class="box" x="244" y="20" width="52" height="52" rx="6"/>
+<rect class="box" x="244" y="76" width="52" height="52" rx="6"/>
+<rect class="hi" x="244" y="132" width="52" height="52" rx="6"/>
+<rect class="box" x="244" y="188" width="52" height="52" rx="6"/>
+<rect class="box" x="244" y="244" width="52" height="52" rx="6"/>
+<rect class="box" x="300" y="20" width="52" height="52" rx="6"/>
+<rect class="box" x="300" y="76" width="52" height="52" rx="6"/>
+<rect class="box" x="300" y="132" width="52" height="52" rx="6"/>
+<rect class="box" x="300" y="188" width="52" height="52" rx="6"/>
+<rect class="box" x="300" y="244" width="52" height="52" rx="6"/>
+<rect class="box" x="356" y="20" width="52" height="52" rx="6"/>
+<rect class="box" x="356" y="76" width="52" height="52" rx="6"/>
+<rect class="box" x="356" y="132" width="52" height="52" rx="6"/>
+<rect class="box" x="356" y="188" width="52" height="52" rx="6"/>
+<rect class="box" x="356" y="244" width="52" height="52" rx="6"/>
+<rect class="box" x="412" y="20" width="52" height="52" rx="6"/>
+<rect class="box" x="412" y="76" width="52" height="52" rx="6"/>
+<rect class="box" x="412" y="132" width="52" height="52" rx="6"/>
+<rect class="box" x="412" y="188" width="52" height="52" rx="6"/>
+<rect class="box" x="412" y="244" width="52" height="52" rx="6"/>
+<circle class="ln dash" cx="158" cy="158" r="128"/>
+<circle class="fa" cx="158" cy="158" r="7"/>
+<text x="158" y="182" text-anchor="middle" class="dim">玩家</text>
+<rect class="hi" x="520" y="30" width="320" height="62" rx="6"/>
+<text x="680.0" y="57.0" text-anchor="middle">範圍內 cell:Activated</text>
+<text x="680.0" y="74.0" text-anchor="middle" class="dim">載入、可見、tick、碰撞</text>
+<rect class="box" x="520" y="122" width="320" height="62" rx="6"/>
+<text x="680.0" y="149.0" text-anchor="middle">範圍外 cell:Unloaded</text>
+<text x="680.0" y="166.0" text-anchor="middle" class="dim">不占記憶體</text>
+<rect class="box" x="520" y="214" width="320" height="62" rx="6"/>
+<text x="680.0" y="241.0" text-anchor="middle">HLOD 代理物</text>
+<text x="680.0" y="258.0" text-anchor="middle" class="dim">cell 卸載時接手顯示遠景</text>
+<path class="ln" d="M470 60 L520 60" marker-end="url(#g14-a)"/>
+<path class="ln" d="M470 150 L520 150" marker-end="url(#g14-a)"/>
+<path class="ln" d="M680 184 L680 214" marker-end="url(#g14-a)"/>
+<text x="20" y="310" text-anchor="start" class="dim">預設 cell 12,800 cm、loading range 25,600 cm(可調)</text>
+</svg>
+</div>
+<figcaption>圖 14:World Partition 管「哪些 actor 在記憶體」,Nanite 管「已載入的幾何要畫多細」,兩者正交。格子與圓的比例為示意。</figcaption>
+</figure>
+<p>一個持久關卡、世界切成 cell,依 streaming source(預設 player controller)距離載入;cell 有 Unloaded、Loaded(在記憶體但不顯示不 tick)、Activated 三態。搭配 One File Per Actor 解決多人編輯衝突,Data Layer 可覆寫載入狀態(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine">官方</a>)。</p>
+<p>World Partition HLOD 是卸載 cell 的替身,離線以 <code>WorldPartitionHLODsBuilder</code> 建置,層類型有 Instancing(用最低 LOD 做 ISM,適合植被與 Nanite)、Merged Mesh、Simplified Mesh、Approximated Mesh(voxel 近似的水密網格,適合密集建築)、Custom。Nanite 平台上 cell 卸載預設多留 5 幀做 warm-up,避免代理物低解析度閃現(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine">官方</a>)。</p>
+
+<h2 id="vt">Virtual Texturing</h2>
+<p>幾何虛擬化的前身。貼圖切成 tile,只有取樣到的留在實體 cache,shader 經 page table 轉址(page table 機制為背景知識,可參考 van Waveren 的 Software Virtual Textures)。UE 有兩種(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine">官方</a>):</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>Streaming VT(SVT)</th><th>Runtime VT(RVT)</th></tr></thead>
+<tbody>
+<tr><td>texel 來源</td><td>cook 好、從磁碟載入</td><td>執行期由 GPU 產生</td></tr>
+<tr><td>適合</td><td>超大美術貼圖、UDIM、lightmap</td><td>landscape 分層材質、spline、decal、物件與地形混合</td></tr>
+</tbody>
+</table></div>
+<p>和 Nanite 的關係:VT 的取樣本來就用 <code>SampleGrad</code>,所以解析導數的成本很多已被吸收。</p>
+
+<h2 id="budget">美術端的 poly budget 怎麼變</h2>
+<div class="tw"><table>
+<thead><tr><th>面向</th><th>UE4 思維</th><th>Nanite 思維</th></tr></thead>
+<tbody>
+<tr><td>單一資產面數</td><td>嚴格上限,烘 normal map</td><td>可直接用高模;真正成本是磁碟、建置時間、匯入流程</td></tr>
+<tr><td>LOD</td><td>逐資產製作或自動簡化後檢查</td><td>不做手動 LOD;要顧 fallback mesh(碰撞、RT、低階平台)</td></tr>
+<tr><td>貼圖</td><td>每資產獨有高解析 normal</td><td>高模可改用共用 detail map,官方舉例總包體更小</td></tr>
+<tr><td>draw call</td><td>合併 mesh、atlas 材質</td><td>instancing 更自由;改成控材質與 raster bin 種類數</td></tr>
+<tr><td>遮蔽</td><td>靠整顆剔除</td><td>避免互穿堆疊;看 Overdraw 視圖</td></tr>
+<tr><td>植被</td><td>alpha 卡片 + billboard</td><td>幾何葉片、Preserve Area 或 Nanite Foliage</td></tr>
+<tr><td>雙平台</td><td>做低模,高階沿用</td><td>做高模會逼低階平台依賴 fallback;Epic 在 Fortnite 這類大跨度專案偏好做低中模再用位移放大</td></tr>
+</tbody>
+</table></div>
+<p>實務上的新預算表建議列:磁碟/下載大小(用約 11–14 B/輸入三角形估)、串流池、Nanite 可見 cluster 與 overdraw、raster/shading bin 數、instance 數、非 Nanite 三角形另計。(這是依上文整理的建議,不是官方規格。)</p>
+
+<h2 id="opensource">想讀程式碼:開源對照</h2>
+<p>UnrealEngine 原始碼本章未讀。兩個公開實作可以對照上面的演算法(都不是 Nanite 本身,參數不同):</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>meshoptimizer clusterlod.h</th><th>Bevy meshlet</th></tr></thead>
+<tbody>
+<tr><td>範圍</td><td>只做建置(與示範用 cut)</td><td>建置 + GPU 剔除 + SW/HW raster + 材質</td></tr>
+<tr><td>分群</td><td><code>meshopt_partitionClusters</code>,目標 16(可大到約 1/3)</td><td>目標每群 8 個 meshlet,依共享頂點</td></tr>
+<tr><td>簡化失敗</td><td>結果大於 85% 視為終點</td><td>保留超過 60% 就退回稍後重試</td></tr>
+<tr><td>誤差單調</td><td>子代 bounds 合併 + 取 max</td><td>group error 取 max(自身, 子代)</td></tr>
+<tr><td>軟體 raster</td><td>無</td><td><code>textureAtomicMax</code> 64-bit;需要 int64 atomic 支援</td></tr>
+<tr><td>連結</td><td><a href="https://github.com/zeux/meshoptimizer/blob/master/demo/clusterlod.h">原始碼</a></td><td><a href="https://github.com/bevyengine/bevy/tree/main/crates/bevy_pbr/src/meshlet">原始碼</a></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="practice">應用案例與動手實驗</h2>
+<p>以下未在本機執行過(本機沒有裝引擎);是依文件設計的實驗,請自行量測。共同工具:<code>stat unit</code>(背景知識)、Nanite 視覺化(Triangles、Clusters、Overdraw、Evaluate WPO)、<code>NaniteStats</code>。</p>
+<h3>實驗 1:證明「成本跟解析度走」</h3>
+<ol>
+<li>匯入一顆百萬面掃描模型,開 Nanite,複製 1、100、1,000 份。</li>
+<li>各情況記 <code>NaniteStats</code> 的可見 cluster 與三角形數;再用 <code>r.ScreenPercentage</code>(背景知識)改內部解析度 100 → 50。</li>
+<li>預期:增加份數時光柵化三角形成長遠小於線性;降解析度時明顯下降。拉到很遠時觀察是否被 instance 數主導。</li>
+</ol>
+<h3>實驗 2:overdraw 壓力測試</h3>
+<ol>
+<li>同一面牆做兩版:A 乾淨擺放,B 讓石塊大量互穿。</li>
+<li>切 Overdraw 視圖,比較 GPU 時間;再遠離鏡頭看 B 的差距是否擴大。</li>
+</ol>
+<h3>實驗 3:植被三版對照</h3>
+<p>同一棵樹做 masked 卡片、幾何葉片(開 Preserve Area)、Nanite Foliage + Voxelize 三版,各放 1,000 棵,量近中遠三個距離的時間與畫面密度;加上風之後比 WPO 與 Skinning。</p>
+<h3>實驗 4:位移 bounds 的代價</h3>
+<p>同一地面材質把 Magnitude 設成剛好值與 10 倍值(Displacement 輸出相應除以 10,畫面相同),比較 Clusters 視圖與 GPU 時間。</p>
+<h3>實驗 5:傳統管線基準</h3>
+<p>用 <code>r.Nanite 0</code> 關掉 Nanite(改畫 fallback,畫質不同,只看趨勢),搭配 <code>stat initviews</code>、<code>FreezeRendering</code> 觀察整顆剔除的粒度;World Partition 關卡用 <code>wp.Runtime.ToggleDrawRuntimeHash2D</code> 看 cell,<code>wp.Runtime.HLOD 0</code> 看 HLOD 貢獻。</p>
+<h3>實驗 6:不裝引擎也能做</h3>
+<p>clone meshoptimizer,用 CMake 開 <code>MESHOPT_BUILD_DEMO</code>,執行 <code>meshoptdemo -n your.obj</code> 會跑 cluster LOD 建置;設環境變數 <code>DUMP=-1</code> 輸出某視點的 cut(OBJ),<code>DUMP=2</code> 輸出第 2 層。試著把 <code>clusterlod.h</code> 的 <code>lockBoundary</code> 拿掉,觀察裂縫;再把 <code>bounds.error</code> 的 max 拿掉,觀察重疊或破洞。</p>
+
+<h2 id="verify">查證紀錄</h2>
+<div class="tw"><table>
+<thead><tr><th>主張</th><th>結果</th><th>依據</th></tr></thead>
+<tbody>
+<tr><td>目前最新版本是 UE 5.9(2026-12-10)</td><td><span class="tag ok">已核實</span></td><td><a href="https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274">5.9 公告</a></td></tr>
+<tr><td>cluster 128 三角形、group/merge/simplify/split、DAG、METIS</td><td><span class="tag ok">已核實</span></td><td><a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">Karis P45–P51</a></td></tr>
+<tr><td>cut 條件與誤差單調性</td><td><span class="tag ok">已核實</span></td><td><a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P63–P70</a>、<a href="https://github.com/zeux/meshoptimizer/blob/master/demo/clusterlod.h">clusterlod.h</a></td></tr>
+<tr><td>「Nanite 目標是像素大小的三角形」</td><td><span class="tag fix">需修正</span> 目標是約 1 像素的<b>誤差</b>,多數三角形不必是像素大小</td><td><a href="https://graphicrants.blogspot.com/2026/02/possible-approaches-for-tessellation.html">Karis 2026</a></td></tr>
+<tr><td>「Nanite 不支援 masked、WPO、skeletal、植被」</td><td><span class="tag fix">需修正</span> 這是 2021 年版限制,現已支援(植被新方案仍實驗中)</td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine">官方主頁</a>、<a href="https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf">GDC 2024</a></td></tr>
+<tr><td>「Nanite 用 persistent threads 做階層剔除」</td><td><span class="tag fix">需修正</span> PC 上已改回非 persistent 做法,主機仍使用</td><td><a href="https://graphicrants.blogspot.com/2026/02/nanite-reyes.html">Karis 2026</a></td></tr>
+<tr><td>軟體 raster 平均比硬體快約 3 倍;三角形邊長 32 px 以下走 SW</td><td><span class="tag ok">已核實</span>(2021 當時量測)</td><td><a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P81、P88</a></td></tr>
+<tr><td>磁碟 5.6 B/Nanite 三角形、11.4 B/輸入三角形;另一範例 14.4 B/輸入三角形</td><td><span class="tag ok">已核實</span>(兩個不同樣本)</td><td><a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P144</a>、<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-technical-details">Technical Details</a></td></tr>
+<tr><td>位移網格能完全無裂縫</td><td><span class="tag fix">需修正</span> 官方指引寫明目前沒有 crack-free displacement 解法(UV seam、非平滑屬性)</td><td><a href="https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content">內容指引</a></td></tr>
+<tr><td>Nanite Foliage 為 Experimental</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage">官方</a>、<a href="https://forums.unrealengine.com/t/unreal-engine-5-7-released/2673913">5.7 公告</a></td></tr>
+<tr><td>Nanite Skeletal Mesh 是哪一版引入、是否正式 Production-Ready</td><td><span class="tag unk">未能核實</span></td><td>5.5/5.7 release notes 抓不到相關段落;二手說法互相矛盾</td></tr>
+<tr><td><code>r.Nanite.MaxPixelsPerEdge</code> 的定義與預設值</td><td><span class="tag unk">未能核實</span></td><td>只見論壇使用,cvar 參考頁超過擷取長度;本章不列預設值</td></tr>
+<tr><td>UE4 端 LOD 相關 cvar(如 LOD 距離縮放)</td><td><span class="tag unk">未能核實</span></td><td>官方頁未列,本章不寫</td></tr>
+<tr><td>Epic 的 Fortnite Nanite 技術部落格內容</td><td><span class="tag unk">未能核實</span></td><td>unrealengine.com 回 403,未引用</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sources">來源</h2>
+<ol class="sources">
+<li><a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">Karis, Stubbe, Wihlidal,《Nanite: A Deep Dive》SIGGRAPH 2021</a>:PDF 全文含講者備註(155 頁)</li>
+<li><a href="https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf">Wihlidal,《Nanite GPU Driven Materials》GDC 2024</a>:PDF;讀 programmable raster 與 shading bin 部分</li>
+<li><a href="https://graphicrants.blogspot.com/2026/02/nanite-tessellation.html">Karis,Nanite Tessellation(部落格,2026-02)</a>:全文</li>
+<li><a href="https://graphicrants.blogspot.com/2026/02/possible-approaches-for-tessellation.html">Karis,Possible approaches for tessellation</a>:全文</li>
+<li><a href="https://graphicrants.blogspot.com/2026/02/how-to-tessellate.html">Karis,How to tessellate</a>:全文</li>
+<li><a href="https://graphicrants.blogspot.com/2026/02/nanite-reyes.html">Karis,Nanite + Reyes</a>:全文</li>
+<li><a href="https://graphicrants.blogspot.com/2026/03/variable-sized-work.html">Karis,Variable sized work(2026-03)</a>:全文</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine">官方:Nanite Virtualized Geometry</a>:內文(5.9)</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-technical-details">官方:Nanite Technical Details</a>:內文摘要</li>
+<li><a href="https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content">官方:Working with Nanite-Enabled Content</a>:內文摘要</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage">官方:Nanite Foliage</a>:內文</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-assemblies">官方:Nanite Assemblies</a>:內文</li>
+<li><a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes">官方:UE 5.9 Release Notes</a>:讀約前 20 萬字元中與幾何相關項目,末段約 1.7 萬字元未讀</li>
+<li><a href="https://forums.unrealengine.com/t/unreal-engine-5-7-released/2673913">Epic 論壇:UE 5.7 Released</a>:公告內文</li>
+<li><a href="https://forums.unrealengine.com/t/unreal-engine-5-8-released/2729274">Epic 論壇:UE 5.8 Released</a>:公告與回覆</li>
+<li><a href="https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274">Epic 論壇:UE 5.9 Released(2026-12-10)</a>:公告內文</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-lods-in-unreal-engine">官方:Creating and Using LODs</a>:內文</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine">官方:Instanced Static Mesh Component</a>:內文</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/hierarchical-level-of-detail-in-unreal-engine">官方:Hierarchical Level of Detail</a>:內文</li>
+<li><a href="https://dev.epicgames.com/documentation/unreal-engine/impostor-baker-plugin-in-unreal-engine">官方:Impostor Baker Plugin</a>:內文</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine">官方:Visibility and Occlusion Culling</a>:內文</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine">官方:World Partition</a>:內文</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine">官方:World Partition HLOD</a>:內文</li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine">官方:Virtual Texturing</a>:內文</li>
+<li><a href="https://github.com/zeux/meshoptimizer/blob/master/demo/clusterlod.h">zeux/meshoptimizer(commit 67a14bf,2026-12-12)</a>:clusterlod.h 全檔、nanite.cpp 部分;未編譯執行</li>
+<li><a href="https://github.com/bevyengine/bevy/tree/main/crates/bevy_pbr/src/meshlet">Bevy meshlet(commit 12d8cb5,2026-12-19)</a>:部分原始碼</li>
+</ol>
+</main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

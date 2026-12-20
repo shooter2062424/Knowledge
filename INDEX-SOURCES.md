@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**678 個 YouTube video id**、**255 個 arXiv 編號**,涵蓋 **502 篇**筆記。
+> 統計:**679 個 YouTube video id**、**255 個 arXiv 編號**,涵蓋 **503 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(678 部,依 video id 排序)
+## YouTube(679 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -91,6 +91,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `5oRyRPP49EE` | NVIDIA Kyber Galaxy:把 72 顆 GPU 的機櫃送上太空,重量、輻射、散熱三題各解到哪(Agent 煉金術士) | [knowledge/technology/ai-industry/nvidia-kyber-galaxy-space-gpu-rack-radiation-cooling-fcc-starmind-agent-alchemist.md](./knowledge/technology/ai-industry/nvidia-kyber-galaxy-space-gpu-rack-radiation-cooling-fcc-starmind-agent-alchemist.md) |
 | `5XeVLt9WejM` | AI 時代最被低估的技能:語音輸入,以及「把世界看成一場 context 轉換遊戲」 | [knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md](./knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md) |
 | `63_Y_8Cw7_U` | 別再叫 Claude「做專業一點」:把設計規則寫成 Skill,25 個技巧串成工作流 | [knowledge/technology/applied-ai/design/claude-design-25-tricks-design-rules-skill.md](./knowledge/technology/applied-ai/design/claude-design-25-tricks-design-rules-skill.md) |
+| `63KFrstqZf4` | UE4 到 UE5 渲染深度研究:Nanite、Lumen、VSM 與優化 | [knowledge/technology/game-dev/unreal-engine/unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm.md](./knowledge/technology/game-dev/unreal-engine/unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm.md) |
 | `68sqg_knJqk` | Bill Gates〈AI 動盪時代〉長文導讀：工作、機器人稅、雙面刃、陪伴與「Human Reserved」 | [knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md](./knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md) |
 | `6bvEcpm72W0` | 給非技術人員的部署:為什麼 localhost 傳給朋友打不開,以及三個問題選平台 | [knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md](./knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md) |
 | `6d9s_hmXQX0` | llmfit:下載前先算——你的電腦跑得動哪個本地大模型、跑多快 | [knowledge/technology/llm-internals/inference/llmfit-local-model-hardware-fit.md](./knowledge/technology/llm-internals/inference/llmfit-local-model-hardware-fit.md) |
