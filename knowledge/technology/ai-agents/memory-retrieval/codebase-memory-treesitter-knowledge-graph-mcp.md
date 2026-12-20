@@ -160,6 +160,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[llm-free-graph-rag-graphrag-zero-linearrag-2026]] — 文字語料上不靠 LLM 建圖的做法
 - [[tree-sitter]] — 同主題:Tree-sitter:給程式工具用的「增量解析」引擎
 - [[issue-106]] — 同主題:GitHub Weekly 第 106 期:阿里 OpenClaw 替代、WiF
 

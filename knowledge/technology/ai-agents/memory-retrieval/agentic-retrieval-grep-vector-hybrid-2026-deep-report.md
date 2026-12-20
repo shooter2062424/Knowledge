@@ -187,6 +187,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[large-scale-retrieval-database-architecture-index-quantization-diskann]] — 這些檢索器底層怎麼建
 - [[grep-vs-vector-agentic-search]] — 本篇起點的原論文筆記
 - [[graphrag-evolution-2026-graphrag-zero-independent-benchmarks]] — 圖結構檢索這半年的變化
 - [[hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval]] — 本庫自己的 hybrid 實測

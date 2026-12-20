@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-563_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-565_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -408,6 +408,7 @@ flowchart LR
 **foundations — 基礎概念**
 | 主題 | 一句話 |
 |---|---|
+| [不用 LLM 的 Graph RAG:GraphRAG Zero、LinearRAG](./knowledge/technology/ai-agents/memory-retrieval/llm-free-graph-rag-graphrag-zero-linearrag-2026.md) | 建索引/檢索/作答三段分開看;哪些方法其實有用 LLM;LinearRAG 讀碼 |
 | [GraphRAG 到 2026 年底](./knowledge/technology/ai-agents/memory-retrieval/graphrag-evolution-2026-graphrag-zero-independent-benchmarks.md) | graphrag 進維護模式、GraphRAG Zero、零 LLM 建圖的路線、獨立基準(token 對齊後差距幾乎消失) |
 | [Grep、Vector、Hybrid:半年後的證據總整理](./knowledge/technology/ai-agents/memory-retrieval/agentic-retrieval-grep-vector-hybrid-2026-deep-report.md) | 原論文引用追蹤、支持與反證、語料放大後的掉分與 token 成本、選型決策圖;附 5 張重畫圖表 |
 | [8 種多 Agent 編排模式與 Orca 實作](./knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md) | 串行/並行/路由/主管/交接/群聊/黑板/動態規劃圖解與選型;Orca 上串行、並行、主管、黑板的實際 prompt(黑板就是一個資料夾);對照 Microsoft、Anthropic:單一 agent 做得到就別編排 |
@@ -801,6 +802,7 @@ flowchart LR
 ### 🏗️ system-design(系統設計與架構)
 | 主題 | 一句話 |
 |---|---|
+| [大型檢索資料庫怎麼建](./knowledge/technology/system-design/large-scale-retrieval-database-architecture-index-quantization-diskann.md)([圖解網頁](./knowledge/technology/system-design/retrieval-architecture/index.html)) | 反向索引、trigram、HNSW、IVF、量化、DiskANN、LSM、分片與物件儲存;1 億筆記憶體試算 |
 | [雲端工程 15 個基礎概念(Anjana 輪播 PDF,對照 AWS/GCP 官方文件)](./knowledge/technology/system-design/cloud-engineering-fifteen-concepts.md) | 子網路/DNS/NAT/自動擴縮/工作負載身分/可觀測性等;逐頁轉寫、附 6 張流程圖與 RTO/RPO 補充 |
 | [為什麼 AI 寫的網站一上線就掛?用手搖飲店看懂架構擴展](./knowledge/technology/system-design/scaling-web-architecture-bubble-tea.md) | 快取/Docker/CI-CD/負載平衡/Replica/微服務/CDN/Queue 是被問題逼出來的 |
 | [Milvus 架構拆解:從「Segment 不可變」到存算分離,以及 2.6 已經改掉的三件事(白白说大模型)](./knowledge/technology/system-design/milvus-architecture-vector-database.md) | ⭐⭐⭐ **最重要的一條規矩:資料檔案一旦生成就不可變** —— Growing Segment(記憶體、可查、無索引)→ flush → Sealed Segment(封存後才建索引),**舊資料只讀、新資料只寫,讀寫徹底解開**;⭐⭐ **三層組織 Collection → Partition → Segment**,Partition 的價值是**分區裁剪**;⭐⭐ **存算分離**(向量檢索讀多寫少,綁一起等於為了算力被迫買高配磁碟);⚠️⚠️⚠️ **本文三處補正:影片講的是 2.5 及更早的架構** —— **IndexNode 已在 2.6 移除**、**Woodpecker 零磁碟 WAL 取代 Pulsar/Kafka 外部相依**、**新增 StreamingNode 而 QueryNode 只剩歷史段批次查詢**;⭐ 另補 2.6 成本特性(RaBitQ 記憶體降 72%、分層儲存降 50%);⚠️ **純主鍵點查別用它,交給 Redis/Memcached**;⭐⭐⭐ **可帶走的通用手法:「可變的小窗口 + 不可變的大檔案」** |

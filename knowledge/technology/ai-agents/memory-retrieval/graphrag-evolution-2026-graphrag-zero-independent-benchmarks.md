@@ -160,6 +160,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[llm-free-graph-rag-graphrag-zero-linearrag-2026]] — 哪些方法真的不用 LLM 建索引與檢索
 - [[is-graphrag-needed-rag-variants-comparison]] — 九種 RAG 方案實測與脈絡優化
 - [[agentic-retrieval-grep-vector-hybrid-2026-deep-report]] — grep、vector、hybrid 的證據
 - [[graphify-code-knowledge-graph-real-world-test]] — 程式碼知識圖實測

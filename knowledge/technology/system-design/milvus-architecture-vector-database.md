@@ -444,6 +444,7 @@ def should_seal(segment_bytes: int, max_bytes: int, idle_seconds: float,
 
 ## 相關筆記
 
+- [[large-scale-retrieval-database-architecture-index-quantization-diskann]] — 反向索引、HNSW、量化、DiskANN 的通用原理與圖解
 - [[ai-system-design-guide]] — 同主題:AI System Design Guide(ombharatiya):生產級 
 - [[trillion-record-realtime-search-kafka-dedup]] — 同主題:一兆筆紀錄的即時搜尋:從 36 小時延遲砍到 5 分鐘的去重管線
 
