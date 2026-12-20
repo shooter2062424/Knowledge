@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. 原始碼:Nanite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="章節"></nav>
+<main>
+<h1>6. 原始碼:Nanite</h1>
+<div class="callout">本章程式碼摘錄屬 Unreal Engine(© Epic Games),受 <a href="UE-EULA.txt">Unreal Engine EULA</a> 約束,僅供研究說明。</div>
+<p class="lede">沿著 UE 5.9.0-release(commit 3eff67728f3a)原始碼回答:Nanite 的資料在離線時怎麼做出來、存成什麼格式、每一幀跑哪些 pass、改某個行為要看哪個檔。概念背景見 <a href="02-geometry.html">第 2 章</a>。</p>
+<h2 id="summary">重點整理</h2>
+<ul><li>cluster 上限是 <b>128 三角形、256 頂點</b>;建置時一組 <b>8–32</b> 個 cluster(靜態常數,不是 cvar)。</li><li>LOD 選擇就是一行比較:cluster 的誤差投影到螢幕後小於 <code>r.Nanite.MaxPixelsPerEdge</code>(預設 1.0 px)才畫;BVH 節點用父誤差決定要不要往下。</li><li>三角形最長邊投影超過 <code>r.Nanite.MinPixelsPerEdgeHW</code>(預設 32 px)或需要 near-plane clipping 時走硬體光柵化,其餘走 compute。</li><li>GPU page 固定大小:root 32 KB(常駐)、streaming 128 KB;streaming pool 預設 512 MB。</li><li>5.9 的 PC 原始碼中,BVH 走訪是<b>每層一次 indirect dispatch</b>(<code>NodeCull_%d</code>),沒有看到 persistent threads 路徑。</li><li>緩衝區溢位不會當掉,會缺畫面並在 log 印警告,要調 <code>r.Nanite.Max*</code>。</li></ul>
+<h2 id="filemap">檔案地圖</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 880 420" role="img" aria-label="Nanite 原始碼模組地圖">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text x="10" y="18" text-anchor="start" class="fx">離線(Editor / cook,CPU)</text>
+<rect class="hi" x="10" y="30" width="200" height="76" rx="6"/>
+<text x="110" y="57.5" text-anchor="middle">NaniteBuilder</text>
+<text x="110" y="73.5" text-anchor="middle" class="dim">Cluster.cpp、ClusterDAG.cpp</text>
+<text x="110" y="88.5" text-anchor="middle" class="dim">GraphPartitioner.cpp</text>
+<rect class="hi" x="240" y="30" width="200" height="76" rx="6"/>
+<text x="340" y="57.5" text-anchor="middle">NaniteBuilder/Encode</text>
+<text x="340" y="73.5" text-anchor="middle" class="dim">量化、分頁、階層、fixup</text>
+<text x="340" y="88.5" text-anchor="middle" class="dim">NaniteEncode*.cpp</text>
+<rect class="box" x="470" y="30" width="200" height="76" rx="6"/>
+<text x="570" y="57.5" text-anchor="middle">Nanite::FResources</text>
+<text x="570" y="73.5" text-anchor="middle" class="dim">NaniteResources.h / .cpp</text>
+<text x="570" y="88.5" text-anchor="middle" class="dim">root pages + bulk data</text>
+<rect class="box" x="700" y="30" width="170" height="76" rx="6"/>
+<text x="785" y="57.5" text-anchor="middle">NaniteUtilities</text>
+<text x="785" y="73.5" text-anchor="middle" class="dim">AdaptiveTessellator</text>
+<text x="785" y="88.5" text-anchor="middle" class="dim">建置期位移細分</text>
+<path class="ln" d="M210 68 L239 68" marker-end="url(#m1)"/>
+<path class="ln" d="M440 68 L469 68" marker-end="url(#m1)"/>
+<text x="240" y="146" text-anchor="start" class="fy">執行期 CPU(Render thread / RDG)</text>
+<rect class="box" x="10" y="154" width="200" height="76" rx="6"/>
+<text x="110" y="181.5" text-anchor="middle">NaniteStreamingManager</text>
+<text x="110" y="197.5" text-anchor="middle" class="dim">讀 page、安裝、LRU</text>
+<text x="110" y="212.5" text-anchor="middle" class="dim">Engine/Private/Rendering</text>
+<rect class="hi" x="240" y="154" width="200" height="76" rx="6"/>
+<text x="340" y="181.5" text-anchor="middle">NaniteCullRaster.cpp</text>
+<text x="340" y="197.5" text-anchor="middle" class="dim">剔除、binning、raster</text>
+<text x="340" y="212.5" text-anchor="middle" class="dim">Renderer/Private/Nanite</text>
+<rect class="box" x="470" y="154" width="200" height="76" rx="6"/>
+<text x="570" y="181.5" text-anchor="middle">NaniteComposition.cpp</text>
+<text x="570" y="197.5" text-anchor="middle" class="dim">VisBuffer 轉深度、速度</text>
+<text x="570" y="212.5" text-anchor="middle" class="dim">stencil</text>
+<rect class="box" x="700" y="154" width="170" height="76" rx="6"/>
+<text x="785" y="181.5" text-anchor="middle">NaniteShading.cpp</text>
+<text x="785" y="197.5" text-anchor="middle" class="dim">shade binning</text>
+<text x="785" y="212.5" text-anchor="middle" class="dim">材質 compute</text>
+<path class="ln" d="M440 192 L469 192" marker-end="url(#m1)"/>
+<path class="ln" d="M670 192 L699 192" marker-end="url(#m1)"/>
+<path class="ln" d="M570 106 L570 130 L110 130 L110 153" marker-end="url(#m1)"/>
+<text x="340" y="125" text-anchor="middle" class="dim">Add / Remove 資源</text>
+<path class="ln" d="M210 192 L239 192" marker-end="url(#m1)"/>
+<text x="10" y="386" text-anchor="start" class="fz">GPU shader:</text>
+<text x="10" y="404" text-anchor="start" class="dim">Engine/Shaders/Private/Nanite</text>
+<rect class="box" x="10" y="278" width="200" height="76" rx="6"/>
+<text x="110" y="313" text-anchor="middle">NaniteTranscode.usf</text>
+<text x="110" y="329" text-anchor="middle" class="dim">磁碟格式轉 GPU 格式</text>
+<rect class="hi" x="240" y="278" width="200" height="76" rx="6"/>
+<text x="340" y="305.5" text-anchor="middle">Culling / Traversal</text>
+<text x="340" y="321.5" text-anchor="middle" class="dim">NaniteClusterCulling.usf</text>
+<text x="340" y="336.5" text-anchor="middle" class="dim">NaniteHierarchyTraversal.ush</text>
+<rect class="hi" x="470" y="278" width="200" height="76" rx="6"/>
+<text x="570" y="305.5" text-anchor="middle">Rasterizer / Split</text>
+<text x="570" y="321.5" text-anchor="middle" class="dim">NaniteRasterizer.usf / .ush</text>
+<text x="570" y="336.5" text-anchor="middle" class="dim">NaniteSplit.usf</text>
+<rect class="box" x="700" y="278" width="170" height="76" rx="6"/>
+<text x="785" y="305.5" text-anchor="middle">ShadeBinning 等</text>
+<text x="785" y="321.5" text-anchor="middle" class="dim">NaniteShadeBinning.usf</text>
+<text x="785" y="336.5" text-anchor="middle" class="dim">NaniteExportGBuffer.usf</text>
+<path class="ln" d="M110 230 L110 277" marker-end="url(#m1)"/>
+<path class="ln" d="M340 230 L340 277" marker-end="url(#m1)"/>
+<path class="ln" d="M380 230 L380 254 L570 254 L570 277" marker-end="url(#m1)"/>
+<path class="ln" d="M785 230 L785 277" marker-end="url(#m1)"/>
+<rect class="box" x="240" y="368" width="430" height="42" rx="6"/>
+<text x="455" y="393.5" text-anchor="middle">Shaders/Shared/NaniteDefinitions.h:C++ 與 HLSL 共用常數</text>
+<path class="ln dash" d="M455 368 L455 355" marker-end="url(#m1)"/>
+</svg>
+</div>
+<figcaption>圖 1:原始碼分四層。改資料格式時四層都要動;改剔除或 LOD 判定通常只動中下兩層。</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>檔案</th><th>行數級距</th><th>負責什麼</th><th>關鍵符號</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/NaniteBuilder.cpp#L1"><code>NaniteBuilder.cpp:1</code></a></td><td>約 1,100</td><td>建置總控、fallback、DDC 版本字串</td><td><code>BuildInternal、BuildIntermediateResources</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Cluster.cpp#L1"><code>Cluster.cpp:1</code></a></td><td>約 2,600</td><td>cluster 本身:切割、簡化、voxel 化</td><td><code>SimplifyTriangles、Split、Voxelize</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L1"><code>ClusterDAG.cpp:1</code></a></td><td>約 1,750</td><td>分組與逐層簡化</td><td><code>ReduceMesh、ReduceGroup、FindCut</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/GraphPartitioner.cpp#L1"><code>GraphPartitioner.cpp:1</code></a></td><td>約 350</td><td>圖切割(呼叫 METIS 類的二分)</td><td><code>PartitionStrict</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncode.cpp#L1"><code>NaniteEncode.cpp:1</code></a></td><td>約 1,600</td><td>編碼總控、寫 page</td><td><code>Encode、PackCluster、WritePages</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeHierarchy.cpp#L1"><code>NaniteEncodeHierarchy.cpp:1</code></a></td><td>約 930</td><td>建 BVH</td><td><code>BuildHierarchies</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeGeometryData.cpp#L1"><code>NaniteEncodeGeometryData.cpp:1</code></a></td><td>約 990</td><td>位置與屬性量化</td><td><code>CalculateEncodingInfo</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Public/Rendering/NaniteResources.h#L1"><code>NaniteResources.h:1</code></a></td><td>約 650</td><td>磁碟與 GPU 共用結構</td><td><code>FPackedCluster、FResources</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Shared/NaniteDefinitions.h#L1"><code>NaniteDefinitions.h:1</code></a></td><td>約 760</td><td>C++/HLSL 共用常數與位寬</td><td><code>NANITE_*</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L1"><code>NaniteStreamingManager.cpp:1</code></a></td><td>約 4,400</td><td>串流、安裝、fixup</td><td><code>FStreamingManager</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L1"><code>NaniteCullRaster.cpp:1</code></a></td><td>約 7,900</td><td>剔除與光柵化的 RDG pass</td><td><code>FRenderer::DrawGeometry</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShading.cpp#L1"><code>NaniteShading.cpp:1</code></a></td><td>約 3,800</td><td>shade binning 與材質 dispatch</td><td><code>ShadeBinning、DispatchBasePass</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf#L1"><code>NaniteClusterCulling.usf:1</code></a></td><td>約 1,030</td><td>node 與 cluster 判定</td><td><code>SmallEnoughToDraw</code></td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteRasterizer.usf#L1"><code>NaniteRasterizer.usf:1</code></a></td><td>約 3,200</td><td>SW 與 HW 光柵化</td><td><code>ClusterRasterize、PatchRasterize</code></td></tr>
+</tbody>
+</table></div>
+<h2 id="callchain">呼叫鏈</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 880 600" role="img" aria-label="一個畫面中 Nanite 的呼叫鏈">
+<defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text x="10" y="18" text-anchor="start" class="fa">FDeferredShadingSceneRenderer 的一幀(只列 Nanite 相關)</text>
+<rect class="box" x="10" y="32" width="300" height="50" rx="6"/>
+<text x="160" y="54" text-anchor="middle">GStreamingManager.BeginAsyncUpdate</text>
+<text x="160" y="70" text-anchor="middle" class="dim">收 GPU readback、挑 page、發 IO</text>
+<path class="ln" d="M160 82 L160 101" marker-end="url(#m2)"/>
+<rect class="box" x="10" y="102" width="300" height="50" rx="6"/>
+<text x="160" y="124" text-anchor="middle">GStreamingManager.EndAsyncUpdate</text>
+<text x="160" y="140" text-anchor="middle" class="dim">上傳、transcode、套 fixup</text>
+<path class="ln" d="M160 152 L160 171" marker-end="url(#m2)"/>
+<rect class="box" x="10" y="172" width="300" height="50" rx="6"/>
+<text x="160" y="194" text-anchor="middle">RenderPrePass</text>
+<text x="160" y="210" text-anchor="middle" class="dim">非 Nanite 物件的深度</text>
+<path class="ln" d="M160 222 L160 241" marker-end="url(#m2)"/>
+<rect class="hi" x="10" y="242" width="300" height="50" rx="6"/>
+<text x="160" y="264" text-anchor="middle">RenderNanite</text>
+<text x="160" y="280" text-anchor="middle" class="dim">InitRasterContext、IRenderer::Create</text>
+<path class="ln" d="M160 292 L160 311" marker-end="url(#m2)"/>
+<rect class="box" x="10" y="312" width="300" height="50" rx="6"/>
+<text x="160" y="334" text-anchor="middle">BuildShadingCommands(BasePass)</text>
+<text x="160" y="350" text-anchor="middle" class="dim">整理材質的 shading 命令</text>
+<path class="ln" d="M160 362 L160 381" marker-end="url(#m2)"/>
+<rect class="box" x="10" y="382" width="300" height="50" rx="6"/>
+<text x="160" y="404" text-anchor="middle">RenderShadowDepthMaps</text>
+<text x="160" y="420" text-anchor="middle" class="dim">VSM 路徑另建 IRenderer</text>
+<path class="ln" d="M160 432 L160 451" marker-end="url(#m2)"/>
+<rect class="hi" x="10" y="452" width="300" height="50" rx="6"/>
+<text x="160" y="474" text-anchor="middle">RenderBasePass</text>
+<text x="160" y="490" text-anchor="middle" class="dim">內含 Nanite::DispatchBasePass</text>
+<path class="ln" d="M160 502 L160 521" marker-end="url(#m2)"/>
+<rect class="box" x="10" y="522" width="300" height="50" rx="6"/>
+<text x="160" y="544" text-anchor="middle">RenderLights 之後</text>
+<text x="160" y="560" text-anchor="middle" class="dim">一般 deferred 流程,不分 Nanite</text>
+<text x="360" y="190" text-anchor="start" class="fy">RenderNanite 展開</text>
+<rect class="box" x="360" y="202" width="330" height="46" rx="6"/>
+<text x="525" y="222" text-anchor="middle">SceneCulling::CullInstances</text>
+<text x="525" y="238" text-anchor="middle" class="dim">CPU/GPU 端先給 instance 範圍</text>
+<path class="ln" d="M525 248 L525 257" marker-end="url(#m2)"/>
+<rect class="hi" x="360" y="258" width="330" height="46" rx="6"/>
+<text x="525" y="278" text-anchor="middle">FRenderer::DrawGeometry</text>
+<text x="525" y="294" text-anchor="middle" class="dim">NaniteCullRaster.cpp</text>
+<path class="ln" d="M525 304 L525 313" marker-end="url(#m2)"/>
+<rect class="box" x="360" y="314" width="330" height="46" rx="6"/>
+<text x="525" y="334" text-anchor="middle">AddPass_InstanceHierarchyAndClusterCull</text>
+<text x="525" y="350" text-anchor="middle" class="dim">Main pass 與 Post pass 各一次</text>
+<path class="ln" d="M525 360 L525 369" marker-end="url(#m2)"/>
+<rect class="box" x="360" y="370" width="330" height="46" rx="6"/>
+<text x="525" y="390" text-anchor="middle">AddPass_NodeAndClusterCull</text>
+<text x="525" y="406" text-anchor="middle" class="dim">NodeCull_0..N 後接 ClusterCull</text>
+<path class="ln" d="M525 416 L525 425" marker-end="url(#m2)"/>
+<rect class="hi" x="360" y="426" width="330" height="46" rx="6"/>
+<text x="525" y="446" text-anchor="middle">AddPass_Rasterize</text>
+<text x="525" y="462" text-anchor="middle" class="dim">Binning、HW、SW(tessellation 另有)</text>
+<path class="ln" d="M525 472 L525 481" marker-end="url(#m2)"/>
+<rect class="box" x="360" y="482" width="330" height="46" rx="6"/>
+<text x="525" y="502" text-anchor="middle">ExtractResults</text>
+<text x="525" y="518" text-anchor="middle" class="dim">交出 VisBuffer、cluster 清單</text>
+<path class="ln" d="M525 528 L525 537" marker-end="url(#m2)"/>
+<rect class="box" x="360" y="538" width="330" height="46" rx="6"/>
+<text x="525" y="558" text-anchor="middle">Nanite::EmitDepthTargets</text>
+<text x="525" y="574" text-anchor="middle" class="dim">寫 SceneDepth、velocity、stencil</text>
+<path class="ln" d="M310 267 L335 267 L335 225 L359 225" marker-end="url(#m2)"/>
+<rect class="box" x="710" y="314" width="160" height="110" rx="6"/>
+<text x="790" y="351" text-anchor="middle">BuildPreviousHZB</text>
+<text x="790" y="367" text-anchor="middle" class="dim">用 Main pass 結果</text>
+<text x="790" y="382" text-anchor="middle" class="dim">建 HZB 後</text>
+<text x="790" y="397" text-anchor="middle" class="dim">再跑 Post pass</text>
+<path class="ln dash" d="M690 337 L709 337" marker-end="url(#m2)"/>
+<path class="ln dash" d="M709 395 L691 395" marker-end="url(#m2)"/>
+</svg>
+</div>
+<figcaption>圖 2:runtime 呼叫鏈。VSM、Lumen card capture、custom depth、hit proxy 都各自建立 IRenderer,重用同一套剔除與光柵化。</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>步驟</th><th>位置</th></tr></thead>
+<tbody>
+<tr><td>串流開始 / 結束</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L1941"><code>DeferredShadingRenderer.cpp:1941</code></a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L2268"><code>DeferredShadingRenderer.cpp:2268</code></a></td></tr>
+<tr><td>進入 RenderNanite</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L2377"><code>DeferredShadingRenderer.cpp:2377</code></a></td></tr>
+<tr><td>建 renderer 並畫</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L1666"><code>DeferredShadingRenderer.cpp:1666</code></a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L1679"><code>DeferredShadingRenderer.cpp:1679</code></a></td></tr>
+<tr><td>深度輸出</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteComposition.cpp#L280"><code>NaniteComposition.cpp:280</code></a></td></tr>
+<tr><td>材質著色</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/BasePassRendering.cpp#L1418"><code>BasePassRendering.cpp:1418</code></a> 呼叫 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShading.cpp#L1874"><code>NaniteShading.cpp:1874</code></a></td></tr>
+<tr><td>陰影</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/ShadowDepthRendering.cpp#L1785"><code>ShadowDepthRendering.cpp:1785</code></a></td></tr>
+</tbody>
+</table></div>
+<h2 id="build">離線建置:cluster、group、DAG</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 880 330" role="img" aria-label="Nanite 離線建置流程">
+<defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="10" y="20" width="154" height="60" rx="6"/>
+<text x="87" y="47" text-anchor="middle">PreprocessMesh</text>
+<text x="87" y="63" text-anchor="middle" class="dim">法線、切線、位移</text>
+<path class="ln" d="M164 50 L185 50" marker-end="url(#m3)"/>
+<rect class="box" x="186" y="20" width="154" height="60" rx="6"/>
+<text x="263" y="47" text-anchor="middle">AddMesh</text>
+<text x="263" y="63" text-anchor="middle" class="dim">切成 ≤128 三角形</text>
+<path class="ln" d="M340 50 L361 50" marker-end="url(#m3)"/>
+<rect class="hi" x="362" y="20" width="154" height="60" rx="6"/>
+<text x="439" y="47" text-anchor="middle">ReduceMesh 迴圈</text>
+<text x="439" y="63" text-anchor="middle" class="dim">分組、簡化、重切</text>
+<path class="ln" d="M516 50 L537 50" marker-end="url(#m3)"/>
+<rect class="box" x="538" y="20" width="154" height="60" rx="6"/>
+<text x="615" y="47" text-anchor="middle">FindCut(選用)</text>
+<text x="615" y="63" text-anchor="middle" class="dim">Trim 與 fallback</text>
+<path class="ln" d="M692 50 L713 50" marker-end="url(#m3)"/>
+<rect class="hi" x="714" y="20" width="154" height="60" rx="6"/>
+<text x="791" y="47" text-anchor="middle">Encode</text>
+<text x="791" y="63" text-anchor="middle" class="dim">量化、分頁、階層</text>
+<text x="10" y="118" text-anchor="start" class="fy">ReduceMesh 每一輪(對本層所有 cluster)</text>
+<rect class="box" x="10" y="132" width="154" height="74" rx="6"/>
+<text x="87" y="158.5" text-anchor="middle">Group</text>
+<text x="87" y="174.5" text-anchor="middle" class="dim">外緣邊相鄰建圖</text>
+<text x="87" y="189.5" text-anchor="middle" class="dim">8–32 個一組</text>
+<path class="ln" d="M164 169 L185 169" marker-end="url(#m3)"/>
+<rect class="box" x="186" y="132" width="154" height="74" rx="6"/>
+<text x="263" y="158.5" text-anchor="middle">Merge</text>
+<text x="263" y="174.5" text-anchor="middle" class="dim">同組 cluster</text>
+<text x="263" y="189.5" text-anchor="middle" class="dim">合併成一塊</text>
+<path class="ln" d="M340 169 L361 169" marker-end="url(#m3)"/>
+<rect class="box" x="362" y="132" width="154" height="74" rx="6"/>
+<text x="439" y="158.5" text-anchor="middle">Simplify</text>
+<text x="439" y="174.5" text-anchor="middle" class="dim">鎖住組的外框</text>
+<text x="439" y="189.5" text-anchor="middle" class="dim">目標砍到約一半</text>
+<path class="ln" d="M516 169 L537 169" marker-end="url(#m3)"/>
+<rect class="box" x="538" y="132" width="154" height="74" rx="6"/>
+<text x="615" y="158.5" text-anchor="middle">Split</text>
+<text x="615" y="174.5" text-anchor="middle" class="dim">重新切成</text>
+<text x="615" y="189.5" text-anchor="middle" class="dim">≤128 的父 cluster</text>
+<path class="ln" d="M692 169 L713 169" marker-end="url(#m3)"/>
+<rect class="box" x="714" y="132" width="154" height="74" rx="6"/>
+<text x="791" y="158.5" text-anchor="middle">寫誤差</text>
+<text x="791" y="174.5" text-anchor="middle" class="dim">父誤差取 max</text>
+<text x="791" y="189.5" text-anchor="middle" class="dim">全組共用 bounds</text>
+<path class="ln" d="M791 206 L791 240 L87 240 L87 208" marker-end="url(#m3)"/>
+<text x="440" y="258" text-anchor="middle" class="dim">父 cluster 成為下一層輸入,直到只剩一個,再掛上 ParentLODError = 1e10 的 root group</text>
+<rect class="box" x="220" y="272" width="440" height="46" rx="6"/>
+<text x="440" y="299.5" text-anchor="middle">Split 失敗時:目標三角形數減 2,從合併前重做</text>
+<path class="ln dash" d="M615 206 L615 271" marker-end="url(#m3)"/>
+</svg>
+</div>
+<figcaption>圖 3:建置主迴圈。「鎖外框」讓同層不裂,「下一層重新分組」讓鎖住的邊在上一層解鎖。</figcaption>
+</figure>
+<h3>步驟 1:輸入檢查與建表</h3>
+<p><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/NaniteBuilder.cpp#L604"><code>NaniteBuilder.cpp:604</code></a> 先做前處理,拒絕空 mesh 與超出 section 上限的材質索引(失敗時退回非 Nanite,不會 crash)。接著把使用者設定複製進 DAG 設定,UV 組數夾到最多 4(<code>NANITE_MAX_UVS</code>),每個 mesh(assembly part 或 section 群)呼叫 <code>AddMesh</code>。</p>
+<h3>步驟 2:第一層 cluster 切割</h3>
+<p><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L19"><code>ClusterDAG.cpp:19</code></a> 的作法:(1) 以頂點<b>位置</b>雜湊邊,建鄰接;同一邊超過兩個三角形(非流形)時排序後逐一連結,避免平行建置的不確定性。(2) 用 disjoint set 找出連通島。(3) 交給圖切割器,目標分割大小在 <code>ClusterSize - 4</code> 到 <code>ClusterSize</code>(124–128 三角形)。距離近但不相連的島用 locality link 補邊,避免碎片各自成 cluster。</p>
+<p>切割代價(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Cluster.cpp#L1155"><code>Cluster.cpp:1155</code></a>):共享邊權重 <code>4 * 65</code>,locality link 權重 1。意思是「寧可切在沒有拓撲連接的地方,也不要切斷共享邊」。</p>
+<h3>步驟 3:分組(group)</h3>
+<p>每一輪 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L1070"><code>ClusterDAG.cpp:1070</code></a> 把目前層的 cluster 分組。組大小是檔案內常數 <code>MinGroupSize = 8</code>、<code>MaxGroupSize = 32</code>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L730"><code>ClusterDAG.cpp:730</code></a>)。層內 cluster 不超過 32 個時直接整層一組。鄰接只看<b>外緣邊</b>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L596"><code>ClusterDAG.cpp:596</code></a>):兩個 cluster 共享越多外緣邊,越該同組,因為同組後這些邊就變成內部邊、可以簡化。</p>
+<pre><code>    bool bSiblings = Cluster.GeneratingGroupIndex != MAX_uint32 &amp;&amp; Cluster.GeneratingGroupIndex == OtherCluster.GeneratingGroupIndex;
+
+    Partitioner.AddAdjacency( Graph, OtherClusterRefIndex, NumSharedEdges * ( bSiblings ? 12 : 16 ) + 4 );
+}
+
+Partitioner.AddLocalityLinks( Graph, ClusterRefIndex, 1 );</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L814"><code>Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp:814</code></a>(至第 819 行)</p>
+<p>權重細節:來自同一個前代 group 的兄弟 cluster 權重較低(12 對 16),鼓勵下一層的分組邊界<b>跨過</b>上一層的邊界,讓先前鎖住的邊有機會解鎖。這是避免「鎖邊累積成一條永遠簡化不掉的縫」的實作手段。</p>
+<h3>步驟 4:合併、簡化、重切</h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 300" role="img" aria-label="誤差單調性與 cut 條件">
+<defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text x="10" y="20" text-anchor="start" class="fa">一個 group 的父子關係(同組父 cluster 共用 LODBounds 與 LODError)</text>
+<rect class="hi" x="250" y="36" width="170" height="54" rx="6"/>
+<text x="335" y="60" text-anchor="middle">父 cluster P0</text>
+<text x="335" y="76" text-anchor="middle" class="dim">LODError = e_g</text>
+<rect class="hi" x="440" y="36" width="170" height="54" rx="6"/>
+<text x="525" y="60" text-anchor="middle">父 cluster P1</text>
+<text x="525" y="76" text-anchor="middle" class="dim">LODError = e_g</text>
+<rect class="box" x="70" y="170" width="170" height="54" rx="6"/>
+<text x="155" y="194" text-anchor="middle">子 cluster C0</text>
+<text x="155" y="210" text-anchor="middle" class="dim">LODError = e0</text>
+<rect class="box" x="250" y="170" width="170" height="54" rx="6"/>
+<text x="335" y="194" text-anchor="middle">子 cluster C1</text>
+<text x="335" y="210" text-anchor="middle" class="dim">LODError = e1</text>
+<rect class="box" x="440" y="170" width="170" height="54" rx="6"/>
+<text x="525" y="194" text-anchor="middle">子 cluster C2</text>
+<text x="525" y="210" text-anchor="middle" class="dim">LODError = e2</text>
+<rect class="box" x="620" y="170" width="170" height="54" rx="6"/>
+<text x="705" y="194" text-anchor="middle">子 cluster C3</text>
+<text x="705" y="210" text-anchor="middle" class="dim">LODError = e3</text>
+<path class="ln" d="M155 170 L335 91"/>
+<path class="ln" d="M155 170 L525 91"/>
+<path class="ln" d="M335 170 L335 91"/>
+<path class="ln" d="M335 170 L525 91"/>
+<path class="ln" d="M525 170 L335 91"/>
+<path class="ln" d="M525 170 L525 91"/>
+<path class="ln" d="M705 170 L335 91"/>
+<path class="ln" d="M705 170 L525 91"/>
+<text x="10" y="252" text-anchor="start" class="dim">e_g = max(e0..e3, 本次簡化誤差),所以父誤差一定不小於任何子誤差</text>
+<text x="10" y="272" text-anchor="start" class="dim">畫 cluster 的條件:自己的投影誤差小於門檻,而它的父組投影誤差不小於門檻</text>
+<text x="10" y="292" text-anchor="start" class="dim">同組 cluster 用同一份父資料做判斷,因此一起切換,外框永遠對得上</text>
+</svg>
+</div>
+<figcaption>圖 4:DAG 不是樹。兩個父 cluster 同時依賴四個子 cluster,所以誤差必須整組一致。</figcaption>
+</figure>
+<p><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L1381"><code>ClusterDAG.cpp:1381</code></a> 對每個 group 平行執行:</p><ol><li>收集子 cluster 的 bounds、LOD bounds;<code>Group.ParentLODError</code> 取所有子誤差最大值。</li><li>父 cluster 數量上限 = 組內三角形數除以 (128×2),無條件進位,等於「砍一半」的目標。</li><li>合併成一個 <code>Merged</code> cluster,呼叫 <code>SimplifyTriangles(NumParents * 126)</code>。</li><li>用圖切割切回父 cluster;若切出來超過上限,目標大小減 2,<b>從原始子 cluster 重新合併再簡化</b>(接著簡化過的結果做會弄壞外緣邊與誤差),最低到 64。</li><li>把 group 誤差與 LOD bounds 寫給每個父 cluster。</li></ol>
+<pre><code>Group.ParentLODError = FMath::Max( Group.ParentLODError, SimplifyError );
+
+// Force parents to have same LOD data. They are all dependent.
+for( uint32 Parent = ParentStart; Parent &lt; ParentEnd; Parent++ )
+{
+    Clusters[ Parent ].LODBounds            = Group.LODBounds;
+    Clusters[ Parent ].LODError             = Group.ParentLODError;
+    Clusters[ Parent ].GeneratingGroupIndex = GroupIndex;
+}</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L1590"><code>Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp:1590</code></a>(至第 1598 行)</p>
+<p>停止條件:層內只剩一個有三角形的 cluster。最後建 root group,把 <code>ParentLODError</code> 設成 <code>1e10f</code>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L1302"><code>ClusterDAG.cpp:1302</code></a>),保證最粗層永遠不會因「父代夠好」而被丟掉。產出的父 cluster 依 GUID 排序,讓平行建置結果可重現(DDC 快取才穩定)。</p>
+<h3>步驟 5:簡化器的參數</h3>
+<p><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Cluster.cpp#L956"><code>Cluster.cpp:956</code></a> 用引擎的 <code>FMeshSimplifier</code>(quadric 誤差)。實作要點:</p>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th>值 / 做法</th><th>為什麼重要</th></tr></thead>
+<tbody>
+<tr><td>座標尺度</td><td>只改 float 指數,把平均三角形邊長縮到約 0.25</td><td>無損縮放,讓位置與屬性誤差權重在任何模型尺寸下可比</td></tr>
+<tr><td>法線權重</td><td>1.0(每分量)</td><td>法線變化是主要視覺誤差</td></tr>
+<tr><td>切線權重</td><td>0.0625;切線符號 0.5</td><td>僅在開 Explicit Tangents 時</td></tr>
+<tr><td>頂點色權重</td><td>0.0625</td><td>色彩資料被當成可內插屬性</td></tr>
+<tr><td>UV 權重</td><td>1 / (128 × 平均 UV 三角形尺寸);關 <code>bLerpUVs</code> 時為 0</td><td>把索引值塞進 UV 的資產要關,否則內插出垃圾值;關掉後 UV 誤差也不再影響 LOD 選擇</td></tr>
+<tr><td>骨頭索引/權重</td><td>0(整組照抄最近原頂點)</td><td>骨頭資料不可內插</td></tr>
+<tr><td>UV 鏡射邊</td><td>把 UV 三角形正負號塞進材質索引高位,強制成屬性接縫</td><td>避免簡化跨過鏡射線</td></tr>
+<tr><td>外緣邊</td><td><code>LockPosition</code> 兩端點</td><td>保證跨 group 無裂縫</td></tr>
+<tr><td>邊界權重 / 最長邊</td><td><code>SetEdgeWeight(2.0f)</code>、<code>MaxEdgeLengthFactor</code></td><td>後者防止 WPO / spline 變形資產被過度簡化</td></tr>
+<tr><td>面積保存</td><td><code>ShapePreservation = PreserveArea</code> 時 <code>PreserveSurfaceArea()</code></td><td>植被葉片遠看不變稀</td></tr>
+<tr><td>回傳值</td><td><code>sqrt(MaxErrorSqr) * InvScale</code></td><td>以物件空間長度表示的誤差,即 runtime 的 LODError</td></tr>
+</tbody>
+</table></div>
+<p><b>Voxel 分支</b>:group 內混有 voxel,或 <code>ShapePreservation = Voxelize</code> 時,改用 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Cluster.cpp#L1649"><code>Cluster.cpp:1649</code></a>;voxel 尺寸從 sqrt(面積 / 目標數) × 0.75 起,每次乘 1.1,直到數量放得下;若尺寸已不小於三角形簡化誤差就放棄 voxel、用三角形版本。</p>
+<h3>步驟 6:Trim、fallback 與建置 cvar</h3>
+<p><code>KeepPercentTriangles</code> 或 <code>TrimRelativeError</code> 生效時,用 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L1610"><code>ClusterDAG.cpp:1610</code></a> 在 DAG 上取一個 cut,把 cut 以下的 group 標 <code>bTrimmed</code>,編碼時跳過,等於丟掉最細層。fallback mesh(碰撞、無 Nanite 平台、預設 ray tracing)也是從 DAG 取 cut。離線的 <code>DisplacementMaps</code> 只有在 <code>TrimRelativeError != 0</code> 時才做建置期細分位移(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/NaniteBuilder.cpp#L592"><code>NaniteBuilder.cpp:592</code></a>),這是很容易踩到的條件。</p>
+<p><b>資產層級參數</b>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Classes/Engine/EngineTypes.h#L3287"><code>EngineTypes.h:3287</code></a>):</p>
+<div class="tw"><table>
+<thead><tr><th>欄位</th><th>預設</th><th>意義</th></tr></thead>
+<tbody>
+<tr><td><code>PositionPrecision</code></td><td>MIN_int32(auto)</td><td>量化步長 2^(-p) cm。要拼接的模組化資產應設成同一值</td></tr>
+<tr><td><code>NormalPrecision / TangentPrecision</code></td><td>-1(auto:8 / 7 bit)</td><td>金屬高光出現階梯狀時調高法線</td></tr>
+<tr><td><code>BoneWeightPrecision</code></td><td>-1(auto:8 bit)</td><td>0 代表剛性</td></tr>
+<tr><td><code>TargetMinimumResidencyInKB</code></td><td>0</td><td>0 = 一個 root page;調大可減少初次出現時的粗糙</td></tr>
+<tr><td><code>KeepPercentTriangles / TrimRelativeError</code></td><td>1.0 / 0.0</td><td>省磁碟,不是執行期旋鈕</td></tr>
+<tr><td><code>FallbackTarget / FallbackRelativeError</code></td><td>Auto / 1.0</td><td>控制代理網格精度</td></tr>
+<tr><td><code>MaxEdgeLengthFactor</code></td><td>0.0</td><td>非 0 限制邊長,給會大幅變形的 mesh</td></tr>
+<tr><td><code>bLerpUVs / bExplicitTangents</code></td><td>true / false</td><td>見上表</td></tr>
+<tr><td><code>ShapePreservation / VoxelLevel / NumRays</code></td><td>None / 0 / 64</td><td>植被;NumRays 上限 1024,湊成 16 的倍數</td></tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead><tr><th>建置 cvar(ReadOnly)</th><th>預設</th><th>位置</th></tr></thead>
+<tbody>
+<tr><td><code>r.Nanite.Builder.FallbackTriangleThreshold</code></td><td>0</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/NaniteBuilder.cpp#L32"><code>NaniteBuilder.cpp:32</code></a></td></tr>
+<tr><td><code>r.Nanite.Builder.FallbackTargetAutoRelativeError</code></td><td>1.0</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/NaniteBuilder.cpp#L40"><code>NaniteBuilder.cpp:40</code></a></td></tr>
+<tr><td><code>r.Nanite.Builder.RayTracingProxy.FallbackTargetAutoRelativeError</code></td><td>2.0</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/NaniteBuilder.cpp#L48"><code>NaniteBuilder.cpp:48</code></a></td></tr>
+</tbody>
+</table></div>
+<h2 id="encode">編碼:從 DAG 到 page</h2>
+<p><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncode.cpp#L1449"><code>NaniteEncode.cpp:1449</code></a> 的順序固定如下,每一步依賴前一步:</p>
+<div class="tw"><table>
+<thead><tr><th>順序</th><th>函式</th><th>做什麼</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>EncodeAssemblyData、Verts.Sanitize、BuildCurveHierarchyData</code></td><td>assembly transform、清掉 NaN/超界值</td></tr>
+<tr><td>2</td><td><code>RemoveDegenerateTriangles、BuildMaterialRanges</code></td><td>同材質三角形排成連續範圍</td></tr>
+<tr><td>3</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeConstrain.cpp#L253"><code>ConstrainClusters</code></a></td><td>重排三角形成 strip,限制索引只能指向最近 32 個新頂點;超過 256 頂點就對半切出新 cluster</td></tr>
+<tr><td>4</td><td><code>BuildVertReuseBatches</code></td><td>給 HW 路徑的頂點重用批次</td></tr>
+<tr><td>5</td><td><code>CalculateQuantizedPositionsUniformGrid</code></td><td>整個 mesh 共用格點量化,跨 cluster 邊界頂點完全一致</td></tr>
+<tr><td>6</td><td><code>CalculateEncodingInfos</code></td><td>算每個 cluster 各區段位元數與大小</td></tr>
+<tr><td>7</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodePageAssignment.cpp#L122"><code>AssignClustersToPages</code></a></td><td>塞進 page</td></tr>
+<tr><td>8</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeHierarchy.cpp#L839"><code>BuildHierarchies</code></a></td><td>建 fanout 4 的 BVH</td></tr>
+<tr><td>9</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeFixup.cpp#L17"><code>CalculatePageDependenciesAndFixups</code></a></td><td>頁間依賴與安裝時要改寫的位置</td></tr>
+<tr><td>10</td><td><code>CalculateFinalPageHierarchyDepth、WritePages</code></td><td>寫出 root 與 streaming 資料</td></tr>
+</tbody>
+</table></div>
+<p><b>分頁策略</b>:group 依(assembly part、mip level 由粗到細、Morton code)排序,<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodePageAssignment.cpp#L15"><code>排序函式</code></a>,所以粗層必定落在前面的 root page,空間相近的資料落在同一頁。組內 cluster 依中心在 (1,1,1) 方向的投影排序。放不下就開新頁(貪婪法,原始碼自己留了「Pick best next group」的 TODO,是可改進處)。一個 group 可能跨頁,切成多個 <code>FClusterGroupPart</code>,最多 32 個部分。</p>
+<p>root page 數 = ceil(<code>TargetMinimumResidencyInKB</code> × 1024 / 32768),至少 1(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncode.cpp#L1151"><code>NaniteEncode.cpp:1151</code></a>)。</p>
+<p><b>位元格式重點</b>:索引用 ceil(log2(頂點數)) bit 的基底索引加兩個 5 bit offset(strip);法線用 octahedral 量化;UV 用自訂浮點(5 bit 指數、14 bit 尾數)再減 cluster 最小值;磁碟上的位置與屬性做前一頂點的 delta、ZigZag、再拆成 low/mid/high 三個位元組流(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeGeometryData.cpp#L722"><code>NaniteEncodeGeometryData.cpp:722</code></a>),讓後段通用壓縮器更有效。</p>
+<h2 id="format">資料格式</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 880 400" role="img" aria-label="磁碟資源與 GPU page 的結構">
+<defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text x="10" y="18" text-anchor="start" class="fx">FResources(每個 mesh 一份)</text>
+<rect class="box" x="10" y="30" width="190" height="52" rx="6"/>
+<text x="105" y="53" text-anchor="middle">HierarchyNodes</text>
+<text x="105" y="69" text-anchor="middle" class="dim">fanout 4 的 BVH</text>
+<rect class="hi" x="10" y="92" width="190" height="52" rx="6"/>
+<text x="105" y="115" text-anchor="middle">RootData</text>
+<text x="105" y="131" text-anchor="middle" class="dim">root pages,常駐</text>
+<rect class="box" x="10" y="154" width="190" height="52" rx="6"/>
+<text x="105" y="177" text-anchor="middle">StreamablePages</text>
+<text x="105" y="193" text-anchor="middle" class="dim">bulk data,按需讀</text>
+<rect class="box" x="10" y="216" width="190" height="52" rx="6"/>
+<text x="105" y="239" text-anchor="middle">PageStreamingStates</text>
+<text x="105" y="255" text-anchor="middle" class="dim">offset、size、依賴</text>
+<rect class="box" x="10" y="278" width="190" height="52" rx="6"/>
+<text x="105" y="301" text-anchor="middle">PageDependencies 等</text>
+<text x="105" y="317" text-anchor="middle" class="dim">fixup 與父子依賴</text>
+<text x="260" y="18" text-anchor="start" class="fy">一個 GPU page(streaming 128 KB;root 32 KB)</text>
+<rect class="box" x="260" y="30" width="250" height="34" rx="6"/>
+<text x="385" y="51.5" text-anchor="middle">PageHeader</text>
+<text x="520" y="52" text-anchor="start" class="dim">16 bytes</text>
+<rect class="box" x="260" y="68" width="250" height="34" rx="6"/>
+<text x="385" y="89.5" text-anchor="middle">Cluster[]</text>
+<text x="520" y="90" text-anchor="start" class="dim">每個 128 bytes 的 FPackedCluster</text>
+<rect class="box" x="260" y="106" width="250" height="34" rx="6"/>
+<text x="385" y="127.5" text-anchor="middle">骨頭影響表</text>
+<text x="520" y="128" text-anchor="start" class="dim">cluster / voxel 層級</text>
+<rect class="box" x="260" y="144" width="250" height="34" rx="6"/>
+<text x="385" y="165.5" text-anchor="middle">MaterialTable、VertReuseBatch</text>
+<text x="520" y="166" text-anchor="start" class="dim">超過 3 個材質範圍才外掛</text>
+<rect class="box" x="260" y="182" width="250" height="34" rx="6"/>
+<text x="385" y="203.5" text-anchor="middle">BoneInfluence、Brick、Extended</text>
+<text x="520" y="204" text-anchor="start" class="dim">skinning 與 voxel</text>
+<rect class="box" x="260" y="220" width="250" height="34" rx="6"/>
+<text x="385" y="241.5" text-anchor="middle">DecodeInfo</text>
+<text x="520" y="242" text-anchor="start" class="dim">UV header 等</text>
+<rect class="box" x="260" y="258" width="250" height="34" rx="6"/>
+<text x="385" y="279.5" text-anchor="middle">Index</text>
+<text x="520" y="280" text-anchor="start" class="dim">bit-packed 三角形索引</text>
+<rect class="box" x="260" y="296" width="250" height="34" rx="6"/>
+<text x="385" y="317.5" text-anchor="middle">Position</text>
+<text x="520" y="318" text-anchor="start" class="dim">量化整數 bitstream</text>
+<rect class="box" x="260" y="334" width="250" height="34" rx="6"/>
+<text x="385" y="355.5" text-anchor="middle">Attribute</text>
+<text x="520" y="356" text-anchor="start" class="dim">法線、切線、UV、色</text>
+<path class="ln" d="M200 118 L259 118" marker-end="url(#m5)"/>
+<path class="ln" d="M200 180 L230 180 L230 150 L259 150" marker-end="url(#m5)"/>
+<text x="440" y="392" text-anchor="middle" class="dim">區段順序由 FPageSections 的 offset 函式決定</text>
+<rect class="hi" x="730" y="195" width="140" height="90" rx="6"/>
+<text x="800" y="229.5" text-anchor="middle">GPU 常駐緩衝</text>
+<text x="800" y="245.5" text-anchor="middle" class="dim">ClusterPageData</text>
+<text x="800" y="260.5" text-anchor="middle" class="dim">Hierarchy buffer</text>
+<path class="ln" d="M630 240 L729 240" marker-end="url(#m5)"/>
+<text x="680" y="232" text-anchor="middle" class="dim">transcode 寫入</text>
+</svg>
+</div>
+<figcaption>圖 5:磁碟上是利於通用壓縮的 delta 位元組流;安裝時由 GPU transcode 成定長、可隨機存取的格式。</figcaption>
+</figure>
+<h3>FPackedCluster(GPU 上每個 cluster 128 bytes,8 個 float4)</h3>
+<p>定義在 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Public/Rendering/NaniteResources.h#L109"><code>NaniteResources.h:109</code></a>。欄位按用途分三段,方便 shader 只讀需要的部分:</p>
+<div class="tw"><table>
+<thead><tr><th>用途</th><th>欄位</th><th>位元配置 / 內容</th></tr></thead>
+<tbody>
+<tr><td>光柵化</td><td><code>NumVerts_PositionOffset</code></td><td>頂點數 14、位置區 offset 18</td></tr>
+<tr><td>光柵化</td><td><code>NumTris_IndexOffset</code></td><td>三角形數 8、索引區 offset 24</td></tr>
+<tr><td>光柵化</td><td><code>ColorMin、ColorBits_GroupIndex</code></td><td>色彩基底;RGBA 各 4 bit 位寬;group index 低 16 bit 僅除錯</td></tr>
+<tr><td>光柵化</td><td><code>PosStart</code></td><td>量化整數原點(int3)</td></tr>
+<tr><td>光柵化</td><td><code>BitsPerIndex_PosPrecision_...</code></td><td>索引位元 3、精度 6、位置 X/Y/Z 各 5、法線 4、切線 4(取值以 getter 為準)</td></tr>
+<tr><td>剔除</td><td><code>LODBounds</code></td><td>算 LOD 投影用的球(group 共用)</td></tr>
+<tr><td>剔除</td><td><code>BoxBoundsCenter、LODErrorAndEdgeLength</code></td><td>AABB 中心;自身誤差與最長邊(半精度)</td></tr>
+<tr><td>剔除</td><td><code>BoxBoundsExtent、Flags_NumClusterBoneInfluences</code></td><td>AABB 半長;leaf 旗標 4、骨頭影響數 5</td></tr>
+<tr><td>材質</td><td><code>AttributeOffset_BitsPerAttribute</code></td><td>offset 22、每頂點位元數 10</td></tr>
+<tr><td>材質</td><td><code>DecodeInfoOffset_HasTangents_Skinning_NumUVs_ColorMode</code></td><td>offset 22、切線 1、skinning 1、UV 數 3、色模式</td></tr>
+<tr><td>材質</td><td><code>UVBitOffsets、PackedMaterialInfo</code></td><td>各 UV 組 bit offset;材質範圍</td></tr>
+<tr><td>擴充</td><td><code>ExtendedDataOffset_Num、BrickDataOffset_Num</code></td><td>各 offset 22 + 數量 10;brick 欄位與 curve 資料互斥共用</td></tr>
+<tr><td>擴充</td><td><code>NumCurves_..._HasCR、ParentLODError_ParentSphereBoundRadius</code></td><td>髮絲類 curve;父誤差與父球半徑(各 16 bit)</td></tr>
+<tr><td>HW 路徑</td><td><code>VertReuseBatchInfo[4]</code></td><td>材質範圍不超過 3 時內嵌,否則存頁內 offset</td></tr>
+</tbody>
+</table></div>
+<p>leaf 旗標(<code>NaniteDefinitions.h</code>,<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Shared/NaniteDefinitions.h#L146"><code>NaniteDefinitions.h:146</code></a>):<code>ROOT_LEAF</code>(只載 root 時是葉)、<code>STREAMING_LEAF</code>(目前串流狀態下是葉)、<code>FULL_LEAF</code>(全載入時是葉)。串流 fixup 主要就是改這些旗標與階層參照。</p>
+<h3>FPackedHierarchyNode(每節點 60 dwords,4 個子項)</h3>
+<pre><code>struct FPackedHierarchyNode
+{
+    FVector4f       LODBounds[NANITE_MAX_BVH_NODE_FANOUT];
+
+    struct
+    {
+        FVector3f   BoxBoundsCenter;
+        uint32      MinLODError_MaxParentLODError;
+    } Misc0[NANITE_MAX_BVH_NODE_FANOUT];
+
+    struct
+    {
+        FVector3f   BoxBoundsExtent;
+        uint32      ChildStartReference;
+    } Misc1[NANITE_MAX_BVH_NODE_FANOUT];</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Public/Rendering/NaniteResources.h#L60"><code>Engine/Source/Runtime/Engine/Public/Rendering/NaniteResources.h:60</code></a>(至第 74 行)</p>
+<p><code>MinLODError_MaxParentLODError</code> 把兩個半精度值包在一起;<code>ResourcePageRangeKey</code> 是串流請求的單位。結構是 SoA 式排列,shader 一次只抓一個子項的切片。</p>
+<h3>資源與串流狀態</h3>
+<div class="tw"><table>
+<thead><tr><th>結構</th><th>欄位</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Public/Rendering/NaniteResources.h#L456"><code>FResources</code></a></td><td><code>RootData、StreamablePages、HierarchyNodes、HierarchyRootOffsets、PageStreamingStates、PageDependencies、AssemblyTransforms、BoneIndices、PageRangeLookup</code></td><td>序列化的資產資料</td></tr>
+<tr><td>同上(runtime)</td><td><code>RuntimeResourceID、HierarchyOffset、RootPageIndex、NumResidentClusters、PersistentHash</code></td><td>註冊到 streaming manager 後填入</td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Public/Rendering/NaniteResources.h#L252"><code>FPageStreamingState</code></a></td><td><code>BulkOffset、BulkSize、PageSize、DependenciesStart、DependenciesNum、MaxHierarchyDepth、Flags</code></td><td>每頁在 bulk data 的位置與依賴</td></tr>
+<tr><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Public/Rendering/NaniteResources.h#L263"><code>FPageRangeKey</code></a></td><td>count 5、start index 25、multi-range 旗標、has-streaming 旗標</td><td>32 bit 表示一段或多段頁</td></tr>
+</tbody>
+</table></div>
+<h3>硬上限(改之前先算位寬)</h3>
+<div class="tw"><table>
+<thead><tr><th>常數</th><th>值</th><th>意義</th></tr></thead>
+<tbody>
+<tr><td><code>NANITE_MAX_CLUSTER_TRIANGLES / VERTICES</code></td><td>128 / 256</td><td>7 與 8 bit;VisBuffer 的 TriIndex 為 8 bit</td></tr>
+<tr><td><code>NANITE_MAX_CLUSTER_MATERIALS / UVS</code></td><td>64 / 4</td><td></td></tr>
+<tr><td><code>NANITE_MAX_CLUSTER_BONE_INFLUENCES</code></td><td>16</td><td>skinning</td></tr>
+<tr><td><code>NANITE_MAX_CLUSTERS_PER_GROUP(_TARGET)</code></td><td>511 / 128</td><td>constrain 切分後可能超過原分組數</td></tr>
+<tr><td><code>NANITE_MAX_CLUSTER_HIERARCHY_DEPTH</code></td><td>32</td><td>BVH 深度</td></tr>
+<tr><td><code>NANITE_MAX_BVH_NODE_FANOUT</code></td><td>4</td><td></td></tr>
+<tr><td><code>NANITE_ROOT_PAGE_GPU_SIZE / STREAMING</code></td><td>32 KB / 128 KB</td><td>root 頁最多 64 cluster、streaming 頁最多 256</td></tr>
+<tr><td><code>NANITE_MAX_INSTANCES</code></td><td>2^24(約 1,677 萬)</td><td></td></tr>
+<tr><td><code>NANITE_MAX_GPU_PAGES / RESOURCE_PAGES</code></td><td>2^17 / 2^16</td><td>後者限制單一 mesh 大小</td></tr>
+</tbody>
+</table></div>
+<h2 id="runtime">執行期 pass 鏈</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 880 460" role="img" aria-label="執行期 pass 鏈">
+<defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text x="10" y="18" text-anchor="start" class="fa">Main pass</text>
+<rect class="box" x="10" y="30" width="230" height="50" rx="6"/>
+<text x="125" y="52" text-anchor="middle">InstanceCull</text>
+<text x="125" y="68" text-anchor="middle" class="dim">frustum、HZB、距離</text>
+<path class="ln" d="M125 80 L125 93" marker-end="url(#m6)"/>
+<rect class="box" x="10" y="94" width="230" height="50" rx="6"/>
+<text x="125" y="116" text-anchor="middle">NodeCull_n</text>
+<text x="125" y="132" text-anchor="middle" class="dim">逐層 indirect dispatch</text>
+<path class="ln" d="M125 144 L125 157" marker-end="url(#m6)"/>
+<rect class="hi" x="10" y="158" width="230" height="50" rx="6"/>
+<text x="125" y="180" text-anchor="middle">ClusterCull</text>
+<text x="125" y="196" text-anchor="middle" class="dim">LOD cut、剔除、SW/HW 分類</text>
+<path class="ln" d="M125 208 L125 221" marker-end="url(#m6)"/>
+<rect class="box" x="10" y="222" width="230" height="50" rx="6"/>
+<text x="125" y="244" text-anchor="middle">RasterBin*</text>
+<text x="125" y="260" text-anchor="middle" class="dim">依材質 raster bin 分桶</text>
+<path class="ln" d="M125 272 L125 285" marker-end="url(#m6)"/>
+<rect class="box" x="10" y="286" width="230" height="50" rx="6"/>
+<text x="125" y="308" text-anchor="middle">Rasterize</text>
+<text x="125" y="324" text-anchor="middle" class="dim">HW draw 與 SW compute</text>
+<text x="450" y="18" text-anchor="start" class="fa">Post pass(第二輪)</text>
+<rect class="box" x="450" y="30" width="230" height="50" rx="6"/>
+<text x="565" y="52" text-anchor="middle">InstanceCull</text>
+<text x="565" y="68" text-anchor="middle" class="dim">frustum、HZB、距離</text>
+<path class="ln" d="M565 80 L565 93" marker-end="url(#m6)"/>
+<rect class="box" x="450" y="94" width="230" height="50" rx="6"/>
+<text x="565" y="116" text-anchor="middle">NodeCull_n</text>
+<text x="565" y="132" text-anchor="middle" class="dim">逐層 indirect dispatch</text>
+<path class="ln" d="M565 144 L565 157" marker-end="url(#m6)"/>
+<rect class="hi" x="450" y="158" width="230" height="50" rx="6"/>
+<text x="565" y="180" text-anchor="middle">ClusterCull</text>
+<text x="565" y="196" text-anchor="middle" class="dim">LOD cut、剔除、SW/HW 分類</text>
+<path class="ln" d="M565 208 L565 221" marker-end="url(#m6)"/>
+<rect class="box" x="450" y="222" width="230" height="50" rx="6"/>
+<text x="565" y="244" text-anchor="middle">RasterBin*</text>
+<text x="565" y="260" text-anchor="middle" class="dim">依材質 raster bin 分桶</text>
+<path class="ln" d="M565 272 L565 285" marker-end="url(#m6)"/>
+<rect class="box" x="450" y="286" width="230" height="50" rx="6"/>
+<text x="565" y="308" text-anchor="middle">Rasterize</text>
+<text x="565" y="324" text-anchor="middle" class="dim">HW draw 與 SW compute</text>
+<rect class="hi" x="260" y="286" width="170" height="64" rx="6"/>
+<text x="345" y="307.5" text-anchor="middle">Build HZB</text>
+<text x="345" y="323.5" text-anchor="middle" class="dim">用目前 VisBuffer</text>
+<text x="345" y="338.5" text-anchor="middle" class="dim">與 SceneDepth</text>
+<path class="ln" d="M240 311 L259 311" marker-end="url(#m6)"/>
+<path class="ln" d="M345 286 L345 55 L449 55" marker-end="url(#m6)"/>
+<rect class="box" x="260" y="120" width="80" height="64" rx="6"/>
+<text x="300" y="149" text-anchor="middle">延後</text>
+<text x="300" y="165" text-anchor="middle" class="dim">被擋清單</text>
+<path class="ln dash" d="M240 183 L250 183 L250 165 L259 165" marker-end="url(#m6)"/>
+<path class="ln dash" d="M340 140 L425 140 L425 75 L449 75" marker-end="url(#m6)"/>
+<rect class="hi" x="230" y="370" width="420" height="60" rx="6"/>
+<text x="440" y="397" text-anchor="middle">VisBuffer64(每像素 64 bit)</text>
+<text x="440" y="413" text-anchor="middle" class="dim">depth 在高位,InterlockedMax 同時做深度測試</text>
+<path class="ln" d="M125 336 L125 400 L229 400" marker-end="url(#m6)"/>
+<path class="ln" d="M565 336 L565 369" marker-end="url(#m6)"/>
+<text x="700" y="396" text-anchor="start" class="dim">之後:EmitDepthTargets、</text>
+<text x="700" y="412" text-anchor="start" class="dim">Shade binning 與材質</text>
+<path class="ln" d="M650 400 L690 400" marker-end="url(#m6)"/>
+</svg>
+</div>
+<figcaption>圖 6:two-pass occlusion。第一輪用上一幀資訊判定遮蔽,被擋者不丟棄;第二輪用本幀 HZB 重測。</figcaption>
+</figure>
+<h3>two-pass occlusion 的控制流</h3>
+<pre><code>AddPass_InstanceHierarchyAndClusterCull( Configuration.bTwoPassOcclusion ? CULLING_PASS_OCCLUSION_MAIN : CULLING_PASS_NO_OCCLUSION );
+
+MainPassBinning = AddPass_Rasterize(
+    DispatchContext,
+    VisiblePatches,
+    VisiblePatchesMainArgs,
+    SplitWorkQueue,
+    OccludedPatches,
+    true</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L7097"><code>Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp:7097</code></a>(至第 7105 行)</p>
+<p>Post pass 前,<code>BuildHZBFurthest</code> 用第一輪畫出的 VisBuffer 與 SceneDepth 建 HZB(VSM 則更新它的 HZB page),<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L7148"><code>NaniteCullRaster.cpp:7148</code></a>。三個 culling 模式是 <code>CULLING_PASS_NO_OCCLUSION / MAIN / POST</code>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteCulling.ush#L9"><code>NaniteCulling.ush:9</code></a>)。MAIN 時 HZB 測試用上一幀矩陣與上一幀 HZB,判定被擋者記下來;POST 只重測這些。</p>
+<h3>instance culling</h3>
+<p><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L4691"><code>NaniteCullRaster.cpp:4691</code></a> 先跑 instance 階層分塊(chunk)剔除,再跑 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteInstanceCulling.usf#L181"><code>NaniteInstanceCulling.usf:181</code></a>(64 threads / group)。通過的 instance 把它的 BVH root 推進 node 佇列。instance 資料常駐 GPUScene,CPU 不逐物件發 draw。</p>
+<h3>node 與 cluster culling</h3>
+<p><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L4494"><code>NaniteCullRaster.cpp:4494</code></a> 對 <code>MaxHierarchyLevels</code> 每一層各發一次 indirect dispatch(ping-pong 兩份 args buffer),最後一次 ClusterCull。每個 thread group 依節點數自適應展開 1 到數層子節點(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteHierarchyTraversalCommon.ush#L38"><code>NaniteHierarchyTraversalCommon.ush:38</code></a>;預算 <code>r.Nanite.Culling.AdaptiveFanoutThreadBudget</code> 預設 6144),減少層數多時的 dispatch 開銷。靜態簡單物件與變形物件分兩個 shader 類別。</p>
+<h3>LOD 判定的數學</h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 880 340" role="img" aria-label="cluster culling 的判定流程">
+<defs><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="330" y="10" width="220" height="50" rx="6"/>
+<text x="440" y="32" text-anchor="middle">候選 cluster</text>
+<text x="440" y="48" text-anchor="middle" class="dim">來自通過的 BVH leaf</text>
+<rect class="hi" x="300" y="92" width="280" height="54" rx="6"/>
+<text x="440" y="116" text-anchor="middle">投影誤差小於門檻?</text>
+<text x="440" y="132" text-anchor="middle" class="dim">或已是 streaming leaf</text>
+<rect class="box" x="10" y="92" width="200" height="54" rx="6"/>
+<text x="110" y="116" text-anchor="middle">丟棄</text>
+<text x="110" y="132" text-anchor="middle" class="dim">應由更細的子代畫</text>
+<rect class="hi" x="300" y="178" width="280" height="54" rx="6"/>
+<text x="440" y="202" text-anchor="middle">frustum / HZB 通過?</text>
+<text x="440" y="218" text-anchor="middle" class="dim">被擋的記到 Post pass</text>
+<rect class="hi" x="300" y="264" width="280" height="54" rx="6"/>
+<text x="440" y="288" text-anchor="middle">最長邊投影超過 32 px?</text>
+<text x="440" y="304" text-anchor="middle" class="dim">或需要 near-plane clipping</text>
+<rect class="box" x="10" y="264" width="200" height="54" rx="6"/>
+<text x="110" y="288" text-anchor="middle">SW rasterizer</text>
+<text x="110" y="304" text-anchor="middle" class="dim">compute</text>
+<rect class="box" x="670" y="264" width="200" height="54" rx="6"/>
+<text x="770" y="288" text-anchor="middle">HW rasterizer</text>
+<text x="770" y="304" text-anchor="middle" class="dim">mesh / prim shader 或 VS</text>
+<path class="ln" d="M440 60 L440 91" marker-end="url(#m7)"/>
+<path class="ln" d="M300 119 L211 119" marker-end="url(#m7)"/>
+<text x="255" y="112" text-anchor="middle" class="dim">否</text>
+<path class="ln" d="M440 146 L440 177" marker-end="url(#m7)"/>
+<text x="450" y="166" text-anchor="start" class="dim">是</text>
+<path class="ln" d="M440 232 L440 263" marker-end="url(#m7)"/>
+<text x="450" y="252" text-anchor="start" class="dim">是</text>
+<path class="ln" d="M300 291 L211 291" marker-end="url(#m7)"/>
+<text x="255" y="284" text-anchor="middle" class="dim">否</text>
+<path class="ln" d="M580 291 L669 291" marker-end="url(#m7)"/>
+<text x="625" y="284" text-anchor="middle" class="dim">是</text>
+<text x="670" y="112" text-anchor="start" class="dim">BVH 節點另一道判定:</text>
+<text x="670" y="130" text-anchor="start" class="dim">父誤差夠大才往下走</text>
+</svg>
+</div>
+<figcaption>圖 7:LOD 選擇沒有獨立 pass,它只是 cluster culling 裡的一個比較式。</figcaption>
+</figure>
+<pre><code>void FPackedView::UpdateLODScales(const float NaniteMaxPixelsPerEdge, const float MinPixelsPerEdgeHW)
+{
+    const float ViewToPixels = 0.5f * ViewToClip.M[1][1] * ViewSizeAndInvSize.Y;
+
+    const float LODScale = ViewToPixels / NaniteMaxPixelsPerEdge;
+    const float LODScaleHW = ViewToPixels / MinPixelsPerEdgeHW;
+
+    LODScales = FVector2f(LODScale, LODScaleHW);
+}</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp#L205"><code>Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp:205</code></a>(至第 213 行)</p>
+<p><code>ViewToPixels / 深度</code> 就是「1 個世界單位在該深度佔幾像素」。cluster 端的判定:</p>
+<pre><code>float ProjectedEdgeScale = GetProjectedEdgeScales( NaniteView, InstanceData, DynamicData, Bounds.Sphere ).x;
+float UniformScale = Bounds.MeshMinDeformScale * min3( InstanceData.NonUniformScale.x, InstanceData.NonUniformScale.y, InstanceData.NonUniformScale.z );
+bool bVisible = ProjectedEdgeScale &gt; UniformScale * LODError * NaniteView.LODScale;</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf#L282"><code>Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf:282</code></a>(至第 284 行)</p>
+<pre><code>float HWEdgeScale = InstanceData.NonUniformScale.w * Bounds.NodeMaxDeformScale;
+bUseHWRaster |= ProjectedEdgeScale &lt; HWEdgeScale * abs( EdgeLength ) * NaniteView.LODScaleHW; // TODO: EdgeLength shouldn&#x27;t have sign</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf#L292"><code>Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf:292</code></a>(至第 293 行)</p>
+<p>改寫成白話:<code>LODError × 縮放 × ViewToPixels / 深度 &lt; MaxPixelsPerEdge</code> 時可畫。深度不是球心距離,而是 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteCullingCommon.ush#L113"><code>NaniteCullingCommon.ush:113</code></a> 回傳的保守值(考慮球半徑、視角餘弦、near plane),正交投影直接回 (1,1)。BVH 節點端(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf#L243"><code>NaniteClusterCulling.usf:243</code></a>)用 <code>MaxParentLODError</code>:只有父誤差投影後太大才往下,並把超出倍率當成串流 priority;leaf 節點另用 <code>MinLODError</code> 過濾太細的部分。cluster 若是 streaming leaf(子代還沒載入),即使誤差太大也照畫,所以串流不足只會變粗、不會破洞。</p>
+<p><b>TSR 的影響</b>:主視圖另有 <code>r.Nanite.ViewMeshLODBias.Enable</code>(預設 1),依 TSR 的 ScreenPercentage 調整 LOD offset(下限 -2)。比較不同 screen percentage 的三角形數時要記得它。動態解析度本身不縮放 MaxPixelsPerEdge。</p>
+<h3>raster bin 與 SW/HW 光柵化</h3>
+<p>cluster 依材質的 raster bin 分桶(<code>RasterBinCount → RasterGroupReserve → RasterBinScatter → RasterBinFinalize</code>,<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L4914"><code>NaniteCullRaster.cpp:4914</code></a>)。固定功能 bin 的鍵包含 two-sided、spline、skinned、cast shadow、voxel、curve。<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L6118"><code>NaniteCullRaster.cpp:6118</code></a> 依序排:SW(tessellated)、HW、SW(triangles,可走 async compute)、patches。</p>
+<p>SW 路徑(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteRasterizer.usf#L501"><code>NaniteRasterizer.usf:501</code></a>):一個 thread group 處理一個 cluster,先轉換頂點放 groupshared,再逐三角形用定點 <code>8</code> bit subpixel 的邊函式。包圍盒超過 4 px 或 pixel programmable 時用 scanline 版,否則掃矩形:</p>
+<pre><code>void RasterizeTri_Adaptive( FRasterTri Tri, FWritePixel WritePixel )
+{
+    bool bScanline = NANITE_PIXEL_PROGRAMMABLE || WaveActiveAnyTrue( Tri.MaxPixel.x - Tri.MinPixel.x &gt; 4 );
+
+    if( bScanline )
+        RasterizeTri_Scanline( Tri, WritePixel );
+    else
+        RasterizeTri_Rect( Tri, WritePixel );
+}</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteRasterizer.ush#L325"><code>Engine/Shaders/Private/Nanite/NaniteRasterizer.ush:325</code></a>(至第 333 行)</p>
+<p>HW 路徑:有 mesh shader 用 mesh shader,其次 primitive shader,否則傳統 VS(<code>r.Nanite.MeshShaderRasterization / PrimShaderRasterization</code>);PS 一樣把結果原子寫進 VisBuffer,不走一般 depth buffer。</p>
+<h3>visibility buffer</h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 860 190" role="img" aria-label="VisBuffer 的位元配置">
+<defs><marker id="m8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text x="10" y="20" text-anchor="start" class="fa">VisBuffer64:高 32 bit 放深度,低 32 bit 放 PackVisPixelX 的結果</text>
+<rect class="hi" x="10" y="36" width="420" height="56" rx="6"/>
+<text x="220" y="61" text-anchor="middle">DepthInt(32 bit)</text>
+<text x="220" y="77" text-anchor="middle" class="dim">asuint(depth),reverse-Z 下越大越近</text>
+<rect class="box" x="430" y="36" width="300" height="56" rx="6"/>
+<text x="580" y="61" text-anchor="middle">VisibleClusterIndex + 1</text>
+<text x="580" y="77" text-anchor="middle" class="dim">24 bit;0 代表沒有 Nanite 像素</text>
+<rect class="box" x="730" y="36" width="120" height="56" rx="6"/>
+<text x="790" y="61" text-anchor="middle">TriIndex</text>
+<text x="790" y="77" text-anchor="middle" class="dim">8 bit</text>
+<rect class="box" x="10" y="120" width="250" height="50" rx="6"/>
+<text x="135" y="142" text-anchor="middle">VisibleCluster 清單</text>
+<text x="135" y="158" text-anchor="middle" class="dim">instance、page、cluster、view</text>
+<rect class="box" x="305" y="120" width="250" height="50" rx="6"/>
+<text x="430" y="142" text-anchor="middle">FCluster(GPU page)</text>
+<text x="430" y="158" text-anchor="middle" class="dim">位置、索引、屬性</text>
+<rect class="box" x="600" y="120" width="250" height="50" rx="6"/>
+<text x="725" y="142" text-anchor="middle">三角形三頂點</text>
+<text x="725" y="158" text-anchor="middle" class="dim">重算重心座標與解析導數</text>
+<path class="ln" d="M580 92 L580 106 L135 106 L135 119" marker-end="url(#m8)"/>
+<path class="ln" d="M260 145 L304 145" marker-end="url(#m8)"/>
+<path class="ln" d="M555 145 L599 145" marker-end="url(#m8)"/>
+</svg>
+</div>
+<figcaption>圖 8:材質階段只靠這 64 bit 找回一切。一個原子 max 同時完成深度測試與寫入。</figcaption>
+</figure>
+<pre><code>#if DEPTH_ONLY
+    InterlockedMax( OutDepthBuffer[ PixelPos ], DepthInt );
+#elif COMPILER_SUPPORTS_UINT64_IMAGE_ATOMICS
+    const UlongType Pixel = PackUlongType(uint2(PixelValue, DepthInt));
+    ImageInterlockedMaxUInt64(OutBuffer, PixelPos, Pixel);
+#else
+    #error UNKNOWN_ATOMIC_PLATFORM
+#endif
+}</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteWritePixel.ush#L28"><code>Engine/Shaders/Private/Nanite/NaniteWritePixel.ush:28</code></a>(至第 36 行)</p>
+<pre><code>uint PackVisPixelX(uint VisibleClusterIndex, uint TriIndex)
+{
+    return ((VisibleClusterIndex + 1) &lt;&lt; 8) | TriIndex;
+}</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteDataDecode.ush#L1011"><code>Engine/Shaders/Private/Nanite/NaniteDataDecode.ush:1011</code></a>(至第 1014 行)</p>
+<p>需要 64-bit image atomics,這是 Nanite 的平台門檻。VSM 等只要深度的 pass 走 <code>DEPTH_ONLY</code> 分支。</p>
+<h3>深度輸出、shade binning、材質</h3>
+<p><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteComposition.cpp#L280"><code>NaniteComposition.cpp:280</code></a> 把 VisBuffer 深度合回 SceneDepth、stencil、(需要時)velocity。BasePass 時 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShading.cpp#L2162"><code>NaniteShading.cpp:2162</code></a> 依序跑 ShadingCount、(bindless 時 group count/reserve)、ShadingReserve、ShadingScatter,把螢幕像素或 2×2 quad 依 shading bin 收成清單(<code>r.Nanite.ShadeBinningMode</code>:0 自動、1 pixel、2 quad),再對每個 bin 用 indirect dispatch 跑一個材質 compute shader <code>ShadeGBufferCS</code> 寫 GBuffer。成本因此隨「畫面上出現的材質 bin 數」增加。</p>
+<h2 id="streaming">串流</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 880 300" role="img" aria-label="串流回饋迴圈">
+<defs><marker id="m9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="hi" x="10" y="30" width="200" height="64" rx="6"/>
+<text x="110" y="51.5" text-anchor="middle">GPU:node culling</text>
+<text x="110" y="67.5" text-anchor="middle" class="dim">需要的 page 未駐留</text>
+<text x="110" y="82.5" text-anchor="middle" class="dim">RequestPageRange</text>
+<rect class="box" x="240" y="30" width="180" height="64" rx="6"/>
+<text x="330" y="59" text-anchor="middle">GPU readback</text>
+<text x="330" y="75" text-anchor="middle" class="dim">幾幀後回到 CPU</text>
+<rect class="hi" x="450" y="30" width="200" height="64" rx="6"/>
+<text x="550" y="51.5" text-anchor="middle">AsyncUpdate</text>
+<text x="550" y="67.5" text-anchor="middle" class="dim">去重、加父依賴</text>
+<text x="550" y="82.5" text-anchor="middle" class="dim">依 priority 排序</text>
+<rect class="box" x="680" y="30" width="190" height="64" rx="6"/>
+<text x="775" y="59" text-anchor="middle">IO / DDC 讀取</text>
+<text x="775" y="75" text-anchor="middle" class="dim">最多 128 頁 pending</text>
+<rect class="box" x="680" y="160" width="190" height="64" rx="6"/>
+<text x="775" y="189" text-anchor="middle">InstallReadyPages</text>
+<text x="775" y="205" text-anchor="middle" class="dim">每幀最多安裝 128 頁</text>
+<rect class="hi" x="450" y="160" width="200" height="64" rx="6"/>
+<text x="550" y="189" text-anchor="middle">GPU transcode</text>
+<text x="550" y="205" text-anchor="middle" class="dim">獨立部分再做依賴父頁</text>
+<rect class="box" x="240" y="160" width="180" height="64" rx="6"/>
+<text x="330" y="181.5" text-anchor="middle">Fixup</text>
+<text x="330" y="197.5" text-anchor="middle" class="dim">打開階層參照</text>
+<text x="330" y="212.5" text-anchor="middle" class="dim">清除 leaf 旗標</text>
+<rect class="box" x="10" y="160" width="200" height="64" rx="6"/>
+<text x="110" y="189" text-anchor="middle">下一幀 culling</text>
+<text x="110" y="205" text-anchor="middle" class="dim">看得到更細的 cluster</text>
+<path class="ln" d="M210 62 L239 62" marker-end="url(#m9)"/>
+<path class="ln" d="M420 62 L449 62" marker-end="url(#m9)"/>
+<path class="ln" d="M650 62 L679 62" marker-end="url(#m9)"/>
+<path class="ln" d="M775 94 L775 159" marker-end="url(#m9)"/>
+<path class="ln" d="M680 192 L651 192" marker-end="url(#m9)"/>
+<path class="ln" d="M450 192 L421 192" marker-end="url(#m9)"/>
+<path class="ln" d="M240 192 L211 192" marker-end="url(#m9)"/>
+<path class="ln" d="M110 160 L110 95" marker-end="url(#m9)"/>
+<text x="440" y="262" text-anchor="middle" class="dim">pool 滿載超過 85% 時調低品質(放大有效 pixels per edge),低於 70% 時回升,下限 0.3</text>
+<text x="440" y="284" text-anchor="middle" class="dim">root page 永遠駐留,因此任何時刻都有可畫的粗版本</text>
+</svg>
+</div>
+<figcaption>圖 9:串流是「畫了才知道缺什麼」的回饋系統,所以瞬移鏡頭後會有幾幀偏粗。</figcaption>
+</figure>
+<ol><li>node culling 遇到頁面未完整駐留時呼叫 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteStreaming.ush#L20"><code>NaniteStreaming.ush:20</code></a>,寫入資源 ID、page range key、view 的優先類別與 priority。</li><li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L3259"><code>NaniteStreamingManager.cpp:3259</code></a> 做 readback,工作丟 task thread(<code>r.Nanite.Streaming.Async</code> 預設 1)。</li><li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L3853"><code>NaniteStreamingManager.cpp:3853</code></a> 合併 GPU 請求、顯式請求、prefetch,補上父頁依賴,再 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L3726"><code>SelectHighestPriorityPagesAndUpdateLRU</code></a>。</li><li>IO 完成後 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L2396"><code>NaniteStreamingManager.cpp:2396</code></a> 安裝,<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteTranscode.usf#L699"><code>NaniteTranscode.usf:699</code></a> 分 independent 與 parent-dependent 兩類解碼(後者引用父頁頂點)。</li><li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L1215"><code>NaniteStreamingManager.cpp:1215</code></a> 改寫階層參照與 leaf 旗標;卸載走反向。</li></ol>
+<p>品質縮放在 pool 超用時介入:需求頁數占 pool 百分比超過 85% 降品質、低於 70% 回升,最低 0.3(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L108"><code>NaniteStreamingManager.cpp:108</code></a>)。量測 LOD 或三角形數前要確認沒有觸發它。</p>
+<h2 id="programmable">programmable raster</h2>
+<p>材質旗標分兩類(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Shared/NaniteDefinitions.h#L262"><code>NaniteDefinitions.h:262</code></a>):</p>
+<div class="tw"><table>
+<thead><tr><th>類別</th><th>觸發條件</th><th>代價</th></tr></thead>
+<tbody>
+<tr><td>vertex programmable</td><td>WPO、Displacement、Vertex UVs(customized UV / vertex interpolator 且同時 pixel programmable)、First Person lerp</td><td>每個材質一套 raster shader;頂點階段執行材質圖;bounds 要擴張,剔除變鬆</td></tr>
+<tr><td>pixel programmable</td><td>Pixel Depth Offset、Masked(pixel discard)</td><td>每像素跑材質;失去 early depth 的部分效益;overdraw 直接變 GPU 時間</td></tr>
+</tbody>
+</table></div>
+<p>shader 端以 <code>NANITE_VERTEX_PROGRAMMABLE</code> / <code>NANITE_PIXEL_PROGRAMMABLE</code> 排列組合編譯;WPO 只在 cluster 帶 <code>NANITE_CULLING_FLAG_ENABLE_WPO</code> 時執行(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteRasterizer.usf#L522"><code>NaniteRasterizer.usf:522</code></a>),所以 component 的 WPO Disable Distance 能真正省下成本(<code>r.Nanite.Culling.WPODisableDistance</code>;<code>r.Nanite.AllowProgrammableDistances</code> 為 ReadOnly)。pixel programmable 另有 component 的 <code>NanitePixelProgrammableDistance</code>。<code>r.Nanite.EmitMaterialPerformanceWarnings</code> 會對同時 programmable 又使用 masked 或 PDO 的材質發警告。<code>r.Nanite.ProgrammableRaster 0</code> 可全部退回固定功能路徑做 A/B。</p>
+<h2 id="tess">Nanite Tessellation</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 880 250" role="img" aria-label="Nanite tessellation 的 split 與 dice">
+<defs><marker id="m10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="box" x="10" y="40" width="160" height="64" rx="6"/>
+<text x="90" y="69" text-anchor="middle">原始三角形</text>
+<text x="90" y="85" text-anchor="middle" class="dim">當作一個 patch</text>
+<rect class="hi" x="210" y="40" width="190" height="64" rx="6"/>
+<text x="305" y="61.5" text-anchor="middle">GetTessFactors</text>
+<text x="305" y="77.5" text-anchor="middle" class="dim">每邊投影像素</text>
+<text x="305" y="92.5" text-anchor="middle" class="dim">除以 DicingRate</text>
+<rect class="box" x="440" y="40" width="180" height="64" rx="6"/>
+<text x="530" y="61.5" text-anchor="middle">PatchSplit</text>
+<text x="530" y="77.5" text-anchor="middle" class="dim">任一邊大於 14:</text>
+<text x="530" y="92.5" text-anchor="middle" class="dim">切子 patch 再判定</text>
+<rect class="hi" x="680" y="40" width="190" height="64" rx="6"/>
+<text x="775" y="69" text-anchor="middle">VisiblePatches</text>
+<text x="775" y="85" text-anchor="middle" class="dim">因子不大於 14</text>
+<rect class="box" x="680" y="150" width="190" height="64" rx="6"/>
+<text x="775" y="171.5" text-anchor="middle">SW Rasterize (Patches)</text>
+<text x="775" y="187.5" text-anchor="middle" class="dim">查 tessellation table</text>
+<text x="775" y="202.5" text-anchor="middle" class="dim">位移後逐微三角形畫</text>
+<path class="ln" d="M170 72 L209 72" marker-end="url(#m10)"/>
+<path class="ln" d="M400 72 L439 72" marker-end="url(#m10)"/>
+<path class="ln" d="M620 72 L679 72" marker-end="url(#m10)"/>
+<path class="ln" d="M530 104 L530 130 L305 130 L305 105" marker-end="url(#m10)"/>
+<text x="418" y="148" text-anchor="middle" class="dim">遞迴,最多 6 層</text>
+<path class="ln" d="M775 104 L775 149" marker-end="url(#m10)"/>
+</svg>
+</div>
+<figcaption>圖 10:runtime tessellation 全走軟體 raster,需同時開啟 programmable raster 與 compute raster。</figcaption>
+</figure>
+<p>啟用條件是三個 cvar 同時非 0:<code>r.Nanite.Tessellation</code>、<code>r.Nanite.ProgrammableRaster</code>、<code>r.Nanite.ComputeRasterization</code>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/RenderCore/Private/RenderUtils.cpp#L1600"><code>RenderUtils.cpp:1600</code></a>)。CPU 端傳 <code>InvDiceRate = MaxPixelsPerEdge / DicingRate</code>;shader 把每邊「長度 / 深度 × LODScale × InvDiceRate」當因子,兩者相乘後 MaxPixelsPerEdge 消掉,所以微多邊形目標大小就是 <code>r.Nanite.DicingRate</code>(預設 2 px)。超出位移淡出距離的邊因子再乘 0.25(原始碼註記 hard-coded)。</p>
+<pre><code>    float EdgeScale = min( PointView[ i0 ].z, PointView[ i1 ].z );
+    float EdgeLength = length( PointView[ i0 ] - PointView[ i1 ] );
+    EdgeScale = bOrtho ? 1.0f : max( EdgeScale, NaniteView.NearPlane );
+    TessFactors[i] = EdgeLength / EdgeScale;
+    bDistant[i] = !bOrtho &amp;&amp; LowTessDistance &gt; 0.0f &amp;&amp; EdgeScale &gt; LowTessDistance;
+}</code></pre>
+<p class="lede">摘自 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteTessellation.ush#L90"><code>Engine/Shaders/Private/Nanite/NaniteTessellation.ush:90</code></a>(至第 95 行)</p>
+<p>表格在 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/TessellationTable.cpp#L1"><code>TessellationTable.cpp</code></a>,因子上限 14(<code>NANITE_TESSELLATION_TABLE_SIZE</code>),超過就在 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteSplit.usf#L246"><code>NaniteSplit.usf:246</code></a> 分裂,最多 6 層。patch 也做遮蔽與 Post pass 重測。候選/可見 patch 緩衝各約 2M(<code>r.Nanite.MaxCandidatePatches / MaxVisiblePatches</code>)。材質位移參數是 <code>Center、Magnitude、FadeSizeStart、FadeSizeStop</code>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Shared/NaniteDefinitions.h#L646"><code>NaniteDefinitions.h:646</code></a>),剔除用材質位移的最小/最大值擴張 bounds,所以 Magnitude 設過大會直接拖慢剔除。</p>
+<h2 id="skinning">Skinned mesh 在原始碼中的位置</h2>
+<p><code>r.Nanite.AllowSkinnedMeshes</code> 預設 <b>1</b>(ReadOnly,<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L110"><code>NaniteResources.cpp:110</code></a>);<code>USkeletalMesh</code> 有自己的 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Classes/Engine/SkeletalMesh.h#L998"><code>NaniteSettings</code></a>;render proxy 是 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Public/NaniteSceneProxy.h#L766"><code>NaniteSceneProxy.h:766</code></a>;編碼端有 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeSkinning.cpp#L1"><code>NaniteEncodeSkinning.cpp</code></a>;每 cluster 最多 16 個骨頭影響。animation bank 由 <code>Renderer/Private/Skinning/AnimBankTransformProvider.cpp</code> 提供。ray tracing 用代理網格:<code>r.RayTracing.Geometry.NaniteSkinnedProxies</code> 預設 1。上述符號附近沒有 Experimental 標記;引入版本從單一版本的原始碼無法得知。</p>
+<h2 id="cvars">cvar 表</h2>
+<p>「預設」是 C++ 定義值。<code>Engine/Config</code> 可覆蓋:本次檢查 <code>BaseScalability.ini</code> 沒有任何 <code>r.Nanite</code> 項目;<code>Engine/Config/Windows/BaseWindowsEngine.ini:23</code> 把 <code>r.Nanite.Streaming.ReservedResources</code> 設為 1(C++ 預設 0)。專案自己的 ini 與 device profile 要另外查。</p>
+<h3>開關與功能</h3>
+<div class="tw"><table>
+<thead><tr><th>cvar</th><th>預設</th><th>作用</th><th>定義</th></tr></thead>
+<tbody>
+<tr><td><code>r.Nanite.ProjectEnabled</code></td><td>1</td><td>專案總開關,影響 shader permutation;ReadOnly</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/RenderCore/Private/RenderUtils.cpp#L36"><code>RenderUtils.cpp:36</code></a></td></tr>
+<tr><td><code>r.Nanite.AllowSkinnedMeshes</code></td><td>1</td><td>skinned mesh;ReadOnly</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L110"><code>NaniteResources.cpp:110</code></a></td></tr>
+<tr><td><code>r.Nanite.AllowSplineMeshes</code></td><td>1</td><td>spline mesh;ReadOnly</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L104"><code>NaniteResources.cpp:104</code></a></td></tr>
+<tr><td><code>r.Nanite.AllowTranslucency</code></td><td>0</td><td>Nanite 半透明;ReadOnly</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L116"><code>NaniteResources.cpp:116</code></a></td></tr>
+<tr><td><code>r.Nanite.Foliage</code></td><td>0</td><td>Nanite Foliage(同時打開 assemblies 與 voxels)</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L122"><code>NaniteResources.cpp:122</code></a></td></tr>
+<tr><td><code>r.Nanite.AllowAssemblies</code></td><td>0</td><td>Assemblies</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L128"><code>NaniteResources.cpp:128</code></a></td></tr>
+<tr><td><code>r.Nanite.AllowVoxels</code></td><td>0</td><td>voxel 光柵化</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L134"><code>NaniteResources.cpp:134</code></a></td></tr>
+<tr><td><code>r.Nanite.AllowMeshShaders</code></td><td>1</td><td>允許 mesh shader</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L98"><code>NaniteResources.cpp:98</code></a></td></tr>
+<tr><td><code>r.Nanite.Tessellation</code></td><td>1</td><td>runtime tessellation</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L98"><code>NaniteCullRaster.cpp:98</code></a></td></tr>
+<tr><td><code>r.Nanite.ProgrammableRaster</code></td><td>1</td><td>masked、WPO 等</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L91"><code>NaniteCullRaster.cpp:91</code></a></td></tr>
+<tr><td><code>r.Nanite.ComputeRasterization</code></td><td>1</td><td>0 = 全走硬體</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L84"><code>NaniteCullRaster.cpp:84</code></a></td></tr>
+<tr><td><code>r.Nanite.AsyncRasterization</code></td><td>1</td><td>SW raster 走 async compute</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L56"><code>NaniteCullRaster.cpp:56</code></a></td></tr>
+</tbody>
+</table></div>
+<h3>LOD 與畫質</h3>
+<div class="tw"><table>
+<thead><tr><th>cvar</th><th>預設</th><th>作用</th><th>定義</th></tr></thead>
+<tbody>
+<tr><td><code>r.Nanite.MaxPixelsPerEdge</code></td><td>1.0</td><td>目標三角形邊長(像素);調大變粗、變快</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L138"><code>NaniteCullRaster.cpp:138</code></a></td></tr>
+<tr><td><code>r.Nanite.MinPixelsPerEdgeHW</code></td><td>32.0</td><td>超過此邊長改走硬體 raster</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L145"><code>NaniteCullRaster.cpp:145</code></a></td></tr>
+<tr><td><code>r.Nanite.DicingRate</code></td><td>2.0</td><td>tessellation 微多邊形像素大小</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L152"><code>NaniteCullRaster.cpp:152</code></a></td></tr>
+<tr><td><code>r.Nanite.ViewMeshLODBias.Enable</code></td><td>1</td><td>依 TSR screen percentage 調 LOD</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L391"><code>DeferredShadingRenderer.cpp:391</code></a></td></tr>
+<tr><td><code>r.Nanite.ViewMeshLODBias.Min</code></td><td>-2.0</td><td>上述偏移下限</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L401"><code>DeferredShadingRenderer.cpp:401</code></a></td></tr>
+<tr><td><code>r.Nanite.PrimaryRaster.TimeBudgetMs</code></td><td>停用值</td><td>主視圖 raster 時間預算;超出時放大 pixels per edge</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L357"><code>NaniteCullRaster.cpp:357</code></a></td></tr>
+<tr><td><code>r.Nanite.PrimaryRaster.PixelsPerEdgeScaling</code></td><td>30</td><td>超預算時的縮放下限(%),100 = 不縮放</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L344"><code>NaniteCullRaster.cpp:344</code></a></td></tr>
+<tr><td><code>r.Nanite.ShadowRaster.PixelsPerEdgeScaling</code></td><td>100</td><td>陰影版</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L351"><code>NaniteCullRaster.cpp:351</code></a></td></tr>
+</tbody>
+</table></div>
+<h3>剔除與除錯</h3>
+<div class="tw"><table>
+<thead><tr><th>cvar</th><th>預設</th><th>作用</th><th>定義</th></tr></thead>
+<tbody>
+<tr><td><code>r.Nanite.Culling.HZB</code></td><td>1</td><td>0 = 關 HZB 遮蔽</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L263"><code>NaniteCullRaster.cpp:263</code></a></td></tr>
+<tr><td><code>r.Nanite.Culling.Frustum</code></td><td>1</td><td>frustum</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L270"><code>NaniteCullRaster.cpp:270</code></a></td></tr>
+<tr><td><code>r.Nanite.Culling.TwoPass</code></td><td>1</td><td>0 = 關第二輪</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L321"><code>NaniteCullRaster.cpp:321</code></a></td></tr>
+<tr><td><code>r.Nanite.PrimeHZB</code></td><td>0</td><td>無 HZB 時先畫一輪打底</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L203"><code>DeferredShadingRenderer.cpp:203</code></a></td></tr>
+<tr><td><code>r.Nanite.FastVisBufferClear</code></td><td>1</td><td>2 = tile clear,3 = metadata clear</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L205"><code>NaniteCullRaster.cpp:205</code></a></td></tr>
+<tr><td><code>r.Nanite.MaterialVisibility</code></td><td>0</td><td>CPU 材質可見性測試;ReadOnly</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteVisibility.cpp#L12"><code>NaniteVisibility.cpp:12</code></a></td></tr>
+<tr><td><code>r.Nanite.ShowStats</code></td><td>0</td><td>畫面統計;搭配 NaniteStats 指令選 pass</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/Nanite.cpp#L19"><code>Nanite.cpp:19</code></a></td></tr>
+</tbody>
+</table></div>
+<h3>緩衝上限</h3>
+<div class="tw"><table>
+<thead><tr><th>cvar</th><th>預設</th><th>作用</th><th>定義</th></tr></thead>
+<tbody>
+<tr><td><code>r.Nanite.MaxNodes</code></td><td>2 × 1048576</td><td>BVH 節點</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp#L41"><code>NaniteShared.cpp:41</code></a></td></tr>
+<tr><td><code>r.Nanite.MaxCandidateClusters</code></td><td>16 × 1048576</td><td>剔除前候選</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp#L58"><code>NaniteShared.cpp:58</code></a></td></tr>
+<tr><td><code>r.Nanite.MaxVisibleClusters</code></td><td>4 × 1048576</td><td>可見 cluster</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp#L66"><code>NaniteShared.cpp:66</code></a></td></tr>
+<tr><td><code>r.Nanite.MaxCandidatePatches</code></td><td>2 × 1048576</td><td>tessellation 候選</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp#L74"><code>NaniteShared.cpp:74</code></a></td></tr>
+<tr><td><code>r.Nanite.MaxVisiblePatches</code></td><td>2 × 1048576</td><td>tessellation 可見</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp#L82"><code>NaniteShared.cpp:82</code></a></td></tr>
+</tbody>
+</table></div>
+<p>溢位訊息由 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteFeedback.cpp#L44"><code>NaniteFeedback.cpp:44</code></a> 印出,形如「Increase r.Nanite.MaxNodes to prevent potential visual artifacts」。</p>
+<h3>串流</h3>
+<div class="tw"><table>
+<thead><tr><th>cvar</th><th>預設</th><th>作用</th><th>定義</th></tr></thead>
+<tbody>
+<tr><td><code>r.Nanite.Streaming.StreamingPoolSize</code></td><td>512(MB)</td><td>不含 root page</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L59"><code>NaniteStreamingManager.cpp:59</code></a></td></tr>
+<tr><td><code>r.Nanite.Streaming.NumInitialRootPages</code></td><td>2048</td><td>ReadOnly</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L68"><code>NaniteStreamingManager.cpp:68</code></a></td></tr>
+<tr><td><code>r.Nanite.Streaming.DynamicallyGrowAllocations</code></td><td>1</td><td>root 配置可成長</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L76"><code>NaniteStreamingManager.cpp:76</code></a></td></tr>
+<tr><td><code>r.Nanite.Streaming.MaxPendingPages</code></td><td>128</td><td>ReadOnly</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L84"><code>NaniteStreamingManager.cpp:84</code></a></td></tr>
+<tr><td><code>r.Nanite.Streaming.MaxPageInstallsPerFrame</code></td><td>128</td><td>ReadOnly</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L92"><code>NaniteStreamingManager.cpp:92</code></a></td></tr>
+<tr><td><code>r.Nanite.Streaming.BandwidthLimit</code></td><td>-1(不限)</td><td>MB/s;可用來模擬慢碟</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L51"><code>NaniteStreamingManager.cpp:51</code></a></td></tr>
+<tr><td><code>r.Nanite.Streaming.QualityScale.MinQuality</code></td><td>0.3</td><td>1.0 = 停用品質縮放</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L126"><code>NaniteStreamingManager.cpp:126</code></a></td></tr>
+<tr><td><code>r.Nanite.Streaming.ReservedResources</code></td><td>0(Windows ini 為 1)</td><td>Experimental</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp#L190"><code>NaniteStreamingManager.cpp:190</code></a></td></tr>
+</tbody>
+</table></div>
+<h2 id="howto">想改 X 要看哪個檔</h2>
+<div class="tw"><table>
+<thead><tr><th>想做的事</th><th>先看</th><th>連動要改</th><th>踩雷點</th></tr></thead>
+<tbody>
+<tr><td>改 cluster 大小</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Shared/NaniteDefinitions.h#L22"><code>NaniteDefinitions.h:22</code></a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Cluster.h#L271"><code>Cluster.h:271</code></a></td><td>VisBuffer 的 8 bit TriIndex、tessellation table、page 位寬</td><td>這是格式變更;DDC 版本號要換,否則讀到舊快取</td></tr>
+<tr><td>換簡化演算法</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Cluster.cpp#L956"><code>Cluster.cpp:956</code></a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L1381"><code>ClusterDAG.cpp:1381</code></a></td><td>必須尊重鎖邊、回傳物件空間的保守誤差,否則裂縫或跳動</td></tr>
+<tr><td>調分組策略</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L753"><code>ClusterDAG.cpp:753</code></a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/GraphPartitioner.cpp#L298"><code>GraphPartitioner.cpp:298</code></a></td><td>保持確定性(排序、CRC 可用 LOG_CRC 檢查)</td></tr>
+<tr><td>調分頁與串流局部性</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodePageAssignment.cpp#L122"><code>NaniteEncodePageAssignment.cpp:122</code></a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeFixup.cpp#L17"><code>NaniteEncodeFixup.cpp:17</code></a></td><td>父頁必須先於子頁安裝</td></tr>
+<tr><td>加一個每頂點屬性</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeGeometryData.cpp#L345"><code>NaniteEncodeGeometryData.cpp:345</code></a></td><td>Transcode.usf、NaniteAttributeDecode.ush、FPackedCluster 位寬</td><td>磁碟與 GPU 兩種格式都要改</td></tr>
+<tr><td>改 LOD 判定(例如重要區域更細)</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp#L205"><code>NaniteShared.cpp:205</code></a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf#L272"><code>NaniteClusterCulling.usf:272</code></a> 與節點版</td><td>cluster 與 BVH 兩處門檻要一致,否則破洞或重疊</td></tr>
+<tr><td>加一種剔除條件</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteCullingCommon.ush#L276"><code>NaniteCullingCommon.ush:276</code></a></td><td>node、cluster、instance 三處</td><td>被擋者要正確進 Post pass</td></tr>
+<tr><td>改 SW/HW 分界</td><td>cvar <code>r.Nanite.MinPixelsPerEdgeHW</code></td><td>不用改碼</td><td>最佳值依 GPU 而異,要實測</td></tr>
+<tr><td>自訂 raster 行為</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteRasterizer.usf#L501"><code>NaniteRasterizer.usf:501</code></a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L2676"><code>NaniteCullRaster.cpp:2676</code></a></td><td>permutation 數量成長、PSO precache</td></tr>
+<tr><td>加自己的 pass 使用 Nanite(自訂深度、capture)</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/CustomDepthRendering.cpp#L392"><code>CustomDepthRendering.cpp:392</code></a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L4110"><code>NaniteCullRaster.cpp:4110</code></a></td><td>照現成呼叫端建 SharedContext、RasterContext、PackedView</td></tr>
+<tr><td>改材質著色</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShading.cpp#L656"><code>NaniteShading.cpp:656</code></a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteShadeBinning.usf#L1"><code>NaniteShadeBinning.usf</code></a></td><td>bin 數量直接是成本</td></tr>
+</tbody>
+</table></div>
+<h2 id="practice">應用案例與動手實驗</h2>
+<p><b>案例:開放世界專案開案前的三個量測</b>(用來訂美術規範,不是跑分)。</p>
+<ol><li><b>LOD 像素誤差曲線</b>:固定鏡頭路徑,<code>r.Nanite.MaxPixelsPerEdge</code> 設 0.5、1、2、4,各記 <code>stat gpu</code> 的 Nanite VisBuffer 時間與 <code>r.Nanite.ShowStats 1</code> 的三角形數,並存同機位截圖比對輪廓與高光。先把 <code>r.Nanite.ViewMeshLODBias.Enable</code> 設 0 並固定 screen percentage,避免混入變因。</li><li><b>串流壓力</b>:<code>r.Nanite.Streaming.BandwidthLimit 50</code> 模擬慢碟、<code>r.Nanite.Streaming.StreamingPoolSize 128</code> 模擬小 pool,瞬移鏡頭,量「恢復清晰」的幀數;確認品質縮放是否介入。</li><li><b>programmable 成本</b>:同一片植被做 opaque、masked、WPO、masked+WPO 四版,切 <code>r.Nanite.ProgrammableRaster 0/1</code> 與設定 WPO Disable Distance,看 raster 時間與 Overdraw 視圖。</li></ol>
+<h3>怎麼驗證自己讀對了</h3><ol><li>用 RenderDoc 或 <code>ProfileGPU</code> 抓一幀,事件名稱應看到 <code>Nanite::DrawGeometry、MainPass、NodeCull_0、ClusterCull、RasterBinCount、HW/SW Rasterize、BuildPreviousOccluderHZB、PostPass、Nanite::EmitDepthTargets、Nanite::BasePass</code>。</li><li><code>r.Nanite.Culling.TwoPass 0</code> 後快速平移,應看到遮蔽物邊緣短暫缺物件;開回來消失。</li><li>把 <code>r.Nanite.MaxVisibleClusters</code> 調很小,log 應出現溢位警告。</li><li>改建置碼後檢查 log 的 <code>Trimmed to %u tris</code>、root/streaming page 利用率,與改前比較。</li></ol>
+<h3>導入時的常見踩雷</h3><ul><li>模組化建築接縫閃爍:各資產 <code>PositionPrecision</code> 不一致,量化格點對不上。</li><li>UV 被當資料用卻保留 <code>bLerpUVs</code>:遠處 LOD 出現錯色或錯索引。</li><li>WPO 大幅擺動的資產未設 bounds / 最大位移:被錯誤剔除,或 bounds 過大導致剔除失效。</li><li>以為 <code>Keep Triangle Percent</code> 能提升 FPS:它只丟最細層,遠景成本本來就不畫那層。</li><li>大量獨特材質:shading bin 與 raster bin 成長,幾何再省也抵銷。</li></ul>
+<h2 id="verify">查證紀錄</h2>
+<div class="tw"><table>
+<thead><tr><th>主張</th><th>結果</th><th>依據</th></tr></thead>
+<tbody>
+<tr><td>cluster 128 三角形、256 頂點;group 8–32</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Shared/NaniteDefinitions.h#L22"><code>NaniteDefinitions.h:22</code></a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp#L730"><code>ClusterDAG.cpp:730</code></a></td></tr>
+<tr><td><code>r.Nanite.MaxPixelsPerEdge</code> 預設 1.0、定義為目標三角形邊長(像素)</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L138"><code>NaniteCullRaster.cpp:138</code></a></td></tr>
+<tr><td>三角形大於約 32 px 走 HW</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L145"><code>NaniteCullRaster.cpp:145</code></a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf#L292"><code>NaniteClusterCulling.usf:292</code></a></td></tr>
+<tr><td>「Nanite 用 persistent threads 走訪階層」</td><td><span class="tag fix">需修正</span> 5.9 本次讀到的 PC 路徑是逐層 indirect dispatch;主機平台碼未取得</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L4640"><code>NaniteCullRaster.cpp:4640</code></a></td></tr>
+<tr><td>Nanite skinned mesh 預設啟用</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L110"><code>NaniteResources.cpp:110</code></a></td></tr>
+<tr><td>Nanite Skeletal Mesh 引入版本</td><td><span class="tag unk">未能核實</span></td><td>只有 5.9 單一版本原始碼</td></tr>
+<tr><td>skinned mesh 在 hardware ray tracing 下不進 Lumen scene(社群回報)</td><td><span class="tag unk">未能核實</span></td><td>只確認有代理網格 cvar,未追 Lumen 端</td></tr>
+<tr><td>各 pass 的 GPU 毫秒數、5.9 相對舊版的效能差</td><td><span class="tag unk">未能核實</span></td><td>本章只讀原始碼,未執行引擎</td></tr>
+<tr><td>主機(PS5/XSX)專屬路徑</td><td><span class="tag unk">未能核實</span></td><td>公開 repo 不含主機平台碼</td></tr>
+</tbody>
+</table></div>
+<p>讀過的範圍:上列檔案中與本章主題相關的函式,不是全部程式碼;NaniteRayTracing、Translucency、Voxel、Curve 只確認存在,未展開。未編譯、未執行。</p>
+<h2 id="sources">來源</h2>
+<ol class="sources">
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf">Engine/Shaders/Private/Nanite/NaniteClusterCulling.usf</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteCulling.ush">Engine/Shaders/Private/Nanite/NaniteCulling.ush</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteCullingCommon.ush">Engine/Shaders/Private/Nanite/NaniteCullingCommon.ush</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteDataDecode.ush">Engine/Shaders/Private/Nanite/NaniteDataDecode.ush</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteHierarchyTraversalCommon.ush">Engine/Shaders/Private/Nanite/NaniteHierarchyTraversalCommon.ush</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteInstanceCulling.usf">Engine/Shaders/Private/Nanite/NaniteInstanceCulling.usf</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteRasterizer.usf">Engine/Shaders/Private/Nanite/NaniteRasterizer.usf</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteRasterizer.ush">Engine/Shaders/Private/Nanite/NaniteRasterizer.ush</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteShadeBinning.usf">Engine/Shaders/Private/Nanite/NaniteShadeBinning.usf</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteSplit.usf">Engine/Shaders/Private/Nanite/NaniteSplit.usf</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteStreaming.ush">Engine/Shaders/Private/Nanite/NaniteStreaming.ush</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteTessellation.ush">Engine/Shaders/Private/Nanite/NaniteTessellation.ush</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteTranscode.usf">Engine/Shaders/Private/Nanite/NaniteTranscode.usf</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Nanite/NaniteWritePixel.ush">Engine/Shaders/Private/Nanite/NaniteWritePixel.ush</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Shared/NaniteDefinitions.h">Engine/Shaders/Shared/NaniteDefinitions.h</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Cluster.cpp">Engine/Source/Developer/NaniteBuilder/Private/Cluster.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Cluster.h">Engine/Source/Developer/NaniteBuilder/Private/Cluster.h</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp">Engine/Source/Developer/NaniteBuilder/Private/ClusterDAG.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncode.cpp">Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncode.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeConstrain.cpp">Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeConstrain.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeFixup.cpp">Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeFixup.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeGeometryData.cpp">Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeGeometryData.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeHierarchy.cpp">Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeHierarchy.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodePageAssignment.cpp">Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodePageAssignment.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeSkinning.cpp">Engine/Source/Developer/NaniteBuilder/Private/Encode/NaniteEncodeSkinning.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/GraphPartitioner.cpp">Engine/Source/Developer/NaniteBuilder/Private/GraphPartitioner.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Developer/NaniteBuilder/Private/NaniteBuilder.cpp">Engine/Source/Developer/NaniteBuilder/Private/NaniteBuilder.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Classes/Engine/EngineTypes.h">Engine/Source/Runtime/Engine/Classes/Engine/EngineTypes.h</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Classes/Engine/SkeletalMesh.h">Engine/Source/Runtime/Engine/Classes/Engine/SkeletalMesh.h</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp">Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp">Engine/Source/Runtime/Engine/Private/Rendering/NaniteStreamingManager.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Public/NaniteSceneProxy.h">Engine/Source/Runtime/Engine/Public/NaniteSceneProxy.h</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Public/Rendering/NaniteResources.h">Engine/Source/Runtime/Engine/Public/Rendering/NaniteResources.h</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/RenderCore/Private/RenderUtils.cpp">Engine/Source/Runtime/RenderCore/Private/RenderUtils.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/BasePassRendering.cpp">Engine/Source/Runtime/Renderer/Private/BasePassRendering.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/CustomDepthRendering.cpp">Engine/Source/Runtime/Renderer/Private/CustomDepthRendering.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp">Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/Nanite.cpp">Engine/Source/Runtime/Renderer/Private/Nanite/Nanite.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteComposition.cpp">Engine/Source/Runtime/Renderer/Private/Nanite/NaniteComposition.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp">Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteFeedback.cpp">Engine/Source/Runtime/Renderer/Private/Nanite/NaniteFeedback.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShading.cpp">Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShading.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp">Engine/Source/Runtime/Renderer/Private/Nanite/NaniteShared.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteVisibility.cpp">Engine/Source/Runtime/Renderer/Private/Nanite/NaniteVisibility.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/TessellationTable.cpp">Engine/Source/Runtime/Renderer/Private/Nanite/TessellationTable.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/ShadowDepthRendering.cpp">Engine/Source/Runtime/Renderer/Private/ShadowDepthRendering.cpp</a>:原始碼(5.9.0-release),已讀相關段落</li>
+<li><a href="https://www.unrealengine.com/eula">Unreal Engine EULA</a>(本資料夾副本 <a href="UE-EULA.txt">UE-EULA.txt</a>)</li>
+</ol>
+</main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

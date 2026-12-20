@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. 原始碼:Lumen 與 MegaLights</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="章節"></nav>
+<main>
+<h1>7. 原始碼:Lumen 與 MegaLights</h1>
+<div class="callout">本章程式碼摘錄屬 Unreal Engine(© Epic Games),受 <a href="UE-EULA.txt">Unreal Engine EULA</a> 約束,僅供研究說明。</div>
+<p class="lede">UE 5.9.0(commit 3eff67728f3a)的 Lumen 在一幀裡做了哪些事、資料放在哪、預算多少、壞掉時要查哪個 cvar 與檔案?本章依原始碼走一遍,概念背景見第 3 章。行號只對 5.9.0-release 有效;本機沒有編譯或執行引擎,執行期行為是讀碼推得。</p>
+<h2 id="summary">重點整理</h2>
+<ul>
+<li>Lumen 是三層固定預算快取:Surface Cache(場景表面光照)、Radiance Cache(遠距世界 probe)、Screen Probe(近距入射光)。成本主要由 cvar 決定的 texel / probe / ray 數量控制,場景複雜度改變的是品質與收斂速度。</li>
+<li>5.9 多了第四條路:<strong>Lumen World Cache</strong>,一個用 path tracing 填的 hash table,啟用時<strong>取代</strong> Surface Cache。原始碼中預設不支援(<code>r.Lumen.WorldCache.Supported=false</code>),要專案層級開啟且需 HWRT。</li>
+<li>現行 Lumen <strong>沒有 voxel lighting</strong>。Global SDF 命中點是透過 object grid 找到 mesh cards,再取 Surface Cache;函式名 <code>ConeTraceLumenSceneVoxels</code> 是歷史遺留。</li>
+<li>預設走 HWRT(<code>r.Lumen.HardwareRayTracing=1</code>),硬體不支援 inline ray tracing 時退回 SWRT。Epic 與 High 的差別很大:screen probe 間距 16 px 對 32 px。</li>
+<li>MegaLights 是另一套直接光系統:每像素固定樣本數的加權 reservoir 取樣,靠上一幀的「看得見的燈」清單引導,再做時空降噪。</li>
+</ul>
+<h2 id="map">呼叫鏈與檔案地圖</h2>
+<figure><div class="scroll"><svg viewBox="0 0 880 500" role="img" aria-label="一幀內 Lumen 與 MegaLights 的呼叫順序"><defs><marker id="s1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="20" y="16" width="390" height="50" rx="6"/>
+<text x="215.0" y="37.0" text-anchor="middle">BeginUpdateLumenSceneTasks</text>
+<text x="215.0" y="55.0" text-anchor="middle" class="dim">CPU:算 card 可見性、解析度、capture 請求</text>
+<rect class="hi" x="20" y="84" width="390" height="50" rx="6"/>
+<text x="215.0" y="105.0" text-anchor="middle">UpdateLumenScene</text>
+<text x="215.0" y="123.0" text-anchor="middle" class="dim">capture 材質 card、寫入 Surface Cache atlas</text>
+<path class="ln" d="M215,66 L215,84" marker-end="url(#s1-a)"/>
+<rect class="hi" x="20" y="152" width="390" height="50" rx="6"/>
+<text x="215.0" y="173.0" text-anchor="middle">RenderLumenSceneLighting</text>
+<text x="215.0" y="191.0" text-anchor="middle" class="dim">挑頁 → 直接光 → radiosity → 合成</text>
+<path class="ln" d="M215,134 L215,152" marker-end="url(#s1-a)"/>
+<rect class="box" x="20" y="220" width="390" height="50" rx="6"/>
+<text x="215.0" y="241.0" text-anchor="middle">RenderLumenWorldCache</text>
+<text x="215.0" y="259.0" text-anchor="middle" class="dim">僅 World Cache 啟用時;取代上兩步</text>
+<path class="ln" d="M215,202 L215,220" marker-end="url(#s1-a)"/>
+<rect class="hi" x="20" y="288" width="390" height="50" rx="6"/>
+<text x="215.0" y="309.0" text-anchor="middle">RenderDiffuseIndirectAndAO</text>
+<text x="215.0" y="327.0" text-anchor="middle" class="dim">final gather + reflections(可 async)</text>
+<path class="ln" d="M215,270 L215,288" marker-end="url(#s1-a)"/>
+<rect class="box" x="20" y="356" width="390" height="50" rx="6"/>
+<text x="215.0" y="377.0" text-anchor="middle">RenderLights → RenderMegaLights</text>
+<text x="215.0" y="395.0" text-anchor="middle" class="dim">直接光:傳統燈,再隨機取樣燈</text>
+<path class="ln" d="M215,338 L215,356" marker-end="url(#s1-a)"/>
+<rect class="box" x="20" y="424" width="390" height="50" rx="6"/>
+<text x="215.0" y="445.0" text-anchor="middle">RenderDeferredReflectionsAndSkyLighting</text>
+<text x="215.0" y="463.0" text-anchor="middle" class="dim">非 Lumen GI 路徑的反射與天光</text>
+<path class="ln" d="M215,406 L215,424" marker-end="url(#s1-a)"/>
+<rect class="box" x="470" y="84" width="390" height="50" rx="6"/>
+<text x="665.0" y="105.0" text-anchor="middle">FLumenSceneData</text>
+<text x="665.0" y="123.0" text-anchor="middle" class="dim">Cards、page table、atlas(跨幀常駐)</text>
+<rect class="box" x="470" y="152" width="390" height="50" rx="6"/>
+<text x="665.0" y="173.0" text-anchor="middle">Surface Cache atlas</text>
+<text x="665.0" y="191.0" text-anchor="middle" class="dim">Albedo/Normal/Depth/Emissive/Lighting</text>
+<rect class="box" x="470" y="220" width="390" height="50" rx="6"/>
+<text x="665.0" y="241.0" text-anchor="middle">World Cache(hash table)</text>
+<text x="665.0" y="259.0" text-anchor="middle" class="dim">r.Lumen.WorldCache.Supported 預設關</text>
+<rect class="box" x="470" y="288" width="390" height="50" rx="6"/>
+<text x="665.0" y="309.0" text-anchor="middle">FLumenViewState</text>
+<text x="665.0" y="327.0" text-anchor="middle" class="dim">probe 歷史、radiance cache、反射歷史</text>
+<path class="ln" d="M410,109 L470,109" marker-end="url(#s1-a)"/>
+<text x="440" y="102" text-anchor="middle" class="dim">讀寫</text>
+<path class="ln" d="M410,177 L470,177" marker-end="url(#s1-a)"/>
+<text x="440" y="170" text-anchor="middle" class="dim">寫</text>
+<path class="ln" d="M410,245 L470,245" marker-end="url(#s1-a)"/>
+<text x="440" y="238" text-anchor="middle" class="dim">寫</text>
+<path class="ln" d="M410,313 L470,313" marker-end="url(#s1-a)"/>
+<text x="440" y="306" text-anchor="middle" class="dim">讀寫</text>
+</svg></div><figcaption>圖 1:DeferredShadingRenderer.cpp 中的呼叫順序(行號見下表)。右欄是跨幀保存的資料。</figcaption></figure>
+<div class="tw"><table><thead><tr><th>順序</th><th>呼叫點</th><th>實作</th><th>做什麼</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L1859">DeferredShadingRenderer.cpp:1859</a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp#L1675">UpdateSurfaceCacheMeshCards</a></td><td>平行更新 card 解析度與 capture 請求</td></tr>
+<tr><td>2</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L2801">DeferredShadingRenderer.cpp:2801</a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp#L1158">ProcessLumenSurfaceCacheRequests</a></td><td>配頁、capture、逐出</td></tr>
+<tr><td>3</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L2945">DeferredShadingRenderer.cpp:2945</a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneLighting.cpp#L142">RenderLumenSceneLighting</a></td><td>直接光與 radiosity</td></tr>
+<tr><td>4</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L3153">DeferredShadingRenderer.cpp:3153</a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenWorldCache.cpp#L677">RenderLumenWorldCache</a></td><td>World Cache(條件式)</td></tr>
+<tr><td>5</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L3358">DeferredShadingRenderer.cpp:3358</a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L3156">DeferredShadingRenderer.cpp:3156</a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/IndirectLightRendering.cpp#L962">RenderLumenFinalGather</a> / RenderLumenReflections</td><td>GI 與反射;可走 async compute</td></tr>
+<tr><td>6</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/DeferredShadingRenderer.cpp#L3401">DeferredShadingRenderer.cpp:3401</a></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLights.cpp#L503">MegaLights</a></td><td>隨機直接光</td></tr>
+</tbody></table></div>
+<p>Final gather 有三個實作,由 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/Lumen.cpp#L189">GetFinalGatherMethod</a> 選擇:</p>
+<div class="tw"><table><thead><tr><th><code>r.Lumen.FinalGatherMethod</code></th><th>實作</th><th>何時用</th></tr></thead><tbody>
+<tr><td>0</td><td>Irradiance Field Gather(Lumen Lite)</td><td>Medium scalability;cvar 說明寫明目標是中階 PC 與 Switch 2</td></tr>
+<tr><td>1(預設)</td><td>Screen Probe Gather</td><td>High 以上</td></tr>
+<tr><td>2</td><td>ReSTIR Gather(<code>LumenReSTIRGather.cpp</code>)</td><td>只有 HWRT 且平台支援時;cvar 說明只列 0 與 1,視為研究中路徑,勿排進生產</td></tr>
+</tbody></table></div>
+<h3>讀碼入口</h3>
+<div class="tw"><table><thead><tr><th>主題</th><th>C++(Renderer/Private/Lumen)</th><th>Shader(Shaders/Private/Lumen)</th></tr></thead><tbody>
+<tr><td>場景、cards、atlas</td><td>LumenScene.cpp、LumenSceneRendering.cpp、LumenMeshCards.cpp、LumenSurfaceCache.cpp</td><td>SurfaceCache/*.ush、LumenCard*.usf</td></tr>
+<tr><td>場景打光</td><td>LumenSceneLighting.cpp、LumenSceneDirectLighting.cpp、LumenRadiosity.cpp</td><td>LumenSceneLighting.usf、LumenSceneDirectLighting*.usf、Radiosity/*</td></tr>
+<tr><td>追蹤</td><td>LumenScreenProbeTracing.cpp、LumenScreenProbeHardwareRayTracing.cpp、LumenMeshSDFCulling.cpp</td><td>LumenSoftwareRayTracing.ush、LumenHardwareRayTracingCommon.ush</td></tr>
+<tr><td>Screen probe</td><td>LumenScreenProbeGather.cpp、*ImportanceSampling.cpp、*Filtering.cpp</td><td>LumenScreenProbe*.usf</td></tr>
+<tr><td>世界快取</td><td>LumenRadianceCache.cpp、LumenWorldCache.cpp</td><td>LumenRadianceCache*.usf、LumenWorldCache*</td></tr>
+<tr><td>反射</td><td>LumenReflections.cpp、LumenReflectionTracing.cpp</td><td>LumenReflection*.usf</td></tr>
+</tbody></table></div>
+<h2 id="surfacecache">Surface Cache:Mesh Cards、配置與更新預算</h2>
+<figure><div class="scroll"><svg viewBox="0 0 880 370" role="img" aria-label="Surface Cache 配置與每幀更新預算"><defs><marker id="s2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="20" width="204" height="60" rx="6"/>
+<text x="112.0" y="46.0" text-anchor="middle">UpdateSurfaceCacheMeshCards</text>
+<text x="112.0" y="64.0" text-anchor="middle" class="dim">依距離與大小定解析度</text>
+<rect class="box" x="240" y="20" width="190" height="60" rx="6"/>
+<text x="335.0" y="46.0" text-anchor="middle">Request 直方圖</text>
+<text x="335.0" y="64.0" text-anchor="middle" class="dim">16 個距離桶,近者優先</text>
+<rect class="hi" x="470" y="20" width="190" height="60" rx="6"/>
+<text x="565.0" y="46.0" text-anchor="middle">ProcessRequests</text>
+<text x="565.0" y="64.0" text-anchor="middle" class="dim">配頁、不夠就逐出或降級</text>
+<rect class="hi" x="700" y="20" width="170" height="60" rx="6"/>
+<text x="785.0" y="46.0" text-anchor="middle">Card capture</text>
+<text x="785.0" y="64.0" text-anchor="middle" class="dim">Epic:約 512×512 texel/幀</text>
+<path class="ln" d="M200,50 L240,50" marker-end="url(#s2-a)"/>
+<path class="ln" d="M430,50 L470,50" marker-end="url(#s2-a)"/>
+<text x="450" y="40" text-anchor="middle" class="dim">≤300</text>
+<path class="ln" d="M660,50 L700,50" marker-end="url(#s2-a)"/>
+<rect class="hi" x="700" y="130" width="170" height="60" rx="6"/>
+<text x="785.0" y="156.0" text-anchor="middle">Physical atlas</text>
+<text x="785.0" y="174.0" text-anchor="middle" class="dim">4096²,頁 128²</text>
+<path class="ln" d="M785,80 L785,130" marker-end="url(#s2-a)"/>
+<text x="778" y="110" text-anchor="end" class="dim">resample 舊光照</text>
+<rect class="box" x="470" y="130" width="190" height="60" rx="6"/>
+<text x="565.0" y="156.0" text-anchor="middle">BuildCardUpdateContext</text>
+<text x="565.0" y="174.0" text-anchor="middle" class="dim">GPU:16 桶優先序直方圖</text>
+<path class="ln" d="M700,160 L660,160" marker-end="url(#s2-a)"/>
+<rect class="hi" x="240" y="130" width="190" height="60" rx="6"/>
+<text x="335.0" y="156.0" text-anchor="middle">Direct lighting</text>
+<text x="335.0" y="174.0" text-anchor="middle" class="dim">8×8 tile 選燈、shadow ray</text>
+<rect class="box" x="10" y="130" width="190" height="60" rx="6"/>
+<text x="105.0" y="156.0" text-anchor="middle">Radiosity</text>
+<text x="105.0" y="174.0" text-anchor="middle" class="dim">probe 每 4 texel,16 ray</text>
+<path class="ln" d="M470,160 L430,160" marker-end="url(#s2-a)"/>
+<text x="450" y="150" text-anchor="middle" class="dim">728²</text>
+<path class="ln" d="M240,160 L200,160" marker-end="url(#s2-a)"/>
+<rect class="box" x="240" y="240" width="190" height="60" rx="6"/>
+<text x="335.0" y="266.0" text-anchor="middle">CombineFinalLighting</text>
+<text x="335.0" y="284.0" text-anchor="middle" class="dim">Albedo×(直接+間接)+Emissive</text>
+<path class="ln" d="M105,190 L105,270 L240,270" marker-end="url(#s2-a)"/>
+<text x="170" y="262" text-anchor="middle" class="dim">間接光</text>
+<path class="ln" d="M335,190 L335,240" marker-end="url(#s2-a)"/>
+<text x="345" y="220" text-anchor="start" class="dim">直接光</text>
+<rect class="hi" x="700" y="240" width="170" height="60" rx="6"/>
+<text x="785.0" y="266.0" text-anchor="middle">FinalLighting atlas</text>
+<text x="785.0" y="284.0" text-anchor="middle" class="dim">射線命中就讀這張</text>
+<path class="ln" d="M430,270 L700,270" marker-end="url(#s2-a)"/>
+<path class="ln" d="M785,240 L785,190" marker-end="url(#s2-a)"/>
+<text x="778" y="222" text-anchor="end" class="dim">GPU feedback:打到哪些頁</text>
+<path class="ln dash" d="M700,290 L640,340 L60,340 L60,190" marker-end="url(#s2-a)"/>
+<text x="360" y="332" text-anchor="middle" class="dim">下一輪 radiosity 讀上一輪結果 = 多一次反彈</text>
+</svg></div><figcaption>圖 2:Surface Cache 的兩個預算:capture(材質)與 lighting(光照)。數字是 5.9 Epic scalability,推算式見下文。</figcaption></figure>
+<h3>資料結構與配置</h3>
+<ul>
+<li>常數寫在 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/Lumen.h#L47">Lumen.h</a>:實體頁 128×128,虛擬頁扣掉 0.5 texel 邊界為 127;card 解析度等級 2^3(8)到 2^11(2048);lighting 的處理單位是 8×8 card tile。</li>
+<li>每張 card 有兩類頁:<strong>locked(常駐)低解析頁</strong>保證射線一定查得到東西;<strong>hi-res 頁</strong>只在反射等用途的 GPU feedback 要求時才配,可被逐出。</li>
+<li>配不下時,locked 頁會先逐出最久未用的配置,再一級一級降解析度;hi-res 頁逐出的門檻是 feedback tile 大小的平方幀(避免把抖動取樣中的頁丟掉)。超過 <code>NumFramesToKeepUnusedPages=256</code> 幀沒用的頁每幀清掉。</li>
+<li>太小的 mesh(<code>MeshCardsMinSize=10</code> cm)不建 card;相同材質與 mesh 的 card 可以直接複製已捕捉的資料(card sharing)。</li></ul>
+<p>請求的處理順序是「距離直方圖 → 挑前 N 個」,locked 頁排在 hi-res 之前:</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp#L1762">Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp:1762-1771</a></p>
+<pre><code>{
+    SurfaceCacheRequestsCount += RequestHistogram[LastBucketIndex];
+
+    if (SurfaceCacheRequestsCount &gt;= GetMaxLumenSceneCardCapturesPerFrame())
+    {
+        LastBucketRequestCount = GLumenSceneCardCapturesPerFrame - (SurfaceCacheRequestsCount - RequestHistogram[LastBucketIndex]);
+        SurfaceCacheRequestsCount = GLumenSceneCardCapturesPerFrame;
+        break;
+    }
+}</code></pre>
+<h3>Capture 預算(材質)</h3>
+<p>每幀最多 <code>CardCapturesPerFrame=300</code> 頁(fast camera mode 加倍),捕捉用暫時 atlas 約為總 texel 的 1/<code>CardCaptureFactor</code>(64):4096²/64 = 512×512。另有 <code>CardCaptureRefreshFraction=0.125</code> 的份額拿去重拍最舊的頁,讓材質動畫或參數改變最終反映到快取。重拍與改解析度時會 resample 舊光照(<code>ResampleLighting=1</code>),避免重新收斂。</p>
+<h3>Lighting 預算(光照)</h3>
+<p>不是固定張數,而是 atlas 面積除以 <code>UpdateFactor</code>:邊長乘 1/√factor 再對齊 8 texel,至少一個 128² 頁。Post Process 的 Lumen Scene Lighting Update Speed(夾在 0.5–16)直接除掉 factor。</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneLighting.cpp#L108">Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneLighting.cpp:108-116</a></p>
+<pre><code>const float MultPerComponent = 1.0f / FMath::Sqrt((float)Context.UpdateFactor);
+
+FIntPoint UpdateAtlasSize;
+UpdateAtlasSize.X = FMath::DivideAndRoundUp&lt;uint32&gt;(PhysicalAtlasSize.X * MultPerComponent + 0.5f, Lumen::CardTileSize) * Lumen::CardTileSize;
+UpdateAtlasSize.Y = FMath::DivideAndRoundUp&lt;uint32&gt;(PhysicalAtlasSize.Y * MultPerComponent + 0.5f, Lumen::CardTileSize) * Lumen::CardTileSize;
+
+// Update at least one full res card page so that we don&#x27;t get stuck
+UpdateAtlasSize.X = FMath::Max&lt;int32&gt;(UpdateAtlasSize.X, Lumen::PhysicalPageSize);
+UpdateAtlasSize.Y = FMath::Max&lt;int32&gt;(UpdateAtlasSize.Y, Lumen::PhysicalPageSize);</code></pre>
+<div class="tw"><table><thead><tr><th>Scalability</th><th>Atlas</th><th>直接光 factor → texel/幀</th><th>Radiosity factor → texel/幀</th></tr></thead><tbody>
+<tr><td>Medium@1</td><td>2048²</td><td>128 → 184²</td><td>128 → 184²</td></tr>
+<tr><td>High@2</td><td>3584²</td><td>64 → 448²</td><td>128 → 320²</td></tr>
+<tr><td>Epic@3</td><td>4096²</td><td>32 → 728²</td><td>64 → 512²</td></tr>
+</tbody></table></div>
+<p>上表是用上面的程式式子自行推算,不是量測。Epic 下若整張 atlas 都在使用,直接光約 32 幀、radiosity 約 64 幀才輪完一次(實際取決於配了多少頁與優先序),所以開關燈的反彈會有可見延遲。</p>
+<p>挑哪些頁:GPU 上建 16 桶直方圖,分數是「多久沒更新 × 更新速度」。距離遠者變慢,視錐附近 ×2,剛被高解析反射用到者固定 4;從未更新者當成 2048 幀沒更新。</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenSceneLighting.usf#L171">Engine/Shaders/Private/Lumen/LumenSceneLighting.usf:171-183</a></p>
+<pre><code>    }
+}
+#endif
+
+if (LastLightingUpdateFrameIndex == 0)
+{
+    // Page wasn&#x27;t ever updated
+    FramesSinceLastUpdated = 2048;
+}
+
+// Map desired page update speed to buckets and place most important pages in bucket 0
+uint BucketIndex = PRIORITY_HISTOGRAM_SIZE - 1 - clamp(log2(max(4.0f * FramesSinceLastUpdated * UpdateSpeed, 1.0f)), 0, PRIORITY_HISTOGRAM_SIZE - 1);
+return BucketIndex;</code></pre>
+<h3 id="directlight">直接光與 radiosity</h3>
+<ul><li><strong>直接光:</strong>把選中的頁切成 8×8 tile,做燈對 tile 剔除(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneDirectLighting.cpp#L1791">BuildLightTiles</a>),每 tile 最多 <code>MaxLightsPerTile</code> 盞;陰影射線走 HWRT,或 SWRT 的 mesh SDF / Global SDF / heightfield。World Cache 啟用時整段跳過(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneDirectLighting.cpp#L1952">LumenSceneDirectLighting.cpp:1952</a>)。</li>
+<li><strong>Radiosity:</strong>在 card 表面每 <code>ProbeSpacing</code> texel 放半球 probe,解析度 <code>HemisphereProbeResolution</code>²(Epic 4×4=16 條射線);射線命中讀 Surface Cache 上一輪結果,因此每輪多一次反彈。之後:probe 空間濾波(kernel 1)→ 轉<strong>二階</strong> SH → 以 4 個鄰近 probe 內插到 texel → 時間累積最多 4 幀 → 與直接光合成 FinalLighting(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/Radiosity/LumenRadiosity.usf#L465">LumenRadiosityIntegrateCS</a>)。單條射線亮度夾在 <code>MaxRayIntensity=40</code>(乘 pre-exposure)。</li>
+<li><strong>Feedback:</strong>追蹤時記錄打到的 card 頁與需要的 mip,壓成 hash table 讀回 CPU(<code>LumenSurfaceCacheFeedback.cpp</code>),決定下一批 hi-res 配置。一頁至少 <code>MinPageHits=16</code> 次才算數。</li></ul>
+<h2 id="tracing">追蹤路徑:SDF(SWRT)與 HWRT</h2>
+<figure><div class="scroll"><svg viewBox="0 0 880 440" role="img" aria-label="Screen probe 的 SWRT 與 HWRT 追蹤路徑"><defs><marker id="s3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="hi" x="330" y="10" width="220" height="46" rx="6"/>
+<text x="440.0" y="38.0" text-anchor="middle">ClearTraces + 射線方向</text>
+<rect class="box" x="330" y="86" width="220" height="52" rx="6"/>
+<text x="440.0" y="108.0" text-anchor="middle">TraceScreen(HZB)</text>
+<text x="440.0" y="126.0" text-anchor="middle" class="dim">命中就取上一幀場景色</text>
+<path class="ln" d="M440,56 L440,86" marker-end="url(#s3-a)"/>
+<text x="180" y="120" text-anchor="middle" class="fa">SWRT:r.Lumen.HardwareRayTracing=0</text>
+<text x="700" y="120" text-anchor="middle" class="fa">HWRT:=1(預設)</text>
+<rect class="box" x="60" y="170" width="250" height="52" rx="6"/>
+<text x="185.0" y="192.0" text-anchor="middle">CullForCardTracing</text>
+<text x="185.0" y="210.0" text-anchor="middle" class="dim">mesh SDF 剔除到 froxel</text>
+<rect class="box" x="60" y="250" width="250" height="52" rx="6"/>
+<text x="185.0" y="272.0" text-anchor="middle">TraceMeshSDFs / Heightfields</text>
+<text x="185.0" y="290.0" text-anchor="middle" class="dim">僅 TraceMeshSDFs=1</text>
+<rect class="box" x="570" y="170" width="250" height="52" rx="6"/>
+<text x="695.0" y="192.0" text-anchor="middle">HardwareRayTracing default</text>
+<text x="695.0" y="210.0" text-anchor="middle" class="dim">near field(或 hit lighting)</text>
+<rect class="box" x="570" y="250" width="250" height="52" rx="6"/>
+<text x="695.0" y="272.0" text-anchor="middle">HardwareRayTracing far-field</text>
+<text x="695.0" y="290.0" text-anchor="middle" class="dim">僅 FarField=1;HLOD</text>
+<path class="ln" d="M330,112 L330,150 L185,150 L185,170" marker-end="url(#s3-a)"/>
+<text x="260" y="144" text-anchor="middle" class="dim">miss</text>
+<path class="ln" d="M550,112 L550,150 L695,150 L695,170" marker-end="url(#s3-a)"/>
+<text x="620" y="144" text-anchor="middle" class="dim">miss</text>
+<path class="ln" d="M185,222 L185,250" marker-end="url(#s3-a)"/>
+<path class="ln" d="M695,222 L695,250" marker-end="url(#s3-a)"/>
+<text x="705" y="240" text-anchor="start" class="dim">miss</text>
+<rect class="hi" x="270" y="340" width="340" height="52" rx="6"/>
+<text x="440.0" y="362.0" text-anchor="middle">TraceGlobalSDFAndApplyRadianceCache</text>
+<text x="440.0" y="380.0" text-anchor="middle" class="dim">HWRT 時不追 SDF,只補 cache / sky</text>
+<path class="ln" d="M185,302 L185,366 L270,366" marker-end="url(#s3-a)"/>
+<text x="225" y="360" text-anchor="middle" class="dim">miss</text>
+<path class="ln" d="M695,302 L695,366 L610,366" marker-end="url(#s3-a)"/>
+<text x="650" y="360" text-anchor="middle" class="dim">miss</text>
+<text x="440" y="420" text-anchor="middle" class="dim">SDF / HWRT 命中點的光照:查 Surface Cache(或 World Cache / hit lighting)</text>
+</svg></div><figcaption>圖 3:依 LumenScreenProbeTracing.cpp 的 TraceScreenProbes。每一段之間用 CompactTraces 只把還沒命中的射線送到下一段。</figcaption></figure>
+<p>是否用 HWRT 只看一個函式:專案開 ray tracing、平台支援 inline ray tracing、cvar 開、view 允許。</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenHardwareRayTracingCommon.cpp#L172">Engine/Source/Runtime/Renderer/Private/Lumen/LumenHardwareRayTracingCommon.cpp:172-182</a></p>
+<pre><code>bool Lumen::UseHardwareRayTracing(const FSceneViewFamily&amp; ViewFamily)
+{
+#if RHI_RAYTRACING
+    return IsRayTracingEnabled(ViewFamily.GetShaderPlatform())
+        &amp;&amp; LumenHardwareRayTracing::IsInlineSupported(ViewFamily.GetShaderPlatform())
+        &amp;&amp; CVarLumenUseHardwareRayTracing.GetValueOnAnyThread() != 0
+        &amp;&amp; ViewFamily.Views[0]-&gt;IsRayTracingAllowedForView();
+#else
+    return false;
+#endif
+}</code></pre>
+<h3>Screen trace</h3>
+<p>預設 HZB traversal(<code>MaxIterations=50</code>、<code>RelativeDepthThickness=0.02</code>,走到全解析深度),跳過植被命中(<code>SkipFoliageHits=1</code>)。需要上一幀場景色;Post Process 的 Final Gather Screen Traces 與 show flag <code>LumenScreenTraces</code> 可關掉做比對。</p>
+<h3>SWRT</h3>
+<ul><li>Mesh SDF 細節追蹤<strong>預設關</strong>:<code>r.Lumen.TraceMeshSDFs=0</code>;另有 scalability 閘門 <code>r.Lumen.TraceMeshSDFs.Allow</code>(High 以下為 0)。兩者都要為 1 才追。開啟後在 <code>CardTraceEndDistanceFromCamera=4000</code> cm 內剔除 mesh 到 froxel。</li>
+<li>Global SDF 是主路徑。命中後沿 SDF 梯度取法線,往外偏一個 voxel 去查 <strong>object grid</strong> 得到候選 instance,對它們的 mesh cards 依法線與深度加權取 Surface Cache(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenSoftwareRayTracing.ush#L638">EvaluateGlobalDistanceFieldHit</a>)。</li></ul>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenSoftwareRayTracing.ush#L682">Engine/Shaders/Private/Lumen/LumenSoftwareRayTracing.ush:682-692</a></p>
+<pre><code>FObjectGridCellIndex GridCellIndex = UnpackObjectGridCellIndex(DistanceFieldObjectGridCell[ObjectIndexInList]);
+if (GridCellIndex.bValid)
+{
+    uint MeshCardsIndex = GetMeshCardsIndexFromSceneInstanceIndex(GridCellIndex.GPUSceneInstanceIndex);
+    if (MeshCardsIndex &lt; LumenCardScene.NumMeshCards)
+    {
+        float SurfaceCacheBias = DISTANCE_FIELD_OBJECT_GRID_CARD_INTERPOLATION_RANGE_IN_VOXELS * ClipmapVoxelExtent;
+        float SampleRadius = TraceInput.ConeStartRadius + TraceInput.TanConeAngle * SDFTraceResult.HitTime;
+
+        SampleLumenMeshCards(
+            MeshCardsIndex,</code></pre>
+<p>「voxel」這個字仍出現在函式名,但內容就是呼叫 Global SDF 追蹤(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenSoftwareRayTracing.ush#L863">ConeTraceLumenSceneVoxels</a>),整個 Lumen shader 目錄沒有 voxel lighting 資源。</p>
+<h3>HWRT</h3>
+<ul><li>一到三個 pass:default(Surface Cache)或 hit-lighting、再加 far field(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeHardwareRayTracing.cpp#L430">LumenScreenProbeHardwareRayTracing.cpp:430</a>)。<code>r.Lumen.HardwareRayTracing.LightingMode</code>:0 Surface Cache(預設)、1 GI 與反射都 hit lighting、2 只有反射;第二次以後反彈仍靠 Surface Cache。</li>
+<li>自交與漏光的旋鈕:<code>AvoidSelfIntersections=3</code>(依平台自動選 retrace 或 AHS;hit-lighting pass 不能用 AHS)、<code>SkipBackFaceHitDistance=5</code>、<code>PullbackBias=8</code>、<code>FarFieldBias=500</code>、各 pass 的 <code>.Bias / .NormalBias</code>(0.1)。</li>
+<li>Far field 要 <code>r.LumenScene.FarField=1</code>(預設 0),最遠 <code>1.0e6</code> cm(10 km)。</li></ul>
+<h2 id="probes">Screen Probe Gather</h2>
+<figure><div class="scroll"><svg viewBox="0 0 880 340" role="img" aria-label="Screen Probe Gather 管線"><defs><marker id="s4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="56" rx="6"/>
+<text x="105.0" y="44.0" text-anchor="middle">Uniform placement</text>
+<text x="105.0" y="62.0" text-anchor="middle" class="dim">每 16 px,Hammersley jitter</text>
+<rect class="hi" x="232" y="20" width="190" height="56" rx="6"/>
+<text x="327.0" y="44.0" text-anchor="middle">Adaptive placement</text>
+<text x="327.0" y="62.0" text-anchor="middle" class="dim">內插失敗處補 probe</text>
+<path class="ln" d="M200,48 L232,48" marker-end="url(#s4-a)"/>
+<rect class="box" x="454" y="20" width="190" height="56" rx="6"/>
+<text x="549.0" y="44.0" text-anchor="middle">Radiance cache 更新</text>
+<text x="549.0" y="62.0" text-anchor="middle" class="dim">mark → 配置 → trace</text>
+<path class="ln" d="M422,48 L454,48" marker-end="url(#s4-a)"/>
+<rect class="hi" x="676" y="20" width="190" height="56" rx="6"/>
+<text x="771.0" y="44.0" text-anchor="middle">Importance rays</text>
+<text x="771.0" y="62.0" text-anchor="middle" class="dim">8×8 octahedral</text>
+<path class="ln" d="M644,48 L676,48" marker-end="url(#s4-a)"/>
+<rect class="box" x="10" y="130" width="190" height="56" rx="6"/>
+<text x="105.0" y="154.0" text-anchor="middle">Integrate</text>
+<text x="105.0" y="172.0" text-anchor="middle" class="dim">SH3 / octahedral,全解析度</text>
+<rect class="box" x="232" y="130" width="190" height="56" rx="6"/>
+<text x="327.0" y="154.0" text-anchor="middle">ConvertToIrradiance</text>
+<text x="327.0" y="172.0" text-anchor="middle" class="dim">Fixup border、mip</text>
+<path class="ln" d="M232,158 L200,158" marker-end="url(#s4-a)"/>
+<rect class="hi" x="454" y="130" width="190" height="56" rx="6"/>
+<text x="549.0" y="154.0" text-anchor="middle">Filter 3 pass</text>
+<text x="549.0" y="172.0" text-anchor="middle" class="dim">probe 空間 3×3</text>
+<path class="ln" d="M454,158 L422,158" marker-end="url(#s4-a)"/>
+<rect class="box" x="676" y="130" width="190" height="56" rx="6"/>
+<text x="771.0" y="154.0" text-anchor="middle">Trace + Composite</text>
+<text x="771.0" y="172.0" text-anchor="middle" class="dim">見圖 3</text>
+<path class="ln" d="M676,158 L644,158" marker-end="url(#s4-a)"/>
+<path class="ln" d="M771,76 L771,130" marker-end="url(#s4-a)"/>
+<rect class="hi" x="10" y="240" width="190" height="56" rx="6"/>
+<text x="105.0" y="264.0" text-anchor="middle">Temporal reprojection</text>
+<text x="105.0" y="282.0" text-anchor="middle" class="dim">最多累積 10 幀</text>
+<rect class="box" x="232" y="240" width="190" height="56" rx="6"/>
+<text x="327.0" y="264.0" text-anchor="middle">DiffuseIndirect</text>
+<text x="327.0" y="282.0" text-anchor="middle" class="dim">+ Backface + RoughSpecular</text>
+<path class="ln" d="M105,186 L105,240" marker-end="url(#s4-a)"/>
+<path class="ln" d="M200,268 L232,268" marker-end="url(#s4-a)"/>
+<rect class="box" x="454" y="240" width="190" height="56" rx="6"/>
+<text x="549.0" y="264.0" text-anchor="middle">ShortRangeAO</text>
+<text x="549.0" y="282.0" text-anchor="middle" class="dim">horizon search,半解析</text>
+<path class="ln" d="M454,268 L422,268" marker-end="url(#s4-a)"/>
+<text x="440" y="325" text-anchor="middle" class="dim">上一幀的 probe radiance 回頭餵給 importance sampling</text>
+</svg></div><figcaption>圖 4:RenderLumenScreenProbeGather 的 pass 順序,名稱與 ProfileGPU 中看到的 RDG event 對得起來。</figcaption></figure>
+<p>入口 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L2174">RenderLumenScreenProbeGather</a>。Probe 資料存在 atlas:uniform probe 一格一個,atlas 下方多留 <code>AdaptiveProbeAllocationFraction</code>(0.5)給 adaptive probe;每個 probe 另有深度、法線、世界速度、位置四張小貼圖。</p>
+<h3>放置</h3>
+<p>Uniform probe 放在每個 downsample tile 內一個抖動像素,位置為 <code>Hammersley16(frame, 8) × DownsampleFactor</code>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenScreenProbeCommon.ush#L73">GetScreenTileJitter</a>)。接著對每個 tile 測 <code>NumAdaptiveProbes</code> 個候選像素:用四個 uniform probe 做深度平面加權,權重和低於 0.01 就要補一個。</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenScreenProbeGather.usf#L1794">Engine/Shaders/Private/Lumen/LumenScreenProbeGather.usf:1794-1802</a></p>
+<pre><code>    WorldPosition,
+    ScreenProbeMaterial.SceneDepth,
+    ScreenProbeMaterial.WorldNormal,
+    /*bIsUpsamplePass*/ true,
+    /*bUseAdaptiveProbes*/ false,
+    /*bFoliage*/ ScreenProbeMaterial.bHasBackfaceDiffuse,
+    ScreenProbeSample);
+
+bAllocateProbe = dot(ScreenProbeSample.Weights, 1) &lt; MIN_PROBE_INTERPOLATION_WEIGHT;</code></pre>
+<div class="callout">SIGGRAPH 2021 簡報描述的是 16→8→4 px 逐層加密;5.9 原始碼是上述「候選取樣 + 單層 adaptive 清單」。實作時以原始碼為準。</div>
+<h3>Importance sampling</h3>
+<figure><div class="scroll"><svg viewBox="0 0 880 350" role="img" aria-label="自適應 probe 放置與重要性取樣的射線重分配"><defs><marker id="s5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<text x="200" y="20" text-anchor="middle" class="fa">A. 放置:一個 16×16 tile</text>
+<rect class="box" x="20" y="32" width="160" height="160" rx="6"/>
+<text x="100.0" y="117.0" text-anchor="middle"></text>
+<circle class="fa" cx="20" cy="32" r="7"/>
+<circle class="fa" cx="180" cy="32" r="7"/>
+<circle class="fa" cx="20" cy="192" r="7"/>
+<circle class="fa" cx="180" cy="192" r="7"/>
+<circle class="ar" cx="55" cy="70" r="4"/>
+<circle class="ar" cx="140" cy="60" r="4"/>
+<circle class="ar" cx="90" cy="120" r="4"/>
+<circle class="ar" cx="60" cy="160" r="4"/>
+<circle class="ar" cx="135" cy="150" r="4"/>
+<circle class="fx" cx="90" cy="120" r="7"/>
+<text x="200" y="70" text-anchor="start" class="dim">灰點:候選像素</text>
+<text x="200" y="90" text-anchor="start" class="dim">(NumAdaptiveProbes)</text>
+<text x="200" y="120" text-anchor="start" class="dim">紅點:四角內插權重和</text>
+<text x="200" y="140" text-anchor="start" class="dim">低於 0.01 → 生新 probe</text>
+<text x="200" y="222" text-anchor="middle" class="dim">綠點:uniform probe(示意;實際位置每幀抖動)</text>
+<text x="640" y="20" text-anchor="middle" class="fa">B. 方向:4 條低 PDF 換 4 條細分</text>
+<rect class="box" x="430" y="40" width="200" height="52" rx="6"/>
+<text x="530.0" y="62.0" text-anchor="middle">PDF = 入射光 × BRDF</text>
+<text x="530.0" y="80.0" text-anchor="middle" class="dim">每個 octahedral texel</text>
+<rect class="hi" x="660" y="40" width="200" height="52" rx="6"/>
+<text x="760.0" y="62.0" text-anchor="middle">找最高 PDF 1 條</text>
+<text x="760.0" y="80.0" text-anchor="middle" class="dim">與 3 條低於 0.1 的</text>
+<path class="ln" d="M630,66 L660,66" marker-end="url(#s5-a)"/>
+<rect class="hi" x="660" y="130" width="200" height="52" rx="6"/>
+<text x="760.0" y="152.0" text-anchor="middle">最高者拆成 2×2</text>
+<text x="760.0" y="170.0" text-anchor="middle" class="dim">占用自己 + 3 個空位</text>
+<path class="ln" d="M760,92 L760,130" marker-end="url(#s5-a)"/>
+<rect class="box" x="430" y="130" width="200" height="52" rx="6"/>
+<text x="530.0" y="152.0" text-anchor="middle">射線總數不變</text>
+<text x="530.0" y="170.0" text-anchor="middle" class="dim">64 條/probe</text>
+<path class="ln" d="M660,156 L630,156" marker-end="url(#s5-a)"/>
+<text x="640" y="222" text-anchor="middle" class="dim">重複直到湊不滿 3 條可丟棄的射線</text>
+<text x="440" y="270" text-anchor="middle" class="fa">放置決定「在哪裡算」,重要性取樣決定「往哪裡看」;兩者都是固定預算。</text>
+<text x="440" y="300" text-anchor="middle" class="dim">候選上限 = uniform 數量 × AdaptiveProbeAllocationFraction(0.5);超出就放棄,</text>
+<text x="440" y="320" text-anchor="middle" class="dim">該像素退回 fallback 權重。</text>
+</svg></div><figcaption>圖 5:左依 ScreenProbeAdaptivePlacementMarkCS,右依 ScreenProbeGenerateRaysCS。</figcaption></figure>
+<ol><li>BRDF PDF:把會用到這顆 probe 的像素法線投影成 SH(<code>ScreenProbeGatherScreenData</code>)。</li>
+<li>入射光 PDF:重投影上一幀 probe 的 radiance(<code>HistoryDistanceThreshold=30</code>),沒有歷史時退回 radiance cache 或天光,取亮度後在 probe 內正規化(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenScreenProbeImportanceSampling.usf#L146">LumenScreenProbeImportanceSampling.usf:146</a>)。</li>
+<li>兩者相乘排序後,重複「丟掉 3 條低於 <code>MinPDFToTrace=0.1</code> 的、把最高的 1 條拆成 4 條更細的」(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenScreenProbeImportanceSampling.usf#L283">Subdivide the highest PDF ray</a>)。細分層數 <code>NumLevels=1</code>。</li></ol>
+<p>實作陷阱:方向解析度 8×8 時射線數固定 64,<code>MinPDFToTrace</code> 調高會丟掉更多暗方向,暗房裡的微弱間接光會偏黑或偏噪。</p>
+<h3>Filtering</h3>
+<p>追完後 <code>CompositeTraces</code> 把細分射線合回 8×8,<code>CalculateMoving</code> 算命中點是否在快速移動,再做 3 次 probe 空間濾波(<code>SpatialFilterHalfKernelSize=1</code>)。鄰居權重 = 位置(深度)× 角度;角度差超過 <code>SpatialFilterMaxRadianceHitAngle=10</code> 度歸零。比角度前先把鄰居 hit distance 夾到自己的值,保住 contact shadow:</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenScreenProbeFiltering.usf#L358">Engine/Shaders/Private/Lumen/LumenScreenProbeFiltering.usf:358-372</a></p>
+<pre><code>    // Clamp neighbor&#x27;s hit distance to our own.  This helps preserve contact shadows, as a long neighbor hit distance will cause a small NeighborAngle and bias toward distant lighting.
+    if (HitDistance &gt;= 0)
+    {
+        NeighborRadianceDepth = min(NeighborRadianceDepth, HitDistance);
+    }
+    float2 NeighborScreenUV = (NeighborScreenProbeScreenPosition + .5f) * View.BufferSizeAndInvSize.zw;
+    float3 NeighborWorldPosition = GetWorldPositionFromScreenUV(NeighborScreenUV, NeighborSceneDepth);
+    float3 NeighborHitPosition = NeighborWorldPosition + WorldConeDirection * NeighborRadianceDepth;
+    float3 ToNeighborHit = NeighborHitPosition - WorldPosition;
+
+    float NeighborAngle = acosFast(dot(ToNeighborHit, WorldConeDirection) / length(ToNeighborHit));
+    AngleWeight = 1.0f - saturate(NeighborAngle / SpatialFilterMaxRadianceHitAngle);
+}
+
+float Weight = PositionWeight * AngleWeight;</code></pre>
+<p>射線亮度夾限 <code>MaxRayIntensity=10</code> 是抑制 firefly 的主旋鈕,副作用是小亮光源能量變少。Probe 層級的時間濾波 <code>TemporalFilterProbes</code> 預設關。</p>
+<h3>Integration</h3>
+<ul><li><code>ConvertToIrradiance</code> 把 radiance 預積分成三階 SH(<code>IrradianceFormat=0</code>,Epic)或 octahedral probe(=1,High);再做邊界修補與 mip。</li>
+<li>全解析度積分(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenScreenProbeGather.usf#L1142">ScreenProbeIntegrateCS</a>):依材質做 tile 分類;Epic 用 4 個 probe 雙線性(<code>StochasticInterpolation=0</code>),High 只隨機挑 1 個。查找位置加抖動,但只在通過平面距離測試時採用。</li>
+<li>四角權重全無效時改用較寬鬆的 fallback 權重(<code>InterpolationDepthWeight.Fallback=0.1</code>),這就是畫面邊緣偶見「借錯光」的來源。</li>
+<li>輸出含 rough specular(roughness 高者不另追反射)與雙面植被的背面漫反射。</li></ul>
+<h2 id="temporal">時間累積</h2>
+<p>歷史拒絕靠深度(<code>Temporal.DistanceThreshold=0.01</code>,植被 0.03),法線拒絕預設關,GI <strong>不做</strong> neighborhood clamp。混合權重 1/(1+N),N 上限 <code>MaxFramesAccumulated=10</code>;射線方向序列週期 <code>MaxRayDirections=8</code>。光照在移動(命中點相對速度大)的像素進 fast update mode,把 N 上限壓低,最多壓到 10%:</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenScreenProbeGatherTemporal.usf#L489">Engine/Shaders/Private/Lumen/LumenScreenProbeGatherTemporal.usf:489-502</a></p>
+<pre><code>const float NumFramesAccumulated = min(WeightedAverage(HistoryNumFramesAccumulated4 + 1.0f, FinalWeights), MaxFramesAccumulated);
+
+float FastUpdateModeAmount = saturate(LightingIsMoving * InvFractionOfLightingMovingForFastUpdateMode);
+FastUpdateModeAmount = saturate(min((FastUpdateModeAmount - .2f) / .8f, MaxFastUpdateModeAmount));
+
+{
+    OutFastUpdateModeAmount = FastUpdateModeAmount;
+    float FastUpdateModeHistoryValue = WeightedAverage(HistoryFastUpdateModeAmount4, FinalWeights);
+    FastUpdateModeHistoryValue = min(FastUpdateModeHistoryValue, MaxFastUpdateModeAmount);
+    // Stabilizes the calculated value, and speeds up lighting change propagation around where the moving object was last frame
+    FastUpdateModeAmount = max(FastUpdateModeAmount, FastUpdateModeHistoryValue);
+}
+
+NewNumFramesAccumulated = min(NumFramesAccumulated, (1.0f - FastUpdateModeAmount) * MaxFramesAccumulated);</code></pre>
+<p>歷史在以下情況整張丟棄:camera cut、前一幀 transform 重置、gather cvar 改變、全域光照大變(<code>bPropagateGlobalLightingChange</code>),以及除錯用的 <code>ClearHistoryEveryFrame</code>。</p>
+<p>Short range AO 另走一條:horizon search(2 slice × 3 step,預設半解析,Epic scalability 設全解析),有自己的時間濾波與 neighborhood clamp。</p>
+<h2 id="radiancecache">Radiance Cache 與 Lumen Lite</h2>
+<p>世界空間 probe 放在以攝影機為中心的 clipmap:預設 4 層、每層 48³ 格、第一層範圍 2500 cm、每層 ×2;只有被 mark 的格子才配 probe(screen probe、霧與半透明、毛髮、視覺化各有 mark pass)。流程:<code>ClearProbeIndirection → UpdateCacheForUsedProbes → AllocateUsedProbes → SelectMaxPriorityBucket → AllocateProbeTraces → TraceFromProbes → FilterProbeRadiance → FixupBordersAndGenerateMips</code>。</p>
+<p>追蹤預算是「這一幀重追幾顆」:新 probe 永遠在第 0 桶,舊 probe 依「上次追蹤到最近使用」的幀差除以 (clipmap 層+1) 排序。</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenRadianceCacheUpdate.usf#L277">Engine/Shaders/Private/Lumen/LumenRadianceCacheUpdate.usf:277-284</a></p>
+<pre><code>else
+{
+    // [1;N]
+    uint FramesBetweenTracedAndUsed = LastUsedFrameIndex &gt; LastTracedFrameIndex ? LastUsedFrameIndex - LastTracedFrameIndex : 1;
+    float UpdateImportance = FramesBetweenTracedAndUsed / (ClipmapIndex + 1.0f);
+
+    // Remap from [1;N] to log2 histogram buckets, but don&#x27;t write anything to special bucket 0 used for new probes without any data
+    BucketIndex = PRIORITY_HISTOGRAM_SIZE - 1 - clamp(log2(UpdateImportance), 0, PRIORITY_HISTOGRAM_SIZE - 2);</code></pre>
+<ul><li>每顆 probe 32×32 方向(High 16×16),HWRT 或 SDF 追蹤(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenRadianceCache.cpp#L2723">TraceFromProbes</a>),時間累積上限 4 幀。</li>
+<li>未被使用超過 <code>NumFramesToKeepCachedProbes=8</code> 幀的 probe 回收;快滿時縮到 2。快速轉鏡頭時大量新 probe 佔滿第 0 桶,舊 probe 更新停滯,就是光照跳變的來源。</li></ul>
+<h3>Lumen Lite = Irradiance Field Gather</h3>
+<p>Medium 設 <code>FinalGatherMethod=0</code>:依 GBuffer mark probe → 用同一套 radiance cache 更新,但多算每顆 probe 的 irradiance(6×6)與 occlusion(16×16)→ <code>InterpolateIrradianceProbesToPixels</code>(預設半解析內插)。沒有 screen probe、沒有 screen probe 的時間濾波(ini 註解明寫)。預設 6 層 clipmap、64 格、每顆 16×16 追蹤(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenIrradianceFieldGather.cpp#L467">RenderLumenIrradianceFieldGather</a>)。同一級 scalability 把反射關掉(<code>ReflectionQuality@1</code> 的 <code>r.Lumen.Reflections.Allow=0</code>),兩個 sg 群組要一起看。</p>
+<h2 id="worldcache">LumenWorldCache(5.9 新路徑)</h2>
+<p>cvar 說明自稱「用 hit lighting 自動填的快取,取代 Surface Cache」。啟用條件:</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenWorldCache.cpp#L197">Engine/Source/Runtime/Renderer/Private/Lumen/LumenWorldCache.cpp:197-205</a></p>
+<pre><code>bool IsEnabled(const FSceneViewFamily&amp; ViewFamily)
+{
+    return ShouldCompileShaders(ViewFamily.GetShaderPlatform())
+        &amp;&amp; CVarLumenWorldCacheAllowed.GetValueOnRenderThread()
+        &amp;&amp; Lumen::UseHardwareRayTracing(ViewFamily)
+        &amp;&amp; LumenHardwareRayTracing::IsRayGenSupported(ViewFamily.GetShaderPlatform(), /*bSupportsSimplifiedMaterialMode*/ true)
+        &amp;&amp; LumenHardwareRayTracing::IsInlineSupported(ViewFamily.GetShaderPlatform());
+}
+</code></pre>
+<figure><div class="scroll"><svg viewBox="0 0 880 350" role="img" aria-label="Lumen World Cache 的每幀流程與 hash key"><defs><marker id="s6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="hi" x="10" y="20" width="190" height="60" rx="6"/>
+<text x="105.0" y="46.0" text-anchor="middle">GBuffer 像素</text>
+<text x="105.0" y="64.0" text-anchor="middle" class="dim">每 8×8 tile 隨機取 1</text>
+<rect class="box" x="240" y="20" width="190" height="60" rx="6"/>
+<text x="335.0" y="46.0" text-anchor="middle">TracePaths(每 bounce)</text>
+<text x="335.0" y="64.0" text-anchor="middle" class="dim">HWRT + 材質 payload</text>
+<rect class="hi" x="470" y="20" width="190" height="60" rx="6"/>
+<text x="565.0" y="46.0" text-anchor="middle">命中點插入 entry</text>
+<text x="565.0" y="64.0" text-anchor="middle" class="dim">hash(cell, clipmap, face)</text>
+<rect class="box" x="700" y="20" width="170" height="60" rx="6"/>
+<text x="785.0" y="46.0" text-anchor="middle">直接光 + 自發光</text>
+<text x="785.0" y="64.0" text-anchor="middle" class="dim">挑 1 盞燈算</text>
+<path class="ln" d="M200,50 L240,50" marker-end="url(#s6-a)"/>
+<path class="ln" d="M430,50 L470,50" marker-end="url(#s6-a)"/>
+<path class="ln" d="M660,50 L700,50" marker-end="url(#s6-a)"/>
+<rect class="box" x="470" y="130" width="190" height="60" rx="6"/>
+<text x="565.0" y="156.0" text-anchor="middle">Russian roulette</text>
+<text x="565.0" y="174.0" text-anchor="middle" class="dim">MaxBounces=3</text>
+<path class="ln" d="M785,80 L785,160 L660,160" marker-end="url(#s6-a)"/>
+<path class="ln" d="M470,160 L335,160 L335,80" marker-end="url(#s6-a)"/>
+<text x="402" y="150" text-anchor="middle" class="dim">下一 bounce</text>
+<rect class="box" x="240" y="230" width="190" height="60" rx="6"/>
+<text x="335.0" y="256.0" text-anchor="middle">LastBounce</text>
+<text x="335.0" y="274.0" text-anchor="middle" class="dim">讀上一幀 cache 收尾</text>
+<path class="ln" d="M565,190 L565,260 L430,260" marker-end="url(#s6-a)"/>
+<text x="500" y="252" text-anchor="middle" class="dim">停止</text>
+<rect class="hi" x="10" y="230" width="190" height="60" rx="6"/>
+<text x="105.0" y="256.0" text-anchor="middle">Update</text>
+<text x="105.0" y="274.0" text-anchor="middle" class="dim">時間混合 ≤16 幀、逐出</text>
+<path class="ln" d="M240,260 L200,260" marker-end="url(#s6-a)"/>
+<rect class="box" x="700" y="230" width="170" height="60" rx="6"/>
+<text x="785.0" y="256.0" text-anchor="middle">其他 Lumen 射線</text>
+<text x="785.0" y="274.0" text-anchor="middle" class="dim">命中時查 cache</text>
+<path class="ln" d="M105,290 L105,320 L785,320 L785,290" marker-end="url(#s6-a)"/>
+<text x="440" y="312" text-anchor="middle" class="dim">取代 Surface Cache 查表</text>
+<text x="440" y="342" text-anchor="middle" class="dim">key 32 bit:cell 座標各 8 bit、clipmap 5 bit、法線主軸面 3 bit</text>
+</svg></div><figcaption>圖 6:LumenWorldCacheTracePaths.usf 與 LumenWorldCacheUpdate.usf。沒有 mesh card,也沒有 card capture。</figcaption></figure>
+<h3>資料結構</h3>
+<div class="tw"><table><thead><tr><th>緩衝</th><th>內容</th></tr></thead><tbody>
+<tr><td>HashTable(uint)</td><td>2^<code>MaxEntriesLog2</code>(預設 2^20)個 key;XXHash32 定位,線性探測最多 4 步</td></tr>
+<tr><td>Header(R16)</td><td>LastUsed 8 bit、累積幀數 8 bit</td></tr>
+<tr><td>Lighting(float3)</td><td>pre-exposed irradiance/radiance,格式同 <code>r.Lumen.LightingDataFormat</code></td></tr>
+<tr><td>Accumulation(uint4)</td><td>本幀多條路徑以 atomic 累加,Update 時取平均後清零</td></tr>
+</tbody></table></div>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenWorldCache.ush#L104">Engine/Shaders/Private/Lumen/LumenWorldCache.ush:104-118</a></p>
+<pre><code>struct FWorldCacheHashKey
+{
+    uint3 CellCoordMod256;
+    uint ClipmapIndex;
+    uint FaceIndex;
+};
+
+uint PackWorldCacheHashKey(FWorldCacheHashKey Key)
+{
+    uint HashKey = 0;
+    BitFieldSetU32(HashKey, Key.CellCoordMod256.x, 8, 0);
+    BitFieldSetU32(HashKey, Key.CellCoordMod256.y, 8, 8);
+    BitFieldSetU32(HashKey, Key.CellCoordMod256.z, 8, 16);
+    BitFieldSetU32(HashKey, Key.ClipmapIndex, 5, 24);
+    BitFieldSetU32(HashKey, Key.FaceIndex, 3, 29);</code></pre>
+<p>Cell 大小是 2^floor(log2 距離) / <code>CellDensity</code>(20 表示 10 m 處約 25.6 cm)。法線只分六個主軸面,所以曲面上相鄰面會分成不同 entry。</p>
+<h3>演算法</h3>
+<ol><li>每個 <code>PathDownsampleFactor</code>² tile 隨機取一個像素,依材質射出第一條路徑射線。</li>
+<li>命中點插入 entry,累加自發光 + albedo/π × 單盞取樣燈的直接 irradiance(候選燈最多 16)。</li>
+<li>之後的 bounce 假設純漫反射;以 √throughput 做 Russian roulette,最多 <code>MaxBounces=3</code>;每個頂點的間接光回傳給前一個頂點的 entry。最後一段只追一條簡化射線並讀上一幀 cache(等於再多無限反彈)。</li>
+<li><code>LumenWorldCacheUpdateCS</code>:本幀有樣本者與歷史混合(上限 16 幀);連續 <code>MaxFramesUnused=64</code> 幀沒用就逐出。</li></ol>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenWorldCacheTracePaths.usf#L545">Engine/Shaders/Private/Lumen/LumenWorldCacheTracePaths.usf:545-558</a></p>
+<pre><code>if (RussianRoulette != 0)
+{
+    PathThroughput *= Luminance(Albedo);
+    const float ContinuationProbability = saturate(sqrt(PathThroughput));
+
+    if (RandSequence.Get1D() &lt; ContinuationProbability)
+    {
+        PathThroughput *= 1.0 / ContinuationProbability;
+    }
+    else
+    {
+        PathThroughput = LUMEN_WORLD_CACHE_PATH_THROUGHPUT_WAITING;
+    }
+}</code></pre>
+<h3>啟用後改變什麼</h3>
+<ul><li>不 capture card、不建 Surface Cache 光照(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp#L2230">LumenSceneRendering.cpp:2230</a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneLighting.cpp#L161">LumenSceneLighting.cpp:161</a>)。</li>
+<li>screen probe、radiance cache、反射、半透明、ReSTIR 的 HWRT shader 有 <code>LUMEN_WORLD_CACHE</code> permutation,命中點改呼叫 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenHardwareRayTracingCommon.ush#L612">SampleWorldCache</a>。</li>
+<li>SWRT 不能用。需要 wave ops、ray generation 與 inline ray tracing。</li></ul>
+<p>開案建議:原始碼只能證明機制存在與預設關閉,沒有標示成熟度;官方文件狀態未取得。把它當實驗分支評估,不要當基線。踩雷點:<code>CellDensity</code> 調低會漏光,調高會吃滿 2^20 entry;用 <code>r.Lumen.WorldCache.Debug 1</code> 看使用率與淘汰數,<code>Freeze</code> 凍結除錯。</p>
+<h2 id="reflections">Lumen Reflections</h2>
+<p>啟用條件見 <a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenReflections.cpp#L779">ShouldRenderLumenReflections</a>;沒有 Lumen GI 時要單獨使用反射,需 HWRT hit lighting。Pass 順序:</p>
+<div class="tw"><table><thead><tr><th>#</th><th>RDG event</th><th>重點</th></tr></thead><tbody>
+<tr><td>1</td><td>TileClassificationBuildLists / TracingLists</td><td>只有 roughness 低於門檻的 tile 進追蹤</td></tr>
+<tr><td>2</td><td>GenerateRays</td><td>GGX 取樣,<code>GGXSamplingBias=0.1</code>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenReflections.cpp#L1523">LumenReflections.cpp:1523</a>)</td></tr>
+<tr><td>3</td><td>TraceScreen → TraceMeshSDFs / TraceVoxels 或 HWRT</td><td>screen trace 可沿用上一幀場景色;另有遠距 screen trace;HWRT 可依材質 bucket 排序、命中無 Surface Cache 時可選 hit lighting</td></tr>
+<tr><td>4</td><td>ReflectionsResolve</td><td>空間重建:5 個鄰居樣本、半徑 8</td></tr>
+<tr><td>5</td><td>TemporalAccumulation</td><td>最多 12 幀,<strong>有</strong> neighborhood clamp(1.0)</td></tr>
+<tr><td>6</td><td>Spatial</td><td>bilateral:4 樣本、半徑 8,disocclusion 處加強</td></tr>
+</tbody></table></div>
+<ul><li><code>MaxRoughnessToTrace=-1</code> 表示用 Post Process 值;scalability 用 <code>...Clamp</code> 壓上限。植被另有門檻(程式預設 0.2,High 0.2、Epic 0.4)。</li>
+<li>射線亮度夾限 40;<code>SmoothBias</code> 可把接近鏡面的表面當完美鏡面以減噪。</li>
+<li>多次反彈 <code>MaxBounces=0</code> 表示用 Post Process;只有 HWRT hit lighting 支援。</li></ul>
+<h2 id="megalights">MegaLights:取樣與 denoise</h2>
+<p>開關鏈:Post Process 的 MegaLights(專案預設值 <code>r.MegaLights.EnableForProject=0</code>)、<code>r.MegaLights.Allowed</code>、show flag、平台支援 HWRT,且沒有改用 Lumen path traced 直接光(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLights.cpp#L503">IsRequested / IsEnabled</a>)。注意:<code>EnableForProject</code> 的說明文字仍寫不支援方向光、Experimental,但同一版程式已有 <code>r.MegaLights.DirectionalLights</code>,且 5.8 release notes 標 Production Ready,屬說明文字未更新。</p>
+<figure><div class="scroll"><svg viewBox="0 0 880 360" role="img" aria-label="MegaLights 取樣、追蹤與降噪"><defs><marker id="s7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="60" rx="6"/>
+<text x="105.0" y="46.0" text-anchor="middle">Tile classification</text>
+<text x="105.0" y="64.0" text-anchor="middle" class="dim">8×8 tile 依材質分類</text>
+<rect class="hi" x="240" y="20" width="190" height="60" rx="6"/>
+<text x="335.0" y="46.0" text-anchor="middle">GenerateSamples</text>
+<text x="335.0" y="64.0" text-anchor="middle" class="dim">走 light grid 的所有燈</text>
+<rect class="box" x="470" y="20" width="190" height="60" rx="6"/>
+<text x="565.0" y="46.0" text-anchor="middle">加權 reservoir</text>
+<text x="565.0" y="64.0" text-anchor="middle" class="dim">權重=預估貢獻亮度</text>
+<rect class="box" x="700" y="20" width="170" height="60" rx="6"/>
+<text x="785.0" y="46.0" text-anchor="middle">上一幀可見燈 hash</text>
+<text x="785.0" y="64.0" text-anchor="middle" class="dim">看不見者權重×0.1</text>
+<path class="ln" d="M200,50 L240,50" marker-end="url(#s7-a)"/>
+<path class="ln" d="M430,50 L470,50" marker-end="url(#s7-a)"/>
+<path class="ln" d="M700,50 L660,50" marker-end="url(#s7-a)"/>
+<rect class="box" x="470" y="130" width="190" height="60" rx="6"/>
+<text x="565.0" y="156.0" text-anchor="middle">Screen trace</text>
+<text x="565.0" y="174.0" text-anchor="middle" class="dim">最長 100 cm</text>
+<rect class="hi" x="240" y="130" width="190" height="60" rx="6"/>
+<text x="335.0" y="156.0" text-anchor="middle">HW ray / VSM</text>
+<text x="335.0" y="174.0" text-anchor="middle" class="dim">只有未命中者再追</text>
+<rect class="box" x="10" y="130" width="190" height="60" rx="6"/>
+<text x="105.0" y="156.0" text-anchor="middle">ShadeLightSamples</text>
+<text x="105.0" y="174.0" text-anchor="middle" class="dim">只對可見樣本算 BRDF</text>
+<path class="ln" d="M565,80 L565,130" marker-end="url(#s7-a)"/>
+<path class="ln" d="M470,160 L430,160" marker-end="url(#s7-a)"/>
+<path class="ln" d="M240,160 L200,160" marker-end="url(#s7-a)"/>
+<rect class="hi" x="10" y="240" width="190" height="60" rx="6"/>
+<text x="105.0" y="266.0" text-anchor="middle">Temporal filter</text>
+<text x="105.0" y="284.0" text-anchor="middle" class="dim">≤12 幀,±1σ clamp</text>
+<rect class="box" x="240" y="240" width="190" height="60" rx="6"/>
+<text x="335.0" y="266.0" text-anchor="middle">Spatial filter</text>
+<text x="335.0" y="284.0" text-anchor="middle" class="dim">4 樣本,半徑 8 px</text>
+<rect class="box" x="470" y="240" width="190" height="60" rx="6"/>
+<text x="565.0" y="266.0" text-anchor="middle">SceneColor</text>
+<text x="565.0" y="284.0" text-anchor="middle" class="dim">diffuse + specular</text>
+<path class="ln" d="M105,190 L105,240" marker-end="url(#s7-a)"/>
+<path class="ln" d="M200,270 L240,270" marker-end="url(#s7-a)"/>
+<path class="ln" d="M430,270 L470,270" marker-end="url(#s7-a)"/>
+<rect class="box" x="700" y="130" width="170" height="60" rx="6"/>
+<text x="785.0" y="156.0" text-anchor="middle">VisibleLightHash</text>
+<text x="785.0" y="174.0" text-anchor="middle" class="dim">寫回 + 濾波</text>
+<path class="ln" d="M335,190 L335,215 L785,215 L785,190" marker-end="url(#s7-a)"/>
+<text x="560" y="209" text-anchor="middle" class="dim">哪些燈看得見</text>
+<path class="ln" d="M785,130 L785,80" marker-end="url(#s7-a)"/>
+<text x="795" y="108" text-anchor="start" class="dim">下一幀</text>
+<text x="440" y="340" text-anchor="middle" class="dim">預設:半解析度(2×2)、每個降解析像素 4 樣本,平均每全解析像素約 1 樣本</text>
+</svg></div><figcaption>圖 7:MegaLights 的資料流,pass 名稱對應 RDG event。</figcaption></figure>
+<h3>取樣:一次走訪的加權 reservoir</h3>
+<p>對 light grid 該格的每盞燈,先用實際 BRDF 與燈光公式估貢獻亮度當權重(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/MegaLights/MegaLightsSampling.usf#L286">GenerateLightSamplesCS</a>)。每像素維持 N 個 reservoir,用分層隨機數,一次走訪完成選取:</p>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/MegaLights/MegaLightsSampling.ush#L93">Engine/Shaders/Private/MegaLights/MegaLightsSampling.ush:93-107</a></p>
+<pre><code>float Tau = LightSampler.WeightSum / (LightSampler.WeightSum + SampleWeight);
+LightSampler.WeightSum += SampleWeight;
+
+for (uint LightSampleIndex = 0; LightSampleIndex &lt; NUM_SAMPLES_1D; ++LightSampleIndex)
+{
+    if (LightSampler.LightIndexRandom[LightSampleIndex] &lt; Tau)
+    {
+        LightSampler.LightIndexRandom[LightSampleIndex] /= Tau;
+    }
+    else
+    {
+        // Select this sample
+        LightSampler.LightIndexRandom[LightSampleIndex] = (LightSampler.LightIndexRandom[LightSampleIndex] - Tau) / (1.0f - Tau);
+
+        FCandidateLightSample LightSample = InitCandidateLightSample();</code></pre>
+<p>引導:上一幀 8×8 tile 記錄的可見燈 hash 裡沒有的燈,權重乘 <code>LightHiddenWeight=0.1</code>(沒有歷史時 0.4),不歸零,所以新露出的燈仍有機會被找到;因低於最小權重而上一幀沒抽到的燈不算被遮(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/MegaLights/MegaLightsSampling.usf#L167">MegaLightsSampling.usf:167</a>)。方向光的權重另被 <code>Directional.LightSampleFraction=0.5</code> 限制,避免吃光樣本。相同燈的重複樣本會合併(<code>MergeRays</code>),面光源半影處例外。</p>
+<h3>可見性</h3>
+<p>Screen trace(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLightsRayTracing.cpp#L1826">MegaLightsRayTracing.cpp:1826</a>,<code>MaxDistance=100</code> cm)→ 依燈的陰影方式走 VSM 或 HWRT;far field 預設關。Alpha mask 要 <code>HardwareRayTracing.EvaluateMaterialMode=1</code>,會多一個材質 retrace pass。</p>
+<h3>Shading 與降噪</h3>
+<ul><li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLightsResolve.cpp#L1130">ShadeLightSamples</a> 只對可見樣本著色,樣本權重上限 <code>MaxShadingWeight=20</code>(上一幀被遮的燈 5),這是能量偏暗換低噪的取捨。</li>
+<li>Temporal:保存 diffuse / specular 一、二階矩,歷史夾在鄰域平均 ±1σ,最多 12 幀;history miss 後至少 4 幀當量。</li>
+<p class="lede"><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/MegaLights/MegaLightsDenoiserTemporal.usf#L163">Engine/Shaders/Private/MegaLights/MegaLightsDenoiserTemporal.usf:163-168</a></p>
+<pre><code>LIGHTING_TYPE StdDev = sqrt(Variance);
+
+Neighborhood = (FNeighborhood)0;
+Neighborhood.Min = M1 - NeighborhoodClampScale * StdDev;
+Neighborhood.Max = M1 + NeighborhoodClampScale * StdDev;
+</code></pre>
+<li>Spatial:依變異與 disocclusion(前 <code>MaxDisocclusionFrames=2</code> 幀)放大模糊。</li></ul>
+<h2 id="cvars">關鍵參數表</h2>
+<p>「程式預設」是 C++ 定義值;其餘欄是 <code>Engine/Config/BaseScalability.ini</code> 的覆蓋,— 表示該級沒覆蓋(沿用程式預設或更早套用的值)。專案的 DefaultScalability.ini、DeviceProfile、Post Process 都可能再改,實機以 console 印出的值為準。</p>
+<h3>sg.GlobalIlluminationQuality</h3>
+<div class="tw"><table><thead><tr><th>cvar</th><th>程式預設</th><th>Low@0</th><th>Medium@1</th><th>High@2</th><th>Epic@3</th><th>Cine</th><th>作用</th><th>定義</th></tr></thead><tbody>
+<tr><td><code>r.Lumen.DiffuseIndirect.Allow</code></td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Lumen GI 總開關</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenDiffuseIndirect.cpp#L31">LumenDiffuseIndirect.cpp:31</a></td></tr>
+<tr><td><code>r.Lumen.FinalGatherMethod</code></td><td>1</td><td>—</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0 Lite / 1 Screen Probe</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/Lumen.cpp#L56">Lumen.cpp:56</a></td></tr>
+<tr><td><code>r.Lumen.HardwareRayTracing.HitLighting.Allowed</code></td><td>1</td><td>—</td><td>0</td><td>0</td><td>1</td><td>1</td><td>允許 hit lighting</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenHardwareRayTracingCommon.cpp#L47">LumenHardwareRayTracingCommon.cpp:47</a></td></tr>
+<tr><td><code>r.Lumen.TraceMeshSDFs.Allow</code></td><td>1</td><td>—</td><td>0</td><td>0</td><td>1</td><td>1</td><td>mesh SDF 細節追蹤閘門</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenDiffuseIndirect.cpp#L108">LumenDiffuseIndirect.cpp:108</a></td></tr>
+<tr><td><code>r.LumenScene.SurfaceCache.AtlasSize</code></td><td>4096</td><td>—</td><td>2048</td><td>3584</td><td>4096</td><td>4096</td><td>Surface Cache 邊長</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScene.cpp#L126">LumenScene.cpp:126</a></td></tr>
+<tr><td><code>r.LumenScene.SurfaceCache.CardTexelDensityScale</code></td><td>100.0</td><td>—</td><td>50</td><td>100</td><td>100</td><td>100</td><td>card 解析度倍率</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp#L240">LumenSceneRendering.cpp:240</a></td></tr>
+<tr><td><code>r.LumenScene.SurfaceCache.CardMinResolution</code></td><td>4</td><td>—</td><td>2</td><td>4</td><td>2</td><td>2</td><td>低於此解析度的 card 不配</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp#L233">LumenSceneRendering.cpp:233</a></td></tr>
+<tr><td><code>r.LumenScene.SurfaceCache.CardMaxResolution</code></td><td>512</td><td>—</td><td>256</td><td>512</td><td>512</td><td>512</td><td>單張 card 上限</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp#L162">LumenSceneRendering.cpp:162</a></td></tr>
+<tr><td><code>r.LumenScene.DirectLighting.UpdateFactor</code></td><td>32</td><td>—</td><td>128</td><td>64</td><td>32</td><td>32</td><td>越大更新越慢越便宜</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneLighting.cpp#L43">LumenSceneLighting.cpp:43</a></td></tr>
+<tr><td><code>r.LumenScene.DirectLighting.MaxLightsPerTile</code></td><td>8</td><td>—</td><td>4</td><td>4</td><td>8</td><td>8</td><td>每 tile 燈數</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneDirectLighting.cpp#L90">LumenSceneDirectLighting.cpp:90</a></td></tr>
+<tr><td><code>r.LumenScene.Radiosity.UpdateFactor</code></td><td>64</td><td>—</td><td>128</td><td>128</td><td>64</td><td>64</td><td>同上(間接)</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneLighting.cpp#L51">LumenSceneLighting.cpp:51</a></td></tr>
+<tr><td><code>r.LumenScene.Radiosity.ProbeSpacing</code></td><td>4</td><td>—</td><td>4</td><td>8</td><td>4</td><td>4</td><td>radiosity probe 間距(texel)</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenRadiosity.cpp#L31">LumenRadiosity.cpp:31</a></td></tr>
+<tr><td><code>r.LumenScene.Radiosity.HemisphereProbeResolution</code></td><td>4</td><td>—</td><td>3</td><td>3</td><td>4</td><td>4</td><td>每顆射線數為其平方</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenRadiosity.cpp#L39">LumenRadiosity.cpp:39</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.DownsampleFactor</code></td><td>16</td><td>—</td><td>—</td><td>32</td><td>16</td><td>8</td><td>screen probe 間距(px)</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L88">LumenScreenProbeGather.cpp:88</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.NumAdaptiveProbes</code></td><td>8</td><td>—</td><td>—</td><td>16</td><td>8</td><td>4</td><td>每 uniform probe 的候選數</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L48">LumenScreenProbeGather.cpp:48</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.TracingOctahedronResolution</code></td><td>8</td><td>—</td><td>—</td><td>8</td><td>8</td><td>16</td><td>每顆射線數為其平方</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L72">LumenScreenProbeGather.cpp:72</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.IrradianceFormat</code></td><td>1</td><td>—</td><td>—</td><td>1</td><td>0</td><td>0</td><td>0 SH3 / 1 octahedral</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L332">LumenScreenProbeGather.cpp:332</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.StochasticInterpolation</code></td><td>1</td><td>—</td><td>—</td><td>1</td><td>0</td><td>0</td><td>1 = 只取 1 顆 probe</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L342">LumenScreenProbeGather.cpp:342</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution</code></td><td>32</td><td>—</td><td>—</td><td>16</td><td>32</td><td>32</td><td>世界 probe 方向解析度</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L643">LumenScreenProbeGather.cpp:643</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget</code></td><td>100</td><td>—</td><td>—</td><td>100</td><td>150</td><td>350</td><td>每幀重追顆數</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L627">LumenScreenProbeGather.cpp:627</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.ShortRangeAO.DownsampleFactor</code></td><td>2</td><td>—</td><td>1</td><td>2</td><td>1</td><td>1</td><td>短距 AO 解析度</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenSpaceBentNormal.cpp#L15">LumenScreenSpaceBentNormal.cpp:15</a></td></tr>
+</tbody></table></div>
+<h3>不受 scalability 覆蓋、常用於診斷</h3>
+<div class="tw"><table><thead><tr><th>cvar</th><th>程式預設</th><th>Low@0</th><th>Medium@1</th><th>High@2</th><th>Epic@3</th><th>Cine</th><th>作用</th><th>定義</th></tr></thead><tbody>
+<tr><td><code>r.Lumen.HardwareRayTracing</code></td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>SWRT / HWRT</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenHardwareRayTracingCommon.cpp#L20">LumenHardwareRayTracingCommon.cpp:20</a></td></tr>
+<tr><td><code>r.Lumen.HardwareRayTracing.LightingMode</code></td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>命中點打光方式</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenHardwareRayTracingCommon.cpp#L36">LumenHardwareRayTracingCommon.cpp:36</a></td></tr>
+<tr><td><code>r.Lumen.TraceMeshSDFs</code></td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>mesh SDF 開關(另受 Allow 限制)</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenDiffuseIndirect.cpp#L99">LumenDiffuseIndirect.cpp:99</a></td></tr>
+<tr><td><code>r.LumenScene.FarField</code></td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>far field</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScene.cpp#L85">LumenScene.cpp:85</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.ScreenTraces</code></td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>screen trace</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeTracing.cpp#L15">LumenScreenProbeTracing.cpp:15</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.ImportanceSample</code></td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>重要性取樣</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeImportanceSampling.cpp#L14">LumenScreenProbeImportanceSampling.cpp:14</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.SpatialFilterNumPasses</code></td><td>3</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>probe 濾波次數</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeFiltering.cpp#L15">LumenScreenProbeFiltering.cpp:15</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.MaxRayIntensity</code></td><td>10.0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>firefly 夾限</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeFiltering.cpp#L70">LumenScreenProbeFiltering.cpp:70</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.Temporal</code></td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>時間濾波</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L160">LumenScreenProbeGather.cpp:160</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.Temporal.MaxFramesAccumulated</code></td><td>10.0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>歷史長度</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L229">LumenScreenProbeGather.cpp:229</a></td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.RadianceCache</code></td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>世界快取開關</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenScreenProbeGather.cpp#L324">LumenScreenProbeGather.cpp:324</a></td></tr>
+<tr><td><code>r.Lumen.WorldCache.Supported</code></td><td>false</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>唯讀,需重啟</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenWorldCache.cpp#L28">LumenWorldCache.cpp:28</a></td></tr>
+<tr><td><code>r.Lumen.WorldCache.CellDensity</code></td><td>20.0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>World Cache 格密度</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenWorldCache.cpp#L54">LumenWorldCache.cpp:54</a></td></tr>
+</tbody></table></div>
+<h3>sg.ReflectionQuality</h3>
+<div class="tw"><table><thead><tr><th>cvar</th><th>程式預設</th><th>Low@0</th><th>Medium@1</th><th>High@2</th><th>Epic@3</th><th>Cine</th><th>作用</th><th>定義</th></tr></thead><tbody>
+<tr><td><code>r.Lumen.Reflections.Allow</code></td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>Lumen 反射總開關</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenReflections.cpp#L27">LumenReflections.cpp:27</a></td></tr>
+<tr><td><code>r.Lumen.Reflections.DownsampleFactor</code></td><td>1</td><td>—</td><td>—</td><td>2</td><td>1</td><td>1</td><td>追蹤解析度</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenReflections.cpp#L34">LumenReflections.cpp:34</a></td></tr>
+<tr><td><code>r.Lumen.Reflections.MaxRoughnessToTraceForFoliage</code></td><td>0.2</td><td>—</td><td>—</td><td>0.2</td><td>0.4</td><td>0.4</td><td>植被門檻</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenReflections.cpp#L127">LumenReflections.cpp:127</a></td></tr>
+<tr><td><code>r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples</code></td><td>5</td><td>—</td><td>—</td><td>3</td><td>5</td><td>5</td><td>resolve 鄰居數</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenReflections.cpp#L208">LumenReflections.cpp:208</a></td></tr>
+<tr><td><code>r.Lumen.Reflections.Temporal.MaxFramesAccumulated</code></td><td>12.0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>反射歷史長度</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenReflections.cpp#L158">LumenReflections.cpp:158</a></td></tr>
+<tr><td><code>r.Lumen.Reflections.MaxRayIntensity</code></td><td>40.0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>firefly 夾限</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenReflections.cpp#L184">LumenReflections.cpp:184</a></td></tr>
+</tbody></table></div>
+<h3>sg.ShadowQuality(MegaLights 的覆蓋在這一組)</h3>
+<div class="tw"><table><thead><tr><th>cvar</th><th>程式預設</th><th>Low@0</th><th>Medium@1</th><th>High@2</th><th>Epic@3</th><th>Cine</th><th>作用</th><th>定義</th></tr></thead><tbody>
+<tr><td><code>r.MegaLights.NumSamplesPerPixel</code></td><td>4</td><td>2</td><td>2</td><td>4</td><td>4</td><td>4</td><td>每降解析像素樣本數(1/2/4)</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLights.cpp#L63">MegaLights.cpp:63</a></td></tr>
+<tr><td><code>r.MegaLights.DownsampleMode</code></td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>0</td><td>0 全解析 / 1 棋盤 / 2 半解析</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLights.cpp#L53">MegaLights.cpp:53</a></td></tr>
+<tr><td><code>r.MegaLights.ScreenTraces.Quality</code></td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>screen trace 品質</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLightsRayTracing.cpp#L66">MegaLightsRayTracing.cpp:66</a></td></tr>
+<tr><td><code>r.MegaLights.Spatial.UseHistorySpatialVariance</code></td><td>true</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>降噪用歷史變異</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLightsDenoising.cpp#L102">MegaLightsDenoising.cpp:102</a></td></tr>
+<tr><td><code>r.MegaLights.Temporal.MaxFramesAccumulated</code></td><td>12</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>歷史長度</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLightsDenoising.cpp#L39">MegaLightsDenoising.cpp:39</a></td></tr>
+<tr><td><code>r.MegaLights.GuideByHistory</code></td><td>true</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>以可見性歷史引導</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLights.cpp#L72">MegaLights.cpp:72</a></td></tr>
+<tr><td><code>r.MegaLights.DefaultShadowMethod</code></td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0 Ray Tracing / 1 VSM</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLights.cpp#L345">MegaLights.cpp:345</a></td></tr>
+<tr><td><code>r.MegaLights.DirectionalLights</code></td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>方向光是否走 MegaLights</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLights.cpp#L210">MegaLights.cpp:210</a></td></tr>
+<tr><td><code>r.MegaLights.HardwareRayTracing.EvaluateMaterialMode</code></td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>alpha mask 陰影</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLightsRayTracing.cpp#L156">MegaLightsRayTracing.cpp:156</a></td></tr>
+</tbody></table></div>
+<h2 id="debug">除錯視覺化指令</h2>
+<p>Viewport 的 Lumen Visualization 有 Overview、Performance Overview、Lumen Scene、Geometry Normals、Reflection View、Surface Cache(粉紅=缺覆蓋、黃=被剔除)、Dedicated Reflection Rays;console 的 <code>r.Lumen.Visualize N</code> 選項更多(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenVisualize.cpp#L31">LumenVisualize.cpp:31</a>)。</p>
+<div class="tw"><table><thead><tr><th>指令</th><th>看什麼</th></tr></thead><tbody>
+<tr><td><code>r.Lumen.Visualize 3 / 5</code></td><td>Lumen Scene / Surface Cache 覆蓋</td></tr>
+<tr><td><code>r.Lumen.Visualize 12 / 13</code></td><td>cache 的直接光 / 間接光</td></tr>
+<tr><td><code>r.Lumen.Visualize 16 / 17</code></td><td>本幀更新了哪些頁(直接 / 間接)</td></tr>
+<tr><td><code>r.Lumen.Visualize 18 / 19</code></td><td>頁與高解析頁最後使用時間</td></tr>
+<tr><td><code>r.Lumen.Visualize 22 / 23</code></td><td>screen probe 的 fast update 量 / 累積幀數</td></tr>
+<tr><td><code>r.Lumen.Visualize.CardPlacement 1</code></td><td>card 擺放</td></tr>
+<tr><td><code>r.Lumen.RadianceCache.Visualize 1 / 2</code></td><td>世界 probe 的 radiance / sky visibility</td></tr>
+<tr><td><code>r.LumenScene.Radiosity.VisualizeProbes 1</code></td><td>radiosity probe</td></tr>
+<tr><td><code>r.Lumen.ScreenProbeGather.VisualizeTraces 1</code>(配 <code>...VisualizeTracesFreeze</code>)</td><td>單顆 probe 的射線;開啟時 jitter 自動固定</td></tr>
+<tr><td><code>r.Lumen.Reflections.VisualizeTraces 1</code></td><td>反射射線</td></tr>
+<tr><td><code>r.Lumen.WorldCache.Debug 1</code> / <code>Freeze</code> / <code>Reset</code></td><td>路徑與使用率統計</td></tr>
+<tr><td><code>r.LumenScene.SurfaceCache.Freeze 1</code> / <code>Reset 1</code> / <code>LogUpdates 1</code></td><td>凍結、重建、記錄 capture</td></tr>
+<tr><td><code>r.LumenScene.Lighting.ForceLightingUpdate 1</code> / <code>Stats 1</code></td><td>強制全量打光(判斷是否預算造成的延遲)</td></tr>
+<tr><td><code>r.MegaLights.Debug 1</code>、<code>r.MegaLights.Visualize 1</code></td><td>射線送往哪些燈、MegaLights 總覽</td></tr>
+<tr><td><code>r.MegaLights.Visualize.LightComplexity</code></td><td>燈多到超過預算的區域</td></tr>
+<tr><td><code>r.ShaderPrint.Lock 1</code></td><td>凍結 ShaderPrint 除錯輸出</td></tr>
+<tr><td><code>ProfileGPU</code>、<code>stat gpu</code></td><td>LumenSceneLighting、LumenScreenProbeGather、LumenReflections、MegaLights 各段時間;精算時先關 <code>r.Lumen.AsyncCompute 0</code></td></tr>
+</tbody></table></div>
+<h2 id="symptoms">症狀 → 查哪個 cvar / 檔案</h2>
+<figure><div class="scroll"><svg viewBox="0 0 880 330" role="img" aria-label="Lumen 問題的定位順序"><defs><marker id="s8-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="hi" x="320" y="10" width="240" height="44" rx="6"/>
+<text x="440.0" y="37.0" text-anchor="middle">畫面錯在哪一層?</text>
+<rect class="box" x="10" y="110" width="200" height="56" rx="6"/>
+<text x="110.0" y="134.0" text-anchor="middle">Lumen Scene 就不對</text>
+<text x="110.0" y="152.0" text-anchor="middle" class="dim">缺 card、黑、粉紅</text>
+<path class="ln" d="M440,54 L440,80 L110,80 L110,110" marker-end="url(#s8-a)"/>
+<rect class="hi" x="10" y="220" width="200" height="44" rx="6"/>
+<text x="110.0" y="247.0" text-anchor="middle">Surface Cache view</text>
+<path class="ln" d="M110,166 L110,220" marker-end="url(#s8-a)"/>
+<text x="118" y="198" text-anchor="start" class="dim">先查</text>
+<rect class="box" x="230" y="110" width="200" height="56" rx="6"/>
+<text x="330.0" y="134.0" text-anchor="middle">命中對但查不到</text>
+<text x="330.0" y="152.0" text-anchor="middle" class="dim">漏光、自遮蔽</text>
+<path class="ln" d="M440,54 L440,80 L330,80 L330,110" marker-end="url(#s8-a)"/>
+<rect class="hi" x="230" y="220" width="200" height="44" rx="6"/>
+<text x="330.0" y="247.0" text-anchor="middle">SDF / RT 幾何</text>
+<path class="ln" d="M330,166 L330,220" marker-end="url(#s8-a)"/>
+<text x="338" y="198" text-anchor="start" class="dim">先查</text>
+<rect class="box" x="450" y="110" width="200" height="56" rx="6"/>
+<text x="550.0" y="134.0" text-anchor="middle">Lumen Scene 對,GI 噪</text>
+<text x="550.0" y="152.0" text-anchor="middle" class="dim">閃、斑塊</text>
+<path class="ln" d="M440,54 L440,80 L550,80 L550,110" marker-end="url(#s8-a)"/>
+<rect class="hi" x="450" y="220" width="200" height="44" rx="6"/>
+<text x="550.0" y="247.0" text-anchor="middle">probe / cache 追蹤</text>
+<path class="ln" d="M550,166 L550,220" marker-end="url(#s8-a)"/>
+<text x="558" y="198" text-anchor="start" class="dim">先查</text>
+<rect class="box" x="670" y="110" width="200" height="56" rx="6"/>
+<text x="770.0" y="134.0" text-anchor="middle">靜止正常,一動就壞</text>
+<text x="770.0" y="152.0" text-anchor="middle" class="dim">拖影、延遲</text>
+<path class="ln" d="M440,54 L440,80 L770,80 L770,110" marker-end="url(#s8-a)"/>
+<rect class="hi" x="670" y="220" width="200" height="44" rx="6"/>
+<text x="770.0" y="247.0" text-anchor="middle">temporal / 更新預算</text>
+<path class="ln" d="M770,166 L770,220" marker-end="url(#s8-a)"/>
+<text x="778" y="198" text-anchor="start" class="dim">先查</text>
+<text x="440" y="305" text-anchor="middle" class="dim">一次只改一個 cvar,用 r.Lumen.Visualize 與 ProfileGPU 對照前後。</text>
+</svg></div><figcaption>圖 8:先分層再調參,對應下方的症狀表。</figcaption></figure>
+<div class="tw"><table><thead><tr><th>症狀</th><th>先驗證</th><th>cvar</th><th>檔案</th></tr></thead><tbody>
+<tr><td>反射或 GI 出現黑塊</td><td>Visualize 5 是否粉紅</td><td>Max Lumen Mesh Cards、<code>SurfaceCache.MeshCardsMinSize</code>、<code>CardMinResolution</code></td><td>LumenMeshCards.cpp</td></tr>
+<tr><td>遠處反射模糊、近看才清楚</td><td>Visualize 19</td><td><code>SurfaceCache.AtlasSize</code>、<code>Feedback.*</code>、<code>CardMaxResolution</code></td><td>LumenSurfaceCacheFeedback.cpp</td></tr>
+<tr><td>材質改了、GI 沒跟上</td><td><code>Reset 1</code> 後是否正確</td><td><code>CardCaptureRefreshFraction</code>、<code>CardCaptureEnableInvalidation</code></td><td>LumenSceneRendering.cpp</td></tr>
+<tr><td>開關燈後間接光慢</td><td><code>ForceLightingUpdate 1</code> 是否變快</td><td>兩個 <code>UpdateFactor</code>、PPV Update Speed</td><td>LumenSceneLighting.cpp / .usf</td></tr>
+<tr><td>室內漏光(SWRT)</td><td>Mesh / Global SDF 顯示</td><td><code>TraceMeshSDFs</code>、牆厚、distance field 解析度</td><td>LumenSoftwareRayTracing.ush</td></tr>
+<tr><td>室內漏光或自遮蔽斑(HWRT)</td><td>切 SWRT 比對、查 proxy 幾何</td><td><code>SkipBackFaceHitDistance</code>、<code>.NormalBias</code>、<code>PullbackBias</code></td><td>LumenHardwareRayTracingCommon.ush</td></tr>
+<tr><td>GI 隨鏡頭轉動忽亮忽暗</td><td>關 screen trace</td><td><code>ScreenProbeGather.ScreenTraces</code></td><td>LumenScreenProbeTracing.usf</td></tr>
+<tr><td>低頻斑塊在蠕動</td><td>Visualize 23 累積幀數</td><td><code>DownsampleFactor</code>、<code>Temporal.MaxFramesAccumulated</code>、<code>RadianceCache.ProbeResolution</code></td><td>LumenScreenProbeFiltering.usf</td></tr>
+<tr><td>白點 firefly</td><td>是否小而亮的 emissive</td><td><code>ScreenProbeGather.MaxRayIntensity</code>、改用燈</td><td>LumenScreenProbeFiltering.cpp</td></tr>
+<tr><td>細物件與接觸處漏光</td><td>Visualize 看 probe 放置</td><td><code>NumAdaptiveProbes</code>、<code>AdaptiveProbeAllocationFraction</code>、<code>InterpolationDepthWeight</code></td><td>LumenScreenProbeGather.usf</td></tr>
+<tr><td>快速移動時光照跳變</td><td>radiance cache visualize</td><td><code>RadianceCache.NumProbesToTraceBudget</code></td><td>LumenRadianceCacheUpdate.usf</td></tr>
+<tr><td>移動物體拖影</td><td>Visualize 22</td><td><code>FractionOfLightingMovingForFastUpdateMode</code>、<code>RelativeSpeedDifferenceToConsiderLightingMoving</code></td><td>LumenScreenProbeGatherTemporal.usf</td></tr>
+<tr><td>植被全黑或過亮</td><td>show flag 比對</td><td><code>SkipFoliageHits</code>、<code>MaxRoughnessToTraceForFoliage</code>、<code>Temporal.DistanceThresholdForFoliage</code></td><td>同上</td></tr>
+<tr><td>鏡面反射裡材質錯</td><td>切 LightingMode 2</td><td><code>HardwareRayTracing.LightingMode</code>、<code>HitLighting.Allowed</code></td><td>LumenReflectionHardwareRayTracing.usf</td></tr>
+<tr><td>MegaLights 陰影噪、拖影</td><td>LightComplexity</td><td><code>NumSamplesPerPixel</code>、<code>DownsampleMode</code>、縮小衰減半徑</td><td>MegaLightsSampling.usf</td></tr>
+<tr><td>MegaLights 某些燈沒陰影或偏暗</td><td><code>Debug 1</code></td><td><code>MaxShadingWeight</code>、<code>GuideByHistory</code></td><td>MegaLightsShading.usf</td></tr>
+</tbody></table></div>
+<h2 id="practice">應用案例與動手實驗</h2>
+<h3>案例:室內建築展示,60 fps 目標改 30 fps 高品質</h3>
+<p>先在 Epic 基線量 <code>ProfileGPU</code>;若問題是窗邊斑塊,先把 <code>DownsampleFactor</code> 16→8(射線約 4 倍),若問題是開燈延遲,改 <code>UpdateFactor</code> 而不是 probe。兩者花的是不同 pass 的時間。</p>
+<h3>實驗(未實跑,依原始碼設計)</h3>
+<div class="tw"><table><thead><tr><th>實驗</th><th>步驟</th><th>預期與驗收</th></tr></thead><tbody>
+<tr><td>1. 更新預算</td><td><code>r.LumenScene.DirectLighting.UpdateFactor</code> 8 / 32 / 128,開關一盞大燈,<code>Stats 1</code> 並錄影</td><td>收斂幀數大致隨 factor 增加;LumenSceneLighting 時間反向</td></tr>
+<tr><td>2. 放置</td><td>欄杆場景,<code>NumAdaptiveProbes</code> 0 / 8 / 32</td><td>0 時細物件邊緣出現借光;量 gather 時間差</td></tr>
+<tr><td>3. 重要性取樣</td><td>小窗暗房,<code>ImportanceSample</code> 0 / 1,<code>Temporal 0</code> 看原始噪點</td><td>開啟後同射線數噪點下降</td></tr>
+<tr><td>4. SWRT / HWRT</td><td><code>r.Lumen.HardwareRayTracing</code> 0 / 1 同鏡位截圖</td><td>差異集中在薄物、蒙皮、重疊網格</td></tr>
+<tr><td>5. World Cache</td><td>DefaultEngine.ini 開 <code>r.Lumen.WorldCache.Supported</code>(需重啟),切 <code>Allowed</code> 0 / 1</td><td>比對記憶體、ms、漏光;<code>Debug 1</code> 記錄 entry 數是否接近上限</td></tr>
+<tr><td>6. MegaLights</td><td>200 盞 rect light,樣本 2 / 4 × downsample 0 / 2</td><td>成本隨樣本與解析度變,幾乎不隨燈數;記噪點與拖影</td></tr>
+</tbody></table></div>
+<h2 id="verify">查證紀錄</h2>
+<div class="tw"><table><thead><tr><th>主張</th><th>結果</th><th>依據</th></tr></thead><tbody>
+<tr><td>World Cache 預設不支援、需 HWRT + inline RT + wave ops、啟用即取代 Surface Cache</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenWorldCache.cpp#L197">LumenWorldCache.cpp:197</a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp#L2230">LumenSceneRendering.cpp:2230</a></td></tr>
+<tr><td>World Cache 的官方成熟度標籤(Experimental 等)</td><td><span class="tag unk">未能核實</span></td><td>原始碼未標;第 3 章所引媒體為二手</td></tr>
+<tr><td>現行沒有 voxel lighting;Global SDF 命中查 Surface Cache</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenSoftwareRayTracing.ush#L638">LumenSoftwareRayTracing.ush:638</a></td></tr>
+<tr><td>adaptive probe 是 16→8→4 逐層</td><td><span class="tag fix">需修正</span></td><td>5.9 為候選取樣 + 單層清單:<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenScreenProbeGather.usf#L1802">LumenScreenProbeGather.usf:1802</a></td></tr>
+<tr><td>MegaLights 說明文字寫不支援方向光</td><td><span class="tag fix">需修正</span></td><td>同版有 <code>r.MegaLights.DirectionalLights</code>:<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/MegaLights/MegaLights.cpp#L30">MegaLights.cpp:30</a></td></tr>
+<tr><td>cvar 預設與 scalability 值</td><td><span class="tag ok">已核實</span></td><td>由 cvar 定義與 BaseScalability.ini 以腳本抽取</td></tr>
+<tr><td>每幀 texel 預算(728² 等)</td><td><span class="tag ok">已核實</span>(推算)</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneLighting.cpp#L108">LumenSceneLighting.cpp:108</a>,未量測</td></tr>
+<tr><td>症狀表與實驗的預期結果</td><td><span class="tag unk">未能核實</span></td><td>讀碼推論,未實機執行</td></tr>
+<tr><td>Mesh card 離線產生演算法、預設 12 張</td><td><span class="tag unk">未能核實</span></td><td>本章未讀 mesh build 端(不在 clone 範圍),見第 3 章的簡報與文件引用</td></tr>
+</tbody></table></div>
+<h2 id="sources">來源</h2>
+<ol class="sources">
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/tree/5.9.0-release">UnrealEngine 5.9.0-release</a>(需 Epic 帳號授權;commit 3eff67728f3a):Renderer/Private/Lumen、MegaLights、Shaders/Private/Lumen、MegaLights(讀過本章引用的段落)</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Config/BaseScalability.ini#L1">Engine/Config/BaseScalability.ini</a></li>
+<li><a href="03-lighting-gi.html">第 3 章</a>:概念背景與 SIGGRAPH 簡報來源</li>
+</ol>
+</main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

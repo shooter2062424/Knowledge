@@ -9,7 +9,8 @@
 - Nanite 以約 128 三角形的 cluster 為單位做 LOD 與剔除,overdraw、植被、WPO/masked、材質 bin 仍是成本來源。
 - Lumen 靠 Surface Cache、Screen Probe、World Radiance Cache 三個快取加時間累積,所以會有收斂延遲與 ghosting。
 - VSM 效能看快取命中率。
-- 5.9 起引擎原始碼有公開 repo;本版研究沒有下載原始碼(下載即同意 EULA)。
+- 第 6–8 章讀了 UE 5.9.0-release 原始碼(只讀,未編譯);摘錄受 [Unreal Engine EULA](./UE-EULA.txt) 約束。
+- 第 9、10 章的第三方對比圖因版權未進公開倉庫,只在 private artifact 與本機。
 
 ```mermaid
 flowchart LR
@@ -28,6 +29,12 @@ flowchart LR
 | [全局光照與反射](./03-lighting-gi.html) | Lightmass、Lumen、MegaLights、Path Tracer |
 | [效能與優化](./04-optimization.html) | 瓶頸判斷、stutter、cvar、checklist |
 | [版本演進、案例與影片查證](./05-history-practice.html) | 時間線、遊戲案例、學習路線 |
+| [原始碼:Nanite](./06-source-nanite.html) | 建置、資料格式、執行期 pass |
+| [原始碼:Lumen](./07-source-lumen.html) | Surface Cache、probe、MegaLights |
+| [原始碼:Renderer、VSM、TSR](./08-source-renderer.html) | pass 順序、Scalability 實際數值 |
+| [實拍對比:幾何與陰影](./09-compare-geometry-shadows.html) | 開關前後圖與條件 |
+| [實拍對比:光照與畫面](./10-compare-lighting-image.html) | Lumen、MegaLights、超解析 |
+| [開案前評估](./11-preproduction.html) | 版本、授權、硬體、風險、PoC |
 
 ## 應用案例
 
@@ -37,7 +44,7 @@ flowchart LR
 
 ## 附錄:查證紀錄
 
-逐條紀錄在各章末尾。章節由五個研究代理分寫,總覽與本頁依各章重點整理,未逐條重讀一手來源;各章實驗都沒有實機執行。
+逐條紀錄在各章末尾。章節由多個研究代理分寫,總覽與本頁依各章重點整理,未逐條重讀一手來源;各章實驗都沒有實機執行。
 
 ## 相關筆記
 

@@ -7,7 +7,13 @@
     ["02-geometry.html", "2. 幾何複雜度控制"],
     ["03-lighting-gi.html", "3. 全局光照與反射"],
     ["04-optimization.html", "4. 效能與優化"],
-    ["05-history-practice.html", "5. 版本演進、案例與影片查證"]
+    ["05-history-practice.html", "5. 版本演進、案例與影片查證"],
+    ["06-source-nanite.html", "6. 原始碼:Nanite"],
+    ["07-source-lumen.html", "7. 原始碼:Lumen"],
+    ["08-source-renderer.html", "8. 原始碼:Renderer、VSM、TSR"],
+    ["09-compare-geometry-shadows.html", "9. 實拍對比:幾何與陰影"],
+    ["10-compare-lighting-image.html", "10. 實拍對比:光照與畫面"],
+    ["11-preproduction.html", "11. 開案前評估"]
   ];
   var here = location.pathname.split("/").pop() || "index.html";
   var nav = document.querySelector("nav.side");

@@ -101,7 +101,7 @@
 <div class="tw"><table>
 <tr><th>工具</th><th>用法</th><th>回答什麼</th></tr>
 <tr><td><code>stat unit</code> / <code>stat unitgraph</code></td><td>console;graph 版可配 <code>stat raw</code> 看未平滑值</td><td>哪一端是瓶頸、有沒有尖峰</td></tr>
-<tr><td><code>stat gpu</code></td><td>需要時設 <code>r.GPUStatsEnabled 1</code></td><td>各 GPU 類別的持續成本</td></tr>
+<tr><td><code>stat gpu</code></td><td>需要時設 <code>r.GPUStatsEnabled 1</code>(5.9 原始碼的 Renderer、Engine、RHI 未找到此 cvar,<span class="tag unk">未能核實</span>)</td><td>各 GPU 類別的持續成本</td></tr>
 <tr><td><code>ProfileGPU</code></td><td>輸出單幀 pass 明細到 log;編輯器可用 Ctrl+,</td><td>最貴的 pass</td></tr>
 <tr><td><code>stat scenerendering</code> / <code>stat rhi</code></td><td>console</td><td>draw call、場景統計、RHI 記憶體</td></tr>
 <tr><td><code>stat nanite</code>、<code>NaniteStats</code></td><td><code>NaniteStats List</code> 列出可看的 view(Primary、VirtualShadowMaps 等)</td><td>culling 與 cluster 數量</td></tr>
@@ -116,7 +116,7 @@
 <p>Nanite 把幾何成本從「三角形數」轉向「像素與材質」,原理見第 2 章。效能上要注意的是:緊密堆疊的小物件會產生較多 overdraw,被 mask 掉的像素也算在內;使用 WPO 時必須限制位移量,才能控制 culling 成本(<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-technical-details">Nanite Technical Details</a>)。</p>
 <ul>
 <li><code>r.Nanite.Streaming.StreamingPoolSize</code>:串流資料的記憶體池。太小會 cache thrashing,靜止畫面也一直串流;太大吃 VRAM。</li>
-<li>Nanite Visualization:Overdraw、Triangles、Clusters、Evaluate WPO、Tessellation;<code>r.Nanite.Visualize.Advanced 1</code> 開進階模式。</li>
+<li>Nanite Visualization:Overdraw、Triangles、Clusters、Evaluate WPO、Tessellation;進階模式在視覺化選單中(<code>r.Nanite.Visualize.Advanced</code> 這個 cvar 在 5.9 原始碼找不到)。</li>
 <li>AMD 指南建議 material 種類要少(該文以 RDNA 3 為對象)。</li>
 </ul>
 <h3 id="lumen">Lumen(GI 與反射)</h3>
@@ -149,7 +149,7 @@
 <li>深度端:大型投影物盡量用 Nanite;非 Nanite 要有完整 LOD 鏈;遠距離停用 WPO 與骨架變形;<code>r.Shadow.RadiusThreshold</code> 做 CPU culling。</li>
 <li>投影端:<code>r.Shadow.Virtual.SMRT.RayCountLocal</code> / <code>...Directional</code>、<code>...SamplesPerRayLocal</code> / <code>...Directional</code>。</li>
 <li>解析度與記憶體:<code>r.Shadow.Virtual.ResolutionLodBiasLocal</code> / <code>...Directional</code>、<code>r.Shadow.Virtual.MaxPhysicalPages</code>(超出池子可能出現陰影毀損)。</li>
-<li>診斷:<code>r.Shadow.Virtual.Stats 1</code>、<code>r.Shadow.Virtual.Visualize cache</code>(綠=快取、紅=重畫)。量測前關掉 visualization。</li>
+<li>診斷:<code>r.Shadow.Virtual.Stats 1</code>、<code>r.Shadow.Virtual.Visualize cache</code>(綠=快取、紅=重畫、藍=只有 static 層快取)。量測前關掉 visualization。</li>
 </ul>
 <h3 id="tsr">TSR 與解析度</h3>
 <p><code>r.ScreenPercentage</code> 是最大的單一旋鈕。TSR 裡最貴的是 history update:Epic 級把 <code>r.TSR.History.ScreenPercentage</code> 設 200,讓該步驟約貴 4 倍;降回 100 是常見的取捨(AMD 指南稱 4K 下最多省 1.2 ms)。<code>sg.AntiAliasingQuality</code> 0–4 一次套一組設定。50% screen percentage 在 60 Hz 約要 66.6 ms 才累積到每像素一個樣本,所以快速移動與剛露出的區域品質最差。</p>
@@ -196,7 +196,7 @@
 <path class="ln" d="M190 60H238" marker-end="url(#m4e)"/><path class="ln" d="M420 60H468" marker-end="url(#m4e)"/><path class="ln" d="M650 60H688" marker-end="url(#m4e)"/>
 <path class="ln" d="M730 90L520 168" marker-end="url(#m4e)"/><path class="ln" d="M790 90V168" marker-end="url(#m4e)"/>
 <text x="580" y="125">還沒</text><text x="800" y="132">好了</text>
-<rect class="box" x="330" y="170" width="300" height="80"/><text x="342" y="196">延後建立 proxy(提高編譯優先權)</text><text x="342" y="220" class="dim">策略 0:先不畫(預設)</text><text x="342" y="240" class="dim">策略 1:先用預設材質</text>
+<rect class="box" x="330" y="170" width="300" height="80"/><text x="342" y="196">延後建立 proxy(提高編譯優先權)</text><text x="342" y="220" class="dim">策略 1:先不畫(預設)</text><text x="342" y="240" class="dim">策略 2:先用預設材質</text>
 <rect class="box" x="700" y="170" width="150" height="80"/><text x="712" y="196">正常繪製</text><text x="712" y="220" class="dim">無編譯卡頓</text>
 <text x="10" y="284" class="dim">代價:換成短暫 pop-in。不能接受缺件的(如 landscape)要靠 loading screen 等編譯完成。</text>
 </svg></div>
@@ -204,9 +204,8 @@
 <div class="tw"><table>
 <tr><th>cvar / 指令</th><th>作用(預設)</th></tr>
 <tr><td><code>r.PSOPrecaching</code></td><td>總開關(開,視 RHI 支援)</td></tr>
-<tr><td><code>r.PSOPrecache.ProxyCreationWhenPSOReady</code></td><td>PSO 好了才建 proxy(開)</td></tr>
-<tr><td><code>r.PSOPrecache.ProxyCreationDelayStrategy</code></td><td>0 跳過、1 預設材質(0)</td></tr>
-<tr><td><code>r.PSOPrecache.GlobalShaders</code></td><td>啟動時預編 global PSO(開)</td></tr>
+<tr><td><code>r.PSOPrecache.ProxyCreationStrategy</code></td><td>0 照常建立、1 延後建立 proxy、2 用 fallback 材質(1)。舊的 <code>…ProxyCreationWhenPSOReady</code> / <code>…ProxyCreationDelayStrategy</code> 已 deprecated</td></tr>
+<tr><td><code>r.PSOPrecache.GlobalShaders</code></td><td>啟動時預編 global PSO(程式預設 -1,Windows 的 BaseWindowsEngine.ini 設 1)</td></tr>
 <tr><td><code>r.pso.PrecompileThreadPoolPercentOfHardwareThreads</code></td><td>編譯執行緒比例(75)。每條可能用到約 2 GB,核心多記憶體少的機器要壓低</td></tr>
 <tr><td><code>r.PSOPrecache.Validation</code></td><td>1 輕量(可出貨)、2 詳細記錄 miss</td></tr>
 <tr><td><code>r.PSO.RuntimeCreationHitchThreshold</code></td><td>runtime 建立超過幾 ms 算 hitch(20)</td></tr>
@@ -322,7 +321,10 @@ ProfileGPU</code></pre>
 <div class="tw"><table>
 <tr><th>主張</th><th>結果</th><th>依據</th></tr>
 <tr><td>Lumen 30/60 fps 預算 8/4 ms @1080p、Epic/High 對應 30/60</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine">Lumen 指南</a></td></tr>
-<tr><td>PSO precaching cvar、預設值、限制</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine">PSO 文件</a></td></tr>
+<tr><td>PSO precaching cvar、預設值、限制</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine">PSO 文件</a>;cvar 名稱與預設值再對 5.9 原始碼(<a href="08-source-renderer.html#pso">第 8 章</a>)</td></tr>
+<tr><td>延後策略用 <code>ProxyCreationWhenPSOReady</code> / <code>ProxyCreationDelayStrategy</code></td><td><span class="tag fix">需修正</span></td><td>5.9 改為 <code>ProxyCreationStrategy</code>(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/PSOPrecache.cpp#L37">PSOPrecache.cpp</a>),表格與圖 7 已改</td></tr>
+<tr><td>5.9 新增 <code>r.Shadow.Virtual.AsyncProjection</code> 預設 0</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/VirtualShadowMaps/VirtualShadowMapProjection.cpp#L95">VirtualShadowMapProjection.cpp</a></td></tr>
+<tr><td>Scalability Medium 為 Irradiance Field Gather 且 Lumen 反射關閉</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Config/BaseScalability.ini#L356">BaseScalability.ini</a>(數值表見<a href="08-source-renderer.html#scalability">第 8 章</a>)</td></tr>
 <tr><td>MegaLights 5.8 Production-Ready;Lumen Lite Beta;FastGeo Experimental</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8">5.8 release notes</a>(只讀了部分段落)</td></tr>
 <tr><td>MegaLights 文件頁(顯示 5.9)是否仍標 experimental</td><td><span class="tag unk">未能核實</span></td><td>擷取結果稱有 experimental 標籤,與 5.8 release notes 不一致,請開頁面確認</td></tr>
 <tr><td>5.8 發布日 2026-06-23</td><td><span class="tag unk">未能核實</span></td><td>僅搜尋摘要;unrealengine.com 回 403</td></tr>

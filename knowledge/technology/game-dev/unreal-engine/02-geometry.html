@@ -27,8 +27,8 @@
 <tbody>
 <tr><td>Nanite(靜態 mesh)</td><td>5.0</td><td>出貨功能;官方主頁未標實驗字樣</td></tr>
 <tr><td>Programmable Raster(masked、WPO、PDO、two-sided)</td><td>5.1</td><td><a href="https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf">GDC 2024 簡報</a> 記載於 5.1 出貨</td></tr>
-<tr><td>Nanite Tessellation / 動態位移</td><td>5.4(2024)</td><td><a href="https://graphicrants.blogspot.com/2026/02/nanite-tessellation.html">作者部落格</a> 記載 5.4 出貨;官方主頁未標實驗字樣</td></tr>
-<tr><td>Nanite Skeletal Mesh</td><td>引入版本未能核實</td><td>5.9 官方主頁列為支援元件,未標 Experimental/Beta</td></tr>
+<tr><td>Nanite Tessellation / 動態位移</td><td>5.4(2024)</td><td><a href="https://graphicrants.blogspot.com/2026/02/nanite-tessellation.html">作者部落格</a> 記載 5.4 出貨;官方 <a href="09-compare-geometry-shadows.html">Nanite-Enabled Content 使用頁</a>標為 experimental</td></tr>
+<tr><td>Nanite Skeletal Mesh</td><td>引入版本未能核實</td><td>5.9 官方主頁列為支援元件,未標 Experimental/Beta;5.9 原始碼 <code>r.Nanite.AllowSkinnedMeshes</code> 預設 1</td></tr>
 <tr><td>Nanite Foliage(Assemblies、Voxels、Skinning)</td><td>5.7(2025-11)</td><td><b>Experimental</b>(5.9 文件)</td></tr>
 <tr><td>Nanite 原生 ray tracing(<code>r.RayTracing.Nanite.Mode 1</code>)</td><td>未查</td><td><b>Experimental</b></td></tr>
 <tr><td>Mesh Terrain(非高度場地形)</td><td>5.8(2026-06)</td><td>5.8 公告首次推出;社群回覆稱 Experimental</td></tr>
@@ -664,6 +664,7 @@ for (uint y = MinPixel.y; y &lt; MaxPixel.y; y++) {
 
 <h2 id="skeletal">Skeletal mesh 支援現況</h2>
 <p>5.9 官方主頁列出 Nanite Skeletal Mesh:支援 VSM、每 mesh 一次 draw call、搭配 animation bank 做 instancing;<b>沒有幾何 LOD 手動層(由 Nanite 處理),但仍用 animation LOD</b>;morph target 不支援。5.8 公告回覆中有使用者回報 hardware ray tracing 下 skinned mesh 不進 Lumen scene(社群回報,未經 Epic 確認),導入前要實測。</p>
+<p>5.9 原始碼補充:<code>r.Nanite.AllowSkinnedMeshes</code> 預設 1(ReadOnly,<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L109">NaniteResources.cpp:109</a>),Skeletal Mesh 資產有自己的 Nanite 設定,ray tracing 代理網格由 <code>r.RayTracing.Geometry.NaniteSkinnedProxies</code>(預設 1)控制;詳見 <a href="06-source-nanite.html#skinning">第 6 章</a>。</p>
 
 <h2 id="limits">限制、不適用情境與 overdraw</h2>
 <div class="tw"><table>
@@ -877,13 +878,14 @@ for (uint y = MinPixel.y; y &lt; MaxPixel.y; y++) {
 <tr><td>cut 條件與誤差單調性</td><td><span class="tag ok">已核實</span></td><td><a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P63–P70</a>、<a href="https://github.com/zeux/meshoptimizer/blob/master/demo/clusterlod.h">clusterlod.h</a></td></tr>
 <tr><td>「Nanite 目標是像素大小的三角形」</td><td><span class="tag fix">需修正</span> 目標是約 1 像素的<b>誤差</b>,多數三角形不必是像素大小</td><td><a href="https://graphicrants.blogspot.com/2026/02/possible-approaches-for-tessellation.html">Karis 2026</a></td></tr>
 <tr><td>「Nanite 不支援 masked、WPO、skeletal、植被」</td><td><span class="tag fix">需修正</span> 這是 2021 年版限制,現已支援(植被新方案仍實驗中)</td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine">官方主頁</a>、<a href="https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Nanite+GPU+Driven+Materials.pdf">GDC 2024</a></td></tr>
-<tr><td>「Nanite 用 persistent threads 做階層剔除」</td><td><span class="tag fix">需修正</span> PC 上已改回非 persistent 做法,主機仍使用</td><td><a href="https://graphicrants.blogspot.com/2026/02/nanite-reyes.html">Karis 2026</a></td></tr>
+<tr><td>「Nanite 用 persistent threads 做階層剔除」</td><td><span class="tag fix">需修正</span> PC 上已改回非 persistent 做法,主機仍使用</td><td><a href="https://graphicrants.blogspot.com/2026/02/nanite-reyes.html">Karis 2026</a>;5.9 原始碼的 PC 路徑為逐層 indirect dispatch(<a href="06-source-nanite.html#runtime">第 6 章</a>),主機平台碼未取得</td></tr>
 <tr><td>軟體 raster 平均比硬體快約 3 倍;三角形邊長 32 px 以下走 SW</td><td><span class="tag ok">已核實</span>(2021 當時量測)</td><td><a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P81、P88</a></td></tr>
 <tr><td>磁碟 5.6 B/Nanite 三角形、11.4 B/輸入三角形;另一範例 14.4 B/輸入三角形</td><td><span class="tag ok">已核實</span>(兩個不同樣本)</td><td><a href="https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf">P144</a>、<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-technical-details">Technical Details</a></td></tr>
 <tr><td>位移網格能完全無裂縫</td><td><span class="tag fix">需修正</span> 官方指引寫明目前沒有 crack-free displacement 解法(UV seam、非平滑屬性)</td><td><a href="https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content">內容指引</a></td></tr>
 <tr><td>Nanite Foliage 為 Experimental</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage">官方</a>、<a href="https://forums.unrealengine.com/t/unreal-engine-5-7-released/2673913">5.7 公告</a></td></tr>
-<tr><td>Nanite Skeletal Mesh 是哪一版引入、是否正式 Production-Ready</td><td><span class="tag unk">未能核實</span></td><td>5.5/5.7 release notes 抓不到相關段落;二手說法互相矛盾</td></tr>
-<tr><td><code>r.Nanite.MaxPixelsPerEdge</code> 的定義與預設值</td><td><span class="tag unk">未能核實</span></td><td>只見論壇使用,cvar 參考頁超過擷取長度;本章不列預設值</td></tr>
+<tr><td>Nanite Skeletal Mesh 在 5.9 是否預設啟用</td><td><span class="tag ok">已核實</span> <code>r.Nanite.AllowSkinnedMeshes</code> 預設 1,相關符號附近沒有 Experimental 標記</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L109">NaniteResources.cpp:109</a></td></tr>
+<tr><td>Nanite Skeletal Mesh 是哪一版引入</td><td><span class="tag unk">未能核實</span></td><td>5.5/5.7 release notes 抓不到相關段落;二手說法互相矛盾;手上只有 5.9 原始碼</td></tr>
+<tr><td><code>r.Nanite.MaxPixelsPerEdge</code> 的定義與預設值</td><td><span class="tag ok">已核實</span> Nanite 執行期瞄準的三角形邊長(像素),預設 1.0;另 <code>r.Nanite.MinPixelsPerEdgeHW</code> 預設 32.0</td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L137">NaniteCullRaster.cpp:137</a></td></tr>
 <tr><td>UE4 端 LOD 相關 cvar(如 LOD 距離縮放)</td><td><span class="tag unk">未能核實</span></td><td>官方頁未列,本章不寫</td></tr>
 <tr><td>Epic 的 Fortnite Nanite 技術部落格內容</td><td><span class="tag unk">未能核實</span></td><td>unrealengine.com 回 403,未引用</td></tr>
 </tbody>
@@ -916,6 +918,7 @@ for (uint y = MinPixel.y; y &lt; MaxPixel.y; y++) {
 <li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine">官方:World Partition HLOD</a>:內文</li>
 <li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine">官方:Virtual Texturing</a>:內文</li>
 <li><a href="https://github.com/zeux/meshoptimizer/blob/master/demo/clusterlod.h">zeux/meshoptimizer(commit 67a14bf,2026-12-12)</a>:clusterlod.h 全檔、nanite.cpp 部分;未編譯執行</li>
+<li><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Engine/Private/Rendering/NaniteResources.cpp#L109">UE 5.9.0-release NaniteResources.cpp</a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Nanite/NaniteCullRaster.cpp#L137">NaniteCullRaster.cpp</a>:cvar 定義段落</li>
 <li><a href="https://github.com/bevyengine/bevy/tree/main/crates/bevy_pbr/src/meshlet">Bevy meshlet(commit 12d8cb5,2026-12-19)</a>:部分原始碼</li>
 </ol>
 </main>

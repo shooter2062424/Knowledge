@@ -19,13 +19,13 @@
 <li>UE4 的主力是預先烘焙(Lightmass、Volumetric Lightmap、Reflection Capture),動態方案(SSGI、LPV、DFAO、RTGI)各有明顯缺口。</li>
 <li>Lumen 的核心是三個快取:Surface Cache(表面上的材質與光照)、Screen Probe(近距入射光)、World Radiance Cache(遠距入射光),加上跨幀的時間累積。</li>
 <li>追蹤是階層式的:先 screen trace,打不到再交給 SDF(SWRT)或三角形 BVH(HWRT),最後落到 Sky Light。</li>
-<li>近版走向:HWRT 越來越是主線。5.7 起 SWRT 的 mesh SDF detail trace 列為 deprecated;5.8 推出較便宜的 Lumen Lite(Beta)並讓 MegaLights 進入 Production Ready;5.9 移除各子系統獨立的 HWRT cvar,並出現 LumenWorldCache。</li>
+<li>近版走向:HWRT 越來越是主線。5.7 起 SWRT 的 mesh SDF detail trace 列為 deprecated;5.8 推出較便宜的 Lumen Lite(Beta)並讓 MegaLights 進入 Production Ready;5.9 移除各子系統獨立的 HWRT cvar,並出現 LumenWorldCache(預設不支援,見<a href="07-source-lumen.html#worldcache">第 7 章</a>)。</li>
 </ul>
 <div class="tw"><table><thead><tr><th>方案</th><th>引入 / 狀態(依本章可查到的來源)</th><th>動態</th><th>主要代價</th></tr></thead><tbody>
 <tr><td>Lightmass(CPU)</td><td>UE4 起;UE5 仍在</td><td>否</td><td>建置時間、lightmap UV、記憶體</td></tr>
-<tr><td>GPU Lightmass</td><td>4.27 文件標 Beta;5.6 / 5.7 文件提供用法,現況標籤未能核實</td><td>否</td><td>需 HWRT GPU、VRAM</td></tr>
-<tr><td>LPV</td><td>4.26 起 deprecated</td><td>是(僅方向光)</td><td>漏光、距離有限</td></tr>
-<tr><td>SSGI</td><td>UE4 功能</td><td>是(僅畫面內)</td><td>畫面外沒資料</td></tr>
+<tr><td>GPU Lightmass</td><td>5.9.0 仍為 Beta(外掛在 <code>Plugins/Experimental</code>,<code>IsBetaVersion: true</code>,預設不啟用)</td><td>否</td><td>需 HWRT GPU、VRAM</td></tr>
+<tr><td>LPV</td><td>4.26 起 deprecated;5.9.0 原始碼已找不到實作</td><td>是(僅方向光)</td><td>漏光、距離有限</td></tr>
+<tr><td>SSGI</td><td>UE4 功能;5.9.0 仍在,cvar 標 deprecated</td><td>是(僅畫面內)</td><td>畫面外沒資料</td></tr>
 <tr><td>DFAO</td><td>UE4 起;Lumen 開啟時被取代</td><td>是</td><td>只有 sky occlusion,不是反彈光</td></tr>
 <tr><td>UE4 RTGI</td><td>4.x(Brute Force / Final Gather)</td><td>是</td><td>高 GPU 成本</td></tr>
 <tr><td>Lumen</td><td>UE 5.0(2022)起,新專案預設</td><td>是</td><td>GPU 時間、收斂延遲</td></tr>
@@ -117,8 +117,8 @@
 <p>Reflection Capture 是球形或盒形的 cubemap probe,預先抓環境、再投影回表面,執行期很便宜,但 parallax 一定不準:文件直言球形「永遠不匹配被反射幾何」,盒形只適合走廊與方形房間。SSR 只能反射畫面上看得到的東西,畫面外或被遮住就沒有。UE4 典型組合是 capture 打底、SSR 疊近景,需要時再用昂貴的 Planar Reflections(等於再畫一次場景)。5.9 文件另說明:Lumen 開啟時 capture 不貢獻間接高光,只在關閉 Lumen 或降階時當後備;capture 也可設成 runtime capture(<code>r.ReflectionCapture.Runtime</code>)。</p>
 <h3>SSGI、LPV、DFAO</h3>
 <div class="tw"><table><thead><tr><th>技術</th><th>做法</th><th>限制</th></tr></thead><tbody>
-<tr><td>SSGI(4.27 文件)</td><td>後製式螢幕空間 ray march,支援 emissive;<code>r.SSGI.Quality</code> 1–4(8–12 steps、4–32 rays)、<code>r.SSGI.HalfRes</code></td><td>只看得到畫面內;官方建議當 Lightmass 的補充,不要單獨當唯一間接光</td></tr>
-<tr><td>LPV</td><td>用方向光的 Reflective Shadow Map 把反彈光注入攝影機附近的低解析體積格再傳播;<code>r.LightPropagationVolume=1</code>(不可執行期切換)</td><td>只有方向光、距離有限、無遮蔽、不影響半透明;4.26 起 deprecated</td></tr>
+<tr><td>SSGI(4.27 文件)</td><td>後製式螢幕空間 ray march,支援 emissive;<code>r.SSGI.Quality</code> 1–4(8–12 steps、4–32 rays)、<code>r.SSGI.HalfRes</code></td><td>只看得到畫面內;官方建議當 Lightmass 的補充,不要單獨當唯一間接光。5.9.0 仍可用(GI Method 選 Screen Space),但 <code>r.SSGI.Quality</code> 說明已標 [DEPRECATED],多個 <code>r.SSGI.*</code> 自 5.8 棄用</td></tr>
+<tr><td>LPV</td><td>用方向光的 Reflective Shadow Map 把反彈光注入攝影機附近的低解析體積格再傳播;<code>r.LightPropagationVolume=1</code>(不可執行期切換)</td><td>只有方向光、距離有限、無遮蔽、不影響半透明;4.26 起 deprecated,5.9.0 的檔案樹、Renderer、shader、Config 都查不到 LPV 實作或 cvar</td></tr>
 <tr><td>DFAO</td><td>每個 mesh 預算 SDF,cone trace 得 bent normal 與遮蔽,作用在 Movable Sky Light(含高光遮蔽)</td><td>不是反彈光;非等比縮放與大型網格品質差;文件舉例 PS4 完整場景約 3.7 ms</td></tr>
 </tbody></table></div>
 <h3>UE4 RTX ray tracing</h3>
@@ -264,7 +264,7 @@
 <tr><td>Indirect lighting</td><td>每幀 512×512 texel</td><td>每 4×4 texel 放一個半球 probe、4 幀 jitter;最多累積 4 幀避免 ghosting</td></tr>
 </tbody></table></div>
 <p>多次反彈就是靠這個快取的回饋:收集間接光時取樣「本幀的直接光 + 上一幀的間接光」,每更新一輪多傳一次反彈。打到背面的射線回傳 0,避免藏在幾何內的 texel 透過雙線性濾波漏光。更新優先序來自 GPU feedback(最近被射線打到的頁)與上次更新時間。</p>
-<div class="callout"><strong>注意版本:</strong>2022 簡報中,Global SDF 命中點取樣的是另一層 voxel lighting(4 個 64³ clipmap),簡報自己列為「太粗、需改善」。本次沒能讀到 5.1–5.3 的 release notes,現行版本是否仍是這個結構<strong>未能核實</strong>,不要直接套用到 5.9。</div>
+<div class="callout"><strong>注意版本:</strong>2022 簡報中,Global SDF 命中點取樣的是另一層 voxel lighting(4 個 64³ clipmap),簡報自己列為「太粗、需改善」。5.9.0 原始碼<strong>已沒有</strong>這一層:命中點透過 object grid 找到 mesh cards,直接取 Surface Cache(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenSoftwareRayTracing.ush#L638">EvaluateGlobalDistanceFieldHit</a>);函式名 <code>ConeTraceLumenSceneVoxels</code> 只是舊名。上表的每幀 texel 預算也是 2022 年的值,5.9 的算法見<a href="07-source-lumen.html#surfacecache">第 7 章</a>。</div>
 <h2 id="tracing">追蹤階層:screen → SDF / BVH → sky</h2>
 <figure><div class="scroll"><svg viewBox="0 0 880 390" role="img" aria-label="Lumen 混合追蹤階層"><defs><marker id="f6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="hi" x="20" y="20" width="200" height="46" rx="6"/>
@@ -448,7 +448,7 @@
 </svg></div><figcaption>圖 8:final gather 管線(依 SIGGRAPH 2021/2022 簡報重畫)。越遠的光變化越慢,越值得快取。</figcaption></figure>
 <h3>Screen Space Radiance Caching</h3>
 <ul>
-<li><strong>放置:</strong>先每 16 像素一個,插值失敗的像素以 8、4 px 逐層加密,最後 flood fill;probe 直接放在像素上並每幀 jitter。</li>
+<li><strong>放置:</strong>先每 16 像素一個,插值失敗的像素以 8、4 px 逐層加密,最後 flood fill;probe 直接放在像素上並每幀 jitter。(這是 2021 簡報的版本;5.9 原始碼改為單層 adaptive probe 清單,見<a href="07-source-lumen.html#probes">第 7 章</a>。)</li>
 <li><strong>儲存:</strong>每個 probe 通常 8×8 的 octahedral map(64 條射線),方向用 world space,鄰居方向對得上。</li>
 <li><strong>重要性取樣:</strong>用上一幀重投影的 probe radiance 當入射光估計,乘上會用到這個 probe 的像素的 BRDF,對 product 做結構化取樣:低 PDF 的射線挪去加密重要方向。改良版只用 BRDF 做剔除,避免漏掉上一幀沒看到的小亮點。</li>
 <li><strong>空間濾波:</strong>在 probe 空間做 3×3(等效螢幕 48×48),以重投影命中點的角度誤差拒絕鄰居,並把鄰居 hit distance 夾到自己的距離以保住 contact shadow。</li>
@@ -545,7 +545,7 @@
 <tr><td>5.9(2026-12-10)</td><td>只剩 <code>r.Lumen.HardwareRayTracing</code> 切換 SWRT / HWRT(各子系統 cvar 移除);移除實驗性 <code>r.LumenScene.GPUDrivenUpdate</code>,稱 LumenWorldCache(全 GPU driven)是較有前景的方向;移除 LumenMinimal,HWRT 需要 inline ray tracing;MegaLights 移除 Global SDF tracing,燈能量剔除改為共用的 <code>r.LightCulling.*</code></td><td>見下</td></tr>
 </tbody></table></div>
 <p>值得注意的是 5.8 的 Lumen Lite 走回 irradiance field:它正是 2021 年簡報批評過的類型,換來的是 handheld 上 60 fps。文件與 release notes 都承認 probe 移位讓光照與視角相依,室內仍需改進。這是「品質階梯」而不是取代 High / Epic。</p>
-<p><strong>Lumen World Cache:</strong>正式版 5.9 release notes 只在上述兩處提到它,其官方說明頁目前轉址到 Lumen 總覽。媒體對 5.9 Preview 的報導(二手)稱它是 Experimental、需要 HWRT 與專案 opt-in,用執行期 path tracing 建立光照資料,不只依賴 mesh cards,目標是小物件、大網格、spline、蒙皮與 WPO 變形。若屬實,它直指 Surface Cache 的主要限制;但正式版中的狀態與設定方法本章<strong>未能核實</strong>,先別排進生產時程。</p>
+<p><strong>Lumen World Cache:</strong>正式版 5.9 release notes 只在上述兩處提到它,其官方說明頁目前轉址到 Lumen 總覽。5.9.0 原始碼可確認:以 hit lighting 自動填的世界空間 hash 快取,啟用時取代 Surface Cache;<code>r.Lumen.WorldCache.Supported</code> 預設 false(唯讀,專案層級開啟),另需 HWRT、inline ray tracing 與 wave ops(<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenWorldCache.cpp#L197">IsEnabled</a>)。媒體對 Preview 的報導(二手)稱它是 Experimental;原始碼沒有成熟度標籤,這一點仍<strong>未能核實</strong>,先別排進生產時程。細節見<a href="07-source-lumen.html#worldcache">第 7 章</a>。</p>
 <h2 id="megalights">MegaLights:直接光的另一條路</h2>
 <p>Lumen 解間接光,MegaLights 解直接光:大量動態、有陰影的面光源。它是 stochastic direct lighting,每像素只追固定數量的射線到重要的燈,最後降噪;成本大致固定,燈越複雜,下降的是品質(模糊、ghosting、噪點)。需要 HWRT,不支援 Forward Renderer、行動裝置、Switch、前世代主機;目前不支援 Water、Clouds、Heterogeneous Volumes、Local Volumetrics。</p>
 <figure><div class="scroll"><svg viewBox="0 0 880 250" role="img" aria-label="MegaLights 每像素固定預算的直接光管線"><defs><marker id="f11-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -632,10 +632,11 @@
 <tr><td>Screen / world probe 解析度、重要性取樣、3.74 ms</td><td><span class="tag ok">已核實</span></td><td><a href="https://advances.realtimerendering.com/s2021/Radiance%20Caching%20for%20real-time%20Global%20Illumination%20(SIGGRAPH%202021).pptx">SIGGRAPH 2021 Radiance Caching</a></td></tr>
 <tr><td>MegaLights 不以 ReSTIR 重用為基線、5.51 ms</td><td><span class="tag ok">已核實</span></td><td><a href="https://advances.realtimerendering.com/s2025/content/MegaLights_Stochastic_Direct_Lighting_2025.pdf">SIGGRAPH 2025 MegaLights</a></td></tr>
 <tr><td>5.8 MegaLights Production Ready、Lumen Lite Beta</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8">5.8 release notes</a></td></tr>
-<tr><td>「2022 簡報的 voxel lighting 仍是現行結構」</td><td><span class="tag unk">未能核實</span></td><td>5.1–5.3 release notes 未能讀到</td></tr>
-<tr><td>Lumen World Cache 在 5.9 正式版的狀態、需求與行為</td><td><span class="tag unk">未能核實</span></td><td>官方頁轉址;僅二手 <a href="https://digitalproduction.com/2026/11/16/unreal-engine-5-9-preview-agents-canvas-and-a-browser-sized-ambition/">Preview 報導</a></td></tr>
-<tr><td>GPU Lightmass 目前是否已脫離 Beta</td><td><span class="tag unk">未能核實</span></td><td>4.27 GI 頁標 Beta;5.6 / 5.7 頁未見明確標籤</td></tr>
-<tr><td>SSGI、LPV 在 UE5.9 是否仍可用</td><td><span class="tag unk">未能核實</span></td><td>只讀到 4.27 文件</td></tr>
+<tr><td>「2022 簡報的 voxel lighting 仍是現行結構」</td><td><span class="tag fix">需修正</span></td><td>5.9.0 已改為查 Surface Cache:<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Shaders/Private/Lumen/LumenSoftwareRayTracing.ush#L638">原始碼</a></td></tr>
+<tr><td>Lumen World Cache 預設關閉、需 HWRT、取代 Surface Cache</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenWorldCache.cpp#L28">LumenWorldCache.cpp</a>、<a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/Lumen/LumenSceneRendering.cpp#L2230">LumenSceneRendering.cpp</a></td></tr>
+<tr><td>Lumen World Cache 的官方成熟度標籤</td><td><span class="tag unk">未能核實</span></td><td>原始碼未標;僅二手 <a href="https://digitalproduction.com/2026/11/16/unreal-engine-5-9-preview-agents-canvas-and-a-browser-sized-ambition/">Preview 報導</a></td></tr>
+<tr><td>GPU Lightmass 在 5.9 仍是 Beta</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Plugins/Experimental/GPULightmass/GPULightmass.uplugin">GPULightmass.uplugin</a></td></tr>
+<tr><td>SSGI 在 5.9 仍可用(deprecated 標記);LPV 實作已移除</td><td><span class="tag ok">已核實</span></td><td><a href="https://github.com/UnrealEngine/UnrealEngine/blob/5.9.0-release/Engine/Source/Runtime/Renderer/Private/ScreenSpaceRayTracing.cpp#L92">ScreenSpaceRayTracing.cpp</a>;LPV 為全樹搜尋無結果</td></tr>
 <tr><td>「4.27 GI 頁的 LPV deprecated 自 4.26」</td><td><span class="tag ok">已核實</span></td><td><a href="https://dev.epicgames.com/documentation/unreal-engine/global-illumination?application_version=4.27">Global Illumination 4.27</a></td></tr>
 <tr><td>Lumen 一定比 UE4 方案品質好</td><td><span class="tag fix">需修正</span></td><td>不成立:靜態場景的高品質烘焙在細節與穩定度上仍可能較好;Lumen 換的是動態性</td></tr>
 <tr><td>渲染方程式出處 Kajiya 1986</td><td><span class="tag unk">未能核實</span></td><td>背景知識,未重讀原文</td></tr>

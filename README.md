@@ -919,7 +919,7 @@ flowchart LR
 
 | 筆記 | 重點 |
 |---|---|
-| [UE4 到 UE5 渲染深度研究:Nanite、Lumen、VSM 與優化](./knowledge/technology/game-dev/unreal-engine/unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm.md) | 多頁 HTML 報告:UE5 把幾何、間接光、陰影搬到執行期;Nanite、Lumen、VSM 底層與優化,含版本演進與查證紀錄 |
+| [UE4 到 UE5 渲染深度研究:Nanite、Lumen、VSM 與優化](./knowledge/technology/game-dev/unreal-engine/unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm.md) | 多頁 HTML 報告:UE5 把幾何、間接光、陰影搬到執行期;Nanite、Lumen、VSM 底層與優化,含 5.9 原始碼分析、開關前後對比與開案前評估 |
 
 ### 🗞️ github-weekly(GitHub 週報)
 | 期數 | 主題 |

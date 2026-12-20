@@ -56,17 +56,26 @@
 <tr><td>光照為什麼看起來真、Lumen 底層</td><td><a href="03-lighting-gi.html">第 3 章 全局光照與反射</a></td></tr>
 <tr><td>跑不動、卡頓怎麼查</td><td><a href="04-optimization.html">第 4 章 效能與優化</a></td></tr>
 <tr><td>版本歷史、遊戲案例、學習路線、起點影片哪裡講錯</td><td><a href="05-history-practice.html">第 5 章</a></td></tr>
+<tr><td>要改引擎或追到實作:Nanite / Lumen / Renderer、VSM、TSR</td><td><a href="06-source-nanite.html">第 6 章</a>、<a href="07-source-lumen.html">第 7 章</a>、<a href="08-source-renderer.html">第 8 章</a></td></tr>
+<tr><td>開關某項技術,畫面與效能實際差多少</td><td><a href="09-compare-geometry-shadows.html">第 9 章 幾何與陰影</a>、<a href="10-compare-lighting-image.html">第 10 章 光照與畫面</a></td></tr>
+<tr><td>專案開案前要決定什麼、先驗證什麼</td><td><a href="11-preproduction.html">第 11 章 開案前評估</a></td></tr>
 </tbody></table></div>
 
 <h2 id="next">後續可延伸的題目</h2>
 <ul>
-<li>引擎原始碼級分析:Nanite、Lumen、VSM 對到實際 C++ 與 shader(本版未讀原始碼,依據是官方文件、簡報與論文)。</li>
-<li>實機實驗:各章「動手實驗」都還沒跑過。</li>
+<li>實機驗證:各章實驗與第 11 章的 PoC 都還沒跑過,這是下一步最該做的事。公開的效能數字沒有一組能直接當專案預算。</li>
 <li>寫實美術流程:PBR 量測、攝影測量、MetaHuman、曝光與調色(入口在<a href="05-history-practice.html#realism">第 5 章知識地圖</a>)。</li>
 </ul>
 
+<h2 id="decide">開案前先確認</h2>
+<ul>
+<li><strong>Nanite Tessellation</strong>:官方使用頁標為 experimental,不要當成已穩定功能排進時程。</li>
+<li><strong>最低 GPU</strong>:兩份 Epic 官方頁對 Lumen 的最低硬體說法不同,需用實卡確認(第 11 章)。</li>
+<li><strong>授權</strong>:EULA(2026-12-10 版)的 seat 免費門檻是集團年營收 1,000 萬美元;適用範圍與混合情境請法務判讀。</li>
+</ul>
+
 <h2 id="scope">這份研究的邊界</h2>
-<div class="callout">各章末尾有查證紀錄,分 <span class="tag ok">已核實</span> <span class="tag fix">需修正</span> <span class="tag unk">未能核實</span>。由五個研究代理分章撰寫,總覽頁依各章重點整理,沒有逐條重讀一手來源。起點影片為阿氢HYDROGEN 的 <a href="https://youtu.be/63KFrstqZf4">YouTube 63KFrstqZf4</a>,4:31–5:28 是 MSI 筆電業配。</div>
+<div class="callout">各章末尾有查證紀錄,分 <span class="tag ok">已核實</span> <span class="tag fix">需修正</span> <span class="tag unk">未能核實</span>。由多個研究代理分章撰寫,總覽頁依各章重點整理,沒有逐條重讀一手來源。第 6–8 章讀的是 UE 5.9.0-release 原始碼(只讀,未編譯),摘錄行號做過自動比對;摘錄屬 Epic Games,受 <a href="UE-EULA.txt">Unreal Engine EULA</a> 約束。起點影片為阿氢HYDROGEN 的 <a href="https://youtu.be/63KFrstqZf4">YouTube 63KFrstqZf4</a>,4:31–5:28 是 MSI 筆電業配。</div>
 </main>
 </div>
 <script src="nav.js"></script>
