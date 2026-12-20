@@ -61,7 +61,7 @@ flowchart LR
 
 來源 [HippoRAG 2](https://arxiv.org/abs/2502.14802) Table 12(輸入加輸出)。不同研究的成本數字彼此不可直接比。
 
-常見的「**$33,000**」出處:[KET-RAG](https://arxiv.org/abs/2502.09304) 前言說處理一件 5GB 的法律案件估計要 $33K。這是**估算**,講的是一般 KG-RAG,不是 Microsoft GraphRAG 的實測帳單。同段還舉 3.2MB 的 HotpotQA 樣本用 GPT-4o-mini 要 $21。
+常被引用的「**$33,000**」有兩個來歷,別混用:[KET-RAG](https://arxiv.org/abs/2502.09304) 前言是對「一件 5GB 法律案件」的**估算**(同段另舉 3.2MB HotpotQA 樣本用 GPT-4o-mini 要 $21);下面 §四之一那篇 Medium 文章的 $33,000 則是作者**自己假設的預算**。兩者都不是實測帳單。
 
 ## 四、省成本的幾條路
 
@@ -81,6 +81,38 @@ flowchart TB
 | [LinearRAG](https://arxiv.org/abs/2510.10114) | 建圖 0 LLM token | 在大型規模實驗輸 BM25 很多 |
 | [KET-RAG](https://arxiv.org/abs/2502.09304) | 索引成本比 GraphRAG 低一個數量級以上 | 作者自評 |
 | [Lightfoot](https://arxiv.org/abs/2611.11010)、[G3RAG](https://arxiv.org/abs/2609.19622)、[LiteRAG](https://arxiv.org/abs/2609.10239) | 查詢零 LLM、處理刪除 | 只讀摘要 |
+
+## 四之一、「確定性抽取優先」的工程做法(Medium 文章)
+
+> 〈The $33,000 Problem: Building a Knowledge Graph Without LLM Costs〉,The AI Notebook,2026-10-10。網站拒絕自動抓取,內容是使用者貼上的全文;**中段有缺**(第 4 節 Layer 5 之後到成本表之前)。
+
+原則:資料本身或固定規則給得出答案,就不要花推論費用。
+
+```mermaid
+flowchart TB
+    L1["① 匯入:穩定的文件 ID、來源、時間戳"] --> L2["② 正規化:Unicode、日期、去重複"]
+    L2 --> L3["③ 實體抽取:regex、字典、規則、傳統 NLP、專用 parser"]
+    L3 --> L4["④ 關係抽取:先用既有欄位與 metadata"]
+    L4 --> L5["⑤ 實體消解(正文缺漏)"]
+    L4 -->|"只有模糊、需要語意判讀的例外"| LLM["LLM"]
+    LLM --> L5
+```
+
+| 資料型態 | 關係從哪裡來 |
+|---|---|
+| 產品型錄 | 製造商欄位 |
+| 研究資料庫 | 作者與引用 metadata |
+| 組織通訊錄 | 主管與部門欄位 |
+| 自由文字 | 文法樣式、領域字典;不夠才用 LLM |
+
+**要打的折扣**
+
+- 「4,000 萬份文件」是開場情境,文中沒有任何實跑、資料集或品質量測。
+- $33,000、省 80%、省下 $26,400,作者都寫明是**假設數字**。
+- 省掉推論後,資料清理、實體消解、驗證、規則維護的成本還在;作者自己的表也這樣列。
+- 副標說「處理 4,000 萬份文件」,讀到的部分沒有示範做到。
+
+適用判斷:來源有欄位、有固定格式、詞彙穩定 → 很值得做;大量自由敘述、指代多 → 規則會漏,要量召回率。
 
 ## 五、獨立基準:圖何時有用
 
@@ -124,7 +156,7 @@ flowchart TD
 - 已核實:maintenance mode 公告、版本日期、GraphRAG Zero 公告數字、主要基準表格。
 - 只讀摘要:2026 下半年的多數新方法。
 - 未能核實:GraphRAG Zero 的論文或開源實作(搜尋一次沒找到,不等於沒有)。
-- 有一篇 Medium 文章〈The $33,000 Problem…〉網站拒絕抓取,**沒有讀到**,本篇的 $33K 說明來自 KET-RAG 論文。
+- Medium 文章〈The $33,000 Problem…〉網站回 403,§四之一依使用者貼上的內容整理,中段缺漏,無法核對全文。
 
 ## 相關筆記
 
@@ -137,4 +169,5 @@ flowchart TD
 ## 來源
 
 - 文中各連結
+- [The $33,000 Problem(Medium,The AI Notebook,2026-10-10)](https://medium.com/@www.farabiahmedfahim5607/the-33-000-problem-building-a-knowledge-graph-without-llm-costs-ffcc528a4ab9)
 - [microsoft/graphrag](https://github.com/microsoft/graphrag)、[Foundry IQ knowledge graphs 公告](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683)
