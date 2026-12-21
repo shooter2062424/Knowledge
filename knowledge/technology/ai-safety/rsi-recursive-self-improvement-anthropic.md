@@ -1694,6 +1694,7 @@ p_i ∝ s_i * h_i
 - [[karpathy-autoresearch]] — §十四的對照組:改訓練腳本,還沒改自己
 - [[errorbook-rsi-gain-loss-two-ledger-why-qq]] — DGM 後繼系統的能力回歸問題
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]] — 爬山迴圈與鑽評分空子
+- [[anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist]] — Anthropic 為防算力優化算法擴散而封鎖預訓練研究
 
 ## 來源
 

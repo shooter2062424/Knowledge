@@ -212,6 +212,7 @@ Jarred Sumner 貼文(12/8):以 Bun 預先編譯成原生碼,記憶體少 40%、C
 - [[prompt-injection-5-techniques-defenses]] — 隱形文字這類間接提示注入的防法
 - [[rsi-recursive-self-improvement-anthropic]] — 模型影響下一代模型訓練的脈絡
 - [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 同頻道的深度篇
+- [[anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist]] — 同類限制:Anthropic 12/18 封鎖預訓練研究
 
 ## 來源
 

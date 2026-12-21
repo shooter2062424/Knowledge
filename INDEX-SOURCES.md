@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**685 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **512 篇**筆記。
+> 統計:**687 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **514 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(685 部,依 video id 排序)
+## YouTube(687 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -289,6 +289,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `GfYDsJvDQoc` | Claude 做網頁該裝哪個 Skill?10 位選手兩輪實測:免費版不裝就夠用,要裝就裝 UI UX Pro Max | [knowledge/technology/applied-ai/design/claude-web-design-skills-benchmark-pnh.md](./knowledge/technology/applied-ai/design/claude-web-design-skills-benchmark-pnh.md) |
 | `Gg2eGkhspFo` | DeepSeek 開賣搜尋:Search / Fetch API 每千次 0.75 美元,便宜的搜尋能不能變成可靠的證據 | [knowledge/technology/ai-agents/applications/deepseek-search-fetch-api-agent-evidence.md](./knowledge/technology/ai-agents/applications/deepseek-search-fetch-api-agent-evidence.md) |
 | `gM5wm2x7fi8` | 美股狂熱會終結嗎?三大短期風險與「市場需要一個觸發點來解毒」 | [knowledge/investing/strategy/us-stocks-three-risks-detox-trigger.md](./knowledge/investing/strategy/us-stocks-three-risks-detox-trigger.md) |
+| `goriyhI3cKc` | 專為 AI 設計的程式語言?Rust、Rattle、Zero 的 72 回合隱藏測試實驗(Why QQ) | [knowledge/technology/ai-agents/applications/rust-rattle-zero-ai-coding-languages-72-rounds-hidden-tests-why-qq.md](./knowledge/technology/ai-agents/applications/rust-rattle-zero-ai-coding-languages-72-rounds-hidden-tests-why-qq.md) |
 | `gQmPD4I62rU` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
 | `GrNbuWWJYiI` | 19 分鐘搞懂四個 AI Agent 熱詞:Harness、Loop、LLM Ops、Eval(一張圖串起記憶/RAG/Tracing) | [knowledge/technology/ai-agents/foundations/agent-harness-loop-llmops-eval-explained.md](./knowledge/technology/ai-agents/foundations/agent-harness-loop-llmops-eval-explained.md) |
 | `gv9IGo9qqZM` | 第 133 期:給 Agent 開家公司(Paperclip)、讓 Agent 剪影片(video-use)、騰訊開源 Octop、免費股票看板與 25MB 資料庫客戶端 | [knowledge/technology/github-weekly/issue-133.md](./knowledge/technology/github-weekly/issue-133.md) |
@@ -564,6 +565,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `tGHBqLDUxYU` | 美股像 2018:當年一路跌到平安夜,這次美聯儲會轉向嗎?(美投君 11/29) | [knowledge/investing/strategy/us-stocks-2018-analog-december-fed-warsh-meitoujun-20261129.md](./knowledge/investing/strategy/us-stocks-2018-analog-december-fed-warsh-meitoujun-20261129.md) |
 | `tGp6Ns9GtSU` | KV Cache:每個 LLM 背後那個看不見的把戲 | [knowledge/technology/llm-internals/inference/kv-cache.md](./knowledge/technology/llm-internals/inference/kv-cache.md) |
 | `thIPYsSsuIs` | 推理成本腰斬的背後:GPT-5.6 Sol 讓模型自己重寫核心,與 Luna 降價 80% 的算盤 | [knowledge/technology/ai-industry/gpt-5-6-sol-kernel-self-optimization-luna-pricing.md](./knowledge/technology/ai-industry/gpt-5-6-sol-kernel-self-optimization-luna-pricing.md) |
+| `tkZrk54QXZ4` | Anthropic 封鎖「大語言模型預訓練研究」:為什麼管工具、代價是誤封與信任,以及開源圈的「過河拆橋」批評(Agent 煉金術士) | [knowledge/technology/ai-safety/anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist.md](./knowledge/technology/ai-safety/anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist.md) |
 | `TN3ZrSQ4DTc` | AI 旅遊規劃組合技:NotebookLM + Gemini + Google My Maps 從 0 到 100 | [knowledge/technology/ai-productivity/ai-travel-planning-notebooklm-gemini.md](./knowledge/technology/ai-productivity/ai-travel-planning-notebooklm-gemini.md) |
 | `TtZ0WM-91GM` | DLSS 與 FSR 到底做了什麼:從「猜細節」到「用時間換細節」的遊戲畫面 AI 放大 | [knowledge/technology/machine-learning/dlss-fsr-ai-upscaling-explained.md](./knowledge/technology/machine-learning/dlss-fsr-ai-upscaling-explained.md) |
 | `tU_1u8YyVLI` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
