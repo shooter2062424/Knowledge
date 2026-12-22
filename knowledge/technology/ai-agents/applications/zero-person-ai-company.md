@@ -19,7 +19,7 @@
 | **Hermes Agent** | 底層執行 agent,具 **自我升級** 能力、可 **遠端操作**(Telegram/Discord)、會自己找出更有效率的做事方式。 |
 | **Paperclip** | 「公司介面平臺」,讓不同 agent 互相協作;你跟 CEO 講要做什麼,他安排職位、產出進 inbox。 |
 
-> 與本 repo 關聯:這是 [[function-calling-mcp-a2a]] 講的 **A2A(agent 間協作)** 的具體消費級實作;省 token 的「財務長」角色則呼應 [[ai-token-saving]] 的 RTK 與 [[kv-cache]] 的成本觀。
+> 與本 repo 關聯:這是 [[function-calling-mcp-a2a]] 講的 **A2A(agent 間協作)** 的具體消費級實作;省 token 的「財務長」角色則呼應 [[rtk-rust-token-killer-report]] 的 RTK 與 [[kv-cache]] 的成本觀。
 
 ---
 
