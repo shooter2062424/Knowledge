@@ -175,6 +175,7 @@ README 提到的嚇人場景:失控迴圈在你發現前燒掉幾百美元的 to
 
 - [[ai-boss-luna-andon-market-fired-human-mia]] — 同主題:AI 老板 Luna 開除了第一個真人:Andon Market 的心軟、健忘與
 - [[issue-129]] — 同主題:第 129 期:Agent 辦公室、GPT-Image-2 提示詞庫、Codex
+- [[self-running-agent-micro-business-grok-bot-alex-finn-screen-vs-claims]] — 單一 agent 經營小網站的實例:哪些步驟仍要人
 
 ## 來源
 

@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-571_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-572_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -236,6 +236,7 @@ flowchart LR
 | **Nick 美股咖啡館(@nick_stockcafe)** — 美股個股與投資觀 | 10 | [Caterpillar:發電機 AI 題材與腰斬後估值(財報原文核實)](./knowledge/investing/equity-research/caterpillar-ai-power-generation-cyclical-valuation-nick.md) · [Google、Amazon 財報後大跌與加碼邏輯](./knowledge/investing/equity-research/google-amazon-q3-2026-selloff-nick.md) · [巴西大選暴跌:Nu Holdings 加碼與 SoFi Q3 財報](./knowledge/investing/equity-research/nubank-brazil-election-selloff-and-sofi-q3-2026-nick.md) · [Sell Put 提前買回換約](./knowledge/investing/derivatives/sell-put-early-close-roll-delta-nick.md) · [內部人買股五家公司(Form 4 實查)](./knowledge/investing/equity-research/insider-buying-signal-five-companies.md) · [CoreWeave 債務壓力測試](./knowledge/investing/equity-research/coreweave-neocloud-debt-stress.md) · [不把錢賺好賺滿:社會資產](./knowledge/investing/strategy/not-maximizing-income-social-assets-nick.md) · [不靠 AI 也能穩的五家公司](./knowledge/investing/equity-research/ai-proof-five-moat-stocks-nick.md) · [跌多少才加碼:看理由不看幾趴](./knowledge/investing/strategy/when-to-add-reason-not-percent-fico-nick.md) · [出國後首度買股(併入 Google/Amazon 財報後筆記)](./knowledge/investing/equity-research/google-amazon-q3-2026-selloff-nick.md) |
 | **財女珍妮** — 美股投資與 AI 投資工具訪談 | 1 | [用 AI Agent + Skill 讀財報、做估值(課程推廣集)](./knowledge/investing/ai-assisted/ai-agent-skill-stock-research-workflow.md) |
 | **AI懶人報** — 名校課堂與 AI 工程講座的中文重述 | 3 | [Always-on Agent 怎麼運作:Lee Robinson 拆解 Grok Bot](./knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md) · [Herdr 多專案六條規則(增補 §十)](./knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md) · [企業導入 AI 兩個卡關原因(含 Basis 原演講補全)](./knowledge/technology/ai-agents/applications/enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao.md) |
+| **用語塊學英文 ChunksEnglish** — 名人原片學職場英文(AI 創業訪談解讀) | 1 | [AI 自己經營小生意:畫面上的 Bot 回報 vs 口頭說法](./knowledge/technology/ai-agents/applications/self-running-agent-micro-business-grok-bot-alex-finn-screen-vs-claims.md) |
 | **Andy Lin 林玉堂** — 二次整理他人教學的中文摘要 | 2 | [「Claude 2.0」是什麼:巢狀對話、Projects、側聊](./knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md)<br>[別再為每個任務做新 Agent:Skills 六個層級](./knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md) |
 | **01Coder(小木頭)** — AI 編程工作流/上下文工程 | 3 | [Codex 本地記憶兩階段流水線:v1/v2 差異(對原始碼核實)](./knowledge/technology/ai-agents/memory-retrieval/codex-memory-two-phase-pipeline-v1-v2-01coder.md) · [Matt Pocock to-tickets 實操](./knowledge/technology/ai-agents/applications/to-tickets-spec-to-agent-workunits.md) · [Claude 5 Context Engineering 新規則](./knowledge/technology/ai-agents/foundations/context-engineering-claude-5-unhobbling.md) |
 | **人蔘 Try Catch** — AI 工程落地短講 | 1 | [Jev 落地場景與終端機守門員(併入 Jev 筆記)](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
@@ -557,6 +558,7 @@ flowchart LR
 | [Man Group:用 Claude Skills 治理打通系統化交易](./knowledge/technology/ai-agents/applications/claude-skills-governance-man-group.md) | 組織 context 是 IP;skill 治理解鎖企業級 |
 | [落地競賽:OpenAI 與 Anthropic 同日進軍企業導入](./knowledge/technology/ai-agents/applications/enterprise-ai-adoption-race.md) | 企業買的不是模型,是落地能力 |
 | [自架 Hermes Agent 新手教學:VPS 部署、接模型、記憶與 Skills、排程、Kanban 與 /goal(Gary Chen)](./knowledge/technology/ai-agents/applications/hermes-agent-self-hosted-beginner-guide-gary-chen.md) | 住處要 24 小時不關機且與私人電腦隔離;✅ clone 核實:記憶每 10 輪整理、MEMORY.md 2200 與 USER.md 1375 字元上限、Skill 14 天 stale/30 天封存(不刪除)、`/goal` 是輔助模型評審 + 輪數預算;⚠️ 「出廠九十幾個 Skill」對不到(repo 44 個內建 + 141 選配);作者心法:一次只帶它跑順一件真實工作;無審查模型節要有授權前提;⚠️ Hostinger 贊助 |
+| [「AI 自己經營小生意,月入 1,800 美元」:畫面上 Bot 自己的回報怎麼說(Grok Bot × Alex Finn)](./knowledge/technology/ai-agents/applications/self-running-agent-micro-business-grok-bot-alex-finn-screen-vs-claims.md) | 定時任務跑內容站的做法;畫面顯示抓 X 空轉 33 天、開信率與 Google 流量下滑、PR 等人合併;公開站抓取當下停在 12/07 |
 | [打造「0 人 AI 公司」:Hermes Agent + Paperclip](./knowledge/technology/ai-agents/applications/zero-person-ai-company.md) | 只對 CEO 下目標,agent 自動招募協作;⭐ §5 YAHA學堂 單機實操:工單/暫停 blocked/Routine(`coalesce_if_active`+`skip_missed`)/AI 互審;🔎 讀原始碼:設了 `ANTHROPIC_API_KEY` 就改走 API 計費、美元預算(80% 警告/100% 硬停)管不到訂閱用量 |
 | [把 Hermes 爆改成主 Agent 中樞:調度 SubAgent 與 Claude/Gemini/Codex](./knowledge/technology/ai-agents/applications/hermes-main-agent-orchestration.md) | 單一入口路由多模型 CLI;gateway/ACP/任務監控/分層抓取 |
 | [Agent Streaming 格式設計:串流是要設計的應用層介面](./knowledge/technology/ai-agents/applications/agent-streaming-format-design.md) | 頻道×命名空間、快照/增量(JSON Patch)、存整段事件序列、斷線重連 |

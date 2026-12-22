@@ -627,6 +627,7 @@ flowchart TD
 - [[pstack-poteto-mode-cursor-plugin]] — dr eggbot v2 作者 Lauren Tan 的 pstack(§9 MetaBot)
 - [[orca-bots-how-many-bots-to-build-ai-suifeng]] — 要建幾隻 bot、一隻 bot 一件事的分工思路
 - [[trading-math-expectancy-variance-risk]] — §9 決策顧問用到的期望值數學
+- [[self-running-agent-micro-business-grok-bot-alex-finn-screen-vs-claims]] — Grok Bot 跑內容站的實例,以及畫面上的故障回報
 
 ## 來源
 

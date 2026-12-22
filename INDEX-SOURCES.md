@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**688 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **515 篇**筆記。
+> 統計:**690 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **516 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(688 部,依 video id 排序)
+## YouTube(690 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -52,6 +52,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `0RTUj16alAU` | Claude Code Mods:從「調旋鈕」到「改程式本身」——事件關卡、三種動作、會畫介面(howie和小能熊 + 官方文件 + 範例原始碼) | [knowledge/technology/claude-code/claude-code-mods-explained.md](./knowledge/technology/claude-code/claude-code-mods-explained.md) |
 | `0SVpmARc90o` | 為什麼強化學習這麼難:探索與利用、資料要自己生、獎勵難設計,堆 GPU 也救不了 | [knowledge/technology/llm-internals/training/why-reinforcement-learning-is-hard-caleb.md](./knowledge/technology/llm-internals/training/why-reinforcement-learning-is-hard-caleb.md) |
 | `0SXVsOH_HLw` | 靠 AI 賺錢到底靠不靠譜:閒魚數據與五位實戰者的共同點(林亦LYi〈我們起底了AI变现产业〉) | [knowledge/career/ai-transition/ai-monetization-reality-xianyu-data-five-cases-lin-yi.md](./knowledge/career/ai-transition/ai-monetization-reality-xianyu-data-five-cases-lin-yi.md) |
+| `14dHmsTnBpk` | 「AI 自己經營小生意,月入 1,800 美元」:畫面上 Bot 自己的回報怎麼說 | [knowledge/technology/ai-agents/applications/self-running-agent-micro-business-grok-bot-alex-finn-screen-vs-claims.md](./knowledge/technology/ai-agents/applications/self-running-agent-micro-business-grok-bot-alex-finn-screen-vs-claims.md) |
 | `18QEjrwaNVM` | Opus 5 系統提示詞公開之後:五條可直接抄的工程模式,與「提示詞債務」 | [knowledge/technology/ai-agents/foundations/opus5-system-prompt-engineering-patterns.md](./knowledge/technology/ai-agents/foundations/opus5-system-prompt-engineering-patterns.md) |
 | `1a1VXDdIyrk` | Harness Engineering 的演進:從 Prompt → Context → Harness(與 loop 架構) | [knowledge/technology/ai-agents/foundations/harness-engineering-evolution.md](./knowledge/technology/ai-agents/foundations/harness-engineering-evolution.md) |
 | `1eIWOiI2JzY` | 所有程式碼都是垃圾,除了我的:Lauren Tan 把每次糾正變成確定性檢查(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
@@ -426,6 +427,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `n8jL89H5d-c` | 第 135 期:藝術家的 AI IDE(ArtCraft)、互動式技術圖解 Skill(Anatomy)、組織多個 Agent 的工具(OpenRig)、生成原生 PPT 的工作流(PPT Master)與復刻 QQ 寵物(QQPet) | [knowledge/technology/github-weekly/issue-135.md](./knowledge/technology/github-weekly/issue-135.md) |
 | `n9o9Tv2s0HQ` | AI 早報週報(2026-11-12 至 11-17):Gemini Decision 1、Gemini 4 Hydrogen、DeepSeek 應用 API、llama.cpp v1.0、Kitesurf、Cursor 資安事件(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-12-to-11-17-juya.md) |
 | `n_dhqjyCb-U` | 多數人該用「一個 Agent + Skills」:多 Agent 的三個痛點、三種值得拆的情況,與 Skill 的四個維護問題(Gary Chen) | [knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md](./knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md) |
+| `nbFt4x1vULc` | 「AI 自己經營小生意,月入 1,800 美元」:畫面上 Bot 自己的回報怎麼說 | [knowledge/technology/ai-agents/applications/self-running-agent-micro-business-grok-bot-alex-finn-screen-vs-claims.md](./knowledge/technology/ai-agents/applications/self-running-agent-micro-business-grok-bot-alex-finn-screen-vs-claims.md) |
 | `NkmnP1uJDuU` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
 | `nlNDzop6tBw` | Claude 不是變笨,是講話方式跟你對不上:用 output style 治好 AI 的囉嗦 | [knowledge/technology/claude-code/output-style-communication-not-intelligence.md](./knowledge/technology/claude-code/output-style-communication-not-intelligence.md) |
 | `nLZ-C7bbZzs` | PLTR 財報後大漲 30%:市場真正在交易的不是業績,是「增速見頂」風險的釋放 | [knowledge/investing/equity-research/pltr-earnings-growth-ceiling-and-valuation-digestion.md](./knowledge/investing/equity-research/pltr-earnings-growth-ceiling-and-valuation-digestion.md) |
