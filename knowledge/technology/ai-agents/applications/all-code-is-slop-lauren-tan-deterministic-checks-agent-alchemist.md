@@ -240,6 +240,7 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 - [[repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq]] — AI 刪不掉舊程式:RepoClean 基準
 - [[more-ambitious-with-models-altitude-depth-range-rieseberg]] — Poteto「妄想型提示」:目標要超出成本直覺,但要附檢查器
 - [[always-on-agent-grok-bot-lee-robinson]] — Grok Bot 的產品側
+- [[antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele]] — 實讀 `kele` 原始碼:Hook 不做密鑰檢查
 
 ## 來源
 

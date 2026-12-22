@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**687 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **514 篇**筆記。
+> 統計:**688 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **515 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(687 部,依 video id 排序)
+## YouTube(688 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -72,6 +72,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `3CRtS3bY_D4` | Karpathy〈How I use LLMs〉:你在跟一個「1 TB 的壓縮檔」說話——一般人用 LLM 的完整心智模型 | [knowledge/technology/ai-productivity/karpathy-how-i-use-llms.md](./knowledge/technology/ai-productivity/karpathy-how-i-use-llms.md) |
 | `3e_YTF3id_8` | Claude「降智」其實是算力危機:Opus 4.7 試玩與升級注意 | [knowledge/technology/ai-productivity/claude-throttling-opus-4-7.md](./knowledge/technology/ai-productivity/claude-throttling-opus-4-7.md) |
 | `3iXsVw9wsjw` | 一句 prompt 做出 iPhone 宣傳片:Opus 5.5 vs Opus 5,差在「會挑工具」與「會回頭檢查」 | [knowledge/technology/ai-agents/applications/opus-5-5-video-agent-tool-selection-self-check.md](./knowledge/technology/ai-agents/applications/opus-5-5-video-agent-tool-selection-self-check.md) |
+| `3VqQi_80mng` | Antigravity 從需求到上線跑一遍:Google 生態好在哪,以及「硬門禁」其實沒那麼硬 | [knowledge/technology/ai-agents/applications/antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele.md](./knowledge/technology/ai-agents/applications/antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele.md) |
 | `3WbXyUolFA0` | 在家跑 27B 比雲端便宜 8 倍?Qwen3.8 27B 的本地經濟學,與八月「三天四個模型」的 checkpoint 浪潮 | [knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md](./knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md) |
 | `3ZVWhFI5bpw` | herdr:讓 Agent 互相指揮的終端 runtime —— 用 Claude Code 做計畫、Codex 審核、便宜模型執行 | [knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md](./knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md) |
 | `41LR-NhwHfI` | 為什麼你該開始做產品給 AI 用:UX → AX → AXO 三層框架(從瑞幸開放 MCP 談起) | [knowledge/technology/ai-agents/applications/products-for-ai-ax-axo-luckin-mcp.md](./knowledge/technology/ai-agents/applications/products-for-ai-ax-axo-luckin-mcp.md) |

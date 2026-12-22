@@ -223,6 +223,7 @@ def phase(name); def log(*values)
 - [[gemini-4-argon-release-benchmarks-pricing]] — swarm 背後的 Gemini 4 系列模型與定價脈絡
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]] — Swarm 的四種組織方式與長跑工程手段(隔離、oracle、斷點、免 token 等待)
 - [[agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq]] — 另一種去中心化 board 設計(Gitea + Mattermost + Shared Context),無中央調度
+- [[antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele]] — 從需求到上線的全流程,以及 Hook fail-open 與 Remote 預設權限
 
 ## 來源
 

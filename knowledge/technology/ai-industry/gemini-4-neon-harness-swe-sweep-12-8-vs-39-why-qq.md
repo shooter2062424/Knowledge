@@ -92,6 +92,7 @@ flowchart TD
 - [[gpt-6-2-astra-sol-reliability-regression-theo-system-card-why-qq]] — 同週 GPT-6.2 的可靠性爭議
 - [[astra-vs-fable-find-bugs-vs-fix-bugs]] — 找 bug 與修 bug 的能力差異
 - [[ai-morning-news-weekly-2026-11-12-to-11-17-juya]] — 同期 AI 早報(Gemini Decisions 等)
+- [[antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele]] — Neon 在 Antigravity 做完整專案的示範與限制
 
 ## 七、來源
 
