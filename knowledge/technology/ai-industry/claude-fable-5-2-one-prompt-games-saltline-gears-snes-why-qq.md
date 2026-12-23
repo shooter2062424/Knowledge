@@ -123,7 +123,7 @@ flowchart TD
 
 **案例三:讓 Agent 選「程序化資產」降低成本。** 簡單的物件(貨櫃、地面、金屬反射)可要求用函數與 Shader 生成,不必逐個準備貼圖,改參數即可重做;複雜角色與動畫仍需專業資產流程([5:32](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=322s)的邊界說明)。
 
-**案例四:讀別人的「一鍵做出 3A」宣傳時的檢查表。** ①人給了幾次指令 ②跑了多久、花多少(是否為等價成本)③成果是關卡還是完整遊戲 ④開發者是否公開工具呼叫紀錄(影片 [4:42](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=282s) 與 [6:18](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=368s) 都說沒公開)。
+**案例四:讀別人的「一鍵做出 3A」宣傳時的檢查表。** ①人給了幾次指令 ②跑了多久、花多少(是否為等價成本)③成果是關卡還是完整遊戲 ④開發者是否公開工具呼叫紀錄(影片 [4:42](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=272s) 與 [6:18](https://www.youtube.com/watch?v=IE6TXR86WjQ&t=368s) 都說沒公開)。
 
 ## 附錄:查證紀錄
 

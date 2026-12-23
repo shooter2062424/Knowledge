@@ -47,10 +47,10 @@ Leopold Aschenbrenner(前 OpenAI 研究員,2024 年成立避險基金 Situationa
 ### 第三部分:2026 年 7 月發生了什麼
 
 - [8:33](https://youtu.be/7zlarARWtJU?t=503) 2025 年淨報酬 193%,2026 上半年 439%,7 月單月 −67%(已核實或算術正確)
-- [8:43](https://youtu.be/7zlarARWtJU?t=523) 7/1 部位約 1.6 倍多頭、1 倍空頭;空頭本是保險,卻沒保到:海力士 −55%、鎧俠 −65%、美光 −30%;押空的 Workday、Cognizant 反漲 30–50%
-- [9:23](https://youtu.be/7zlarARWtJU?t=563) 7/29–30 去槓桿:收掉全部空頭、賣掉約一半上市多頭(未證實)
-- [9:35](https://youtu.be/7zlarARWtJU?t=575) 信:「we came too close to failing」;「arrogant West Coast attitude」
-- [9:48](https://youtu.be/7zlarARWtJU?t=588) 現在全用自有資金不借錢、除了選擇權避險不再做空;找風控長;團隊 3 人擴到近 30 人
+- [8:43](https://youtu.be/7zlarARWtJU?t=513) 7/1 部位約 1.6 倍多頭、1 倍空頭;空頭本是保險,卻沒保到:海力士 −55%、鎧俠 −65%、美光 −30%;押空的 Workday、Cognizant 反漲 30–50%
+- [9:23](https://youtu.be/7zlarARWtJU?t=553) 7/29–30 去槓桿:收掉全部空頭、賣掉約一半上市多頭(未證實)
+- [9:35](https://youtu.be/7zlarARWtJU?t=565) 信:「we came too close to failing」;「arrogant West Coast attitude」
+- [9:48](https://youtu.be/7zlarARWtJU?t=578) 現在全用自有資金不借錢、除了選擇權避險不再做空;找風控長;團隊 3 人擴到近 30 人
 - [10:03](https://youtu.be/7zlarARWtJU?t=593) 到 9 月底今年淨報酬仍 +88.5%;6 月底才進場者約虧 65%,需再漲 186% 回本(已核實或算術正確)
 - [10:11](https://youtu.be/7zlarARWtJU?t=601) 「虧大本」對 6 月底進場者成立;「爆倉」不精確,基金沒歸零
 
@@ -125,10 +125,10 @@ Leopold Aschenbrenner(前 OpenAI 研究員,2024 年成立避險基金 Situationa
 | 時間 | 內容 | 核對 |
 |---|---|---|
 | [8:33](https://youtu.be/7zlarARWtJU?t=503) | 2025 年淨報酬 193%,2026 上半年 439%,7 月單月 −67% | ✅ **外部報導一致**:路透與 WSJ 報導 7 月跌 67%;The Next Web 引 CNBC 說上半年 +439% |
-| [8:43](https://youtu.be/7zlarARWtJU?t=523) | 7/1 部位約 1.6 倍多頭、1 倍空頭;空頭本是保險,卻沒保到:海力士 −55%、鎧俠 −65%、美光 −30%;押空的 Workday、Cognizant 反漲 30–50% | 信自述;報導同樣指出「做多晶片、做空軟體」同時失靈(例:Adobe 空頭走錯邊) |
-| [9:23](https://youtu.be/7zlarARWtJU?t=563) | 7/29–30 去槓桿:收掉全部空頭、賣掉約一半上市多頭 | ⚠️ **與外部報導有出入**:The Next Web / CNBC 說整個上市股票組合被 **整批賣給 Citadel**;另一報導說保留私有部位與小規模無槓桿股票。影片「賣一半」是信的說法,範圍**未能核實** |
-| [9:35](https://youtu.be/7zlarARWtJU?t=575) | 信:「we came too close to failing」;「arrogant West Coast attitude」 | 影片轉述原文;報導另引 7 月信「We let you down this month」 |
-| [9:48](https://youtu.be/7zlarARWtJU?t=588) | 現在全用自有資金不借錢、除了選擇權避險不再做空;找風控長;團隊 3 人擴到近 30 人 | 報導也有「不再用銀行借款」;人數**未核實**(報導在 7 月時說約 8 人) |
+| [8:43](https://youtu.be/7zlarARWtJU?t=513) | 7/1 部位約 1.6 倍多頭、1 倍空頭;空頭本是保險,卻沒保到:海力士 −55%、鎧俠 −65%、美光 −30%;押空的 Workday、Cognizant 反漲 30–50% | 信自述;報導同樣指出「做多晶片、做空軟體」同時失靈(例:Adobe 空頭走錯邊) |
+| [9:23](https://youtu.be/7zlarARWtJU?t=553) | 7/29–30 去槓桿:收掉全部空頭、賣掉約一半上市多頭 | ⚠️ **與外部報導有出入**:The Next Web / CNBC 說整個上市股票組合被 **整批賣給 Citadel**;另一報導說保留私有部位與小規模無槓桿股票。影片「賣一半」是信的說法,範圍**未能核實** |
+| [9:35](https://youtu.be/7zlarARWtJU?t=565) | 信:「we came too close to failing」;「arrogant West Coast attitude」 | 影片轉述原文;報導另引 7 月信「We let you down this month」 |
+| [9:48](https://youtu.be/7zlarARWtJU?t=578) | 現在全用自有資金不借錢、除了選擇權避險不再做空;找風控長;團隊 3 人擴到近 30 人 | 報導也有「不再用銀行借款」;人數**未核實**(報導在 7 月時說約 8 人) |
 | [10:03](https://youtu.be/7zlarARWtJU?t=593) | 到 9 月底今年淨報酬仍 +88.5%;6 月底才進場者約虧 65%,需再漲 186% 回本 | ✅ **算術正確**:(1+4.39) → 年初至今 +88.5% 為 1.885,1.885 ÷ 5.39 = 0.35,即 −65%;1 ÷ 0.35 − 1 = 186% |
 | [10:11](https://youtu.be/7zlarARWtJU?t=601) | 「虧大本」對 6 月底進場者成立;「爆倉」不精確,基金沒歸零 | 影片的區分合理,但外部報導描述為 margin call 與整批出售,**不宜只讀影片版本** |
 

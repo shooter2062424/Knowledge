@@ -350,6 +350,16 @@ Day 1 引用過的那句話,到這裡有了完整的實作版本:
 
 ---
 
+## 相關筆記
+
+- [[google-agentic-engineering-day1]]:同課程首篇,五天內容的心智模型起點。
+- [[google-agentic-engineering-day2-3]]:同課程中段,協定與 Skill 防線。
+- [[spec-driven-development-landscape-2026]]:動作一 Spec-Driven Development 的工具現況。
+- [[shopify-helix-checkpoints-and-gates]]:用檢查點與關卡落實驗收。
+- [[prompt-injection-5-techniques-defenses]]:動作二「假設一定會出錯」要防的攻擊面。
+
+---
+
 ## 來源
 
 - Gary Chen(YouTube),〈Google AI 課程 Day 4+5 解析,怎麼放心讓 AI 上正式環境?〉(2026-08-02,約 17 分鐘):<https://www.youtube.com/watch?v=h7abDtqN9gs>

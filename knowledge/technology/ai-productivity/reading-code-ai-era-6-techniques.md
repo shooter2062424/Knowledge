@@ -65,6 +65,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[ai-brownfield-codebase-five-steps]]:讓 AI 安全接手舊 codebase 前的理解步驟。
+- [[thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane]]:避免讓 AI 寫到人看不懂。
+- [[codegraph-code-and-tui]]:幫忙畫出「誰呼叫誰」的工具。
+- [[claude-code-team-code-review-seven-layers]]:review AI 產出程式碼的分層做法。
+- [[ai-coding-three-illusions-opencode]]:寫得快不等於懂,理解仍是瓶頸。
+
+---
+
 ## 來源
 
 - YouTube:[How to Read Code in the AI Era (6 Techniques)(KodeKloud)](https://youtu.be/4t8QcDdrL6Y)

@@ -89,6 +89,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[codex-2-record-replay-mobile-remote]]:同作者的 Codex 進階功能續篇。
+- [[codex-desktop-full-workflow-guide]]:從資料夾到辦公文件的全流程實戰。
+- [[claude-md-12-rules]]:AGENTS.md 這類規則檔的寫法。
+- [[git-github-for-vibe-coders]]:讓 agent 動檔案前先有版本紀錄可回復。
+- [[prompt-injection-5-techniques-defenses]]:權限控管為何重要。
+
+---
+
 ## 來源
 
 - Gary Chen(@garytalksstuff),〈Codex 新手教學,非技術人員也能上手的 AI Agent 新手指南〉,YouTube:<https://youtu.be/xFPiU5sit7g>(2026-06-14,約 18 分鐘)

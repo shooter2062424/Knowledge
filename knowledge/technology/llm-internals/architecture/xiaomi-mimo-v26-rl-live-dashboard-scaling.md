@@ -529,6 +529,14 @@ def is_informative(results, n=16):
 
 ---
 
+## 相關筆記
+
+- [[why-reinforcement-learning-is-hard-caleb]]:RL 在演算法層面的根本難點。
+- [[harnessed-agentic-rl-agent-lightning]]:另一套處理 agent RL 工程問題的系統設計。
+- [[deepseek-v4-engineering]]:大規模訓練的工程取捨對照。
+- [[cs336-training-cost-napkin-math]]:估算本篇這類訓練成本的方法。
+- [[rl-gains-concentrate-single-middle-layer]]:RL 後訓練收益實際落在哪裡。
+
 ## 來源
 
 - [小米直播训练每小时烧 21 万钱花哪了? — Why QQ](https://www.youtube.com/watch?v=yOExQX0j19g)(2026-09-18,約 9.4 分鐘,官方 zh-Hans 字幕)

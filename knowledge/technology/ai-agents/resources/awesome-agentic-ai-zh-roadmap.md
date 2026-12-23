@@ -61,6 +61,16 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[ai-harness-explained]]:路線圖頂層 harness engineering 的概念入門。
+- [[12-factor-agents]]:打造可上線 agent 的工程原則。
+- [[stanford-beyond-llm-course]]:另一張從 LLM 到多代理的技術地圖。
+- [[ai-engineering-seven-projects-source-review]]:可接著動手做的專案清單與原始碼檢視。
+- [[ai-agent-beginner-course-five-elements-knowledge-base]]:適合初學階段的 agent 入門整理。
+
+---
+
 ## 來源
 
 - [WenyuChiou/awesome-agentic-ai-zh (GitHub)](https://github.com/WenyuChiou/awesome-agentic-ai-zh)

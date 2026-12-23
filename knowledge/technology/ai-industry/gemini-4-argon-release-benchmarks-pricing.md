@@ -187,6 +187,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[gemini-4-neon-harness-swe-sweep-12-8-vs-39-why-qq]]:同系列模型,harness 對分數的巨大影響。
+- [[gpt-6-astra-token-efficiency-and-harness]]:主打 token 效率的競品,可對照成本帳。
+- [[astra-vs-fable-find-bugs-vs-fix-bugs]]:跑分榜首不代表每項任務都強。
+- [[claude-sonnet-5-5-release-effort-migration]]:同期另一家的模型發布與定價策略。
+- [[prompt-injection-5-techniques-defenses]]:提示注入攻擊成功率背後的手法與防禦。
+
+---
+
 ## 來源
 
 - [YouTube:Gemini 4 Argon 终于发布跻身第一梯队但真实水平怎么样?(Why QQ,2026-10-01)](https://www.youtube.com/watch?v=mhqz6MkQpWY)
@@ -199,5 +209,3 @@ flowchart LR
 - [Epoch AI:DeepSWE v1.1 benchmark review](https://epoch.ai/benchmarks/deepswe/review)
 - [Alphabet:Q2 2026 earnings call remarks(Sundar Pichai)](https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/)
 - [Constellation Research:OpenAI touts Codex 5 million weekly active users](https://www.constellationr.com/insights/news/openai-touts-broadening-codex-usage-5-million-weekly-active-users)
-
-📎 相關筆記:[[gemini-4-neon-harness-swe-sweep-12-8-vs-39-why-qq]]、[[gpt-6-astra-token-efficiency-and-harness]]、[[astra-vs-fable-find-bugs-vs-fix-bugs]]、[[claude-sonnet-5-5-release-effort-migration]]、[[ai-harness-explained]]、[[prompt-injection-5-techniques-defenses]]

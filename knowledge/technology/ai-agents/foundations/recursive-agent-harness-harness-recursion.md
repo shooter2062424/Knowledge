@@ -202,6 +202,16 @@ RAH 選擇隔離而非共享,理由是**防止干擾 + 讓彙整可確定性地�
 
 ---
 
+## 相關筆記
+
+- [[claude-dynamic-workflows]]:論文點名的同一種 code-first 生成模式之生產版。
+- [[harness2-recursive-agent-harnessing-google]]:另一條讓 agent 遞迴改造自身 harness 的路線。
+- [[prime-agent-rlm-continual-harness]]:以 RLM 思路用單一 IPython kernel 取代工具 schema。
+- [[agentic-harness-engineering-observability-evolution]]:同樣固定模型、只量測 harness 改動的增益。
+- [[graph-engineering-node-edge-state]]:隔離上下文與明確 state 欄位的設計原則。
+
+---
+
 ## 來源
 
 - [Recursive Agent Harnesses](https://arxiv.org/abs/2606.13643)(arXiv:2606.13643v1,2026-06-11)—— Elias Lumer 等,PricewaterhouseCoopers, U.S.

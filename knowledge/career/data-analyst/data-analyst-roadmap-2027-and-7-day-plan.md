@@ -177,6 +177,13 @@ flowchart TD
 - 各主題後的「Read / Videos」連結,我只抽查了 roadmap.sh、Microsoft Learn、SQLite 文件;其餘 W3Schools、Exceljet、Mode 等未逐一開頁(Mode SQL Tutorial 現轉址到 thoughtspot.com/sql-tutorial,見兄弟篇)。
 - 「資料分析 10 專案」由另一群處理,此處不連結。
 
+## 相關筆記
+
+- [[data-analyst-10-projects-code-review]]:同一素材系列的作品集專案,讀原始碼並實跑後的評估。
+- [[free-courses-and-job-search-resources-checked]]:路線上可用的免費課程與求職資源,連結已逐項核實。
+- [[ai-ml-engineer-learning-roadmaps-anjana]]:同作者的 AI/ML 職位學習路線圖,可對照轉往工程職的差異。
+- [[ai-app-dev-learning-roadmap-four-tiers]]:另一種以專案先行的分階段學習路線。
+
 ## 來源
 - 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`Complete_Data_Analyst_Roadmap_2027.pdf`、`data_analyst_7_day_detailed_roadmap.pdf`(作者 Anjana「AI & Tech」@aiwithanju,社群引流型素材)
 - Microsoft 支援:XLOOKUP 函數 — https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929

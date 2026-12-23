@@ -67,6 +67,14 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[microgpt-karpathy]]:用 200 行 Python 把本篇直覺落到程式。
+- [[karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen]]:預訓練到 RLHF 的更完整說明。
+- [[multi-head-attention-explained]]:展開本篇提到的注意力機制。
+- [[why-llms-hallucinate-benchmarks-reward-guessing]]:續寫機率最高的詞為何會產生幻覺。
+- [[kv-cache]]:逐詞生成時的推論加速。
+
 ## 來源
 
 - 3Blue1Brown(Grant Sanderson),〈Large Language Models explained briefly〉,YouTube:<https://youtu.be/LPZh9BOjkQs>(2024-11-20;為 Computer History Museum 展覽製作)

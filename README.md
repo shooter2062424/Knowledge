@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-616_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-617_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -404,7 +404,7 @@ flowchart LR
 | [AI 產業秘密轉向:C→B、訂閱→用量,算力成勝負手(美投君)](./knowledge/investing/equity-research/ai-industry-shift-c-to-b-compute-decides.md) | Anthropic 跑通 B 端→OpenAI/Google 跟進;算力克制者漲價、囤算力的 OpenAI 反超;甲骨文彈性大 |
 | [特斯拉財報深挖:FSD 拐點/造芯片/四象限/SpaceX 合併風險(美投君)](./knowledge/investing/equity-research/tesla-earnings-fsd-chip-spacex-four-quadrant.md) | 收入弱是一次性、毛利大超預期;FSD 北美滲透 ~40%;Terafab 燒現金流;LEAP call 的隱藏壓力 |
 | [麥當勞跌三成是一生一次的機會嗎?客流、加盟商與兩次歷史翻身(美投君)](./knowledge/investing/equity-research/mcdonalds-traffic-decline-franchisee-turnaround.md) | ⭐⭐ **量比價重要**:美國同店多年靠漲價撐、客流轉負,且輸給 CAVA/星巴克等同業;股息率低於 10 年期美債壓估值;投資人日 85 億美元補貼加盟商改造,CFO 回本 5–6 年、2027 起拖累利潤;⭐⭐ 2003/2015 兩次翻身都靠「爆款 + 加盟商配合」,**股價大漲都跟著同店轉正**;⚠️ 估值便宜可能因 EPS 下修失真;✅ 股價/Q2 同店/投資人日/NOA/Wendy's 已核實,補正高點 341、美國 Q2 為 +0.8%;⚠️ AI 合成聲音、轉自付費 Pro、含訓練營廣告;非投資建議 |
-| [巴西大選「猜錯」引發暴跌:Nu Holdings 為什麼被加碼,以及 SoFi 2026 Q3 財報(Nick)](./knowledge/investing/equity-research/nubank-brazil-election-selloff-and-sofi-q3-2026-nick.md) | 觀點:**漲跌不是加碼依據,原因才是**;✅ 10-26 Ibovespa −13.9%、NU −17.0%、EWZ −19.8%,選前市場押 Flávio Bolsonaro;作者論點:Desenrola 債務重組對最大「窮人銀行」短期利多(⚠️ 3.0/300 億/98% 折扣未核實);✅ SoFi Q3:營收 +44%、新增 120 萬會員、Rule of 40 = 79、2027 EPS 指引 0.90;⭐ 2.26% 沖銷率是回報口徑,**全包約 3.4%**;Selic 約 14% 非 13%;⚠️ **作者持有 NU/SoFi、含 IB 推廣**、字幕多處錯亂已列待確認;非投資建議 |
+| [巴西大選「猜錯」引發暴跌:Nu Holdings 為什麼被加碼,以及 SoFi 2026 Q3 財報(Nick)](./knowledge/investing/equity-research/nubank-brazil-election-selloff-and-sofi-q3-2026-nick.md) | 觀點:**漲跌不是加碼依據,原因才是**;✅ 10-26 Ibovespa −13.9%、NU −17.0%、EWZ −19.8%,選前市場押 Flávio Bolsonaro;作者論點:Desenrola 債務重組對最大「窮人銀行」短期利多(⚠️ 3.0/300 億/98% 折扣未核實);✅ SoFi Q3:營收 +44%、新增 120 萬會員、Rule of 40 = 79、2027 EPS 指引 0.90;⭐ 2.26% 沖銷率是回報口徑,**全包約 3.4%**;Selic 約 14% 非 13%;⚠️ **作者持有 NU/SoFi、含 IB 推廣**、字幕多處錯亂見附錄「字幕還原」;非投資建議 |
 | [特斯拉暴跌 20% 拆解:資本開支才是恐慌根源 + 大跌後持有半年 9 成賺(美投君)](./knowledge/investing/equity-research/tesla-q2-2026-capex-shock-vs-narrative.md) | 營收三年最快卻淨利−17%;capex 翻倍、FCF 三年首次轉負、華爾街轉正預期推遲一年;FSD 順、Robotaxi 延;馬斯克強在冒險非執行力 |
 | [AI 像 100 年前電力革命:商機不在「AI 應用」而在「AI 採納」(美投君)](./knowledge/investing/equity-research/ai-adoption-electricity-revolution-analogy.md) | 電力靠組織重構才爆發(天軸傳動→單機驅動→福特流水線);今在第一階段;最看好 Anthropic(≈GE)/Meta(≈福特),賣鏟子看 Palantir/CrowdStrike/Snowflake |
 
@@ -865,6 +865,7 @@ flowchart LR
 | [USACiv:Claude 用真實資料畫出《文明》風格美國地圖](./knowledge/technology/ai-agents/applications/usaciv-karpathy-claude-opus-5-5-real-data-strategy-map-why-qq.md) | Karpathy 實驗拆解:資料管線、六角格、原始碼核對行數與測試 |
 | [Antigravity CLI(agy)進階玩法](./knowledge/technology/ai-agents/applications/antigravity-cli-agy-hooks-plugins-headless-yaha.md) | Hook 改寫與 fail-open、無頭管線、匯入 Claude Code 外掛,對照官方文件與 CHANGELOG |
 | [檢查器只驗證明,不驗題目:AI「59 秒解開數學未解題」](./knowledge/technology/ai-agents/applications/lean-checks-proof-not-statement-unsolved-math-mia.md) | 問號轉抄兩次消失,Lean 命題退化;解題與審題分開(Mia) |
+| [LLM 寫的 SQL 幾乎都對時,成本護欄擋掉的是什麼?(CS 329Z 田野筆記)](./knowledge/technology/ai-agents/applications/llm-sql-cost-guardrail-what-it-blocks-cs329z.md) | 810 次呼叫實測:護欄控得住花費、抓不到分組鍵錯誤;成本說明寫進 prompt 通過率 71.5% 升到 86.3%;附 BigQuery maximum bytes billed |
 | [Claude Code 進階配置清單:先減上下文負擔,再減「停下來等你」(YAHA學堂)](./knowledge/technology/claude-code/claude-code-advanced-configs-context-and-interruptions-yaha.md) | 逐項對照官方文件:先檢查每天帶著什麼開工,再處理中斷,最後才談多任務與模型分工 |
 | [Claude Code 30 個藏得最深的快捷鍵與功能:暫存、插隊、回退與 Agent 視圖(YAHA學堂)](./knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md) | ⭐⭐ Ctrl+S 暫存、Ctrl+G 編輯器、Ctrl+B 背景、Ctrl+X Enter 排隊、Ctrl+Enter/Ctrl+X Ctrl+S 插隊、Ctrl+X Ctrl+K 全停;readline 編輯(Ctrl+W/Y/_);/model、/effort 按 s 只套用這次、Tab 切 Ultracode;Esc Esc 回退、Ctrl+O transcript、Ctrl+R 搜尋、/diff 加 Ctrl+X B、← 進 Agent 視圖;📌 逐鍵對照官方文件:多項需全螢幕渲染、macOS 要把 Option 設成 Meta、Ctrl+Z 僅 Unix、Ctrl+C 再按會退出;⚠️ 作者自述帳號被封 |
 | [Windows 原生安裝 Claude Code:一行指令,與五個報錯的官方修法(YAHA學堂)](./knowledge/technology/claude-code/claude-code-windows-native-install-troubleshooting.md) | ⭐⭐⭐ **官方做法是原生安裝器一行指令**,不需 Node / npm / 系統管理員權限,背景自動更新;⭐⭐ **一半失敗是窗口開錯**(有 `PS` 是 PowerShell,沒有是 CMD);⭐ 原生 Windows 正式支援,⚠️ **但沙箱只有 WSL 2 支援**;⚠️⚠️ **登入後 403 = 免費方案不含 Claude Code**,跟安裝時的 403 是兩回事;⭐⭐⭐ **五個坑全部對官方文件核實**:PATH 沒加 `.localin`、舊 Win10 要開 TLS 1.2、「不支援 32 位元」其實是開了 **PowerShell (x86)**、安裝 403 是代理/地區、打 `claude` 卻開桌面 App 是舊版 `Claude.exe` 搶 PATH;⭐ `claude doctor` 自檢;⭐ **本文補上**:支援 ARM64、WinGet 可用環境變數開自動更新、`CLAUDE_CODE_GIT_BASH_PATH` 不能指向 `git-bash.exe` |

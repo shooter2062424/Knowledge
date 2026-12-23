@@ -230,6 +230,14 @@ B 組的 `Bash(python:*)` 等於讓 agent 可執行任意 Python。實驗在專�
 
 ---
 
+## 相關筆記
+
+- [[multi-spec-layered-evolution-modem-5g-to-6g]]:本實驗要驗證的多層規格設想。
+- [[ilm-multi-team-spec-workflow]]:延伸到多團隊各守一個 module 的情境。
+- [[spec-code-flow-overview-greenfield-brownfield]]:整體 Spec ⇄ Code 流程總覽。
+- [[shopify-helix-checkpoints-and-gates]]:以關卡約束 agent 的實務案例。
+- [[spec-code-flow-skill-experiments]]:把這類流程做成通用 skill 的實驗。
+
 ## 來源
 
 - 實驗程式與腳本:<https://github.com/shooter2062424/Knowledge/tree/main/research/spec-code-roundtrip-sim>

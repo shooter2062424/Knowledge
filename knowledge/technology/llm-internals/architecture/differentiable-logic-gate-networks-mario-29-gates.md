@@ -213,6 +213,13 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[tinyml-efficient-ai-mit-6-5940-course-map]]:極小模型與高效運算的整體地圖。
+- [[llm-quantization-q4-q8-gguf-qat-explained-mia]]:另一條降低數值精度與運算成本的路線。
+- [[weight-space-programming-llm-edits-weights]]:同樣把模型參數當成可直接設計的程式。
+- [[system-one-models-jev-calibrated-decisions]]:小型快速決策模型可以取代大模型的場景。
+
 ## 來源
 
 - [没浮点数的AI 29个开关 怎么做到 玩转马里奥？ — Why QQ](https://www.youtube.com/watch?v=479-FVtko2c)(2026-09-11,約 10.1 分鐘,官方 zh-Hans 字幕)

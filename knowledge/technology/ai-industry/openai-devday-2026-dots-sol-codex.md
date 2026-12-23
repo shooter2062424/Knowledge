@@ -280,6 +280,16 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[system-one-models-jev-calibrated-decisions]]:與 Decisions API 同方向的決策模型。
+- [[codex-as-a-platform-open-agent-harness]]:Codex harness 開源與平台化。
+- [[gpt-6-astra-token-efficiency-and-harness]]:同一家旗艦模型 Astra 的效率與成本。
+- [[claude-sonnet-5-5-release-effort-migration]]:同週的 Anthropic 發布。
+- [[always-on-agent-grok-bot-lee-robinson]]:常駐 agent 的運作原理,可理解 dots。
+
+---
+
 ## 來源
 
 - YouTube:[OpenAI DevDay 2026 全解析](https://www.youtube.com/watch?v=KOAKRtBHecs)(Why QQ,2026-09-30;官方簡中字幕)
@@ -290,7 +300,5 @@ flowchart TB
 - [Decrypt — OpenAI Gave AI Agents Their Own Computers at DevDay 2026](https://decrypt.co/379584/openai-ai-agents-computers-devday-2026-everything-announced)
 - [DEV Community — every announcement, with prices and availability](https://dev.to/axrisi/openai-devday-2026-every-announcement-with-prices-and-availability-1mbh)
 - Codex 開源倉庫:[github.com/openai/codex](https://github.com/openai/codex)
-
-📎 相關筆記:[[system-one-models-jev-calibrated-decisions]](決策模型)、[[codex-as-a-platform-open-agent-harness]](Codex harness)、[[gpt-6-astra-token-efficiency-and-harness]](Astra)、[[claude-sonnet-5-5-release-effort-migration]](同週的 Anthropic 發布)
 
 **Whisper 專有名詞還原對照(YAHA 段):** DOUDS/Dotus/Data/DWOET → dots;CHATGPTWORK → ChatGPT Work;CodeX → Codex;厂地 → 場地;預設 → 預算;雲斷/雋端 → 雲端;瀧覽機 → 瀏覽器;止毒 → 只讀;訊念 → 訓練。

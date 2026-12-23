@@ -6,12 +6,6 @@
 2. YouTube〈Fable 5.1, is it that good..?〉(Caleb Writes Code,2026-09-03,約 10.3 分鐘,**自動英文字幕**)—— 見 **§12**,從跑分方法論與訂閱層提出反面看法
 **整理日期:** 2026-09-03(2026-09-04 增補 §12)
 
-> 📎 相關筆記:[[claude-fable-72-hours-model-dependency]](Fable 5 在 2026-06 被政府勒令下線的事件)、
-> [[model-routing-compute-allocation]](模型分工與算力配置)、
-> [[claude-md-cut-82-percent-and-maintain-it]](§9 提到「換模型就該重測 prompt」,與本文的 effort 檔位建議同一件事)
-
----
-
 ## 0. 一句話總結
 
 > **一個輸入 10 美元、輸出 50 美元(每百萬 token)的模型,官方文件第一句話卻是:
@@ -445,6 +439,16 @@ flowchart TB
 | Max 方案、偶爾要衝難題 | ✅ 可以用,但記得 **50% 週額度是共用的**,燒完會影響其他模型的可用量 |
 | 走 API、重度快取的智能體負載 | ✅ 快取讀取砍 75% 是真紅利(§2),**但先量一下 output token 量**(§12.4) |
 | 只是想「用榜單第一的模型」 | ⚠️ **先回去看 §12.1 與 §12.2** —— 第一名是九項複合分,而且 harness 被釘住了 |
+
+---
+
+## 相關筆記
+
+- [[claude-fable-72-hours-model-dependency]]:Fable 5 在 2026-06 被政府勒令下線的事件。
+- [[model-routing-compute-allocation]]:模型分工與算力配置。
+- [[claude-md-cut-82-percent-and-maintain-it]]:換模型就該重測 prompt,與 effort 檔位建議是同一件事。
+- [[prompting-claude-fable-5-2-official-guide-checklist-why-qq]]:後續版本的官方提示指南。
+- [[claude-model-vs-effort-diagonal-fable-low-sonnet-max-agent-alchemist]]:模型與推理強度如何互換的實測視角。
 
 ---
 

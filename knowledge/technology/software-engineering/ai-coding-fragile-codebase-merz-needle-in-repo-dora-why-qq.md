@@ -27,12 +27,12 @@ flowchart LR
 | [1:30](https://www.youtube.com/watch?v=sI_hz1p423M&t=80s) | 例子:滑鼠懸停樣式用 JavaScript 事件監聽,其實 CSS `:hover` 就夠;複雜互動仍可能需要 JS,不能一概視為錯 |
 | [2:14](https://www.youtube.com/watch?v=sI_hz1p423M&t=124s) | AI 容易生成大量測試(例如每個 getter 都測),但付款後斷線重複下單、並行修改競態這類問題測不到;Agent 同時寫實作與測試會共享同一個誤解 |
 | [3:15](https://www.youtube.com/watch?v=sI_hz1p423M&t=185s) | 較有效:從業務規則獨立建立驗證依據,寫成屬性測試,再用變異測試檢查測試會不會抓到錯 |
-| [3:37](https://www.youtube.com/watch?v=sI_hz1p423M&t=217s) | AI 為了遵守 DRY 把偶然相似的功能硬併成抽象;反過來也可能為第一個告警寫幾百行專用碼。沒有永遠正確的抽象數量 |
-| [4:17](https://www.youtube.com/watch?v=sI_hz1p423M&t=257s) | Agent 讀得多不等於掌握長期設計意圖;性能事故、老客戶相容分支若沒寫進文件,Agent 就會誤判 |
-| [5:03](https://www.youtube.com/watch?v=sI_hz1p423M&t=303s) | 工程師親手寫與除錯時累積的系統知識,可能因只審查不親手而變少 |
+| [3:37](https://www.youtube.com/watch?v=sI_hz1p423M&t=207s) | AI 為了遵守 DRY 把偶然相似的功能硬併成抽象;反過來也可能為第一個告警寫幾百行專用碼。沒有永遠正確的抽象數量 |
+| [4:17](https://www.youtube.com/watch?v=sI_hz1p423M&t=247s) | Agent 讀得多不等於掌握長期設計意圖;性能事故、老客戶相容分支若沒寫進文件,Agent 就會誤判 |
+| [5:03](https://www.youtube.com/watch?v=sI_hz1p423M&t=293s) | 工程師親手寫與除錯時累積的系統知識,可能因只審查不親手而變少 |
 | [5:47](https://www.youtube.com/watch?v=sI_hz1p423M&t=337s) | 每天 5 個 PR 變幾十個:要嘛排隊,要嘛縮短審查時間而把問題推到線上;瓶頸從「產出」變成「驗證與整合吞吐」 |
 | [6:30](https://www.youtube.com/watch?v=sI_hz1p423M&t=380s) | 《Needle in the Repo》;六千多個倉庫的 AI 提交研究;兩階段實驗;DORA |
-| [10:07](https://www.youtube.com/watch?v=sI_hz1p423M&t=607s) | 五項建議(見第四節) |
+| [10:07](https://www.youtube.com/watch?v=sI_hz1p423M&t=597s) | 五項建議(見第四節) |
 
 ## 三、逐項核實
 

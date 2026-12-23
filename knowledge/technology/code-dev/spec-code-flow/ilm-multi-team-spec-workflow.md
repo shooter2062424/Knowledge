@@ -273,6 +273,14 @@ consumer 是**由模板產生的 Python 原始碼**,manifest 用 `ast` 真的從
 
 ---
 
+## 相關筆記
+
+- [[spec-code-flow-overview-greenfield-brownfield]]:單一團隊 Spec ⇄ Code 的基礎流程。
+- [[multi-spec-layered-evolution-modem-5g-to-6g]]:多份規格並存時的另一個維度。
+- [[multi-spec-roundtrip-experiment-python-sim]]:同系列的關卡設計實驗。
+- [[claude-code-team-code-review-seven-layers]]:合併佇列與多層審查的實務。
+- [[spec-driven-development-landscape-2026]]:現有 spec 工具能支援到哪裡。
+
 ## 來源
 
 - 實驗程式與彙整資料:[research/ilm-multi-team-sim](https://github.com/shooter2062424/Knowledge/tree/main/research/ilm-multi-team-sim)(`ilm_sim.py`、`run_exp1.py`、`run_exp2.py`;固定 seed,可重現。`run_exp3.py` 為 LLM agent 實驗,模型輸出不可重現,逐筆結果存於 `out/exp3_*_rows.json`)。試點工具:[pilot/](https://github.com/shooter2062424/Knowledge/tree/main/research/ilm-multi-team-sim/pilot)。

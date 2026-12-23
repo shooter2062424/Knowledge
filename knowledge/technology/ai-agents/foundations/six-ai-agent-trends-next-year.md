@@ -245,6 +245,16 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[building-claude-skills]]:趨勢二「Skills 接管重複工作」的製作與維護實作。
+- [[claude-cowork-vs-chat-four-questions]]:趨勢三通用智能體工作平台的選用判準。
+- [[defining-tasks-not-prompts]]:「把話說清楚、會分配任務」能力的具體方法。
+- [[model-routing-compute-allocation]]:頂配與便宜模型「看菜下飯」的成本分配。
+- [[three-valuable-ai-skills]]:同樣主張真正拉開差距的是基礎能力。
+
+---
+
 ## 來源
 
 - 李廠長來了(YouTube),〈未來一年,這 6 個 AI Agent 趨勢會徹底改變你的工作方式!〉(2026-08-01,約 13 分鐘):<https://youtu.be/0-Rr2iho6CI>

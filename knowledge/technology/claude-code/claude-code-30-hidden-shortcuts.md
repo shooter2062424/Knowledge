@@ -290,7 +290,7 @@ Claude 連改三個檔後測試全紅:
 
 **D. 輸出風格的大小寫陷阱**:見 §9.3 表格。影片把五種風格都列出來,正確;但它沒提設定檔值區分大小寫。
 
-**畫面核對(已截圖 5 格,截圖秒數 180、333、459、778、868 s)**:[3:00](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=180s)、[5:33](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=333s)、[7:39](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=459s)、[12:58](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=778s)、[14:28](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=868s) 的畫面是**示意動畫與卡片**,無可讀的設定鍵名或指令拼法;因此**設定鍵與指令名稱的正確性全部以官方文件為準,未以畫面核對**。
+**畫面核對(已截圖 5 格,截圖秒數 180、333、459、778、868 s)**:[3:00](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=170s)、[5:33](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=323s)、[7:39](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=449s)、[12:58](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=768s)、[14:28](https://www.youtube.com/watch?v=i6Q7bXnWGlM&t=858s) 的畫面是**示意動畫與卡片**,無可讀的設定鍵名或指令拼法;因此**設定鍵與指令名稱的正確性全部以官方文件為準,未以畫面核對**。
 
 **E. 未能核實清單**
 - `askUserQuestionTimeout` 是否「只在不會阻塞時才自動選」:官方索引只寫「閒置後讓未回答的問題自動繼續」,未能核實。

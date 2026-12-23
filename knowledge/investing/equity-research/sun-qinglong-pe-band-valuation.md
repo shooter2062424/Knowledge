@@ -70,6 +70,14 @@ AI 四大關鍵技術——**CPO 全光交換器、[[advanced-packaging-explaine
 > 孫慶龍的估值法很可操作:**先估未來 EPS(用營收成長×淨利率/股數推),再乘該股歷史本益比的五個分位,得出特價/便宜/合理/昂貴/瘋狂五檔價**,現價落哪檔就知道貴或便宜(台積電 2029 EPS 135 → 便宜 2226、特價 1729)。
 > 觀念上他主張 AI 是 15 年級長多頭、台股從護國神山變**護國群山**,且**便宜只能賺一次、成長股才能讓複利反覆工作**——所以「只進不出、一張不賣」抱住對的成長股。
 
+## 相關筆記
+
+- [[target-prices-institutional-secrets]]:法人如何看估值與目標價,可檢驗五檔價的假設。
+- [[lam-research-valuation-vs-asml-cycle-nick]]:用相對估值判斷週期股貴俗的實例。
+- [[gooaye-stock-picking-philosophy]]:先選對題材好股,再談價位。
+- [[minervini-think-trade-like-champion]]:成長股選股與停損紀律,和「只進不出」形成對照。
+- [[four-buy-anytime-etfs]]:不想估個股價位時的機制型替代方案。
+
 ---
 
 ## 來源

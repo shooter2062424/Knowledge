@@ -261,6 +261,16 @@ checkpoints:      # 每完成一個階段就寫一筆
 
 ---
 
+## 相關筆記
+
+- [[graph-engineering-explained-euler-to-agents]]:graph 的概念起點與 token 代價。
+- [[graph-engineering-node-edge-state]]:升級到 graph 時怎麼畫節點、邊與狀態。
+- [[loop-engineering]]:被宣告「已死」的那一方的完整介紹。
+- [[loop-engineering-buzzword-critique]]:同樣對新名詞保持懷疑的視角。
+- [[harness-loop-graph-troubleshooting-map]]:三層如何分工排障。
+
+---
+
 ## 來源
 
 - Why QQ(為什麼叫 QQ,YouTube),〈別再盲目追新詞!從工程視角看透 Loop 與 Graph 之爭〉(2026-08-01,約 7 分半):<https://youtu.be/dECosPI6SUc>

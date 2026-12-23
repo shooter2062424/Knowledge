@@ -9,11 +9,6 @@
 > ⚠️ **立場揭露:** 作者在影片中推廣自己的 Patreon(轉換範本與提示詞工具),並預告後續的部署教學影片。
 > 本文只整理論證與判準,**不轉述付費內容**。
 
-> 📎 相關筆記:[[defining-tasks-not-prompts]](怎麼把需求講清楚)、
-> [[git-github-for-vibe-coders]](本文 §5 提到的版本紀錄)、
-> [[ai-brownfield-codebase-five-steps]](接手舊系統的方法)、
-> [[graph-engineering-node-edge-state]](節點/邊/狀態的另一種視角)
-
 ---
 
 ## 0. 一句話總結
@@ -548,6 +543,16 @@ Gary Chen 說視覺化拉節點不用學了,Dubakov 說介面幾分鐘生成一�
 - ⚠️ 他自述「用 Fibery 的 Custom Apps 一小時就把蘑菇農場的管理空間搭出來」—— **未核實**。
 - ⚠️ 蘑菇農場是**虛構案例**,不是真實客戶。
 - ⚠️ §12.7 的張力分析與 §12.8 的具體檢查清單**為本文延伸,非影片或原文內容**。
+
+---
+
+## 相關筆記
+
+- [[defining-tasks-not-prompts]]:怎麼把需求講清楚。
+- [[git-github-for-vibe-coders]]:第 5 節提到的版本紀錄。
+- [[ai-brownfield-codebase-five-steps]]:接手舊系統的方法。
+- [[graph-engineering-node-edge-state]]:節點、邊、狀態的另一種視角。
+- [[deployment-for-vibe-coders-platform-selection]]:換成程式碼後要自己承擔的部署問題。
 
 ---
 

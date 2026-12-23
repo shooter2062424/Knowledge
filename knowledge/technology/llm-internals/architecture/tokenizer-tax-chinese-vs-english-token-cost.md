@@ -75,7 +75,7 @@ print(n)  # 本次實測為 13
 
 | 影片說法 | 修正 |
 |---|---|
-| 一個漢字約 2–3 個 token,「你好」要 6 個([28:14](https://www.youtube.com/watch?v=PKMn3quHhZM&t=1694s) 後) | ❌ 我以 tiktoken 實測 `o200k_base`:「你好」1 個;一句 34 字的中文 22 個(約 0.65/字)。舊的 `cl100k_base`:「你好」2 個、同句 39 個(約 1.15/字)。其他模型請自測 |
+| 一個漢字約 2–3 個 token,「你好」要 6 個([29:45](https://www.youtube.com/watch?v=PKMn3quHhZM&t=1775s) 起) | ❌ 我以 tiktoken 實測 `o200k_base`:「你好」1 個;一句 34 字的中文 22 個(約 0.65/字)。舊的 `cl100k_base`:「你好」2 個、同句 39 個(約 1.15/字)。其他模型請自測 |
 | 128K 只能裝約 6 萬漢字([32:42](https://www.youtube.com/watch?v=PKMn3quHhZM&t=1952s) 後) | ❌ 依上列比例約 11–20 萬字,視分詞器而定 |
 | 思考時間越久,模型通常越弱([25:08](https://www.youtube.com/watch?v=PKMn3quHhZM&t=1498s)) | ⚠️ 過度概括:同一模型提高推理強度本來就會想更久、常更準;跨模型要比準確率與 token 用量,不能只看秒數 |
 | 多輪對話費用「指數級」上升([35:30](https://www.youtube.com/watch?v=PKMn3quHhZM&t=2120s) 後) | ⚠️ 每輪輸入隨歷史約**線性**增加,累計約**二次方**;有 prompt caching 的 API 重複前綴更便宜 |

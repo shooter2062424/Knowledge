@@ -299,6 +299,14 @@ Muse Code 的 contributor 方案(**$0.10/$0.20 vs 正常 $1.25/$4.25**,約十分
 11. **⭐ 選型時先問「執行環境住在哪」**,比先問「哪個模型好」有用 —— 因為它決定爆炸半徑。
 12. **⚠️ 評估常駐 agent 的四問**:拿到哪些憑證 / 無人看管時什麼需要批准 / **中了提示詞注入最多能做什麼** / 出事查不查得到。三者中**只有微軟明確提到可觀測性**。
 
+## 相關筆記
+
+- [[pi-minimal-agent-harness-teardown]]:極簡 harness 的原始碼拆解,可對照大廠的厚框架。
+- [[agent-runtime-deepseek-harness-cordis]]:harness 為何長成 runtime。
+- [[codex-as-a-platform-open-agent-harness]]:OpenAI 同樣把 harness 層平台化。
+- [[qm-yc-multiplayer-agent-harness]]:多人共用常駐 agent 的隔離設計。
+- [[herdr-terminal-runtime-agent-to-agent]]:讓不同 harness 的 agent 互相指揮。
+
 ---
 
 ## 來源

@@ -294,6 +294,15 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[mcp-2026-07-28-stateless-rewrite]]:同一次改版的協定面全貌與退場公告。
+- [[mcp-stateless-migration-guide]]:實際遷移的自查清單與危險點。
+- [[mcp-server-first-build-four-pitfalls]]:照新標準手寫 server 會踩的坑。
+- [[function-calling-mcp-cli-tool-evolution]]:MCP 在工具調用演進中的位置。
+
+---
+
 ## 來源
 
 - [MCP Was Wrong From The Start (They Just Fixed It) — Better Stack](https://www.youtube.com/watch?v=f4mI3d-nTrI)(2026-08-08)

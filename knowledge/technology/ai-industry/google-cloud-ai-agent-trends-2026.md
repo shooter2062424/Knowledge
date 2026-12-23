@@ -98,6 +98,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[function-calling-mcp-a2a]]:報告中三個開放協定的技術基礎。
+- [[enterprise-ai-adoption-race]]:企業導入的競爭與責任邊界。
+- [[enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao]]:個人變快、公司沒感覺的落地落差。
+- [[aws-reimagine-154-executives-ai-value-gap-agent-alchemist]]:另一家雲端商的高階主管調查,可交叉對照。
+- [[three-valuable-ai-skills]]:「人是 agent 主管」所需的調度能力。
+
+---
+
 ## 來源
 
 - [Google Cloud:AI agent trends 2026(官方報告 PDF)](https://services.google.com/fh/files/misc/google_cloud_ai_agent_trends_2026_report.pdf)

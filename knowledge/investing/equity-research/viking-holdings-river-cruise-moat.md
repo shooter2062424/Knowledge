@@ -503,6 +503,13 @@ flowchart LR
 | **風陷 / 風陰 / 风陕 / 风陨** | **風險** |
 | **美头 Pro / 美投军** | **美投 Pro / 美投君** |
 
+## 相關筆記
+
+- [[ai-proof-five-moat-stocks-nick]]:同樣從護城河出發,挑「有沒有 AI 都能活」的公司。
+- [[mcdonalds-traffic-decline-franchisee-turnaround]]:消費股拆解客流與商業模式的另一例。
+- [[us-stocks-five-risks-2026q4-hike-treasury-midterm]]:評估高端消費股時要考慮的總經風險。
+- [[positive-expectancy-rule-hunting-mark-yang]]:有了好公司之後,還要確認進場規則有正期望值。
+
 ---
 
 ## 來源

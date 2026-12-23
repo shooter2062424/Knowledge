@@ -298,6 +298,14 @@ flowchart LR
 - **首張 HBM 顯卡**(搜尋摘要):SK 海力士 2015 年 6 月 HBM1 量產新聞稿點名 AMD Radeon R9 Fury X 為合作顯卡,記 4GB、1024-bit 介面、512GB/s。[BusinessWire — SK hynix Ramps Production of HBM](https://www.businesswire.com/news/home/20150616005757/en/SK-Hynix-Ramps-Production-High-Bandwidth-Memory)
 - **東京宣言**(搜尋摘要):1983 年 2 月 8 日李秉喆在東京 Okura 飯店作出半導體進軍決定,即影片說的 1983 年宣布;來源對李秉喆當年年齡與 64K 量產時點說法不一,此處不採用。[Asiae — Tokyo Declaration](https://www.asiae.co.kr/en/article/2023020710093517522)
 
+## 相關筆記
+
+- [[memory-50-year-cycle-three-signals]]:把週期覆盤拉長到五十年,並給出三個追蹤信號。
+- [[hbm-high-bandwidth-memory-principle]]:HBM 為何讓這一輪供需結構不同。
+- [[semiconductor-2000-bubble-vs-2026-ai]]:半導體狂熱與 2000 泡沫的對照。
+- [[lam-research-valuation-vs-asml-cycle-nick]]:記憶體週期如何影響設備股估值。
+- [[capital-flows-1990s-crisis-chain-mexico-asia-russia]]:韓國 1997 高槓桿危機的資金面背景。
+
 ---
 
 ## 來源

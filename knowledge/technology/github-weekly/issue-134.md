@@ -228,6 +228,14 @@ docker compose up -d     # 打開 http://localhost:8080 建立 profile 即可
 
 ---
 
+## 相關筆記
+
+- [[rea-ai-reverse-engineering-claude-code]]:本期 REA 的深入版。
+- [[impeccable-frontend-design-skill-ai-slop]]:本期 Impeccable 的完整解析。
+- [[vercel-vgpu-agent-shader-verification-golden-image]]:讓 Agent 寫 Shader 時如何驗證畫面。
+- [[issue-133]]:上一期週報。
+- [[issue-135]]:下一期週報。
+
 ## 來源
 
 - 影片:「Github一周热点134期」WebGPU效果组件库、PS5游戏搬到电脑、AI逆向软件、提升AI设计能力和健身记录应用(2026-10-11,約 8 分鐘):<https://www.youtube.com/watch?v=K_2Lu41SEuw>

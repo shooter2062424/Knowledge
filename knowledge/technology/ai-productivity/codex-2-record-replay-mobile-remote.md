@@ -106,6 +106,16 @@ Gary 的觀察(呼應 2026-05 Business Insider 報導「AI 開發者出門把筆
 
 ---
 
+## 相關筆記
+
+- [[codex-beginner-guide-four-basics]]:同作者的 Codex 入門前作。
+- [[codex-desktop-full-workflow-guide]]:Codex 桌面版的完整工作流。
+- [[cross-model-review-claude-codex-harness]]:作者提到的跨模型串接與互審做法。
+- [[building-claude-skills]]:Record & Replay 產出的 Skill 如何維護與改良。
+- [[voice-input-ai-context-transformation]]:把人的工作移向判斷與方向的同一趨勢。
+
+---
+
 ## 來源
 
 - 影片:[Codex 新功能教學,Record & Replay、對話快搜、Fork、手機遠端操控一次講清楚(Gary Chen @garytalksstuff,2026-07-12,官方 zh-TW 字幕)](https://youtu.be/pJR6I9_06e4)

@@ -79,6 +79,16 @@ Karpathy 抱怨做完 app「寫 code 不痛苦,**部署才痛苦**」——Verce
 
 ---
 
+## 相關筆記
+
+- [[karpathy-how-i-use-llms]]:同一講者的日常使用心智模型。
+- [[karpathy-autoresearch]]:agentic engineering 的最小實作範例。
+- [[agent-native-tooling-steinberger]]:回應「世界的基礎建設還是給人用的」這個阻力。
+- [[google-agentic-engineering-day1]]:Vibe Coding 到 Agentic Engineering 的官方課程版。
+- [[defining-tasks-not-prompts]]:定義任務與 spec,對應本文哪些該自己留。
+
+---
+
 ## 來源
 
 - [YouTube:AI 時代工程師怎麼重新定位自己:Andrej Karpathy 訪談解析(Gary Chen)](https://youtu.be/_RD3iFDhuzs)

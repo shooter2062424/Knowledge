@@ -4,7 +4,7 @@
 **來源:** YouTube〈Major Claude Artifacts Update: Anthropic Strikes SaaS Again〉(Gary Chen @garychenai,2026-11-26,11 分 28 秒;**依自動字幕整理**(無官方字幕,影片為中文口述,術語已對照畫面外的官方文件),時間點取自帶時間字幕)
 **整理日期:** 2026-11-27
 
-> ⚠️ **立場揭露:** 作者在說明欄與片尾(約 [10:50](https://www.youtube.com/watch?v=tE-ahWIDFIs&t=650s))推廣自己的 Skool 付費社群與「AI 實戰營」,並說影片附三套提示詞放在付費文章內。**本文不轉述付費內容**。作者也自述「不太喜歡被 Claude 生態系綁住」,立場並非全面吹捧。
+> ⚠️ **立場揭露:** 作者在說明欄與片尾([10:54](https://www.youtube.com/watch?v=tE-ahWIDFIs&t=644s) 起)推廣自己的 Skool 付費社群與「AI 實戰營」,並說影片附三套提示詞放在付費文章內。**本文不轉述付費內容**。作者也自述「不太喜歡被 Claude 生態系綁住」,立場並非全面吹捧。
 > 📎 同為 Anthropic 把工作成品做成網頁/App 的脈絡見 [[anthropic-html-work-pages]];Artifact 的設計向應用見 [[claude-design-review]]。
 
 ---

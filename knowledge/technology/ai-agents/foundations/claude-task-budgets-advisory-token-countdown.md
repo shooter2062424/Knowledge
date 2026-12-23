@@ -103,6 +103,16 @@ flowchart TD
 5. **可用平台(官方 Availability 表)**:目前皆為 Beta,包含 Claude API、Claude Platform on AWS、Claude Models on Google Cloud(Google managed)、Microsoft Foundry。影片未提這點。
 6. **未能核實**:官方 front matter 的 `supportedModels` 列有 `claude-mythos-preview`,但 Feature support 表未列,無法確認它是否實際支援。
 
+## 相關筆記
+
+- [[agent-paid-api-cost-guardrails-mcp]]:軟性預算之外,花錢行為需要的硬上限。
+- [[model-routing-compute-allocation]]:用模型分工控制 token 成本的另一手段。
+- [[token-saving-three-moves-context-control]]:從上下文下手減少 token 消耗。
+- [[claude-code-loop-types-official]]:官方要求 loop 有清楚邊界與用量控管。
+- [[agentic-ai-ten-concepts-interview-map]]:把預算放在 agent 防失控機制的全圖中。
+
+---
+
 ## 來源
 
 - [别再让Claude偷跑用量!实测Task budgets防止截断与早停 — YAHA学堂](https://www.youtube.com/watch?v=bniFQlzWVbc)(2026-10-04;該片無官方字幕,使用自動字幕,可能有同音字誤差)

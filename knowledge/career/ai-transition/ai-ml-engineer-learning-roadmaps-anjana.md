@@ -202,7 +202,7 @@ flowchart TD
   - 以上 BLS 職類是「研究科學家 / 資料科學家」,**不等於「AI Engineer」「FDE」**(BLS 無此職類),且我只讀到頁面摘要數字,未逐項讀方法說明。
 - Stack Overflow Survey、LinkedIn 等其他來源本次**未查**,不下結論。
 
-## 6. 與既有筆記的關係
+## 相關筆記
 
 - [[ai-app-dev-learning-roadmap-four-tiers]]:白白說的「專案先行、四階段」路線;本篇第 2 節是「學院式、由下而上」的對照。
 - [[fde-and-ordinary-people-ai-entry-guide]]:FDE 職位的商業視角;Anjana FDE 路線圖(第 3 節)是工程視角。

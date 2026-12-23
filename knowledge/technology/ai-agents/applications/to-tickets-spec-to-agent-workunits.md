@@ -120,7 +120,7 @@ flowchart LR
 ## 七、應用案例
 
 1. **把「我想改改首頁」變成 9 張帶驗收標準的工單:** 這個案例本身就是範本——一句模糊想法 → grill-me 問明白 → to-spec 寫共識 → to-tickets 拆成可開工/可驗收/標好依賴的工單。過程比任何單一 skill 更值得留意。
-2. **用 frontier 驅動多 agent 並行:** 拆完後,把 frontier 那層(無依賴工單)同時發給多個 agent;一張合併後下一張自動進入 frontier——這是 [[codex-multi-agent-v2-graph-engineering.md]] 講的「並行 subagent 調度」在**任務拆分層**的對應。
+2. **用 frontier 驅動多 agent 並行:** 拆完後,把 frontier 那層(無依賴工單)同時發給多個 agent;一張合併後下一張自動進入 frontier——這是 [[codex-multi-agent-v2-graph-engineering]] 講的「並行 subagent 調度」在**任務拆分層**的對應。
 3. **prefactor 對付「難改的代碼」:** 遇到牽一髮動全身的改動,先做一張「純抽取、不改行為」的工單騰出空間——正是 [[ai-brownfield-codebase-five-steps]] 精神(先看懂再動手、小步進行)。
 4. **大範圍改接口用擴展-收縮而非垂直切片:** 40 處引用的接口改簽名 → 加新的/新舊並存/逐批遷移/刪舊,三張可單獨合併、代碼庫全程可用。
 5. **讓拆解 agent「先讀代碼再拆」:** 別讓它照 spec 字面數工單——spec 是意圖、代碼才是真實情況;先讀代碼常會發現 spec 沒寫的隱藏工單(本例的「早讀認不出來」)。
@@ -135,6 +135,16 @@ flowchart LR
 - **兩種發布**:GitHub(協作)/ 本地文件(單人),同一份產物兩種讀法。
 - **兩條規矩**:prefactor 先行(先讓改動變簡單);大範圍重構用擴展-收縮(加新→並存→遷移→刪舊)。
 - **最有料**:to-tickets **先讀代碼**才拆(spec 是意圖、代碼是真實),本例因此從 6 張變 9 張;拆完反問你「粒度/依賴對不對」,只標不改行為的任務不該阻塞別人。
+
+---
+
+## 相關筆記
+
+- [[matt-pocock-skills-teardown]]:to-tickets 所屬的 skills 整套拆解。
+- [[superpowers-vs-matt-skills-strong-model]]:spec 到實作的兩套工作流怎麼選。
+- [[task-decomposition-agentic-workflow]]:任務拆解與依賴編排的通用方法。
+- [[spec-driven-development-landscape-2026]]:各家 spec-driven 工具如何處理任務切分。
+- [[multi-agent-data-consistency-reliability]]:工單並行時依賴圖需要程式化校驗。
 
 ---
 

@@ -208,6 +208,7 @@ Meta Superintelligence Labs 對齊主管 **Summer Yue** 在 2026 年 2 月於 X 
 - [[bdi-belief-desire-intention]] — 經典 Agent 架構與五大元件對照
 - [[seven-agent-architectures-selection-guide]] — Agent 架構選型取捨
 - [[production-agent-engineer-skills-2026]] — 生產系統的可靠性挑戰
+- [[llm-sql-cost-guardrail-what-it-blocks-cs329z]]:同課程社群 wiki 的 SQL 成本護欄實驗。
 
 ## 來源
 

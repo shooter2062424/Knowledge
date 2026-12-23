@@ -324,9 +324,17 @@ print(m)           # 印出模組樹,看 norm 出現在 attention/mlp 的前面�
 
 ---
 
+## 相關筆記
+
+- [[attention-residuals]]:針對 Pre-norm Dilution 的下一步解法。
+- [[llm-explained-3blue1brown]]:Transformer 的入門直覺。
+- [[microgpt-karpathy]]:在最小 GPT 實作裡看正規化的位置。
+- [[deepseek-v4-engineering]]:大型模型實務上的架構與穩定性取捨。
+- [[pytorch-from-zero-transformer-series]]:Transformer 各元件的 PyTorch 基礎。
+
 ## 來源
 
-- [[大模型面試] 什麼是 pre-norm, post-norm?為什麼現在大模型都用 pre-norm 架構? — EZ.Encoder Academy](https://www.youtube.com/watch?v=R549oFP9uN8)(2025-08-19,約 21 分鐘,官方 zh-Hant 字幕)
+- [【大模型面試】什麼是 pre-norm, post-norm?為什麼現在大模型都用 pre-norm 架構? — EZ.Encoder Academy](https://www.youtube.com/watch?v=R549oFP9uN8)(2025-08-19,約 21 分鐘,官方 zh-Hant 字幕)
 - 影片中精讀的五篇論文:
   1. Learning Deep Transformer Models for Machine Translation
   2. Transformers without Tears: Improving the Normalization of Self-Attention

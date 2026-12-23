@@ -140,6 +140,13 @@ flowchart TD
 
 **應用案例**:原本靠本機 hook 擋 `git push --force` 的人,開 Project 前先在雲端環境或 repo 保護分支設定等效限制,不要假設 hook 會跟上去。
 
+## 相關筆記
+
+- [[claude-app-nine-hidden-settings-memory-skills-dispatch]]:同一 App 的其他設定與派工功能。
+- [[claude-code-mods-explained]]:Claude Code 介面與行為的客製化方式。
+- [[claude-code-2026-feature-timeline]]:把這次改版放回功能演進脈絡。
+- [[claude-cowork-vs-chat-four-questions]]:App 內 Cowork 與 Chat 的選用判斷。
+
 ## 來源
 
 - YAHA學堂〈Claude 2.0 更新整理〉:https://www.youtube.com/watch?v=SbP97CbptRY

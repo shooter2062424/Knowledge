@@ -72,6 +72,13 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[harnessed-agentic-rl-agent-lightning]]:同樣處理多輪 agent 的 RL 後訓練。
+- [[grpo-vs-gepa]]:說明只靠單一 reward 更新權重的資訊限制。
+- [[why-reinforcement-learning-is-hard-caleb]]:RL 不穩定的基本原因。
+- [[rl-gains-concentrate-single-middle-layer]]:RL 後訓練的改變集中在哪些層。
+
 ## 來源
 
 - [arXiv:2605.15155v1 — Self-Distilled Agentic Reinforcement Learning](https://arxiv.org/html/2605.15155v1)

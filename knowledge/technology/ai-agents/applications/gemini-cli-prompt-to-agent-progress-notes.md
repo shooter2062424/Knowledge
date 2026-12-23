@@ -173,6 +173,16 @@ progress.md 範例格式:
 
 ---
 
+## 相關筆記
+
+- [[markdown-agent-memory]]:用 Markdown 檔當 agent 長期記憶,正是「工作筆記」的通用版。
+- [[gemini-skills-and-claude-code-shared-skill-md-yaha]]:把同樣的流程封裝成跨工具可用的 SKILL.md。
+- [[task-decomposition-agentic-workflow]]:「輸入/輸出/過程」拆解的延伸方法。
+- [[ai-agent-beginner-course-five-elements-knowledge-base]]:agent 基本要素的入門整理。
+- [[agit-version-control-for-agent-sessions]]:另一種保存與追蹤 agent 工作狀態的做法。
+
+---
+
 ## 來源
 
 - YouTube:[一段提示词 让Gemini CLI变成自动化Agent! 提示词工程](https://www.youtube.com/watch?v=YCswP_xmxu0)(程序员老王,2025-09-04)——**該片無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕**

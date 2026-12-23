@@ -118,6 +118,13 @@ prediction = clf.predict(X_train, y_train, X_test)   # 乳癌資料集,直接出
 
 ---
 
+## 相關筆記
+
+- [[supervised-ml-algorithms-guide]]:LimiX 要比較的傳統表格監督式方法。
+- [[model-evaluation-techniques-guide]]:判讀分類與迴歸跑分的驗證方法。
+- [[probability-distribution-transformation-map-chihua]]:理解聯合分布與條件分布的機率基礎。
+- [[unsupervised-ml-algorithms-guide]]:缺失值與資料結構分析的傳統對照。
+
 ## 來源
 
 - LimiX Team(Stable AI × 清華),〈LimiX: Unleashing Structured-Data Modeling Capability for Generalist Intelligence〉,arXiv:<https://arxiv.org/abs/2509.03505>(2025-09;HTML v2)。

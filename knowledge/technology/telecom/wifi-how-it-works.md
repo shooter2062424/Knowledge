@@ -108,6 +108,12 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[spectrum-codex-novel]]:用小說形式講 5G NR 的頻譜與 OFDM、MIMO 觀念。
+- [[5g-nr-to-6g-modem-spec-to-code-flow]]:無線通訊規格如何落實到 modem 程式。
+- [[huffman-coding-prefix-free-tree]]:調變之前的資料壓縮編碼基礎。
+
 ## 來源
 
 - 硬件茶談,〈【硬核科普】WiFi 是怎么传递信息的?把信息装进电磁波有多难?〉,YouTube:<https://www.youtube.com/watch?v=bPWcSxkD6Uo>(2026-05-06)

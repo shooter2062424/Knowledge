@@ -105,7 +105,14 @@ flowchart LR
 
 > **最該投資時間的地方**:model 每幾個月換一代、你永遠追不完;但你為自己工作流打造的 harness(rules/skills/evals)是**存在 version control 裡、會複利的資產**,model 越換越強、你的系統跟著水漲船高。
 >
-> 延伸對照:本庫 [[harness-engineering-evolution]]、[[ai-harness-explained]]、[[agent-harness-loop-llmops-eval-explained]](harness/eval/observability 全景)、[[claude-code-loop-types-official]] 與三篇 loop 筆記、[[building-claude-skills]] 與 [[top-skills-for-agents]](Skill + progressive disclosure)、[[defining-tasks-not-prompts]]/[[voice-input-ai-context-transformation]](spec/意圖)、[[ai-coding-three-illusions-opencode]]、[[context-engineering-processing-vs-thinking]]、[[model-agnostic-ai-workflow]]、[[ai-compute-token-economics]](token 經濟)。**這篇是把上述主題用 Google 官方框架一次串起來的權威版總覽。**
+## 相關筆記
+
+- [[google-agentic-engineering-day2-3]]:同課程續篇,MCP、A2A 與 Skill 上線防線。
+- [[google-agentic-engineering-day4-5]]:同課程續篇,spec、邊界與驗收。
+- [[harness-engineering-evolution]]:Agent = Model + Harness 公式中 harness 的演化脈絡。
+- [[agent-harness-loop-llmops-eval-explained]]:harness、eval、可觀測性全景。
+- [[context-engineering-processing-vs-thinking]]:Context Engineering 一節的延伸。
+- [[building-claude-skills]]:Skill 與 progressive disclosure 的實作。
 
 ---
 

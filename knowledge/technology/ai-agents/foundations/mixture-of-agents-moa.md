@@ -134,7 +134,15 @@ flowchart TD
 - **可疊加在推理技巧上**:附錄 D 顯示 MoA 在 MATH 任務也穩定提升,且**和 CoT、Self-Consistency 互補**——不是二選一,可以一起用。
 - **何時別用**:對**首字延遲**敏感的即時互動(聊天打字機效果)要謹慎,MoA 的 TTFT 天生高;此時減層或改用單模型。
 
-> 延伸對照:本庫 [[grpo-vs-gepa]](同一條 trace 兩種學習訊號)、[[function-calling-mcp-a2a]](Agent 之間協作的 A2A)、[[task-decomposition-agentic-workflow]](把任務拆成可並行的工作流)。MoA 與它們的共同主題是:**用「多個視角 + 結構化整合」換取超越單體的品質。**
+## 相關筆記
+
+- [[five-agent-patterns]]:Parallelization 與 Orchestrator-Workers 對應提議與聚合。
+- [[claude-dynamic-workflows]]:judge panel 式多 agent 編排的產品實作。
+- [[task-decomposition-agentic-workflow]]:把任務拆成可並行的工作流。
+- [[moe-mixture-of-experts-from-ffn]]:本文類比的 Mixture-of-Experts 原理。
+- [[eight-multi-agent-orchestration-patterns-orca-flow-stage]]:其他多 agent 組合方式的比較。
+
+共同主題:**用「多個視角 + 結構化整合」換取超越單體的品質。**
 
 ---
 

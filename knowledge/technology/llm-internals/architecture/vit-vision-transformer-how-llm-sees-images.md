@@ -107,6 +107,14 @@ print(clf("dog.jpg")[:3])   # 例:[{'label': 'golden retriever', 'score': 0.9...
 
 ---
 
+## 相關筆記
+
+- [[multi-head-attention-explained]]:圖塊之間互相參考用的注意力機制。
+- [[pytorch-from-zero-transformer-series]]:Transformer 基礎元件與實作。
+- [[stable-diffusion-how-it-draws]]:反方向的圖文問題:由文字生成圖片。
+- [[cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq]]:端側小型視覺語言模型的實例。
+- [[token-vs-embedding-llm-and-rag]]:圖塊向量對應文字的 embedding。
+
 ## 來源
 
 - [YouTube:大模型如何看懂图片 ViT Vision Transformer(程序员老王,2026-05-28)](https://www.youtube.com/watch?v=6LLVoqhNfHc)(無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕)

@@ -27,7 +27,7 @@
   - 給 Claude Code/Cursor/Codex 用的**影片生產工程框架**(需 Python/Node.js/FFmpeg;效果好還是要配 OpenAI/Pexels/ElevenLabs/Runway 等)。**上限取決於你給它多少能力。**
   - 可**復刻爆款**:給它一個參考影片,分析字幕/節奏/場景/關鍵幀/風格,生成新製作方案。
 
-> **應用案例:** 短視頻創作者做「人提要求、Agent 拆流程、工具鏈自動執行」的批量生產。與本庫 [[hyperframes(issue-116)]]、[[claude-fable-72-hours-model-dependency]] 的 AI 影片路線呼應。
+> **應用案例:** 短視頻創作者做「人提要求、Agent 拆流程、工具鏈自動執行」的批量生產。與本庫 [[issue-116|HyperFrames(issue-116)]]、[[claude-fable-72-hours-model-dependency]] 的 AI 影片路線呼應。
 
 ## 2. Maigret — 用戶名情報搜索(OSINT)
 

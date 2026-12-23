@@ -96,6 +96,16 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[five-agent-patterns]]:Prompt Chaining 等生產級 agent 模式的展開。
+- [[task-decomposition-agentic-workflow]]:應用案例第一步「拆任務」的做法。
+- [[function-calling-mcp-a2a]]:多代理互通所依賴的工具與協定。
+- [[rag-from-scratch-buffett-clone-gary]]:RAG 章節的從零講解。
+- [[awesome-agentic-ai-zh-roadmap]]:看完地圖後可照做的學習路線。
+
+---
+
 ## 來源
 
 - [YouTube:一部影片看完 Stanford AI 系統課程(Gary Chen)](https://youtu.be/eKW9ITaltWw)

@@ -215,6 +215,15 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[hbm-high-bandwidth-memory-principle]]:矽中介層與 TSV 在 HBM 上的直接應用。
+- [[glass-substrate-supply-chain]]:玻璃基板的技術門檻、供應鏈與量產時程。
+- [[xring-o100-tsv-hybrid-bonding-3d-stack]]:TSV 與晶圓級鍵合的 3D 堆疊實例。
+- [[nvidia-moat-memory-bandwidth-cuda-software]]:記憶體頻寬為何是算力瓶頸,說明封裝的重要性。
+
+---
+
 ## 來源
 
 - 影片:[用最好的动画为你讲解——什么是先进封装(Redknot-乔红,2026-07-24)](https://youtu.be/T3R3CFtYUww)

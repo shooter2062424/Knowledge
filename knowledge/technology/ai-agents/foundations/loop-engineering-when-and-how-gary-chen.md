@@ -104,7 +104,14 @@ flowchart TD
 - **避免球員兼裁判**:產出與檢查分開(產出 agent + 檢查 agent),或關鍵節點留 human-in-the-loop——呼應本庫 [[compilot-llm-guided-loop-optimization]](把驗證交給可信 oracle、別信 LLM 自我宣稱)與 [[mixture-of-agents-moa]](獨立的 aggregator/verifier)。
 - **心態校準**:別因為大家在討論就逼自己用。**最新的方法不一定是最好的方法,能解決你問題的才是。** 但「做一個好 loop 的能力」(讓 AI 知道何時開始、什麼叫完成、什麼不能做、失敗時停下)確實是現在 AI 工作者的必備條件,值得練——即使你暫時只用在 human-in-the-loop。
 
-> 延伸對照(同主題三視角):[[loop-engineering]](01Coder:概念、Boris 三階段、5 塊組件、`/goal` vs `/loop`)、[[loop-engineering-buzzword-critique]](飞天闪客:懷疑派,質疑是名詞詐騙)、本篇(Gary Chen:實務怎麼做 + 該不該用)。三者並讀,能同時拿到「概念 / 反方 / 落地」。以及 [[claude-dynamic-workflows]]、[[harness-engineering-evolution]]、[[five-agent-patterns]]。
+## 相關筆記
+
+- [[loop-engineering]]:概念、Boris 三階段與 5 塊組件,與本篇組成「概念/反方/落地」。
+- [[loop-engineering-buzzword-critique]]:懷疑派視角,質疑這是名詞詐騙。
+- [[claude-code-loop-types-official]]:官方四種 loop,可對照本篇的 Trigger 與 Verifiable。
+- [[claude-dynamic-workflows]]:需要橫向並行時的替代做法。
+- [[harness-engineering-evolution]]:loop 在 harness 演化中的位置。
+- [[five-agent-patterns]]:loop 與其他 agent 模式的關係。
 
 ---
 

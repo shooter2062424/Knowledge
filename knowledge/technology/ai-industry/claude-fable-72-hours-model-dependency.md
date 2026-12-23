@@ -73,6 +73,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[model-agnostic-ai-workflow]]:不綁死單一模型的具體工作流設計。
+- [[fable-5-1-usability-over-capability]]:後續版本的可用性取捨與選型框架。
+- [[model-routing-compute-allocation]]:強模型當指揮、便宜模型執行的分工與成本。
+- [[rsi-recursive-self-improvement-anthropic]]:前沿模型能力與安全張力的背景。
+- [[bitter-lesson-cut-old-patterns]]:升級模型後先刪掉舊 prompt 補丁。
+
+---
+
 ## 來源
 
 - Gary Chen(@garytalksstuff),〈Claude Fable 5 使用心得,上線 72 小時就被政府緊急停用?〉,YouTube:<https://youtu.be/L5LLzXrKFIY>(2026-06-18,約 14.8 分鐘)

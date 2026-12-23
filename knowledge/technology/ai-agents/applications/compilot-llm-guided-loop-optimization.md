@@ -111,7 +111,15 @@ Pluto 用 ILP 解析成本模型當效能的**代理**;COMPILOT 直接優化**�
 - **預期 agent 會過早停止、會卡局部最優**:本文用「推它繼續 + 多次重跑(best-of-K)」處理——這是通用的探索策略,值得抄。
 - **范式與後端無關**:COMPILOT 自己不實作變換(由 Tiramisu 多面體後端做);換成 GCC/Clang 可改選 flag/插 pragma,換 LLVM 可編排 IR pass。**可驅動任何「編譯器暴露的優化介面」**。
 
-> 延伸對照:本庫 [[loop-engineering]](設計閉環驅動 agent——本文是它的硬核實證)、[[mixture-of-agents-moa]](多視角 + 結構化整合提升品質)、[[self-harness]](agent 自我迭代改進)、[[grpo-vs-gepa]](回饋訊號的粒度)、[[prompt-injection-5-techniques-defenses]](把驗證交給可信檢查、別信 LLM 自我宣稱)。共同主題:**用「可信的外部檢查 + 具體回饋」把 LLM 的不可靠生成 ground 住。**
+## 相關筆記
+
+- [[loop-engineering]]:設計閉環驅動 agent,本文是它的量化實證。
+- [[self-harness]]:同樣靠外部驗證讓 agent 迭代改進。
+- [[grpo-vs-gepa]]:比較回饋訊號粒度,呼應本文「具體回饋勝過單一分數」。
+- [[mixture-of-agents-moa]]:多次提案再擇優,類似本文最佳 5 次取 1 的提升。
+- [[prompt-injection-5-techniques-defenses]]:共同原則是把驗證交給可信檢查,不信 LLM 自我宣稱。
+
+共同主題:**用「可信的外部檢查 + 具體回饋」把 LLM 的不可靠生成 ground 住。**
 
 ---
 

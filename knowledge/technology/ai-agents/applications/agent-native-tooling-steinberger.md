@@ -72,6 +72,14 @@ flowchart TD
 - **自主 agent 必須配沙盒**:速度越快、權限越高,越需要隔離的測試容器(多系統並發 + 視覺測 UI)——這與 [[self-harness]](外部驗證守住品質)、[[pddl-instruct-llm-planning]](外部驗證對抗幻覺)同一原則:**自動化越猛,越要有 ground-truth 的閘門。**
 - **微軟 Build 對照**:同期微軟 Build 把 OpenClaw 原生帶上 Windows、強調企業級數據安全與沙盒——一邊是開源極客的「野路子」、一邊是大廠的「嚴謹官方」,兩者其實在拼同一張「人類退位為設計師、agent 執行戰術」的範式拼圖。
 
+## 相關筆記
+
+- [[agent-verification-before-scale-lauren-tan-reaction]]:先建驗證再擴大並行,正是應對 AI Slop 的前提。
+- [[shopify-helix-checkpoints-and-gates]]:用檢查點與關卡擋下不合格的 AI 產出。
+- [[defining-tasks-not-prompts]]:把任務定義清楚,而非只寫提示詞。
+- [[self-harness]]:agent 改進自身工具時仍需外部驗證。
+- [[claude-dynamic-workflows]]:大量並行 agent 工作的編排時機。
+
 ---
 
 ## 來源

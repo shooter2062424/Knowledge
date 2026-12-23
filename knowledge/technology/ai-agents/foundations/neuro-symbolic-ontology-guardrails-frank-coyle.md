@@ -273,6 +273,16 @@ Coyle 在講座開頭提過一個理念(源自修女兼藝術家 Corita Kent,後
 
 ---
 
+## 相關筆記
+
+- [[graphify-code-knowledge-graph-real-world-test]]:同一作者的前一篇,從程式碼知識圖譜談「世界模型」的缺口。
+- [[production-agent-engineer-skills-2026]]:防死鎖、冪等性與熔斷等生產級護欄要求。
+- [[harness-loop-graph-troubleshooting-map]]:失控迴圈該在哪一層排查。
+- [[reliable-structured-json-output-tool-use]]:第一道防線 Pydantic 式格式校驗的完整做法。
+- [[pddl-instruct-llm-planning]]:同樣以形式化邏輯加外部驗證器約束 LLM。
+
+---
+
 ## 來源
 
 - wow(YouTube),〈AI Agent 最大的缺陷:它沒有「世界地圖」|Frank Coyle〉(2026-07-31,約 19 分鐘):<https://youtu.be/qnIlKvW00Sk>

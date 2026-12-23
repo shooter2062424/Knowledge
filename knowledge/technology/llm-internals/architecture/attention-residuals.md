@@ -246,6 +246,14 @@ post-norm 梯度不穩 → **pre-norm 解決** → 但殘差變成單純累加�
 
 ---
 
+## 相關筆記
+
+- [[pre-norm-vs-post-norm-transformer]]:本篇所解問題的前一章:殘差與正規化的位置。
+- [[multi-head-attention-explained]]:先看懂序列方向的注意力,再看深度方向。
+- [[kv-cache]]:另一條受記憶體頻寬限制的效率路線。
+- [[open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind]]:2026 開源模型注意力結構的其他變化。
+- [[looped-transformers-universal-transformer-latent-reasoning-caleb]]:同樣重新思考網路深度的組織方式。
+
 ## 來源
 
 - [YouTube:An Insanely Elegant LLM Architecture Breakthrough Just Dropped(bycloud)](https://youtu.be/iw1VF8HOCrk)(2026-05-18,約 14 分鐘)

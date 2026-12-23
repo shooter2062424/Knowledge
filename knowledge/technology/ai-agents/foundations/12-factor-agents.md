@@ -91,11 +91,13 @@ export async function agentLoop(thread: Thread): Promise<Thread> {
 
 ---
 
-## 3. 與其他筆記的關聯
+## 相關筆記
 
-- **Factor 2/3/9(掌握 prompt、上下文、壓縮錯誤)** 與 [[claude-md-12-rules]] 的「token 預算」「先讀懂周邊程式碼」同源。
-- **Factor 1/4(工具呼叫=結構化輸出)** 正是 [[ai-harness-explained]] 中「harness = 模型權重以外的一切」的具體展開。
-- **Factor 10(小型聚焦代理)** 是 [[nexus-time-series]] 多代理拆分設計的理論依據。
+- [[claude-md-12-rules]]:Factor 2/3/9(prompt、上下文、壓縮錯誤)與其 token 預算、先讀周邊程式碼同源。
+- [[ai-harness-explained]]:Factor 1/4(工具呼叫即結構化輸出)是「模型權重以外的一切」的具體展開。
+- [[nexus-time-series]]:Factor 10(小型聚焦代理)是其多代理拆分設計的理論依據。
+- [[reliable-structured-json-output-tool-use]]:讓工具呼叫的結構化輸出可靠的做法。
+- [[five-agent-patterns]]:生產級系統常用的控制流模式,可與十二原則並讀。
 
 > 一句話總結作者的設計哲學:**從代理建構中擷取小型、模組化的概念,嵌入既有產品**——這能讓沒有 AI 背景的一般工程師也用得上,並避開「全盤採用框架後卡在最後 20%」的陷阱。
 

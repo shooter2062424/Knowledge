@@ -371,6 +371,14 @@ flowchart LR
 > ⚠️⚠️ **非投資建議。本文涉及地緣政治與戰爭,所列數字多為估算或單方統計,
 > 請勿據此形成任何投資決策或政治判斷。**
 
+## 相關筆記
+
+- [[capital-flows-1990s-crisis-chain-mexico-asia-russia]]:俄羅斯 1998 年違約的前史。
+- [[government-debt-five-ways-out-financial-repression-xiaolin]]:戰時財政缺口可走的出路框架。
+- [[oil-price-pass-through-inflation-checklist]]:油價衝擊如何傳導到通膨。
+- [[us-stocks-five-risks-2026q4-hike-treasury-midterm]]:地緣風險在市場風險清單中的位置。
+- [[us-tariff-ieepa-struck-down-refunds-and-section-301]]:另一個地緣政治政策影響經濟的案例。
+
 ---
 
 ## 來源

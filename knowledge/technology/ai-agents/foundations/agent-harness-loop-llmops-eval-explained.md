@@ -101,7 +101,7 @@ flowchart LR
 
 - **當「熱詞翻譯機」**:下次看到 harness / loop / LLM Ops / eval / tracing / RAG / skills,回到這張圖對號入座——**skills = procedural memory 的文字檔;loop = harness 裡管「何時停」的部分;eval+tracing = 給 harness 做健檢的 LLM Ops**。全部是為了馴服同一匹馬。
 - **設計記憶就想「三種記憶 + 一個蒸餾閘門」**:即時對話存 episodic(SQL 查近期)、耐久事實存 semantic(RAG 查語意);量大時用 **summarizer agent(可用便宜模型)** 定期把對話蒸餾成事實,別把全部塞進 context。呼應本庫 [[markdown-agent-memory]]、[[is-graphrag-needed-rag-variants-comparison]](檢索方式看任務、別一律 RAG)。
-- **loop 一定要有「明確結束情境」**:讓 agent 規劃時先跟你確認收尾點(自動執行 vs 只回報名單);並善用 **hook/通知**(如 Claude Code 待授權就推播),避免 agent 卡住空耗——這正是 [[loop-engineering-when-and-how-gary-chen.md|Loop Engineering 實務]] 講的 hard stop + human-in-the-loop 的具體落地。
+- **loop 一定要有「明確結束情境」**:讓 agent 規劃時先跟你確認收尾點(自動執行 vs 只回報名單);並善用 **hook/通知**(如 Claude Code 待授權就推播),避免 agent 卡住空耗——這正是 [[loop-engineering-when-and-how-gary-chen|Loop Engineering 實務]] 講的 hard stop + human-in-the-loop 的具體落地。
 - **上生產前先接 tracing + eval**:用 LangFuse/LangSmith 追每次 run 的延遲/token/工具次數,拿 LLM-as-judge + 指標做健檢,再迭代 prompt/模型/檢索參數。對照 [[agent-trace-analysis-with-ai]](讓 agent 讀 trace、人把持品味)。
 - **省成本的直覺**:不是每個問題都要大檢索(模型已知的常識就別 retrieve)、蒸餾用便宜模型、eval 抓出「延遲/token 異常」的 run——這些都是把帳單壓下來的實務點。
 

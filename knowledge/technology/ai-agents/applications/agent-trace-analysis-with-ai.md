@@ -70,6 +70,14 @@ flowchart TB
 > 2026 的趨勢是「**trace 分析 → 問題定義 → 修復 → 驗證**」整個迴圈被 agent 接管,但**每一環都保留人類審核關卡**——
 > 成功關鍵不是選哪個工具,而是「**明確保留人類品味的位置**」。
 
+## 相關筆記
+
+- [[agent-streaming-format-design]]:trace 來自哪裡:事件序列的格式與儲存。
+- [[agentic-harness-engineering-observability-evolution]]:可觀測性是讓 harness 自我改進的瓶頸。
+- [[harness-engineering-evolution]]:trace 分析結果回饋到哪一層。
+- [[grpo-vs-gepa]]:用 rollout 軌跡學習的兩種訊號。
+- [[long-running-agents-goal-evaluation]]:評估設計是長跑 agent 的關鍵。
+
 ---
 
 ## 來源

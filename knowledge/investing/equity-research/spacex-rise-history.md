@@ -99,6 +99,13 @@ flowchart LR
 - **可遷移的方法論**:白痴指數、五步工作法(質疑要求→刪除→簡化→加快→自動化)、「聽道理但要數據證明」的決策文化——對任何製造/工程組織都有參考價值。
 - 與本庫互補:[[spacex-ipo-musk-jpmorgan]](Musk 在 JP Morgan 談 IPO 與太空 AI 算力/晶片瓶頸)是「未來願景」,本篇是「如何走到今天 + 商業模式」;另對照 gooaye 記憶層的「衛星算力 / 低軌衛星 / Neo Cloud」題材。
 
+## 相關筆記
+
+- [[spacex-ipo-musk-jpmorgan]]:Musk 談上市時點與太空 AI 算力,是本篇歷史的下一章。
+- [[tesla-earnings-fsd-chip-spacex-four-quadrant]]:馬斯克體系內特斯拉、晶片與 SpaceX 的關聯。
+- [[tesla-q2-2026-capex-shock-vs-narrative]]:同一創辦人的另一家公司,看資本開支與敘事的拉扯。
+- [[ai-capital-web-factions-and-mutual-binding]]:AI 資本圈的派系與捆綁,有助理解太空算力的資金來源。
+
 ---
 
 ## 來源

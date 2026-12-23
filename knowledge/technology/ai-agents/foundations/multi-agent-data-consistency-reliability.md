@@ -414,6 +414,16 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[reliable-structured-json-output-tool-use]]:節點寫回前格式校驗與帶錯重試的做法。
+- [[single-agent-plus-skills-vs-multi-agent-gary-chen]]:先判斷是否真的需要多 agent。
+- [[eight-multi-agent-orchestration-patterns-orca-flow-stage]]:各種編排拓樸下的資料流向。
+- [[agent-trace-analysis-with-ai]]:用 trace 追查數字在哪一站走樣。
+- [[graph-engineering-node-edge-state]]:共享狀態與依賴圖的設計方法。
+
+---
+
 ## 來源
 
 - [多Agent系统数据一致性与高可靠协同架构设计 — 白白说大模型](https://www.youtube.com/watch?v=MWNuu9m93dk)(2026-09-15,約 12.4 分鐘。⚠️ 作者於說明欄推廣自家公眾號配套教程)

@@ -73,6 +73,14 @@ flowchart LR
 - **觀念校準**:RL agent「沒有內在動機、被寫死去最大化獎勵」——所以**獎勵函數的設計(reward shaping)決定了它學到什麼**;reward 設不好(如沒處理 SL/TP 同觸、沒考慮交易成本/滑價),學出來的策略會在實盤崩掉。
 - ⚠️ 再次提醒:**外匯/槓桿交易風險高,RL bot 在樣本外尚且不穩,切勿據此實盤;非投資建議。**
 
+## 相關筆記
+
+- [[ai-algo-trading-claude-jesse]]:AI 演算法交易的重點在驗證流程,正好對應本篇的樣本外失效。
+- [[trading-math-expectancy-variance-risk]]:期望值、變異與風險,是設計 reward 前要懂的數學。
+- [[positive-expectancy-rule-hunting-mark-yang]]:先確認規則有正期望值,再談執行與最佳化。
+- [[supertrend-kd-ema200-filter-strategy]]:用固定指標寫成的規則型策略,可當 RL 的對照基準。
+- [[humbled-trader-claude-tradingview-pipeline]]:另一條路線:用 AI 自動化既有交易 SOP,而非讓它自己學策略。
+
 ---
 
 ## 來源

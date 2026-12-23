@@ -292,6 +292,14 @@ torch.save(model.state_dict(), "mnist.pt")            # 之後用 load_state_dic
 
 ---
 
+## 相關筆記
+
+- [[multi-head-attention-explained]]:同作者接續講解注意力頭。
+- [[token-vs-embedding-llm-and-rag]]:模型輸入的 token 與 embedding 分工。
+- [[microgpt-karpathy]]:不靠框架從零實作 GPT 的對照版本。
+- [[llm-explained-3blue1brown]]:不含程式的直覺入門。
+- [[ml-ten-core-concepts-guide]]:訓練時會遇到的機器學習核心概念。
+
 ## 來源
 
 - YouTube(程序员老王,皆無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕):

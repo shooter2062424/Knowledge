@@ -398,6 +398,16 @@ def with_memory(request, memory_client, model_client, timeout_s: float = 0.2):
 
 ---
 
+## 相關筆記
+
+- [[mem0-memory-architecture-teardown]]:同賽道記憶層的儲存與抽取管線拆解。
+- [[agent-memory-eight-strategies-window-to-memoryos]]:各種記憶策略的全貌,定位 Supermemory 的做法。
+- [[agent-long-term-memory-layered-design-baibai]]:長期記憶分層與遺忘機制的設計。
+- [[memharness-memory-reconstructed-not-replayed]]:記憶是重建而非重播的另一種觀點。
+- [[claude-md-cut-82-percent-and-maintain-it]]:同樣在意上下文預算,越精簡越好。
+
+---
+
 ## 來源
 
 - [20岁辍学生做出 AI 记忆基准第一:Supermemory 怎么解决 AI 失忆? — Why QQ](https://www.youtube.com/watch?v=SHRkOI0yO4Q)(2026-09-21,約 11.6 分鐘,官方 zh-Hans 字幕)

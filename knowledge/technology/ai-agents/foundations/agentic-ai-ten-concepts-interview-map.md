@@ -124,6 +124,16 @@ flowchart LR
 2. 「怎麼避免 agent 無限迴圈或花太多錢?」— 最大步數、token/成本預算、重複行為偵測、超時(見 [[claude-task-budgets-advisory-token-countdown]])。
 3. 「護欄和 evals 差在哪?」— 護欄是**執行期**攔截,evals 是**離線/持續**量測;兩者要互相餵(eval 找到的失敗模式變成新護欄)。
 
+## 相關筆記
+
+- [[agent-harness-loop-llmops-eval-explained]]:harness、loop、eval、可觀測性的完整說明。
+- [[production-agent-engineer-skills-2026]]:同為面試與生產能力地圖,附標準答案方向。
+- [[ai-concepts-layered-map-baibai]]:用分層框架整理同一批名詞。
+- [[claude-task-budgets-advisory-token-countdown]]:防止 agent 超支的預算機制細節。
+- [[harness-loop-graph-troubleshooting-map]]:把這些概念轉成排障工單。
+
+---
+
 ## 來源
 
 - 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`10 Must Know Concepts for Agentic AI Interview.pdf`(作者 Anjana「AI & Tech」@aiwithanju;社群引流型素材)。

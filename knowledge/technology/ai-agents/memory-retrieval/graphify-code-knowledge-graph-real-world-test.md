@@ -292,6 +292,16 @@ graphify install
 
 ---
 
+## 相關筆記
+
+- [[codebase-memory-treesitter-knowledge-graph-mcp]]:同類程式碼知識圖譜的論文數據,適合對照本次實測。
+- [[codebase-memory-vs-codegraph-two-routes]]:兩條程式碼圖譜路線與 token 節省數字該怎麼讀。
+- [[grep-vs-vector-agentic-search]]:agent 檢索中 grep 基線到底有多強。
+- [[understand-anything-vs-graphify]]:Graphify 與另一套 codebase 知識圖工具的比較。
+- [[tree-sitter]]:Graphify 確定性解析所依賴的底層引擎。
+
+---
+
 ## 來源
 
 - wow(YouTube),〈AI Coding 的最後一道牆:我用 10 萬 Star 開源知識圖譜挑戰真實軟體系統〉(2026-07-28,18:52):<https://www.youtube.com/watch?v=luN-yydHpYY>

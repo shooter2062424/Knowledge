@@ -88,6 +88,16 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[context-engineering-processing-vs-thinking]]:瓶頸在於有沒有想清楚意圖。
+- [[dhh-16-threads-bottleneck-migration]]:寫程式近乎免費後,瓶頸往哪裡移。
+- [[ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq]]:AI 寫碼讓程式庫變脆弱的實證討論。
+- [[harness-engineering-evolution]]:開源多模型 coding agent 背後的工程演進。
+- [[claude-throttling-opus-4-7]]:算力成本壓力如何影響使用體驗。
+
+---
+
 ## 來源
 
 - YouTube:[AI 编程的三个致命错觉 | OpenCode | Dax Raad(Best Partners TV)](https://youtu.be/z2GFDO4HrZY)(原訪談 [1VqKUrxR2C8](https://www.youtube.com/watch?v=1VqKUrxR2C8))。

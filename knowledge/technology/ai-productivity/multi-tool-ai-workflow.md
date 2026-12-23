@@ -63,6 +63,16 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[model-agnostic-ai-workflow]]:不跟單一模型綁定的延伸觀點。
+- [[model-routing-compute-allocation]]:分流判斷在 token 成本上的量化效果。
+- [[three-valuable-ai-skills]]:本文是「AI 調度力」的擴充版。
+- [[claude-cowork-vs-chat-four-questions]]:兩類工具之間怎麼選的判斷題。
+- [[enterprise-ai-adoption-race]]:業務流程中的資料、權限與責任。
+
+---
+
 ## 來源
 
 - [YouTube:如果你還在靠一個最強 AI 做萬能打雜工(Gary Chen)](https://youtu.be/QHHTcYBEIEo)

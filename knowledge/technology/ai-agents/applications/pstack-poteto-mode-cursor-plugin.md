@@ -215,7 +215,15 @@ Gary 的結論:兩者互補(Lauren 本人也這樣說),**一般人建議先從 M
 
 ---
 
-- 相關:[[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]](同一位 Lauren 的演講〈All Code Is Slop〉整理:每次糾正變成確定性檢查、禁用難用 API)
+## 相關筆記
+
+- [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]]:同一位 Lauren 的演講,談把每次糾正變成確定性檢查。
+- [[agent-verification-before-scale-lauren-tan-reaction]]:先能驗證才放大並行的討論。
+- [[superpowers-vs-matt-skills-strong-model]]:同為 skill 包,比較流程步驟與驗證證據的取捨。
+- [[matt-pocock-skills-teardown]]:極短 skill 的另一種設計取向。
+- [[always-on-agent-grok-bot-lee-robinson]]:同為 Cursor 團隊的 agent 實務,pstack 也有對接 Grok Bot 的 skill。
+
+---
 
 ## 來源
 

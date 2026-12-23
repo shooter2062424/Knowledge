@@ -67,6 +67,13 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[12-factor-agents]]:角色定義與上下文管理的工程原則,對應本篇可遷移原則。
+- [[five-agent-patterns]]:四代理分工可對照常見的生產級 Agent 模式。
+- [[task-decomposition-agentic-workflow]]:把預測流程拆成子任務的做法。
+- [[multi-agent-data-consistency-reliability]]:多代理串接時誤差與數字一致性的風險。
+
 ## 來源
 
 - [ai-coding.wiselychen.com:Nexus 多代理時間序列預測解讀](https://ai-coding.wiselychen.com/nexus-google-time-series-forecasting-multi-agent/)

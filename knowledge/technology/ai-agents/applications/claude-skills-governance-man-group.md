@@ -82,7 +82,13 @@ flowchart TD
 
 **規模:** Man Group 約 1,700 人,其中 **750 人** 在用 Claude Code(開發者、quant、人資、財務全departments);**100+ 個受治理 skill + 至少同等數量的 community skill**。願景:**一群(swarm)agent 善用這些 skill 去尋找新投資機會。**
 
-> 與本 repo 關聯:這是 [[markdown-agent-memory]]「組織情境/程序記憶」與 [[ai-harness-explained]]「harness=模型權重以外的一切」在 **企業級** 的真實落地;治理良好的 skill 庫,本質就是 [[12-factor-agents]] 強調的「掌握 prompt/上下文/控制流」的組織版。
+## 相關筆記
+
+- [[markdown-agent-memory]]:本文是「組織情境/程序記憶」的企業級落地。
+- [[ai-harness-explained]]:共用 skill 庫正是「模型權重以外的一切」在公司層級的樣子。
+- [[12-factor-agents]]:治理良好的 skill 庫,等於「掌握 prompt、上下文與控制流」的組織版。
+- [[building-claude-skills]]:單一 skill 的製作與維護方法,是治理的前提。
+- [[skill-evaluation-four-layer-checklist-google-qq]]:上架共用市集前,如何用對照實驗確認 skill 真的有效。
 
 ---
 

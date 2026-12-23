@@ -143,6 +143,14 @@ change: rel21-xxx-feature            # 一個 6G 功能 = 一個 change
 
 ---
 
+## 相關筆記
+
+- [[multi-spec-roundtrip-experiment-python-sim]]:本篇設想的 Python 模擬實測。
+- [[5g-nr-to-6g-modem-spec-to-code-flow]]:3GPP 規格如何變成 modem 程式。
+- [[spec-code-flow-overview-greenfield-brownfield]]:單一規格情境的基礎流程。
+- [[code-to-spec-reverse-engineering-legacy-codebase]]:從既有程式反推規格。
+- [[cpp-large-codebase-stability-toolbox]]:大型 C/C++ code 演進時的穩定工具。
+
 ## 來源
 
 - [TS 38.331 附錄 A.4 擴充規則(itecspec 鏡像)](https://itecspec.com/spec/3gpp-38-331-a-4-extension-of-the-pdu-specifications)

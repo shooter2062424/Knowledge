@@ -130,7 +130,14 @@ Celsius 依第三節補正後,從「一人象徵性買」升級為「多人同�
 - **倖存者偏差**:內部人買股之後大漲的案例常被傳頌,買了之後照跌的(Intel、Nike)較少被提。作者主動舉反例,值得肯定。
 - **作者持倉**:SoFi 與 Grab 段落是持有者觀點,反面論點雖有列出,仍要打折看。
 - 作者對 SoFi 的「40% 成長配 30 倍本益比」是粗估。CEG 的 $443 合理價依賴公司指引與作者自設的成長率。
-- 相關:[[coreweave-neocloud-debt-stress]](同作者認為「算力的盡頭是電力」,偏好 CEG)。
+
+## 相關筆記
+
+- [[coreweave-neocloud-debt-stress]]:同作者認為「算力的盡頭是電力」,偏好 CEG。
+- [[nubank-brazil-election-selloff-and-sofi-q3-2026-nick]]:本篇公司之一 SoFi 的 2026 年第三季追蹤。
+- [[target-prices-institutional-secrets]]:另一種常被高估的市場訊號:法人目標價。
+- [[ai-agent-skill-stock-research-workflow]]:用 AI 讀財報與做估值時的查核方法。
+- [[memory-50-year-cycle-three-signals]]:同樣在找可驗證訊號,並實測哪些真的能預警。
 
 ---
 

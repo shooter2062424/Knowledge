@@ -52,7 +52,7 @@ flowchart LR
 | 10/6 第一步、11/16 全證完,約六週([1:57](https://www.youtube.com/watch?v=q6SFeJqgkaQ&t=107s)) | 短文時間線 10/6 與 11/16,共 41 天 | ✅ 已核實 |
 | 「陶哲軒說 2050」時這條路已走九天([2:06](https://www.youtube.com/watch?v=q6SFeJqgkaQ&t=116s)) | 需要 Numberphile 原片日期;我沒讀 | 未能核實 |
 | 質數定理、78,498 個質數([3:02–3:31](https://www.youtube.com/watch?v=q6SFeJqgkaQ&t=172s)) | 一般數學常識:π(10⁶)=78,498 | ✅ 常識(未另查來源);⚠️ 影片說「高斯約十五歲猜到、1896 年證出」未讀一手 |
-| 電腦已檢查前 **10 兆**個例子([5:28](https://www.youtube.com/watch?v=q6SFeJqgkaQ&t=328s)) | Clay 頁:「checked for the first 10,000,000,000,000 solutions」 | ✅ 已核實 |
+| 電腦已檢查前 **10 兆**個例子([5:28](https://www.youtube.com/watch?v=q6SFeJqgkaQ&t=318s)) | Clay 頁:「checked for the first 10,000,000,000,000 solutions」 | ✅ 已核實 |
 | 2018 年 Atiyah 發表證明、數學界不接受([5:41](https://www.youtube.com/watch?v=q6SFeJqgkaQ&t=331s)) | 我沒讀一手 | 未能核實(廣為人知,但本次未查) |
 | 十月 OpenAI 證出「準黎曼猜想」,陶哲軒稱五十年最大進展([5:58](https://www.youtube.com/watch?v=q6SFeJqgkaQ&t=348s)) | Scientific American 只說十月出現「第一道裂縫」,**沒提「準黎曼猜想」,也沒提陶哲軒評語** | 未能核實 |
 | 「重數」「鏈」「√X」:Claude 建議鏈長 √X([8:02–8:25](https://www.youtube.com/watch?v=q6SFeJqgkaQ&t=472s)) | 短文:chaining theta lifts,對長度 X 的 von Mangoldt 和,**Claude 建議的 theta lift 鏈長度是 √X**,「And yet, what else could it be?」 | ✅ 已核實;📝 影片只說「鏈」,原文精確是 **theta lifts 的鏈**,每一環模仿「重數」 |
@@ -73,14 +73,14 @@ flowchart LR
 | 影片說法 | 一手來源 | 判定 |
 |---|---|---|
 | 175,187 個模組、約 1,700 萬行([0:38](https://www.youtube.com/watch?v=o2U-s57RZso&t=28s)、[4:46](https://www.youtube.com/watch?v=o2U-s57RZso&t=276s)) | MIT 頁:175,187 個模組編譯通過;Lean 聲明約 17 million lines | ✅ 已核實 |
-| 最終五個主要定理只依賴三個標準公理([7:50](https://www.youtube.com/watch?v=o2U-s57RZso&t=470s)) | MIT 頁:`#print axioms` 只顯示 `propext`、`Classical.choice`、`Quot.sound`;**頁內寫「全部五個定理與挑戰檔相符」** | ✅ 已核實 |
-| 獨立檢查器含 Rust 的 Nanoda、Conleach、LinsLin([8:05](https://www.youtube.com/watch?v=o2U-s57RZso&t=485s)) | MIT 頁列 nanoda(接受,27 分 42 秒,80 執行緒)、con-leche、con-ron、lean4lean。Whisper 的「Conleach」=**con-leche**,「LinsLin」疑為 **con-ron**(推定) | ✅(名稱已校正) |
-| 檢查 Mathlib 既有黎曼猜想定義是否與定理一致([8:10](https://www.youtube.com/watch?v=o2U-s57RZso&t=490s)) | Lean 聲明:另建只匯入 Mathlib 的檔案,以 `comparator` 與 `con-leche --compare` 比對 | ✅ 已核實 |
-| MIT Sutherland 公開驗證日誌([8:24](https://www.youtube.com/watch?v=o2U-s57RZso&t=514s)) | MIT 頁即是 Sutherland 的檢查彙整頁 | ✅ 已核實 |
+| 最終五個主要定理只依賴三個標準公理([7:50](https://www.youtube.com/watch?v=o2U-s57RZso&t=460s)) | MIT 頁:`#print axioms` 只顯示 `propext`、`Classical.choice`、`Quot.sound`;**頁內寫「全部五個定理與挑戰檔相符」** | ✅ 已核實 |
+| 獨立檢查器含 Rust 的 Nanoda、Conleach、LinsLin([8:05](https://www.youtube.com/watch?v=o2U-s57RZso&t=475s)) | MIT 頁列 nanoda(接受,27 分 42 秒,80 執行緒)、con-leche、con-ron、lean4lean。Whisper 的「Conleach」=**con-leche**,「LinsLin」疑為 **con-ron**(推定) | ✅(名稱已校正) |
+| 檢查 Mathlib 既有黎曼猜想定義是否與定理一致([8:10](https://www.youtube.com/watch?v=o2U-s57RZso&t=480s)) | Lean 聲明:另建只匯入 Mathlib 的檔案,以 `comparator` 與 `con-leche --compare` 比對 | ✅ 已核實 |
+| MIT Sutherland 公開驗證日誌([8:24](https://www.youtube.com/watch?v=o2U-s57RZso&t=494s)) | MIT 頁即是 Sutherland 的檢查彙整頁 | ✅ 已核實 |
 | Waterloo 的 Michael Rubinstein 公布獨立檢查結果與 **164 頁**工作稿,主部等式 M 部分直接引用 Lean([8:28、9:01](https://www.youtube.com/watch?v=o2U-s57RZso&t=531s)) | 搜尋與已讀來源**都沒找到** | **未能核實** |
 | 陶哲軒 **11/20** 部落格討論三項 AI 數學突破(三維 Euler 有限時間爆破、Navier–Stokes、GRH),且「沒有替他背書」([6:09](https://www.youtube.com/watch?v=o2U-s57RZso&t=359s)) | 搜尋沒取回該文;我另查到 9 月 Navier–Stokes 風波中陶哲軒的態度(憂心驗證跟不上),但不是這篇 | **未能核實**;「沒有背書」的立場與九月態度一致,僅屬推測 |
 | Alpöge 說最後 Claude「飛了起來,跳起舞,閃閃發亮」([3:16](https://www.youtube.com/watch?v=o2U-s57RZso&t=186s)) | 短文:「Claude flew, and danced, and sparkled near that finish line」 | ✅ 已核實 |
-| 關鍵思路:函數域的 Stepanov 方法連到 theta lifts([3:38](https://www.youtube.com/watch?v=o2U-s57RZso&t=218s)) | 短文:descendant of Stepanov's argument(函數域上解黎曼),multiplicity 對應整數上「微分」,以 theta lift 鏈模仿 | ✅ 已核實 |
+| 關鍵思路:函數域的 Stepanov 方法連到 theta lifts([3:38](https://www.youtube.com/watch?v=o2U-s57RZso&t=208s)) | 短文:descendant of Stepanov's argument(函數域上解黎曼),multiplicity 對應整數上「微分」,以 theta lift 鏈模仿 | ✅ 已核實 |
 | 「先把黎曼猜想轉成素數加權和估計,再構造 φ 核、格結構」([4:09](https://www.youtube.com/watch?v=o2U-s57RZso&t=239s)) | 短文第 20 步前有 Λ(von Mangoldt)和 `∑Λ(n)(X/n−1)+…` 的步驟(第 5 步);「φ 核、格」我沒在短文找到明確對應 | 部分 ✅;「φ 核」未能核實 |
 | 克雷規則:發表後至少兩年且被普遍接受,才進入評審([10:53](https://www.youtube.com/watch?v=o2U-s57RZso&t=643s)) | 同上,Aaronson 留言引述 | ⚠️ 二手,未讀 Clay 規則頁 |
 

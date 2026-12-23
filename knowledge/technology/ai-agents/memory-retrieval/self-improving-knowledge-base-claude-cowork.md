@@ -262,6 +262,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[llm-wiki-karpathy]]:本片做法的理論來源,讓 LLM 增量維護知識庫。
+- [[project-cairn-experience-to-knowledge-skill]]:把做過的事沉澱成知識,與本架構互補。
+- [[markdown-agent-memory]]:用純 Markdown 當記憶層的取捨。
+- [[obsidian-claude-code-cross-project-vault-agentcrew]]:跨專案知識庫讓 AI 讀寫的另一種實作。
+- [[kepano-obsidian-vault-format-and-team-rollout-plan]]:人工維護端的 vault 格式設計,可作對照。
+
+---
+
 ## 來源
 
 - Systems Made Better(YouTube),〈Build A Claude Knowledge Base That Self-Improves!〉(2026-05-23,約 36 分鐘):<https://youtu.be/ib74sLgjIBM>

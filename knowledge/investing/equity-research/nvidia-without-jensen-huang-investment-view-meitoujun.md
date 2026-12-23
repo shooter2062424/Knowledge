@@ -37,18 +37,18 @@ flowchart TD
 ## 二、影片內容(含時間)
 
 - [0:00](https://www.youtube.com/watch?v=wcx2A_31VcU&t=0s) 作者休假兩週返回,不談離職的個人作風或政治陰謀,只談投資角度:沒有他還值得投資嗎、像沒有賈伯斯的蘋果一樣還會漲嗎、他會不會回來
-- [1:35](https://www.youtube.com/watch?v=wcx2A_31VcU&t=95s) 回顧 33 年:1995 年 NV1 失敗幾乎破產 → 黃仁勳主張放棄封閉架構、擁抱微軟標準,與共同創辦人普里姆(Priem)決裂 → 1997 年 Riva 128 救活公司
-- [3:47](https://www.youtube.com/watch?v=wcx2A_31VcU&t=227s) 管理風格:每天工作約 14 小時、公開檢討失敗,被員工視為「最愛罵人的 CEO」
+- [1:35](https://www.youtube.com/watch?v=wcx2A_31VcU&t=85s) 回顧 33 年:1995 年 NV1 失敗幾乎破產 → 黃仁勳主張放棄封閉架構、擁抱微軟標準,與共同創辦人普里姆(Priem)決裂 → 1997 年 Riva 128 救活公司
+- [3:47](https://www.youtube.com/watch?v=wcx2A_31VcU&t=217s) 管理風格:每天工作約 14 小時、公開檢討失敗,被員工視為「最愛罵人的 CEO」
 - [5:02](https://www.youtube.com/watch?v=wcx2A_31VcU&t=292s) 2000 年代 CPU 內建顯示核心威脅 GPU;2006 年推 CUDA,被華爾街與股東質疑十年;2012 年 AlexNet 後轉型 AI 公司
 - [9:23](https://www.youtube.com/watch?v=wcx2A_31VcU&t=553s) 對照賈伯斯 2011 年辭職後蘋果一年內漲 77%;拆成「沒問題的」與「會巨變的」(蘋果 +77% 為影片數字,未證實)
-- [10:01](https://www.youtube.com/watch?v=wcx2A_31VcU&t=601s) 沒問題的三件:產品路線到 2028 年、護城河(CUDA、NVLink)、上下游訂單與產能鎖定
-- [10:43](https://www.youtube.com/watch?v=wcx2A_31VcU&t=643s) 損失一:技術路線判斷(Vera Rubin 的液冷、機架設計 2024 年就已出現在路線圖,才有今天的產業鏈配合)
-- [12:30](https://www.youtube.com/watch?v=wcx2A_31VcU&t=750s) 損失二:創辦人的冒險魄力;職業經理人(庫克、納德拉)是在行業成熟後接手「守天下」,AI 還在「打天下」;例:循環融資與 OpenAI 兜底
+- [10:01](https://www.youtube.com/watch?v=wcx2A_31VcU&t=591s) 沒問題的三件:產品路線到 2028 年、護城河(CUDA、NVLink)、上下游訂單與產能鎖定
+- [10:43](https://www.youtube.com/watch?v=wcx2A_31VcU&t=633s) 損失一:技術路線判斷(Vera Rubin 的液冷、機架設計 2024 年就已出現在路線圖,才有今天的產業鏈配合)
+- [12:30](https://www.youtube.com/watch?v=wcx2A_31VcU&t=740s) 損失二:創辦人的冒險魄力;職業經理人(庫克、納德拉)是在行業成熟後接手「守天下」,AI 還在「打天下」;例:循環融資與 OpenAI 兜底
 - [14:36](https://www.youtube.com/watch?v=wcx2A_31VcU&t=866s) 損失三:關係網;對內威望(核心高管少有出走)、對外與供應商、客戶、政府的「握手交易」,引馬斯克的說法(馬斯克說法未證實)
-- [16:38](https://www.youtube.com/watch?v=wcx2A_31VcU&t=998s) 損失四:市場信任與估值;「中庸」與靈活應變,比喻「投資的是航行風浪中的巨輪,要的是船長」
-- [20:25](https://www.youtube.com/watch?v=wcx2A_31VcU&t=1225s) 結論:短期財報仍好看,長期增量價值受損;現在 12、13 倍本益比便宜,但這種便宜可能成常態;作者已砍一半倉位,可能繼續減(12、13 倍本益比未證實)
-- [22:46](https://www.youtube.com/watch?v=wcx2A_31VcU&t=1366s) 一線生機:大股東公開希望董事會請他回來,程序上可透過股東大會施壓;作者不把決策押在這個小機率事件(大股東公開表態未證實)
-- [23:30](https://www.youtube.com/watch?v=wcx2A_31VcU&t=1410s) 提到 AMD 可能受益,詳細邏輯在自家付費影片(略)
+- [16:38](https://www.youtube.com/watch?v=wcx2A_31VcU&t=988s) 損失四:市場信任與估值;「中庸」與靈活應變,比喻「投資的是航行風浪中的巨輪,要的是船長」
+- [20:25](https://www.youtube.com/watch?v=wcx2A_31VcU&t=1215s) 結論:短期財報仍好看,長期增量價值受損;現在 12、13 倍本益比便宜,但這種便宜可能成常態;作者已砍一半倉位,可能繼續減(12、13 倍本益比未證實)
+- [22:46](https://www.youtube.com/watch?v=wcx2A_31VcU&t=1356s) 一線生機:大股東公開希望董事會請他回來,程序上可透過股東大會施壓;作者不把決策押在這個小機率事件(大股東公開表態未證實)
+- [23:30](https://www.youtube.com/watch?v=wcx2A_31VcU&t=1400s) 提到 AMD 可能受益,詳細邏輯在自家付費影片(略)
 
 ## 三、事件事實(8-K 與媒體)
 

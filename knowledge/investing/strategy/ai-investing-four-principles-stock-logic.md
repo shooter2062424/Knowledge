@@ -417,6 +417,14 @@ flowchart TB
 17. **總結**:宏觀沒大風險、**到處都是確定性的機會**;**存量邏輯只是交易邏輯,AI 需求不是問題,問題是價格**。方法就兩點:①不要掉進跟著邏輯來回變的陷阱 ②找能穿越週期持續分享紅利的好公司。
 18. **⚠️ 埋伏先驅者是「埋伏邏輯」不是「投資邏輯」** —— 時間不知道、是誰不清楚,「這對它現在的股價來說不重要」。
 
+## 相關筆記
+
+- [[us-stocks-h2-2026-outlook-stock-vs-flow-ai]]:同作者「存量邏輯 vs 增量邏輯」的宏觀版本。
+- [[ai-adoption-electricity-revolution-analogy]]:組織架構創新才是關鍵的歷史類比。
+- [[ai-monetization-reality-enterprise-agents-cloud-analogy-meitoujun-20261220]]:企業 Agent 變現現況與兩道阻力的後續追蹤。
+- [[pltr-earnings-growth-ceiling-and-valuation-digestion]]:「問題是價格」在 PLTR 上的實例。
+- [[microsoft-fy26q1-three-doubts-resolved]]:大科技能否持續受益的個股檢驗。
+
 ---
 
 ## 來源

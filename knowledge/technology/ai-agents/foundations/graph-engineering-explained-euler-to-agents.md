@@ -221,6 +221,16 @@ deep research 兩者都成立(子題彼此獨立、每個都要讀大量網頁);
 
 ---
 
+## 相關筆記
+
+- [[graph-engineering-node-edge-state]]:用節點、邊、狀態畫出分工與驗收的實作面。
+- [[loop-vs-graph-debate-engineering-view]]:loop 與 graph 的關係與升級判準。
+- [[claude-dynamic-workflows]]:本片 deep research 範例背後的 workflow 機制。
+- [[eight-multi-agent-orchestration-patterns-orca-flow-stage]]:多 agent 圖的常見拓樸。
+- [[codex-multi-agent-v2-graph-engineering]]:Codex 上的動態派生與調度實例。
+
+---
+
 ## 來源
 
 - Caleb Writes Code(YouTube),〈Graph Engineering explained in 8min..〉(2026-07-30,約 8 分半):<https://youtu.be/mBePcvqLX88>

@@ -4,10 +4,6 @@
 **來源影片:** YouTube〈Omarchy 4:下一个IDE,可能是一个操作系统〉(Why QQ / 為什麼叫 QQ,2026-09-03,約 8.9 分鐘,**官方 zh-Hans 字幕**)
 **整理日期:** 2026-09-04
 
-> 📎 相關筆記:[[herdr-terminal-runtime-agent-to-agent]](Omarchy 用來追蹤 Agent 狀態的 Rust 多工器)、
-> [[ai-operating-system-aios]](把 Agent 當 OS 抽象層的另一條路線)、
-> [[token-saving-three-moves-context-control]](本文 §3 的用量面板要解的就是這個問題)
-
 ---
 
 ## 0. 一句話總結
@@ -217,6 +213,16 @@ Omarchy 反過來:**宿主直接給 Agent 留了座位**,九個候選競爭上�
 ### ⚠️ 一處時間點修正
 
 影片(2026-09-03)以「刚发布」描述 Quattro,實際 **v4.0.0 於 2026-08-14 發布**。
+
+---
+
+## 相關筆記
+
+- [[herdr-terminal-runtime-agent-to-agent]]:Omarchy 用來追蹤 agent 狀態的 Rust 多工器。
+- [[ai-operating-system-aios]]:把 agent 當作業系統抽象層的另一條路線。
+- [[token-saving-three-moves-context-control]]:本文第 3 節用量面板要解的就是這個問題。
+- [[ai-quota-management-five-stage-reading-map-agentcrew]]:多家 agent 額度的監控與調度。
+- [[t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist]]:在工具層做 agent 入口與多機管理的對照。
 
 ---
 

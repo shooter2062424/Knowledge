@@ -116,6 +116,14 @@ CrowdStrike、Palo Alto、Fortinet 也是 AI 時代必備基礎設施。但其�
 > 純席位制、只會喊 AI 功能、收入沒兌現的會繼續被罰。AI 顛覆風險大致已被定價,軟體股整體進入「報酬風險比偏高」的時點——
 > 但別無腦看多,**它們的長期顛覆風險你也要心知肚明**。
 
+## 相關筆記
+
+- [[software-stocks-ai-token-cost-and-agent-infrastructure]]:軟體股大漲的後續邏輯:幫 AI 省 Token 與當 Agent 基礎設施。
+- [[ai-application-layer-4-trends-earnings]]:同一財報視角下的 AI 應用層趨勢。
+- [[ai-industry-shift-c-to-b-compute-decides]]:訂閱轉用量、C 端轉 B 端的產業背景。
+- [[cybersecurity-ai-agent-identity-platformization]]:Agent 用量帶動資安軟體需求的具體案例。
+- [[ai-adoption-electricity-revolution-analogy]]:從「AI 採納」角度看軟體公司的受益位置。
+
 ---
 
 ## 來源

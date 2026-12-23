@@ -126,7 +126,14 @@ Context 讓 AI 懂你,但它還要能連到真實資料才能真正執行。三�
 - **agentic 排程 > 固定排程**:能自我修錯才不會一步失敗整條停。
 - **越用越聰明**:AIOS 隨著你持續更新 context、修正 what-not-to-do、新增 skill,會變成完全屬於你的個人 AI 助理——這是一個持續維護(月、半年、一年)的長期資產。
 
-相關筆記:[[markdown-agent-memory]]、[[building-claude-skills]]、[[zero-person-ai-company]]、[[hermes-main-agent-orchestration]]、[[claude-md-12-rules]]、[[claude-dynamic-workflows]]。
+## 相關筆記
+
+- [[markdown-agent-memory]]:用 Markdown 檔保存長期 context 的做法。
+- [[building-claude-skills]]:把重複工作做成可自動觸發的 Skill。
+- [[zero-person-ai-company]]:把個人系統擴成多 agent 協作。
+- [[hermes-main-agent-orchestration]]:由主 Agent 統一調度的中樞架構。
+- [[claude-md-12-rules]]:常駐指令檔的撰寫規則。
+- [[claude-dynamic-workflows]]:何時該用動態工作流。
 
 ---
 

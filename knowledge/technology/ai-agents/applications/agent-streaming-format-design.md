@@ -103,6 +103,14 @@ messages: Annotated[list[AnyMessage], DeltaChannel(add_messages)] # 優化 O(N)
 > 用**頻道×命名空間 + 快照/增量(JSON Patch) + 存整段事件序列**主動設計;
 > 且讓**儲存格式 = 傳輸協定**,一次設計多處受用。
 
+## 相關筆記
+
+- [[agent-trace-analysis-with-ai]]:儲存下來的事件序列之後如何被分析。
+- [[agent-runtime-deepseek-harness-cordis]]:以事件日誌為核心的 agent runtime 設計。
+- [[hermes-main-agent-orchestration]]:多 SubAgent 樹狀結構是串流要呈現的對象。
+- [[long-running-agents-goal-evaluation]]:長時間執行才凸顯斷線重連與回放的需求。
+- [[function-calling-mcp-a2a]]:串流中工具呼叫與跨 agent 訊息的協定基礎。
+
 ---
 
 ## 來源

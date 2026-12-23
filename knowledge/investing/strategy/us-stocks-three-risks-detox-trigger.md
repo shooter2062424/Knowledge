@@ -68,7 +68,13 @@ flowchart LR
 - **觸發點本身重不重要?不重要**——市場只是需要一個理由冷靜(去年是中美談判破裂,事後看無決定性影響)。所以別花力氣糾結「哪個才是導火線」,而是準備好「情緒一旦扭轉」的應對。
 - **短期防禦 + 長期埋伏並行**:短期警惕過熱,長期提前布局「基礎層→應用層輪動」的受益者(Google/雲計算/軟體股);優質龍頭長期持有、用減倉或選擇權(而非清倉擇時)應對回撤。
 
-> 延伸對照:[[us-stocks-h2-2026-outlook-stock-vs-flow-ai]]、[[semiconductor-2000-bubble-vs-2026-ai]]、[[ai-application-layer-4-trends-earnings]]、[[us-stocks-rate-hike-risk-2026]](皆同作者,可互相補足宏觀拼圖)。
+## 相關筆記
+
+- [[us-stocks-h2-2026-outlook-stock-vs-flow-ai]]:同作者的下半年宏觀四變數。
+- [[semiconductor-2000-bubble-vs-2026-ai]]:半導體狂熱是否重演 2000。
+- [[ai-application-layer-4-trends-earnings]]:本篇所說「應用層輪動」的受益方向。
+- [[us-stocks-rate-hike-risk-2026]]:通膨升息這個觸發點的類股影響。
+- [[us-stocks-ai-turning-point-fomo-over-pullback]]:AI 情緒轉向信號的觀察。
 
 ---
 

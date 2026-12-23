@@ -97,6 +97,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[loop-engineering]]:正方完整介紹,建議並讀。
+- [[loop-engineering-when-and-how-gary-chen]]:實務上怎麼做、該不該用。
+- [[harness-engineering-evolution]]:Ralph 迴圈與乾淨 context 的機制背景。
+- [[loop-vs-graph-debate-engineering-view]]:另一場名詞之爭的工程視角。
+- [[claude-code-loop-types-official]]:官方對 loop 的具體定義,可檢驗名詞是否空泛。
+
+---
+
 ## 來源
 
 - 飞天闪客,〈新名词诈骗!你管这破玩意叫 Loop Engineering?〉,YouTube:<https://youtu.be/ll-OBB-iswM>(2026-06-25,約 8 分鐘)

@@ -137,7 +137,7 @@ benchmark 用的是**乾淨人聲**素材,所以沒暴露這個問題;但在一�
   - **有背景音樂/旁白配樂/雜訊的影片(多數 YouTube 影片)→ faster-whisper + `vad_filter=True`**,避免無 VAD 的幻覺迴圈。
   - **拿不準時預設走 faster-whisper(穩),確定乾淨人聲再切 whisper.cpp(快)。**
 - **要更高準確度** → 兩者都升 `medium` 模型(換引擎救不了 small 的同音錯字)。
-- 已同步更新 Knowledge `CLAUDE.md` 的 YouTube 轉錄流程與記憶 [[youtube-whisper-fallback]]。
+- 已同步更新 Knowledge `CLAUDE.md` 的 YouTube 轉錄流程與記憶 youtube-whisper-fallback。
 
 ---
 

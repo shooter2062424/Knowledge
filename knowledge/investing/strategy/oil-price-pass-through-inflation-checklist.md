@@ -183,6 +183,14 @@ OER 中西部單月 +0.68%、其他地區下降,這種**單一區域跳動**要�
 - 高盛 90% 模型、沃爾瑪同店、CoreWeave 槓桿與算力占比、CDS 圖,本文**未逐項查證**。
 - 「美國很難重演 1970 年代」的論述,只適用於美國的能源結構;對能源進口國(如台灣、日本)的通膨傳導不能直接套用。
 
+## 相關筆記
+
+- [[fed-proactive-tightening-no-look-through-meitoujun-20261213]]:聯準會不再「看穿」供給衝擊後的後續發展。
+- [[us-stocks-five-risks-2026q4-hike-treasury-midterm]]:把通膨放進五大風險一起區分真風險與導火線。
+- [[us-stocks-rate-hike-risk-2026]]:若升息成真,哪些類股該避。
+- [[us-bond-stock-divergence-valuation-vs-earnings-1994]]:殖利率上行對估值的壓力。
+- [[coreweave-neocloud-debt-stress]]:AI 融資鏈壓力的個股測試。
+
 ---
 
 ## 來源

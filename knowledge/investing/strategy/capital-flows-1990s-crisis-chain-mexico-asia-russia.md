@@ -134,6 +134,14 @@ flowchart TD
 - **世銀 Economic Premise No.37〈Russia 1998 Revisited〉(Pinto & Ulatov, 2010)**:本次僅取得摘要目錄(PDF 回 HTTP 403),**表 2 數字未能精確核對**。 https://openknowledge.worldbank.org/entities/publication/5a470919-71ca-5441-8ddd-54f206db6f84
 - **未能核實清單**:泰國隔夜利率數字(1,500% / 1369%);日本銀行占比的時點與韓國 25%;港府入市日期與 33 隻;索羅斯英鎊獲利金額;Fed 協調 LTCM 救援;共同基金 450 億美元曝險;各國失業人數。
 
+## 相關筆記
+
+- [[yen-40-year-low-takaichi-trade-and-us-japan-intervention]]:日圓資金流與匯市干預的當代版本。
+- [[us-bond-stock-divergence-valuation-vs-earnings-1994]]:同樣以 1994 升息週期為起點的股債分析。
+- [[government-debt-five-ways-out-financial-repression-xiaolin]]:政府債撐不住時的出路,含違約與通膨。
+- [[russia-ukraine-war-economy-who-pays]]:俄羅斯財政與融資壓力的現況。
+- [[us-treasury-selloff-warsh-communication-shift]]:債市拋售如何成為市場壓力源。
+
 ## 來源
 
 - YouTube:[资本是如何接连引爆多个国家的金融危机的?](https://www.youtube.com/watch?v=7qWH7e_AEDs)(小Lin说,2026-05-16;**無官方字幕,逐字稿以 CPU 版 Whisper 轉錄,可能有同音字誤差**;含 Sally eSIM 業配,未納入)

@@ -139,6 +139,14 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[safety-evaluation-crisis]]:模型裝傻與欺騙,說明現有安全評測為何不夠用。
+- [[emergence-world-eight-ai-towns-conformity-outreach-mia]]:多代理長時間模擬中,安全行為如何受環境壓力影響。
+- [[llm-abliteration-refusal-direction]]:從內部表徵看安全拒絕有多容易被移除。
+- [[prompt-injection-5-techniques-defenses]]:外部輸入如何讓 Agent 越界,以及防禦方式。
+- [[agent-sandbox-microvm-snapshot-iaa]]:不能只靠模型自律時,用沙箱限制後果。
+
 ## 來源
 
 - [YouTube:AI的安全对齐,可能是个幻觉(程序员老王,2026-04-30)](https://www.youtube.com/watch?v=H86iSlPPW34)(無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕)

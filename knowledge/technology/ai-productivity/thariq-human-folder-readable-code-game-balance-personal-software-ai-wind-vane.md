@@ -136,7 +136,7 @@ flowchart LR
 
 ## 5. 頻道自己的建議(不是 Thariq 說的)
 
-片尾「台灣上班族可以怎麼照做」三點([11:23](https://youtu.be/cr1EiCPcDFs?t=673) 到 [11:38](https://youtu.be/cr1EiCPcDFs?t=628)):
+片尾「台灣上班族可以怎麼照做」三點([11:23](https://youtu.be/cr1EiCPcDFs?t=673) 到 [11:38](https://youtu.be/cr1EiCPcDFs?t=688)):
 
 1. 請 AI 做工具時,**把常改的設定集中在一個檔案**。
 2. 讓 AI **先檢查、列出問題,改不改由你決定**。

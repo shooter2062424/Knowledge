@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**830 個 YouTube video id**、**318 個 arXiv 編號**,涵蓋 **560 篇**筆記。
+> 統計:**830 個 YouTube video id**、**319 個 arXiv 編號**,涵蓋 **561 篇**筆記。
 
 ---
 
@@ -861,7 +861,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(318 篇,依編號排序)
+## arXiv(319 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -1073,6 +1073,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2512.08296` | Agent Shapes:從長時間任務到開放式研究的八種 Agent 架構與「持續改善迴圈」(Yacine Mahdid,AI Engineer 2026-12-05) | [knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md](./knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md) |
 | `2512.08296` | 多數人該用「一個 Agent + Skills」:多 Agent 的三個痛點、三種值得拆的情況,與 Skill 的四個維護問題(Gary Chen) | [knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md](./knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md) |
 | `2512.13564` | Agent Memory 綜述:用「形式 / 功能 / 動態」三個切面收拾一個亂掉的領域 | [knowledge/technology/ai-agents/memory-retrieval/agent-memory-survey-forms-functions-dynamics.md](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-survey-forms-functions-dynamics.md) |
+| `2512.22364` | LLM 寫的 SQL 幾乎都對時,成本護欄擋掉的是什麼?(CS 329Z 田野筆記) | [knowledge/technology/ai-agents/applications/llm-sql-cost-guardrail-what-it-blocks-cs329z.md](./knowledge/technology/ai-agents/applications/llm-sql-cost-guardrail-what-it-blocks-cs329z.md) |
 | `2512.24601` | Agent Shapes:從長時間任務到開放式研究的八種 Agent 架構與「持續改善迴圈」(Yacine Mahdid,AI Engineer 2026-12-05) | [knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md](./knowledge/technology/ai-agents/foundations/agent-shapes-eight-architectures-long-horizon-open-ended-mahdid.md) |
 | `2601.01554` | MOSS-Transcribe-Diarize 0.9B 評估:端到端「轉錄+分辨說話者」開源模型,對我們的管線是否值得換? | [knowledge/technology/dev-tools/moss-transcribe-diarize-evaluation.md](./knowledge/technology/dev-tools/moss-transcribe-diarize-evaluation.md) |
 | `2601.02778` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |

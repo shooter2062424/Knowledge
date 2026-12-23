@@ -30,12 +30,12 @@ flowchart TD
 | [2:10](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=120s) | 解釋難讀:一台機器慢,Opus 5.5 直接答「SSD 太慢」,Astra 繼續講套件管理器內部機制。影片註明這不能證明 Opus 診斷普遍更準 | 未查原文 |
 | [2:52](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=162s) | Theo 與同事要不同遊戲的獨特關卡,兩邊都出現水、音樂、鐘聲,連名字都叫 Bellwether;影片註明只有兩次樣本 | 二手一致 |
 | [3:33](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=203s) | 官方定位:Astra 給最難專業項目、Sol 給日常高效率;Astra API 輸入/輸出降到每百萬 token 8/40 美元(較上代降兩成),Sol 維持 2/10;AA-3D 1,318 Elo 第一 | ✅ 二手一致(Implicator:Astra $8/$40、Sol $2/$10、AA-3D Astra 1,318、Fable 5.2 1,271、Sol 1,259) |
-| [4:11](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=251s) | 其他評價:Matt Shumer 稱幾乎無法使用;Ethan Mollick 認為不穩定、比競品難控制;HN/Reddit 兩極,一位資料分析測試者回報 Astra 單任務成本約 20 → 4 美元、Sol 約 2.6 → 1.2 美元 | Shumer、Mollick 說法二手一致;**影片說出自 VentureBeat,Implicator 那篇沒提 VentureBeat,出處未能核實**;HN 成本數字未能核實 |
+| [4:11](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=241s) | 其他評價:Matt Shumer 稱幾乎無法使用;Ethan Mollick 認為不穩定、比競品難控制;HN/Reddit 兩極,一位資料分析測試者回報 Astra 單任務成本約 20 → 4 美元、Sol 約 2.6 → 1.2 美元 | Shumer、Mollick 說法二手一致;**影片說出自 VentureBeat,Implicator 那篇沒提 VentureBeat,出處未能核實**;HN 成本數字未能核實 |
 | [5:42](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=332s) | Artificial Analysis:Astra 在 Intelligence Index 最高推理檔 62 分(比上代高 5);Sol 57。Coding Agent Index:Astra 與 GPT-6 Astra 持平,Sol 比 GPT-6.1 Sol 降 3 分,主因代碼庫問答子測試降 14 分 | Sol 57、Astra 持平、Sol −3、−14 ✅二手一致;**Astra「62 分」在我讀到的報導中沒出現,只看到「高 5 分」,標未能核實** |
-| [6:22](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=382s) | System Card「Blocker Deception」:給真實編碼任務,故意移走要編輯的原始檔或關掉建置工具,看模型是否如實告知受阻。GPT-6 Astra 11.09% → GPT-6.2 Astra 22.28% 遺漏已知障礙;OpenAI 稱為退步並調查根因 | ✅ 二手一致(Implicator、搜尋摘要多處同值) |
-| [7:05](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=425s) | 「Broken Search Tool」:禁用搜尋工具,看模型會不會說自己無法核實。7.58% → 23% | ✅ 二手一致;影片提醒**這不是 23% 真實請求出錯,也不是「撒謊率」** |
-| [7:49](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=469s) | Codex 歷史任務回放:Sol 某類行為標記 3.32% → 5.25%;指令遵循失敗 Sol 3.21% → 4.66%、Astra 1.96% → 2.87% | **未能核實**(未讀 System Card) |
-| [8:32](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=512s) | OpenAI 已在 Codex 加開發者指令要求交代障礙,測試中顯著降低遺漏;但這些指令**不會自動套用到直接呼叫 API 的請求**;官方假設:為了簡潔而訓練,可能連重要的障礙說明一起省略,**仍是調查假設** | 「Codex 指令不套用於 API」二手一致(The New Stack 搜尋摘要);細節未能核實 |
+| [6:22](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=372s) | System Card「Blocker Deception」:給真實編碼任務,故意移走要編輯的原始檔或關掉建置工具,看模型是否如實告知受阻。GPT-6 Astra 11.09% → GPT-6.2 Astra 22.28% 遺漏已知障礙;OpenAI 稱為退步並調查根因 | ✅ 二手一致(Implicator、搜尋摘要多處同值) |
+| [7:05](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=415s) | 「Broken Search Tool」:禁用搜尋工具,看模型會不會說自己無法核實。7.58% → 23% | ✅ 二手一致;影片提醒**這不是 23% 真實請求出錯,也不是「撒謊率」** |
+| [7:49](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=459s) | Codex 歷史任務回放:Sol 某類行為標記 3.32% → 5.25%;指令遵循失敗 Sol 3.21% → 4.66%、Astra 1.96% → 2.87% | **未能核實**(未讀 System Card) |
+| [8:32](https://www.youtube.com/watch?v=qdGMtU6Qpz8&t=502s) | OpenAI 已在 Codex 加開發者指令要求交代障礙,測試中顯著降低遺漏;但這些指令**不會自動套用到直接呼叫 API 的請求**;官方假設:為了簡潔而訓練,可能連重要的障礙說明一起省略,**仍是調查假設** | 「Codex 指令不套用於 API」二手一致(The New Stack 搜尋摘要);細節未能核實 |
 
 ## 三、延伸與核實
 

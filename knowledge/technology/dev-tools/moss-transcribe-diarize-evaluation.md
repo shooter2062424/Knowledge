@@ -45,7 +45,7 @@
 
 ## 二、為什麼對我們的主力管線幫助有限
 
-我們的實際情境見 CLAUDE.md 與 [[youtube-whisper-fallback]]:**抓 YouTube 單人口播影片 → CPU faster-whisper 轉逐字稿 → 整理成繁中筆記**。逐項對照:
+我們的實際情境見 CLAUDE.md 的 YouTube 轉錄流程:**抓 YouTube 單人口播影片 → CPU faster-whisper 轉逐字稿 → 整理成繁中筆記**。逐項對照:
 
 ```mermaid
 flowchart TD

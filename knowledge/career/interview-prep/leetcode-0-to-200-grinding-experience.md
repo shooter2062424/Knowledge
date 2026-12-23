@@ -126,6 +126,14 @@ flowchart TD
 
 > 延伸:本筆記為**上集(歷程)**;下集涵蓋完整策略(人物背景、四個階段、練習方法、選題技巧)與學習資源,屆時可另開一篇互連。對照本庫 [[ten-toxic-manager-traits]](職場生存)、[[lisa-su-mit-commencement]](職涯心態)。
 
+## 相關筆記
+
+- [[personality-question-trait-behaviour-evidence]]:同屬面試準備,補上刷題以外的行為面試回答法。
+- [[agent-rag-production-interview-playbook-baibai]]:AI Agent / RAG 職位的技術面試題庫。
+- [[programmer-meaning-crisis-hn-thread]]:AI 時代「會解難題」的價值感如何改變。
+- [[lisa-su-mit-commencement]]:面對挫折與累積實力的職涯心態。
+- [[ten-toxic-manager-traits]]:進公司之後的職場生存課題。
+
 ---
 
 ## 來源

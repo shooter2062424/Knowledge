@@ -44,7 +44,7 @@ flowchart TD
 - [6:02](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=352s) 股權投資 990 億、另有 250 億投資承諾、360 億 AI 雲服務協議;TechCrunch 問「Bank of Nvidia」會否繼續擴張
 - [6:47](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=397s) Hunterbrook 彙總 5,305 億:3,660 億未來承諾 + 560 億額外承諾 + 1,085 億擔保最高敞口;強調這是承諾與擔保,不是已花現金或到期債務
 - [7:46](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=456s) 簡化循環:投資雲服務商 → 它買 GPU → 實驗室租算力;CoreWeave 為例;好處是蓋得更快,代價是財務關係更緊
-- [9:18](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=558s) 風險:需求慢於預期時,被投公司估值、GPU 銷量、雲採購承諾、租賃擔保可能同時受壓;10-Q 自述客戶可能因缺資料中心、資金、技術採用慢而延後採購
+- [9:18](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=548s) 風險:需求慢於預期時,被投公司估值、GPU 銷量、雲採購承諾、租賃擔保可能同時受壓;10-Q 自述客戶可能因缺資料中心、資金、技術採用慢而延後採購
 - [10:08](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=598s) 競爭:Google 第八代 TPU、Amazon Trainium3、Microsoft Maia 200、Meta MTIA 與 Broadcom;大客戶有更多選擇、議價力變強
 - [10:51](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=641s) 三種情境:平穩交接、經營穩定但戰略速度下降、AI 基建投資降溫;現實可能介於其間,證據不足以判斷
 - [11:39](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=689s) 下一個觀察點:11/17 第三季財報(營收、資料中心、毛利率、Rubin 出貨、新管理層對需求與投資承諾的表態)
@@ -123,7 +123,7 @@ flowchart TD
 | [6:02](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=352s) | 股權投資 990 億、另有 250 億投資承諾、360 億 AI 雲服務協議;TechCrunch 問「Bank of Nvidia」會否繼續擴張 |
 | [6:47](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=397s) | Hunterbrook 彙總 5,305 億:3,660 億未來承諾 + 560 億額外承諾 + 1,085 億擔保最高敞口;強調這是承諾與擔保,不是已花現金或到期債務 |
 | [7:46](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=456s) | 簡化循環:投資雲服務商 → 它買 GPU → 實驗室租算力;CoreWeave 為例;好處是蓋得更快,代價是財務關係更緊 |
-| [9:18](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=558s) | 風險:需求慢於預期時,被投公司估值、GPU 銷量、雲採購承諾、租賃擔保可能同時受壓;10-Q 自述客戶可能因缺資料中心、資金、技術採用慢而延後採購 |
+| [9:18](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=548s) | 風險:需求慢於預期時,被投公司估值、GPU 銷量、雲採購承諾、租賃擔保可能同時受壓;10-Q 自述客戶可能因缺資料中心、資金、技術採用慢而延後採購 |
 | [10:08](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=598s) | 競爭:Google 第八代 TPU、Amazon Trainium3、Microsoft Maia 200、Meta MTIA 與 Broadcom;大客戶有更多選擇、議價力變強 |
 | [10:51](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=641s) | 三種情境:平穩交接、經營穩定但戰略速度下降、AI 基建投資降溫;現實可能介於其間,證據不足以判斷 |
 | [11:39](https://www.youtube.com/watch?v=xJ6mPg_hfaE&t=689s) | 下一個觀察點:11/17 第三季財報(營收、資料中心、毛利率、Rubin 出貨、新管理層對需求與投資承諾的表態) |

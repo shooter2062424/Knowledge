@@ -473,7 +473,14 @@ flowchart LR
 - **最該內化的是那個視角**:把日常工作重新理解成「context 轉換」——meeting→文件、需求→提示詞、想法→提案,都是同一件事;人的價值在於「捕捉並賦予意義、以及判斷做什麼不做什麼」,把重複的轉換交給 AI。
 - **工具選用提醒**:Apple Dictation 免費但中英切換弱;Typeless 準且會修冗詞、自動排版,但**會讀取螢幕上下文**輔助轉錄(社群曾有隱私爭議)——若工作對資安要求嚴格,先查它的資安認證再決定。
 
-> 延伸對照:[[defining-tasks-not-prompts]](表達意圖)、[[codex-beginner-guide-four-basics]]、[[loop-engineering-when-and-how-gary-chen]]、[[cross-model-review-claude-codex-harness]]、[[three-valuable-ai-skills]](AI 調度力/工作流設計力)、[[anthropic-html-work-pages]](產出變便宜、理解變貴)。
+## 相關筆記
+
+- [[defining-tasks-not-prompts]]:語音傳遞的是意圖,該篇講如何把任務定義清楚。
+- [[codex-beginner-guide-four-basics]]:本篇語音工作流所用 Codex 的基本操作。
+- [[loop-engineering-when-and-how-gary-chen]]:任務講清楚後,如何設計成可反覆執行的迴圈。
+- [[cross-model-review-claude-codex-harness]]:口述出的 spec 可再交給另一模型審查。
+- [[three-valuable-ai-skills]]:對照 AI 調度力與工作流設計力。
+- [[anthropic-html-work-pages]]:產出變便宜、理解變貴時的呈現方式。
 
 ---
 

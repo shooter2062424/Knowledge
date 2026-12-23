@@ -80,6 +80,13 @@
 > SGOV 停現金、JEPI 收租抗跌、DGRO 吃股息成長、ALLW 全天候分散風險——
 > 它們的價值不在「報酬最高」,而在「**不需擇時、夠扛跌、能長期安心持有**」,讓你不會在空頭被震出場。
 
+## 相關筆記
+
+- [[just-keep-buying-nick-maggiulli]]:不擇時、持續買入的理論基礎。
+- [[long-term-investing-six-rules-moboo]]:撐過下跌的資金結構與心法。
+- [[retirement-risk-math-john-dagostino-coinbase]]:只求穩健是否存得夠退休金的反面提醒。
+- [[thinkers-get-rich-jonathan-clements]]:少看盤、靠紀律累積財富的觀點。
+
 ---
 
 ## 來源

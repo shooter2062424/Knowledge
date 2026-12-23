@@ -3,7 +3,7 @@
 > 整理自 YouTube 頻道 **Agent 煉金術士**〈[Chamath 團隊研究三個月:Anthropic 的成長跑得贏帳單嗎?](https://www.youtube.com/watch?v=jyCPA0zR68Q)〉(2026-11-19,8 分 56 秒,官方字幕,時間點取自帶時間逐字稿)。影片依 Social Capital 研究文章與 Anthropic 上市說明書(SEC 424B4)整理。
 >
 > ⚠️ **非投資建議。** 本文整理財務結構與影片論點,不預測股價,不構成買賣建議。
-> 立場:說明欄無業配;片尾 [8:38](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=518s) 為頻道自我介紹。
+> 立場:說明欄無業配;片尾 [8:38](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=508s) 為頻道自我介紹。
 > **核實方式:我下載了 SEC 424B4 原文(約 14 MB HTML,以文字搜尋讀取相關段落)逐項對照;Social Capital 全文是付費牆,只讀到免費預覽。**
 > 與舊筆記 [[anthropic-s1-ipo-claude-code-unit-economics]] 的差別:那篇讀的是 10 月的 S-1(沒能讀原文),本篇讀的是定案的 424B4,並聚焦「固定帳單 vs 浮動收入」。
 
@@ -38,7 +38,7 @@ flowchart TD
 **帳單結構(424B4 已核實)**
 
 - 承諾支出約 9,009 億美元(至 2045 年),約 4,516 億在 2030/12/31 前,2026/9/30 後 12 個月內到期約 707 億,含 take-or-pay 條款([0:30](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=20s))。另有未列入的其他算力安排估 1,500–1,750 億美元,以及一批未來額外算力估 1,250–1,500 億(影片沒提第二批)([1:04](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=54s))。
-- 部分電力與資料中心合約初始 20 年,含年度調升、take-or-pay 與燃料成本無上限轉嫁([1:43](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=93s));商業合約違約可能觸發信貸協議與可轉換票據的 cross-default,債務加速到期([2:11](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=131s))。Microsoft 賣給它的算力合約至少 472 億、最多 492 億美元,2026/11 至 2033/6,不論用量([5:55](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=345s))。
+- 部分電力與資料中心合約初始 20 年,含年度調升、take-or-pay 與燃料成本無上限轉嫁([1:43](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=93s));商業合約違約可能觸發信貸協議與可轉換票據的 cross-default,債務加速到期([2:11](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=121s))。Microsoft 賣給它的算力合約至少 472 億、最多 492 億美元,2026/11 至 2033/6,不論用量([5:55](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=345s))。
 - 影片說「收入大多按用量、少有長期合約」,與風險因素方向一致,但我沒逐句對到原文([1:15](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=65s))。
 
 **營收與成本**
@@ -47,7 +47,7 @@ flowchart TD
 - 季度營收:2026 Q1 $4,731M、Q2 $11,555M、Q3 $16,956M,Q2 比 Q1 +144.2%、Q3 比 Q2 +46.7%([3:36](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=206s))。員工超過五倍、Q3 營收是 2024 Q4 的 86 倍([3:04](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=174s))。
 - 算力與基礎設施費用占營收比 251%(2025 Q1)→ 48%(2026 Q2)→ 58%(2026 Q3)([2:43](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=153s))。人事費用占營收 58%(2025 Q1)→ 10%(2026 Q3),每員工 TTM 營收超過 660 萬美元;影片的「58%」指一年半前人事占比,別與 Q3 算力占比 58% 混淆([2:52](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=162s))。
 - 新模型降價與合約折扣約少收 6 億美元;Q3 含 50 億美元短期承諾算力,成本明顯高於長約([3:54](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=224s))。
-- Q3 營業虧損 5.67 億美元(Q2 營業利益 9.74 億),含 20 億美元捐贈配對相關非現金費用;調整後營業利益 Q3 25 億(Q2 22 億),調整後利潤率 19% → 15%([4:20](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=260s))。
+- Q3 營業虧損 5.67 億美元(Q2 營業利益 9.74 億),含 20 億美元捐贈配對相關非現金費用;調整後營業利益 Q3 25 億(Q2 22 億),調整後利潤率 19% → 15%([4:20](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=250s))。
 
 **壓力測試**
 
@@ -56,7 +56,7 @@ flowchart TD
 
 **股權與資金**
 
-- 上市同時私募 260 億美元 Class N 股,價格同 IPO 價 $83.00;買方不只 Google、NVIDIA、Broadcom:Google 約 100 億、AMD 約 25 億、Broadcom 約 10 億、Micron 約 10 億,另有 Microsoft、NVIDIA、TSMC Partners 等([6:20](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=380s))。
+- 上市同時私募 260 億美元 Class N 股,價格同 IPO 價 $83.00;買方不只 Google、NVIDIA、Broadcom:Google 約 100 億、AMD 約 25 億、Broadcom 約 10 億、Micron 約 10 億,另有 Microsoft、NVIDIA、TSMC Partners 等([6:20](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=370s))。
 - 創辦人投票權合計約 61.1%(含透過 Founder LLC;不含則 11.0%),Class F 一股 = 總投票權 50.1%([6:48](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=398s))。Class N 無投票權,Amazon 與 Google 各持逾 5%,轉讓給非關係人時會轉成 Class A(有票)([7:02](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=412s))。
 
 **雲端平台占比(影片需補正)**
@@ -106,18 +106,18 @@ run-rate 一個月多 100 億很亮眼,但要同步看調整後利潤率(19% →
 | [1:04](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=54s) | 還有沒寫死金額的合約,估 1,500 億美元以上沒算進去 | ✅ 424B4:未列入的其他算力/基礎設施安排估 $150–175 billion;另有一批未來額外算力估 $125–150 billion(影片沒提第二批) |
 | [1:15](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=65s) | 收入大多按用量,少有長期合約 | 與 424B4 風險因素方向一致(帳單為固定義務);我沒逐句對到「少有長期合約」原文 |
 | [1:43](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=93s) | 電力與資料中心合約 20 年、金額逐年調升、燃料漲價成本無上限由它承擔 | ✅ 424B4:部分專用電力與資料中心安排初始 20 年,含年度調升、take-or-pay 與「uncapped fuel cost pass-throughs」 |
-| [2:11](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=131s) | 一份合約違約,其他借款可能提早到期,連鎖反應 | ✅ 424B4:商業合約違約可能觸發 A&R 信貸協議與可轉換票據的 cross-default,導致債務加速到期 |
+| [2:11](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=121s) | 一份合約違約,其他借款可能提早到期,連鎖反應 | ✅ 424B4:商業合約違約可能觸發 A&R 信貸協議與可轉換票據的 cross-default,導致債務加速到期 |
 | [2:43](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=153s) | 一年多前每賺一塊要花兩塊五算力,今年 Q2 不到五毛 | ✅ 424B4:算力與基礎設施費用占營收比 251%(2025 Q1)→ 48%(2026 Q2)→ 58%(2026 Q3) |
 | [2:52](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=162s) | 人事成本占營收 58% → 10%;每位員工帶進超過 660 萬美元 | ✅ 424B4 季度表:人事費用占營收 58%(2025 Q1)→ 41% → 35% → 40% → 27% → 16% → **10%(2026 Q3)**;每員工 TTM 營收超過 $6.6 million(去年同期 $1.4 million)。⚠️ 影片「58%」指的是一年半前(2025 Q1),不要與算力費用占比 Q3 的 58% 混淆 |
 | [3:04](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=174s) | 員工五倍多、季營收 86 倍 | ✅ 424B4:headcount 超過五倍,2026 Q3 營收是 2024 Q4 的 86 倍 |
 | [3:36](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=206s) | 季增率 Q2 144% → Q3 47% | ✅ 424B4 季度營收:2026 Q1 $4,731M、Q2 $11,555M、Q3 $16,956M;Q2 比 Q1 +144.2%、Q3 比 Q2 +46.7%。Social Capital 預覽同樣為 144% → 約 47% |
 | [3:54](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=224s) | 新模型降價少收約 6 億;臨時買 50 億短期算力,比長約貴很多 | ✅ 424B4:約 $600 million 來自新模型降價與合約折扣;Q3 含 $5.0 billion 短期承諾算力,成本「明顯高於」長約 |
-| [4:20](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=260s) | Q2 剛賺錢,Q3 又虧 5 億多 | ✅ 424B4:Q3 營業虧損 $567 million,Q2 營業利益 $974 million。⚠️ 影片沒說 Q3 虧損同時含 $2.0 billion 與捐贈配對相關的非現金費用;調整後營業利益 Q3 為 $2.5 billion(Q2 $2.2 billion),調整後利潤率 19% → 15% |
+| [4:20](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=250s) | Q2 剛賺錢,Q3 又虧 5 億多 | ✅ 424B4:Q3 營業虧損 $567 million,Q2 營業利益 $974 million。⚠️ 影片沒說 Q3 虧損同時含 $2.0 billion 與捐贈配對相關的非現金費用;調整後營業利益 Q3 為 $2.5 billion(Q2 $2.2 billion),調整後利潤率 19% → 15% |
 | [4:25](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=255s) | 若每季營收停在 Q3,一年約 678 億,比明年 707 億少;2030 前平均每年約 1,060 億 | ✅ Q3 營收 $16,956M × 4 = $67.8B;2030 年前 $451.6 billion ÷ 約 4.25 年(2026/10 到 2030 年底)≈ $106B/年 |
 | [4:58](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=288s) | 含上市募資手上約 2,324 億美元現金與短期投資 | **未能核實**(我搜尋 424B4 沒找到這個數字) |
 | [5:35](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=325s) | 雲端平台銷售占比 2023 年 11% → 今年前三季 44%;巨頭抽成,成長越快抽越多 | ⚠️ **需補正**:424B4 為 2023 年 11%、2024 年 32%、**2025 年 47%**、2026 前九個月 44%;去年同期前九個月為 48%。也就是占比**今年略降,不是持續上升**;「抽成越來越多」是影片推論,占比沒有上升 |
 | [5:55](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=345s) | Microsoft 賣給它的算力合約至少 472 億美元 | ✅ 424B4:至少 $47.2 billion、最多 $49.2 billion,2026/11 至 2033/6,不論實際用量 |
-| [6:20](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=380s) | 上市同時 Google、NVIDIA、Broadcom 等再出 260 億美元買新股 | ✅ 金額:私募 $26.0 billion Class N 股,價格同 IPO 價 $83.00;⚠️ **買方不只三家**:Google 約 $10.0 billion、AMD 約 $2.5 billion、Broadcom 約 $1.0 billion、Micron 約 $1.0 billion,另有 Microsoft、NVIDIA、TSMC Partners 等 |
+| [6:20](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=370s) | 上市同時 Google、NVIDIA、Broadcom 等再出 260 億美元買新股 | ✅ 金額:私募 $26.0 billion Class N 股,價格同 IPO 價 $83.00;⚠️ **買方不只三家**:Google 約 $10.0 billion、AMD 約 $2.5 billion、Broadcom 約 $1.0 billion、Micron 約 $1.0 billion,另有 Microsoft、NVIDIA、TSMC Partners 等 |
 | [6:36](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=386s) | 付給四大供應商約 4,400 億美元 | **未能核實**(沒找到四家合計) |
 | [6:48](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=398s) | 七位創辦人持股約 13%、投票權 61%;一股特別股拿走一半以上投票權 | 投票權 ✅:424B4 創辦人合計約 **61.1%**(含透過 Founder LLC;不含則 11.0%);Class F 一股 = 總投票權 **50.1%**。**13% 經濟持股未能核實**(這裡只確認投票數字) |
 | [7:02](https://www.youtube.com/watch?v=jyCPA0zR68Q&t=412s) | Amazon、Google 合計約 28%,拿到的是無投票權股票 | ✅ 無投票權部分:424B4 說 Class N 無投票權,兩家各持逾 5%;**28% 合計未能核實**。⚠️ 424B4 也註明 Class N 轉讓給非關係人時會轉成 Class A(有票) |

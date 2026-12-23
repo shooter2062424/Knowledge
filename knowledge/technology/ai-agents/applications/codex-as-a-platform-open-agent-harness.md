@@ -4,8 +4,6 @@
 > ⚠️ **來源說明**:OpenAI 另有〈Harness engineering: leveraging Codex in an agent-first world〉與〈Unrolling the Codex agent loop〉兩篇更深入的文章,**本文嘗試抓取時均回 HTTP 403(站方 bot 防護),未能取得內容**,故本文僅依 developers 站的平台文章整理。
 
 > ⭐ **強烈建議與 [[arc-agi-3-agentic-benchmark]] 對照看** —— 這篇引用的 ARC-AGI-3 數字,正好給那篇的「前沿 AI 低於 1%」補上了後續發展。
-> 其他相關:[[agentic-harness-engineering-observability-evolution]]、[[recursive-agent-harness-harness-recursion]]、[[pi-minimal-agent-harness-teardown]]、[[agent-harness-launches-august-2026]]、[[codex-multi-agent-v2-graph-engineering]]、[[cross-model-review-claude-codex-harness]]
-
 ---
 
 ## 一句話總結
@@ -353,6 +351,19 @@ app-server 把 approval request 列為四個原語之一,這個決定可以借�
 
 ---
 
+## 相關筆記
+
+- [[arc-agi-3-agentic-benchmark]]:本文引用的 ARC-AGI-3 數字,補上了該篇「前沿 AI 低於 1%」的後續。
+- [[agentic-harness-engineering-observability-evolution]]:同樣固定模型、只演化 harness 並量測差異。
+- [[recursive-agent-harness-harness-recursion]]:以整個 harness 為遞迴單位的另一種對照實驗。
+- [[pi-minimal-agent-harness-teardown]]:極簡開源 harness,與 Codex 的平台化設計互為對照。
+- [[agent-runtime-deepseek-harness-cordis]]:另一家模型商的 harness/runtime 做法。
+- [[codex-multi-agent-v2-graph-engineering]]:Codex harness 上的多 agent 調度實作。
+- [[agent-harness-launches-august-2026]]:同期各家 harness 發布的全景。
+- [[cross-model-review-claude-codex-harness]]:把 Codex 接進自建 harness 做互審。
+
+---
+
 ## 來源
 
 - ⭐ [Codex 開源 Harness | Codex CLI 快了 25 倍 — Why QQ](https://www.youtube.com/watch?v=XOpYP4ZTbQA)(2026-08-28,約 11 分鐘,官方 zh-Hans 字幕)—— 第六節的工程落地實務、導入階梯與可觀測性要求皆來自此片
@@ -363,6 +374,5 @@ app-server 把 approval request 列為四個原語之一,這個決定可以借�
   - [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/)
   - [Unlocking the Codex harness: how we built the App Server](https://openai.com/index/unlocking-the-codex-harness/)
   - [An open-source spec for Codex orchestration: Symphony](https://openai.com/index/open-source-codex-orchestration-symphony/)
-- 本倉庫相關筆記:[[arc-agi-3-agentic-benchmark]]、[[agentic-harness-engineering-observability-evolution]]、[[recursive-agent-harness-harness-recursion]]、[[pi-minimal-agent-harness-teardown]]、[[agent-runtime-deepseek-harness-cordis]]、[[agent-harness-launches-august-2026]]、[[codex-multi-agent-v2-graph-engineering]]、[[cross-model-review-claude-codex-harness]]
 
 > ⚠️ **本文所有數字均為 OpenAI 官方自述,且 OpenAI 是利益相關方,未經獨立驗證。** 特別是 ARC-AGI-3 的 13.3% → 38.3% 與「token 減為六分之一」,以及報稅案例的 33% 時間縮減(未說明基準與錯誤率)。

@@ -230,6 +230,16 @@ CMU 那篇詳見 [[harness-learning-proposer-rl]](⚠️ 該文補正過:「35B 
 
 ---
 
+## 相關筆記
+
+- [[recursive-agent-harness-harness-recursion]]:遞迴單位該是模型呼叫還是整個 harness。
+- [[self-harness]]:agent 自己改進操作層 harness 的前作思路。
+- [[agentic-harness-engineering-observability-evolution]]:harness 自我演化的瓶頸在可觀測性。
+- [[harness-learning-proposer-rl]]:改用訓練出專門改 harness 的模型,走另一條路。
+- [[errorbook-rsi-gain-loss-two-ledger-why-qq]]:自我改進要同時記帳學會與弄壞了什麼。
+
+---
+
 ## 來源
 
 - YouTube:Why QQ〈不换模型,反超Gemini!解读 Google Harness²〉 https://www.youtube.com/watch?v=EVHyF_dhWDo (2026-10-21,官方 zh-Hans 字幕)

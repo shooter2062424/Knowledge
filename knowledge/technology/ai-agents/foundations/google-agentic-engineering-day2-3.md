@@ -254,6 +254,16 @@ Skill 越複雜,只考 3 題肯定不夠。把平常會遇到的**幾十種經�
 
 ---
 
+## 相關筆記
+
+- [[google-agentic-engineering-day1]]:同課程前篇,harness 與 context 的心智模型。
+- [[google-agentic-engineering-day4-5]]:同課程後篇,上正式環境的三個動作。
+- [[function-calling-mcp-a2a]]:FC、MCP、A2A 協定分工的另一種整理。
+- [[mcp-2026-07-28-stateless-rewrite]]:MCP 後續大改版,閱讀 Day 2 時需一併更新認知。
+- [[skill-evaluation-four-layer-checklist-google-qq]]:Skill 上線前如何驗證真的有效。
+
+---
+
 ## 來源
 
 - 影片:[20 分鐘看完 Google AI 課程 Day 2+3 精華。MCP, A2A, Skills 解析(Gary Chen @garytalksstuff,2026-07-26,官方 zh-TW 字幕)](https://youtu.be/XTCP1qoa3cc)

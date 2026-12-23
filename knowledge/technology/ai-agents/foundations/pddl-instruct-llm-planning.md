@@ -113,6 +113,16 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[bdi-belief-desire-intention]]:經典 agent 架構,同樣主張規劃需要顯式結構。
+- [[chain-of-thought-history-and-mirage]]:CoT 為何有用、何時不忠實,是本論文的背景。
+- [[compilot-llm-guided-loop-optimization]]:另一個「LLM 提案、外部工具驗證並回饋」的實例。
+- [[lean-checks-proof-not-statement-unsolved-math-mia]]:形式驗證器能保證什麼、不能保證什麼。
+- [[neuro-symbolic-ontology-guardrails-frank-coyle]]:用符號邏輯替大模型加上護欄。
+
+---
+
 ## 來源
 
 - Pulkit Verma, Ngoc La, Anthony Favier, Swaroop Mishra, Julie A. Shah, "Teaching LLMs to Plan: Logical Chain-of-Thought Instruction Tuning for Symbolic Planning", arXiv:2509.13351 (2025-09-14):<https://arxiv.org/abs/2509.13351>

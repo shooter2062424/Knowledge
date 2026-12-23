@@ -75,7 +75,16 @@ flowchart LR
 - **工具你其實都有了**:Claude Code 的 `/loop` `/goal`、git work tree、`SKILL.md`、子 agent、MCP 連接器——**別一上來就給所有事都套 Loop**。
 - **核心心法**:「**當那個寫 Loop 的人,別當那個只會按啟動鍵的人**」;寫完 Loop 還要有能力**定期在必要環節驗證**。
 
-> 這篇是近期一串筆記的「總綱」,把它們串起來:[[claude-dynamic-workflows]](Claude 寫腳本指揮上百 agent、`/goal`)、[[long-running-agents-goal-evaluation]](`/goal` 深度迭代與 Ralph)、[[agent-native-tooling-steinberger]](Peter Steinberger:為 AI 造工具、Vision.md 憲法)、[[task-decomposition-agentic-workflow]](把 SOP 拆成 workflow)、[[self-harness]](外部驗證守品質)、[[markdown-agent-memory]](對話外的記憶脊柱)、[[defining-tasks-not-prompts]](定義任務=管理)。Loop Engineering = 把這些組件(心跳/work tree/skill/MCP/子 agent/記憶)組裝成一個自走系統。
+## 相關筆記
+
+這篇是一串筆記的總綱:Loop Engineering 把心跳、work tree、skill、MCP、子 agent、記憶組裝成一個自走系統。
+
+- [[claude-dynamic-workflows]]:Claude 寫腳本指揮大量 agent。
+- [[long-running-agents-goal-evaluation]]:`/goal` 深度迭代與 Ralph。
+- [[agent-native-tooling-steinberger]]:為 AI 造工具與 Vision.md 憲法。
+- [[task-decomposition-agentic-workflow]]:把 SOP 拆成 workflow。
+- [[self-harness]]:用外部驗證守住品質。
+- [[markdown-agent-memory]]:對話之外的記憶脊柱。
 
 ---
 

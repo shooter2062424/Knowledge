@@ -151,6 +151,14 @@ print(np.round(weights[-1], 2))           # 「蛇」分給前面各字的注意
 
 ---
 
+## 相關筆記
+
+- [[pytorch-from-zero-transformer-series]]:同作者的 Transformer 基礎系列。
+- [[token-vs-embedding-llm-and-rag]]:注意力輸入的 embedding 從何而來。
+- [[vit-vision-transformer-how-llm-sees-images]]:同一套注意力用在圖片切塊。
+- [[long-context-attention-mha-to-csa-xuanyuan]]:多頭注意力在超長上下文下的成本與改良。
+- [[kv-cache]]:推論時如何重用 K 與 V。
+
 ## 來源
 
 - [YouTube:多头注意力 MultiHeadAttention 是什么?(程序员老王,2026-02-05)](https://www.youtube.com/watch?v=whe268MthvE)(無字幕,逐字稿以 CPU faster-whisper 轉錄、非官方字幕)

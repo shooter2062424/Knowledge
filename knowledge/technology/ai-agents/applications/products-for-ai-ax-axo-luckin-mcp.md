@@ -72,7 +72,13 @@ flowchart TD
 - **設計 Agent 執行任務時內建「漸進授權 + 失敗處理」**:低風險自動、高風險先問、異常先回報;每個能力先想清楚「失敗怎麼辦、責任誰扛、金流邊界在哪」——這是把 [[agent-harness-loop-llmops-eval-explained]] 的 guardrail 思路搬到消費級服務。
 - **AXO 心法**:像做 SEO 一樣經營「被 Agent 選到」——不只有功能,還要讓 Agent 容易理解你能做什麼、拿到正確資料、把事穩穩辦完。呼應 [[agent-native-tooling-steinberger]](為 AI 造接口是複利)。
 
-> 延伸對照:[[function-calling-mcp-cli-tool-evolution]](FC/MCP/CLI 三種工具調用)、[[agent-native-tooling-steinberger]](為 AI 造工具)、[[prompt-injection-5-techniques-defenses]](Agent 執行任務的資安)、[[ai-operating-system-aios]](長期懂你、替你做事的系統)。
+## 相關筆記
+
+- [[function-calling-mcp-cli-tool-evolution]]:FC、MCP、CLI 三種工具調用,是 AX 的技術底層。
+- [[agent-native-tooling-steinberger]]:從開發者角度談「為 AI 造工具」。
+- [[prompt-injection-5-techniques-defenses]]:給 agent 開入口後要面對的資安風險。
+- [[ai-operating-system-aios]]:長期懂你、替你做事的系統,即任務卡 agent 層的延伸。
+- [[agent-paid-api-cost-guardrails-mcp]]:agent 代人下單付費時需要的護欄設計。
 
 ---
 

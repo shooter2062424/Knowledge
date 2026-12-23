@@ -389,6 +389,14 @@ flowchart TD
 - **存活者偏誤:** 美股價格只用今天仍在交易的股票。
 - **分群偏差:** 題材分組成員是用今天的分群結果套回過去。
 
+## 相關筆記
+
+- [[memory-cycle-history-1995-2018-vs-ai]]:用 1995、2018 兩輪暴漲對照本輪的姊妹篇。
+- [[hbm-high-bandwidth-memory-principle]]:本輪新條件 HBM 的技術原理。
+- [[semiconductor-2000-bubble-vs-2026-ai]]:整個半導體板塊與 2000 年泡沫的異同。
+- [[lam-research-valuation-vs-asml-cycle-nick]]:週期在設備股估值上的反映,以及為何不選美光。
+- [[advanced-packaging-explained]]:HBM 堆疊依賴的先進封裝。
+
 ---
 
 ## 來源

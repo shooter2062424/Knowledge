@@ -114,11 +114,13 @@ flowchart LR
 
 ---
 
-## 六、和本庫其他筆記的關係
+## 相關筆記
 
-- **內部 vs 輸出:** 呼應 [[context-engineering-processing-vs-thinking]]——模型「處理」與「思考」不是同一回事;J-space 給了「思考」一個可觀測的物理對應。
-- **可解釋性 × 安全:** 延續 [[safety-evaluation-crisis]](行為測試會被 Sandbagging / 裝傻繞過)——J-space 是「不看嘴、看腦」的補強手段。
-- **推理鏈可信度:** 對照 microGPT / KV cache 這類「架構怎麼算」的筆記([[microgpt-karpathy]]、[[kv-cache]]),這篇問的是更上層的「**算出來的東西,哪些它自己碰得到、說得出**」。
+- [[context-engineering-processing-vs-thinking]]:模型「處理」與「思考」不是同一回事;J-space 給了「思考」一個可觀測的對應。
+- [[safety-evaluation-crisis]]:行為測試會被裝傻繞過,J-space 是「不看嘴、看腦」的補強手段。
+- [[chain-of-thought-history-and-mirage]]:寫出來的推理鏈未必等於內部思考。
+- [[llm-abliteration-refusal-direction]]:另一個直接讀寫模型內部表徵的例子。
+- [[microgpt-karpathy]]:先理解架構怎麼算,本篇再問哪些結果模型自己說得出。
 
 ---
 

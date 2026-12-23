@@ -117,7 +117,13 @@ flowchart TD
 - **具身/世界模型路線的座標**:這篇與本庫 [[jepa-lecun-world-models]](LeCun 的 JEPA,另一條反 LLM 的路)同屬「大模型之外還有沒有別條路」之爭——LeCun 押非生成式世界模型、Sutton 押 enactive 強化學習、主動推理押自由能,三者都在挑戰「scale LLM 就能到 AGI」。
 - **務實派的提醒**:工程派 VLA「哲學一個字沒要、東西已經在疊衣服」這件事說明——**能擴展 + 有數據基礎設施,往往先把哲學爭論甩在身後**;但別忘了它成功**踩著的正是「必須具身、必須有互動數據」那一半**。
 
-相關筆記:[[jepa-lecun-world-models]]、[[jepa-intact-sadl-solved-claim-verification-why-qq]]、[[bitter-lesson-cut-old-patterns]](苦澀教訓在 prompt 工程的應用)、[[rsi-recursive-self-improvement-anthropic]]、[[pddl-instruct-llm-planning]](外部獎勵/驗證的角色)。
+## 相關筆記
+
+- [[jepa-lecun-world-models]]:另一條反對純生成式 LLM 的世界模型路線。
+- [[jepa-intact-sadl-solved-claim-verification-why-qq]]:世界模型進展宣稱的查核。
+- [[bitter-lesson-cut-old-patterns]]:Sutton 的苦澀教訓在 prompt 工程上的應用。
+- [[rsi-recursive-self-improvement-anthropic]]:自主持續改進的另一套路徑。
+- [[pddl-instruct-llm-planning]]:外部獎勵與驗證在學習中的角色。
 
 ---
 

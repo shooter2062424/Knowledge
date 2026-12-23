@@ -112,6 +112,13 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[function-calling-mcp-a2a]]:本篇以 MCP 暴露能力給 agent 的協定背景。
+- [[mcp-server-first-build-four-pitfalls]]:自己把工具包成 MCP Server 時的常見坑。
+- [[simplerag-pdf-rag]]:本地 OCR 在文件檢索流程中的另一種應用。
+- [[chatgpt-browser-extension-agent]]:agent 操作瀏覽器時的能力與授權邊界。
+
 ## 來源
 
 - GitHub:[sml2h3/ddddocr](https://github.com/sml2h3/ddddocr)(MIT)。核心檔:`ddddocr/core/{ocr_engine,detection_engine,slide_engine}.py`、`ddddocr/api/mcp.py`、`ddddocr/models/{model_loader,charset_manager}.py`。

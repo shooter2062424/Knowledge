@@ -1488,7 +1488,7 @@ flowchart LR
 
 | 影片說法 | 結果 |
 |---|---|
-| 白白說大模型 [1:02](https://www.youtube.com/watch?v=ITniwzQy9uc&t=54s):「目前只支持文字輸入」 | ⚠️ 需修正:截至 2026-11-07 已支援靜態圖片,見 §2 |
+| 白白說大模型 [1:02](https://www.youtube.com/watch?v=ITniwzQy9uc&t=52s):「目前只支持文字輸入」 | ⚠️ 需修正:截至 2026-11-07 已支援靜態圖片,見 §2 |
 | 白白說大模型 [2:33](https://www.youtube.com/watch?v=ITniwzQy9uc&t=143s):官網入口 | ✅ 畫面為 "Join Waitlist" 與 "Join Discord" 首頁,與影片敘述一致(影片當時的狀態) |
 | 軒轅的編程宇宙 [1:39](https://www.youtube.com/watch?v=aZzWVQXKL0c&t=89s):三條規則「交給 G1V 模型」 | ✅ 畫面投影片寫「**JEV 模型**」,旁列「價格便宜 / 速度賊快 / 沒有幻覺」;**G1V 確為字幕把 Jev 聽錯**,§18.3 的「推定」可改為已核實 |
 | YAHA學堂 [11:35](https://www.youtube.com/watch?v=sX6n9lL_9F8&t=685s):Jev 跑 1000 封 70 秒、9 美分 | ✅ 畫面 [11:40] 投影片數字一致:Jev 70 秒、成本 9 美分 |
@@ -1678,6 +1678,14 @@ grep -rn "json.loads\|JSON.parse" --include=*.py --include=*.ts . | grep -i "res
 - §十二的核實來源:
   - ⭐ [TypeSafe AI Emerges From Stealth With $40M in Funding — SiliconANGLE](https://siliconangle.com/2026/09/16/typesafe-ai-exits-stealth-with-40m-to-build-ai-for-use-by-software/)(**4,000 萬美元種子輪、DCVC 領投、三位創辦人已核實**)
   - ⭐⭐ [TypeSafe AI Raises $40 Million for Jev, but Its 445× Cost Claim Is Still Self-Tested — ts2.tech](https://ts2.tech/en/typesafe-ai-raises-40-million-for-jev-but-its-445x-cost-claim-is-still-self-tested/)(**§12.6 三條質疑與「schema 保證形狀、不保證答案對」的依據**)
+
+## 相關筆記
+
+- [[agent-intent-recognition-three-layer-funnel]]:用便宜的分類層先擋,正是判斷題下沉的場景。
+- [[model-routing-compute-allocation]]:按任務分配模型的成本帳。
+- [[reliable-structured-json-output-tool-use]]:用一般 LLM 取得固定枚舉輸出的做法。
+- [[issue-132]]:社群復刻 Jev 的開源專案。
+- [[llm-slm-lrm-vlm-model-routing-guide]]:不同類型模型的選用判斷。
 
 ## 來源
 

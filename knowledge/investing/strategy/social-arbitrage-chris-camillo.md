@@ -86,6 +86,13 @@ flowchart LR
 - **倉位紀律**:再高信念的單一/期權部位也設上限(他用 5–10% 流動資產),為黑天鵝留命。
 - **重決策品質、輕單筆結果**:用「這個決策本身合不合理」評估自己,而不是「這筆賺了沒」——對照本庫 [[minervini-think-trade-like-champion]](冠軍心態/控風險)、[[gooaye-stock-picking-philosophy]](選對題材)、[[just-keep-buying-nick-maggiulli]](不靠預測靠紀律)。
 
+## 相關筆記
+
+- [[minervini-think-trade-like-champion]]:冠軍心態與風險控管,補足高信念下注的紀律面。
+- [[gooaye-stock-picking-philosophy]]:「選對題材」的選股思路。
+- [[just-keep-buying-nick-maggiulli]]:不靠資訊優勢的被動路線,作為對照。
+- [[morgan-housel-ai-everyone-has-ai-edge-behavior-agent-alchemist]]:當資訊人人可得,優勢是否轉向行為。
+
 ---
 
 ## 來源

@@ -27,11 +27,11 @@ flowchart LR
 | [2:44](https://www.youtube.com/watch?v=aCvEYczBVSY&t=154s) | CD 有兩種說法:Continuous Delivery(準備好隨時能上線,最後人工按確認)與 Continuous Deployment(自動上線);Render 這類平台是後者 |
 | [3:12](https://www.youtube.com/watch?v=aCvEYczBVSY&t=182s) | 不用 CI/CD 的代價:每次手動全功能測一遍、手動上傳到 Render,改版越快越容易疏忽 |
 | [3:44](https://www.youtube.com/watch?v=aCvEYczBVSY&t=214s) | CI 本質是**一份自動化檢查指令清單**,放在專案 `.github/workflows/ci.yml`,通常由 Claude Code / Codex / Cursor 幫你寫好 |
-| [4:29](https://www.youtube.com/watch?v=aCvEYczBVSY&t=269s) | 三道基本檢查,見下表 |
+| [4:29](https://www.youtube.com/watch?v=aCvEYczBVSY&t=259s) | 三道基本檢查,見下表 |
 | [7:36](https://www.youtube.com/watch?v=aCvEYczBVSY&t=446s) | GitHub Actions 每次開 PR 借一台**全新空白電腦**重跑,排除「我電腦裝過、清單沒寫」的殘留環境干擾 |
-| [8:43](https://www.youtube.com/watch?v=aCvEYczBVSY&t=523s) | 畫面導覽:PR 列表綠勾「3/3」、紅叉「2/4」;進 Checks 分頁看逐步執行;點 Details 看報錯,可請 AI 經 GitHub connector 讀報錯並修 |
+| [8:43](https://www.youtube.com/watch?v=aCvEYczBVSY&t=513s) | 畫面導覽:PR 列表綠勾「3/3」、紅叉「2/4」;進 Checks 分頁看逐步執行;點 Details 看報錯,可請 AI 經 GitHub connector 讀報錯並修 |
 | [9:32](https://www.youtube.com/watch?v=aCvEYczBVSY&t=562s) | GitHub 只是倉庫,不會自己更新網站;更新靠部署平台綁定 repo 後盯著 main(= CD) |
-| [10:20](https://www.youtube.com/watch?v=aCvEYczBVSY&t=620s) | 進階關卡:**Playwright** 瀏覽器端到端測試(只加在穩定且壞了影響核心體驗的路徑,如登入、付款、匯出)、**LLM as a judge**(AI 產品:準備 20 題常見提問,讓另一個模型打分,通過率低於門檻就紅燈) |
+| [10:20](https://www.youtube.com/watch?v=aCvEYczBVSY&t=610s) | 進階關卡:**Playwright** 瀏覽器端到端測試(只加在穩定且壞了影響核心體驗的路徑,如登入、付款、匯出)、**LLM as a judge**(AI 產品:準備 20 題常見提問,讓另一個模型打分,通過率低於門檻就紅燈) |
 | [12:12](https://www.youtube.com/watch?v=aCvEYczBVSY&t=722s) | 兩層防線:底層 CI/CD 流水線 + 上層「獨立 AI 像真實用戶實機點擊驗證」(承接 Lauren Tan 的 pstack 工作流) |
 
 ### 三道基本檢查

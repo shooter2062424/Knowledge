@@ -103,6 +103,14 @@ flowchart TD
 - **CI 常因 clone 大倉庫變慢:** 先用淺層或稀疏 clone;如果在 Cursor Origin 鏡像 GitHub,可評估 CloneKit 的 `origin repo clone-fast`(Early Beta,要自己驗證)。
 - **評估要不要自建 Git 服務:** 先量你的瓶頸在 push 引用競爭還是 clone 傳輸;若是後者,Pando 的「重用 pack」思路比一致性模型更值得先借鏡。
 
+## 相關筆記
+
+- [[agit-version-control-for-agent-sessions]]:版本控制延伸到 agent 對話本身。
+- [[git-github-for-vibe-coders]]:本篇所需的 Git 基本概念。
+- [[claude-code-team-code-review-seven-layers]]:大量 agent 產出下的審查與合併流程。
+- [[dhh-16-threads-bottleneck-migration]]:並行 agent 讓瓶頸轉移到別處。
+- [[multi-agent-data-consistency-reliability]]:多個 agent 並行寫入的一致性問題。
+
 ## 來源
 
 - 影片:[Why QQ n86Np5hjXg4](https://youtu.be/n86Np5hjXg4)(官方 zh-Hans 字幕)

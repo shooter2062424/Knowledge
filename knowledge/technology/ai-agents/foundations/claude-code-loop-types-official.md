@@ -336,6 +336,16 @@ description: 修改清單頁或新增按鈕相關程式後,驗證新增流程端
 
 ---
 
+## 相關筆記
+
+- [[loop-engineering]]:社群版的循環工程概念,可與官方四分類對照。
+- [[loop-engineering-when-and-how-gary-chen]]:什麼任務值得做成 loop、怎麼定義完成。
+- [[long-running-agents-goal-evaluation]]:`/goal` 深度迭代與完成評估的細節。
+- [[claude-dynamic-workflows]]:橫向鋪開的 workflow,與單一迴圈互補。
+- [[loop-vs-graph-debate-engineering-view]]:何時該從 loop 升級到 graph 的判準。
+
+---
+
 ## 來源
 
 - Claude Code 團隊,〈designing loops〉,作者 @delba_oliveira,發布於 @claudedevs(X):<https://x.com/claudedevs/status/2074208949205881033>

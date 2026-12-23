@@ -317,6 +317,16 @@ flowchart TB
 
 ---
 
+## 相關筆記
+
+- [[karpathy-software-3-0]]:vibe coding 之後的觀點演進。
+- [[llm-wiki-karpathy]]:同一作者讓 LLM 維護知識庫的做法。
+- [[karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen]]:「壓縮檔」心智模型背後的訓練流程。
+- [[voice-input-ai-context-transformation]]:語音輸入的更完整討論。
+- [[multi-tool-ai-workflow]]:依任務分派不同工具的分工地圖。
+
+---
+
 ## 來源
 
 - 原始影片:[How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)(Andrej Karpathy,2025-02-27)——**原片無官方字幕,本文逐字稿以 CPU faster-whisper 轉錄自使用者提供的本機檔案 `new/karpathy_8years_conclusion/`,非官方字幕**
@@ -324,7 +334,5 @@ flowchart TB
 - Karpathy 加入 Anthropic:[CNBC(2026-05-19)](https://www.cnbc.com/2026/05/19/anthropic-hires-openai-cofounder-andrej-karpathy-former-tesla-ai-lead.html)
 - 片中提到的工具:[Tiktokenizer](https://tiktokenizer.vercel.app/)、[ChatGPT](https://chatgpt.com/)、[Claude](https://claude.ai/)、[Gemini](https://gemini.google.com/)、[Grok](https://grok.com/)、[Perplexity](https://www.perplexity.ai/)、[NotebookLM](https://notebooklm.google.com/)、[Cursor](https://www.cursor.com/)、[Excalidraw](https://excalidraw.com/)
 - 片中提到的論文:[DeepSeek-R1(arXiv 2501.12948)](https://arxiv.org/abs/2501.12948)
-
-📎 相關筆記:[[karpathy-software-3-0]]、[[llm-wiki-karpathy]]、[[voice-input-ai-context-transformation]]、[[multi-tool-ai-workflow]]
 
 **Whisper 專有名詞還原對照:** ChaChiPT/Chashi PT/Cheshire PT/Chachi BD → ChatGPT;Claud/Cloud → Claude;GPT-40 → GPT-4o;Grock/GROC → Grok;perplexly/Proplexity → Perplexity;DeepSeq → DeepSeek;Curser/Cursure → Cursor;SuperWhiskr → SuperWhisper;Dali/Dolly → DALL·E;VO2 → Veo 2;CAAKG/CA AKG → Ca-AKG;NICOL → NyQuil;Both of Nations → Wealth of Nations。

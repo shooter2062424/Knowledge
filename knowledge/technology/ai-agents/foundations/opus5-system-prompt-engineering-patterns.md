@@ -250,6 +250,16 @@ flowchart TD
 
 ---
 
+## 相關筆記
+
+- [[context-engineering-claude-5-unhobbling]]:官方大幅刪減系統提示詞,與「提示詞債務」直接呼應。
+- [[claude-md-from-zero-to-mastery]]:提示詞與規則檔「新增加修剪」的維護流程。
+- [[reliable-structured-json-output-tool-use]]:工具描述寫成 API 契約的延伸做法。
+- [[opus-5-5-prompting-guide-13-points]]:後續版本的官方提示指南,可對照模式是否仍適用。
+- [[bitter-lesson-cut-old-patterns]]:模型變強後舊提示詞反而拖累效果。
+
+---
+
 ## 來源
 
 - Why QQ(為什麼叫 QQ,YouTube),〈Opus5 系統提示詞都公開了!駭客版還值得看嗎?〉(2026-08-04,約 12 分鐘):<https://youtu.be/18QEjrwaNVM>

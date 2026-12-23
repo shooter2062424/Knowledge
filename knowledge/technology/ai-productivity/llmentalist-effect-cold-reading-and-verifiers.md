@@ -273,6 +273,16 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[why-llms-hallucinate-benchmarks-reward-guessing]]:說得像真的但不可靠的成因。
+- [[rsi-recursive-self-improvement-anthropic]]:驗證器是自我改進路線的共同卡點。
+- [[cloudflare-security-audit-skill-pipeline]]:驗證者不能是發現者的工程實作。
+- [[supermemory-memory-layer]]:畫像注入造成「連續人格」感的技術面。
+- [[system-one-models-jev-calibrated-decisions]]:只優化語氣之外的後訓練目標。
+
+---
+
 ## 來源
 
 - [三年前旧文高赞冲上HN,AI是什么?读心术?如何用好AI? — Why QQ](https://www.youtube.com/watch?v=I3bnBM4vNnY)(2026-09-24,約 9.9 分鐘,官方 zh-Hans 字幕)

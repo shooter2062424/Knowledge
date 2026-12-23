@@ -117,6 +117,16 @@ NVIDIA 面對的是**碎片化的開放生態**:幾十家互相競爭的 PC 廠�
 
 ---
 
+## 相關筆記
+
+- [[rtx-spark-gb10-soc]]:N1X 所屬平台的晶片技術解析。
+- [[nvidia-moat-memory-bandwidth-cuda-software]]:CUDA 與記憶體頻寬構成的護城河。
+- [[ai-compute-token-economics]]:本地與雲端算力的成本帳。
+- [[macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter]]:蘋果陣營的本地 AI 筆電,正是競爭對照組。
+- [[jensen-huang-succession-and-vision]]:黃仁勳的長期佈局思路。
+
+---
+
 ## 來源
 
 - YouTube 頻道「基地」:[黃仁勳這次能打破 x86 四十年的壟斷嗎?英偉達 N1X 深度拆解](https://youtu.be/gcCTxeLA6Mg) — **該片無字幕,逐字稿以 CPU 版 faster-whisper 轉錄、專名校正。**
