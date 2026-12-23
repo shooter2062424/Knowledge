@@ -83,6 +83,7 @@ flowchart TD
 - [[molmoweb2-ollama-local-browser-agent-benchmark-why-qq]] — 瀏覽器 Agent 靠看畫面操作的另一條路
 - [[mcp-2026-07-28-stateless-rewrite]] — Agent 呼叫工具的協定面
 - [[skill-evaluation-four-layer-checklist-google-qq]] — skill 與 Agent 行為怎麼驗收
+- [[bun-1-5-aot-compile-vs-jit-why-qq]] — 同頻道:JS 工具鏈的另一次大改版
 
 ## 來源
 

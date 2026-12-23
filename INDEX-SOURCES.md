@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**831 個 YouTube video id**、**319 個 arXiv 編號**,涵蓋 **562 篇**筆記。
+> 統計:**835 個 YouTube video id**、**319 個 arXiv 編號**,涵蓋 **565 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(831 部,依 video id 排序)
+## YouTube(835 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -77,6 +77,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2ObiEHiaR8g` | 網路安全憑什麼成為 AI 新王?Agent 時代的兩大需求與兩大趨勢(美投君) | [knowledge/investing/equity-research/cybersecurity-ai-agent-identity-platformization.md](./knowledge/investing/equity-research/cybersecurity-ai-agent-identity-platformization.md) |
 | `2PwxSjJV3HI` | Skill 沒效果?先跑對照實驗:Google 的 Skill 優化實驗與「四層檢查表」 | [knowledge/technology/ai-agents/applications/skill-evaluation-four-layer-checklist-google-qq.md](./knowledge/technology/ai-agents/applications/skill-evaluation-four-layer-checklist-google-qq.md) |
 | `2UYRqQvagrk` | MCP 史上最大改版(2026-07-28):從「打電話」變成「寄信」,以及三個功能的退場公告 | [knowledge/technology/ai-agents/foundations/mcp-2026-07-28-stateless-rewrite.md](./knowledge/technology/ai-agents/foundations/mcp-2026-07-28-stateless-rewrite.md) |
+| `30KGy9zVDRg` | Kling 4.5 二創動畫怎麼做:挑對那一場、一張首幀加一段長提示詞(Agent 煉金術士) | [knowledge/technology/applied-ai/design/kling-4-5-fan-animation-first-frame-prompt-agent-alchemist.md](./knowledge/technology/applied-ai/design/kling-4-5-fan-animation-first-frame-prompt-agent-alchemist.md) |
 | `3CQsXeGSWTI` | Fable 5.2 該怎麼下提示:Anthropic 官方提示指南的十項調整與影片漏講的細節(Why QQ + 官方文件對照) | [knowledge/technology/claude-code/prompting-claude-fable-5-2-official-guide-checklist-why-qq.md](./knowledge/technology/claude-code/prompting-claude-fable-5-2-official-guide-checklist-why-qq.md) |
 | `3CRtS3bY_D4` | Karpathy〈How I use LLMs〉:你在跟一個「1 TB 的壓縮檔」說話——一般人用 LLM 的完整心智模型 | [knowledge/technology/ai-productivity/karpathy-how-i-use-llms.md](./knowledge/technology/ai-productivity/karpathy-how-i-use-llms.md) |
 | `3e_YTF3id_8` | Claude「降智」其實是算力危機:Opus 4.7 試玩與升級注意 | [knowledge/technology/ai-productivity/claude-throttling-opus-4-7.md](./knowledge/technology/ai-productivity/claude-throttling-opus-4-7.md) |
@@ -84,6 +85,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `3jf8OWsujPg` | AI 早報週報(2026-11-23 至 11-29):Claude Ship、Skills over MCP、API 改寫 Rust、沙箱逃逸評測、供應商資料事故(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-23-to-11-29-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-23-to-11-29-juya.md) |
 | `3lQWDMhXPlg` | AI 早報週報(2026-11-18 至 11-22):GPT-6.2、Gemini 4 Neon、披露期限縮短、黎曼猜想的機器驗證(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-18-to-11-22-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-18-to-11-22-juya.md) |
 | `3O6Ncr3UpWQ` | Druckenmiller:看不清未來 12 個月就不下注,但 AI 實驗室下一步是「賣任務不賣 token」(Agent 煉金術士) | [knowledge/investing/strategy/druckenmiller-ai-sell-tasks-not-tokens-capital-preservation-agent-alchemist.md](./knowledge/investing/strategy/druckenmiller-ai-sell-tasks-not-tokens-capital-preservation-agent-alchemist.md) |
+| `3U1VEv8Y-kA` | 0 追蹤也能被看到:Threads 怎麼挑貼文,以及照 Meta 建議改寫(Agent 煉金術士) | [knowledge/career/creator-business/threads-recommendation-meta-guide-reach-agent-alchemist.md](./knowledge/career/creator-business/threads-recommendation-meta-guide-reach-agent-alchemist.md) |
 | `3VqQi_80mng` | Antigravity 從需求到上線跑一遍:Google 生態好在哪,以及「硬門禁」其實沒那麼硬 | [knowledge/technology/ai-agents/applications/antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele.md](./knowledge/technology/ai-agents/applications/antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele.md) |
 | `3WbXyUolFA0` | 在家跑 27B 比雲端便宜 8 倍?Qwen3.8 27B 的本地經濟學,與八月「三天四個模型」的 checkpoint 浪潮 | [knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md](./knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md) |
 | `3ZVWhFI5bpw` | herdr:讓 Agent 互相指揮的終端 runtime —— 用 Claude Code 做計畫、Codex 審核、便宜模型執行 | [knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md](./knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md) |
@@ -731,6 +733,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `W-gdYr3Vj8s` | Agent / RAG 生產級面試題庫:字節 8 題 + 落地十連問 + 履歷五大雷區 | [knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md](./knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md) |
 | `w0oOxs0WKNk` | 把目標說到不合理,再準備好量尺:Tobi Lütke 的「10 倍」prompt 與 Theo 的 14 個 PR(Agent 煉金術士) | [knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md](./knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md) |
 | `W6N8vH14riE` | AI 早報週報(2026-12-01 至 12-08):放慢前沿之爭、Amazon Ergo、MiniMax M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K 自動壓縮(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) |
+| `w7uUIiyAKzo` | 0 追蹤也能被看到:Threads 怎麼挑貼文,以及照 Meta 建議改寫(Agent 煉金術士) | [knowledge/career/creator-business/threads-recommendation-meta-guide-reach-agent-alchemist.md](./knowledge/career/creator-business/threads-recommendation-meta-guide-reach-agent-alchemist.md) |
 | `W973FsTECa8` | to-tickets 深入實操:把 spec 拆成 agent「能穩定開工、單獨驗收、可並行」的工單 | [knowledge/technology/ai-agents/applications/to-tickets-spec-to-agent-workunits.md](./knowledge/technology/ai-agents/applications/to-tickets-spec-to-agent-workunits.md) |
 | `Wah1vdFE92k` | Pi:只有 4 個工具的極簡 Agent —— 雙層循環、對話樹,以及「刻意不做沙箱」 | [knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md](./knowledge/technology/ai-agents/applications/pi-minimal-agent-harness-teardown.md) |
 | `wcx2A_31VcU` | 沒有黃仁勳的英偉達還能投資嗎?美投君的四個「不可估量的損失」與核實 | [knowledge/investing/equity-research/nvidia-without-jensen-huang-investment-view-meitoujun.md](./knowledge/investing/equity-research/nvidia-without-jensen-huang-investment-view-meitoujun.md) |
@@ -786,6 +789,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `xUqhgG2zflE` | AI 開始破解加密了嗎?Anthropic 格密碼論文與 Anthropic×OpenAI 聯合聲明是兩件事(Why QQ、橘鴉) | [knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
 | `XUQo8M5NnAE` | 不靠 AI 也能穩的五家公司:愛馬仕、Costco、Cheesecake Factory、法拉利、Mastercard(Nick 清單與核實) | [knowledge/investing/equity-research/ai-proof-five-moat-stocks-nick.md](./knowledge/investing/equity-research/ai-proof-five-moat-stocks-nick.md) |
 | `XvmixEXPT3Q` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
+| `XXav_eWWO5M` | Bun 1.5 的 `bun compile`:提前編譯換來啟動與記憶體,穩態吞吐未必贏 JIT(Why QQ) | [knowledge/technology/web-dev/bun-1-5-aot-compile-vs-jit-why-qq.md](./knowledge/technology/web-dev/bun-1-5-aot-compile-vs-jit-why-qq.md) |
 | `xxf6D9jynFw` | Elephant-Goldfish Model(EGM):大象寫規格,金魚在「零記憶」下挑毛病 | [knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md](./knowledge/technology/ai-agents/applications/elephant-goldfish-model-egm-spec-review.md) |
 | `xy1nrCxgeaU` | Cactus Mirage:21.6 MB 的端側視覺模型,一次輸出場景、框、遮罩、文字與關係的 JSON(Why QQ,讀官方文與 repo 核實) | [knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md](./knowledge/technology/llm-internals/inference/cactus-mirage-22mb-on-device-vlm-2bit-structured-perception-why-qq.md) |
 | `XYnyLkFlX50` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
