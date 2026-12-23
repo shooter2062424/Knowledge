@@ -266,7 +266,7 @@ segs, info = m.transcribe(path, language='zh', vad_filter=True,
 ```text
 每日 GitHub Weekly 週報整理任務。⚠️ Knowledge repo 已於 2026-08-30 重整:筆記在 knowledge/、腳本在 scripts/。步驟:
 1. ⚠️⚠️ **來源已改為 YouTube 頻道「IT咖啡馆」(channel ID `UCXLV-KfDQAFUJ_as9H1Lfbw`,handle @it-coffee)** —— 原本的 GitHub repo itcoffee66/githubweekly 自 2026-07-31 推完第 123–124 期後就**停止同步**(最後一個 commit 是「Remove Feishu sync script from repo」),但 YouTube 照常每週更新(2026-10-09 已到 133 期)。舊排程只看 repo,curl 一直 404 卻被當成「上游停更」,**白白漏了 126–133 共 8 期**。
-   列最新 6 部:yt-dlp --no-update --js-runtimes node --flat-playlist --playlist-end 6 --print "%(id)s|%(title)s" "https://www.youtube.com/channel/UCXLV-KfDQAFUJ_as9H1Lfbw/videos"
+   列最新 6 部:yt-dlp --no-update --js-runtimes node --flat-playlist --playlist-end 15 --print "%(id)s|%(title)s" "https://www.youtube.com/channel/UCXLV-KfDQAFUJ_as9H1Lfbw/videos"
    標題格式「「Github一周热点NNN期」…」,用正規表示式取 NNN。(⭐ YouTube 上沒有 123、125 期;123 期只在 repo 有,125 期兩邊都沒有。)
 2. 去重:若 C:\Users\shoot\project\Knowledge\knowledge\technology\github-weekly\issue-NNN.md 已存在就跳過、只回報、不 commit。
    取內容:⭐ **說明欄就有完整專案清單(項目名稱 + GitHub 連結)**,用 yt_dlp Python API 取 description 寫 UTF-8 檔再 Read。影片**無字幕也無自動字幕**,講解內容要下載音訊跑 Whisper(--remote-components ejs:github + faster-whisper large-v3-turbo/int8(+initial_prompt 放標題、說明欄、專有名詞詞表;2026-11-08 起改用,small 僅當備援;純中文口播可改 SenseVoice-Small,見 CLAUDE.md),vad_filter=True、condition_on_previous_text=False、no_repeat_ngram_size=3、beam_size=5,**前景跑**;每期約 7–8 分鐘)。專案名稱/指令以說明欄與 GitHub repo 為準(Whisper 常聽錯英文專名),⭐ 每個專案用 GitHub API(https://api.github.com/repos/<owner>/<repo>)核對描述、star、授權。
@@ -396,9 +396,9 @@ segs, info = m.transcribe(path, language='zh', vad_filter=True,
 每日巡檢 Knowledge repo 的 14 個 YouTube 來源,把新影片整理成繁中筆記。⚠️ Knowledge repo 筆記在 knowledge/、腳本在 scripts/。
 ⭐ 完整規則的唯一來源是 C:\Users\shoot\project\Knowledge\SCHEDULES.md:開跑前先 Read 第 5 節(含頻道清單與共通規則),再依來源讀第 1(IT咖啡馆 GitHub Weekly)、2(Gary Chen)、4(美投君)節的細則;各節 code block 內的步驟就是本任務的作業流程,照做。⭐⭐ 語音轉文字一律呼叫 `python scripts/media/whisper_transcribe.py <影片ID或檔案> -o <輸出.txt>`(固定 large-v3-turbo;**預設不帶 --prompt 詞表**,實測帶了更差;讀稿遇到語句不通順、疑似專有名詞聽錯處,才用 `--clip 起-迄 --prompt "正確詞表"` 定點重轉並取代),不要自己 inline 寫 WhisperModel、不要換 small、不要自己加 no_repeat_ngram_size;官方字幕優先,其次自動字幕(`scripts/youtube/transcript_tools.py fetch` 兩者都會抓),都沒有才轉錄。
 來源分兩組(一律用 channel ID,不用 handle;回報時用頻道中文名):
-A 核心三來源,有新的就全部處理、不受 2–3 篇上限:① IT咖啡馆 GitHub Weekly(UCXLV-KfDQAFUJ_as9H1Lfbw,第 1 節)② Gary Chen(UC9C3t-3ocL0LiwGRD0gBJ8A,第 2 節)③ 美投君/美投讲美股(UCBUH38E0ngqvmTqdchWunwQ,第 4 節,幾乎每支都要 Whisper)。
-B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模型、小Lin说、Redknot-乔红、Nick 美股咖啡館、轩辕的编程宇宙、橘鸦Juya(UCIDll3SRcbHwwcXbrwvBZNw,每日 AI 早報短影片,見第 5 節說明:同週早報併成週報式筆記並對官方來源核實,不逐日一篇)、Agent 煉金術士(UCvaNNUtaDbZbHJy3jtK5yhg,AI 產業新聞與 agent 工程整理短影片,有官方 zh 字幕,說明欄附一手來源連結;2026-11-22 加入,只巡 2026-11-18 之後的新片,更早不補;核實時優先讀說明欄所列原演講/原文)、Mia 码上 AI(UCEEj0DKPRQ3FS2AuccxRQJQ,AI 入門科普、無字幕要 Whisper;只巡 2026-11-05 之後的新片,更早的存量不補;⭐⭐ 使用者 2026-11-08 要求:科普頻道每篇都要把影片「提到但沒細講」的概念延伸到一手來源——官方部落格、論文、原始碼、模型卡逐項讀內文,標已核實/需修正/未能核實,延伸要完整到日後能靠這篇查到有用資料,可附小實驗,不是只複述影片;範例見 knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md)(清單與 ID 見第 5 節;規則照第 5 節,含「每次最多 2–3 篇、先增補既有筆記」)。
-全域上限:整次 Whisper 最多 2 支(A 組美投君 1 + B 組 1);其餘順延到隔天,並記入第 5 節存量。
+A 核心三來源,有新的就全部處理:① IT咖啡馆 GitHub Weekly(UCXLV-KfDQAFUJ_as9H1Lfbw,第 1 節)② Gary Chen(UC9C3t-3ocL0LiwGRD0gBJ8A,第 2 節)③ 美投君/美投讲美股(UCBUH38E0ngqvmTqdchWunwQ,第 4 節,幾乎每支都要 Whisper)。
+B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模型、小Lin说、Redknot-乔红、Nick 美股咖啡館、轩辕的编程宇宙、橘鸦Juya(UCIDll3SRcbHwwcXbrwvBZNw,每日 AI 早報短影片,見第 5 節說明:同週早報併成週報式筆記並對官方來源核實,不逐日一篇)、Agent 煉金術士(UCvaNNUtaDbZbHJy3jtK5yhg,AI 產業新聞與 agent 工程整理短影片,有官方 zh 字幕,說明欄附一手來源連結;2026-11-22 加入,只巡 2026-11-18 之後的新片,更早不補;核實時優先讀說明欄所列原演講/原文)、Mia 码上 AI(UCEEj0DKPRQ3FS2AuccxRQJQ,AI 入門科普、無字幕要 Whisper;只巡 2026-11-05 之後的新片,更早的存量不補;⭐⭐ 使用者 2026-11-08 要求:科普頻道每篇都要把影片「提到但沒細講」的概念延伸到一手來源——官方部落格、論文、原始碼、模型卡逐項讀內文,標已核實/需修正/未能核實,延伸要完整到日後能靠這篇查到有用資料,可附小實驗,不是只複述影片;範例見 knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md)(清單與 ID 見第 5 節;規則照第 5 節,含「當天新片全部處理、同題合併、先增補既有筆記」)。
+⭐ 不設篇數與 Whisper 支數上限(使用者 2026-12-23 要求):當天新片當天做完,同一事件或主題合併成一篇;每個頻道列最新 15 部去重。只有會員限定、私人、下載失敗或非知識內容才略過,並記入第 5 節與原因。
 共通鐵則:
 - 去重:grep -rlF --include=*.md -- "<id>" knowledge/ (範圍必須是 knowledge/,不可用 .)。
 - 同主題先 grep 既有筆記,能增補就增補(檔名不動,編號章節)。
@@ -435,15 +435,15 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 | 橘鸦Juya | `UCIDll3SRcbHwwcXbrwvBZNw` | @imjuya | 每日「AI Morning News」短影片(1.5–8 分鐘);⭐ **有自動字幕 zh-Hans(不必 Whisper)**,說明欄有逐條新聞章節與一手來源連結(2026-11-08 加入;`transcript_tools.py fetch` 已改為官方字幕優先、無則自動字幕) |
 
 步驟:
-1. 逐個頻道列最新 6 部:
-   yt-dlp --no-update --js-runtimes node --flat-playlist --playlist-end 6 --print "%(id)s" "https://www.youtube.com/channel/<channel ID>/videos"
+1. 逐個頻道列最新 15 部:
+   yt-dlp --no-update --js-runtimes node --flat-playlist --playlist-end 15 --print "%(id)s" "https://www.youtube.com/channel/<channel ID>/videos"
    ⚠️ 回報時請寫出**頻道中文名稱**(如「Why QQ」「小Lin说」),不要只寫 channel ID,方便使用者閱讀。
 2. 去重:一律用
    grep -rlF --include=*.md -- "<id>" knowledge/
    ⚠️⚠️⚠️ **範圍必須是 knowledge/,不可用 `.`** —— SCHEDULES.md 第 5 節存有本排程的存量清單(裡面就是一堆待處理 video id),對整個 repo 搜尋會讓**每一支存量都誤報 SEEN**,而且**完全不報錯**(2026-09-03 踩過,18 支全誤報)。
    ⚠️ -F fixed-string、-- 終止選項解析;--include 放在 -- 之前。exit code:0=SEEN、非0=NEW。不要用 `grep … | head -1`。逐支直接 grep,不要繞暫存檔。
    ⭐ **區分「真正的新片」與「已知存量」**:SCHEDULES.md 第 5 節已列的存量不必每天重新評估,只看清單外新冒出的 id(2026-09-23/24 實測可省下大量 metadata 查詢)。
-3. ⚠️⚠️ **產出上限:每次執行最多產出 2–3 篇,其中需 Whisper 者最多 1 支。**(本倉庫每篇都要比對一手來源核實,一次灌一堆等於灌水。)
+3. ⭐⭐ **不設產出上限**(使用者 2026-12-23 要求,取代原「每次 2–3 篇」):當天新片全部處理,同題合併;每篇仍要比對一手來源核實,量大時分批派 subagent、分批 commit。
    ⭐ 挑選優先序:① **能增補既有筆記的優先**(同一工具/同一論文/同一事件的後續)→ ② 有官方或自動字幕的(成本低)→ ③ 其餘依新到舊。
    ⭐⭐ **動筆前先用 `grep -rl "<主題關鍵字>" knowledge/` 確認有無同主題筆記** —— 2026-09-22 實測:YAHA學堂一支 localhost 教學轉錄完才發現與既有部署筆記內容高度重疊,白花一支 Whisper。**能先看標題判斷撞題就先查**。
 4. 取逐字稿:優先官方字幕(--write-subs --sub-langs zh-Hant/zh-TW/zh/zh-Hans/en),次之自動字幕(--write-auto-subs),都無才走 Whisper(下載音訊 --remote-components ejs:github + faster-whisper large-v3-turbo/int8(+initial_prompt 放標題、說明欄、專有名詞詞表;2026-11-08 起改用,small 僅當備援;純中文口播可改 SenseVoice-Small,見 CLAUDE.md),vad_filter=True、condition_on_previous_text=False、no_repeat_ngram_size=3、beam_size=5)。⚠️ 403 用同參數重試最多 3 次,不要改 player_client;連續 3 次全 403 且 log 有 `n challenge solving failed` ⇒ 先 python -m pip install -U yt-dlp。⚠️ 字幕下載遇 **HTTP 429 Too Many Requests** 就重試(通常第 2–3 次會過;⚠️ 但 `--write-auto-subs` 被限流較兇,曾連續 7 次全 429,遇到就順延別死磕)。⚠️ 不要用 `yt-dlp … | tail -1`。
@@ -493,13 +493,9 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 **已移除:`@TheStormMedia`(風傳媒 下班經濟學)** —— 首次巡檢實測六支裡**三支會員限定抓不到**,
 免費部分偏健康與政論(還有一支 56 分鐘政論),與本倉庫主題距離遠、成本效益不佳。
 
-### ⚠️⚠️ 產出上限(這個排程最重要的設計)
+### 產出上限:已取消(2026-12-23)
 
-**每次執行最多產出 2–3 篇,其中需 Whisper 者最多 1 支。**
-
-首次巡檢(2026-09-01)發現當時五個頻道有 **32 支存量未整理**(2026-09-02 加入小Lin说後約 39 支) ——
-原本 prompt 寫「有字幕者數量不限」,照字面執行會一次寫出 15 篇。
-**本倉庫每篇都要比對一手來源核實,一次灌一堆等於灌水。** 故改為限量慢慢消,約兩週消化完。
+使用者要求當天做完,不再累積存量。品質靠「同題合併、逐篇核實」維持,不靠限量。原限量是 2026-09-01 為避免一次灌水而設。
 
 挑選優先序:①**能增補既有筆記的優先**(不製造重複主題,價值最高)→ ②有字幕的(成本低)→ ③新到舊。
 
@@ -652,6 +648,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 
 | 日期 | 事件 |
 |---|---|
+| 2026-12-23(改規則) | 使用者要求取消篇數與 Whisper 上限、清空順延存量;排程 A 重建(舊 `a8038a64` 刪除,新 `bc9ec354`);133 支存量開始分批處理 |
 | 2026-12-23(排程 A、B 巡檢) | A:Opus 5.6/Sonnet 5.6 新篇 1、Claude Code 2.1.339 增補 1,Whisper 1 支;核心三來源無可處理新片。B:收件匣無新素材 |
 | 2026-12-22(重建排程) | 使用者要求「請幫我重建排程」:依第 5、6 節 prompt 重建 A `a8038a64`(07:03)、B `5dee461d`(08:37),刪 `a11806ae`、`81f38f25`;到期約 2027-01-21。A、B 今日皆已跑過,不另補檢 |
 | 2026-12-22(排程 A 巡檢) | Agent 煉金術士 1 篇新篇(Anthropic 封鎖預訓練研究)、Why QQ 1 篇新篇(Rust/Rattle/Zero 72 回合);核心三來源無可處理新片;Whisper 0 支;新存量 Nick、Mia、橘鴉 |
