@@ -137,6 +137,7 @@ Opus 5.5 會自己盤點環境,但你可以**主動降低它找錯路的機率**
 
 ## 相關筆記
 
+- [[usaciv-karpathy-claude-opus-5-5-real-data-strategy-map-why-qq]] — Opus 5.5 長時間做出真實資料策略地圖的案例
 - [[pixelfx-code-pixel-effects-agent-render-feedback-loop]] — 同主題:PixelFX:244 個純程式碼像素特效,與「讓 Agent 看自己的輸出」的
 
 ## 來源

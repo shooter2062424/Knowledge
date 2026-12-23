@@ -99,6 +99,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[windows-11-coding-agent-usage-telemetry-why-qq]] — 作業系統層記錄你用哪些 coding agent
 - [[prompt-injection-5-techniques-defenses]] — Agent 權限與外洩風險的攻防框架
 - [[opencode-console-breach-guardrail-asymmetry]] — 密鑰放置位置與護欄的實際案例
 - [[easy-mcp-ai-wordpress-claude-code-seo-guardrails]] — 同主題:用 Easy MCP AI 讓 Claude Code 管 WordPress:

@@ -121,6 +121,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[sprite-stacking-pseudo-3d-pixel-art-why-qq]] — 另一種純 2D 做出立體感的像素技巧
 - [[vercel-vgpu-agent-shader-verification-golden-image]] — 同為讓 Agent 驗收視覺輸出
 - [[opus-5-5-video-agent-tool-selection-self-check]] — 影片生成 Agent 的回頭檢查流程
 - [[claude-design-25-tricks-design-rules-skill]] — 把設計規則寫成 Skill 的做法

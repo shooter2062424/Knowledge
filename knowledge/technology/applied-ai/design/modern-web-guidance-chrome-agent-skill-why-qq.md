@@ -148,6 +148,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[vercel-ui-sdk-behaviors-agent-bridge-why-qq]] — 元件互動行為與 Agent 直接操作介面
 - [[agent-verification-before-scale-lauren-tan-reaction]] — 先定義驗證再放大;本篇增補的「先寫檢查項再測」同精神
 - [[claude-web-design-skills-benchmark-pnh]] — 網站類 Claude Code Skill 的實測對照
 - [[impeccable-frontend-design-skill-ai-slop]] — 另一個讓 AI 前端不走樣的設計 Skill

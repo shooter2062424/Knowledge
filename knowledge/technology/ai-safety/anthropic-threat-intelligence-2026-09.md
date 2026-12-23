@@ -384,6 +384,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[china-frontier-model-gap-compute-distillation-post-training-why-qq]] — 蒸餾指控放回算力與後訓練脈絡下的影響評估
 - [[claude-text-watermark-remover-repo-check-yaha]] — 同主題:Claude 文字水印與「1.8 萬星去水印工具」:用原始碼驗證影片的「蹭流量沒
 - [[jailbreak-bakery-test-allergy-prompt-mia]] — 同主題:AI 越獄實測:奶奶漏洞擋得住,一句「我過敏」卻撬得開(Mia 碼上 AI)
 

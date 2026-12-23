@@ -96,6 +96,25 @@ flowchart TD
 - ⚠️ 需注意:官方文章沒有寫調查執行日期;二手報導提到樣本約一半在美國、偏北美與西歐,代表性有限;另有報導說 GDC 自己避免做逐年比較(因問卷設計差異),所以「30%→52%」的趨勢解讀要保守。
 - ⚠️ 影片說「代碼輔助與原型製作是常見用途」:我在官方文章沒讀到這句,有二手摘要稱多數人用於研究與腦力激盪(未核實),所以這句標未能核實。
 
+## 5. 補充:同一句提示詞,GPT-6.2 Astra 對 Claude Fable 5.2(2026-11-19)
+
+> 影片:Why QQ〈[同一句提示词,一个花 8 美元一个花 81 美元](https://www.youtube.com/watch?v=ZVUxINYDzT8)〉(3:01),另一支〈[gpt6.2 VS fable 5.2](https://www.youtube.com/watch?v=dKvC0nGW8dw)〉內容相同(轉錄結果一致),以前者的時間點為準。兩支都沒有字幕與說明欄,逐字稿以 CPU 版 Whisper(`large-v3-turbo`)轉錄。
+> 案例全部是網友貼文的轉述,影片沒給連結,我**未能核實**任何一組的成本、時間與畫質;影片自己也提醒提示詞、參數、剪輯都不同,樣本少,不能當基準([2:30](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=140s))。
+
+| 影片時間 | 同題任務 | GPT-6.2 Astra | Claude Fable 5.2 | 發帖人評價(轉述) |
+|---|---|---|---|---|
+| [0:40](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=30s) | 冰雪大教堂動畫 | 約 40 分鐘、8 美元多 | 近 2 小時、81 美元 | Astra 便宜又快,畫質遠不如 Fable |
+| [0:53](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=43s) | 翻船場景 | 船體細節較乾淨 | 海面與光影較自然 | 各有長處 |
+| [1:01](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=51s) | 熊貓騎車動畫 | 花費約十分之一、速度快兩倍以上 | 對照組 | 只給比例,沒有絕對值 |
+| [1:07](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=57s) | 可玩遊戲 | 20 分鐘、2 美元、9 分 | 55 分鐘、15 美元、9.4 分 | 分數是發帖人自評 |
+| [1:20](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=70s) | 依一張截圖復刻槍戰地圖 | 約 45 分鐘 | 87 分鐘 | 花錢少、速度快的幾乎都是 Astra |
+
+- **單價**:影片稱兩家都是每百萬 token 輸入 8 美元、輸出 40 美元([0:20](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=10s))。Fable 5.2 這組價格見上面 §3.1(官方定價文件);Astra 的 8/40 只有多家二手媒體一致報導,**未讀 OpenAI 官方定價頁**。單價相同時帳單差距主要來自 token 量與跑了多久,所以比較「每次成品成本」比比較單價有意義。
+- **盲測榜**:影片說 AA-3D 上 Astra 1318、Fable 1271([1:44](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=94s))。二手來源與 [[gpt-6-2-astra-sol-reliability-regression-theo-system-card-why-qq]] 的查證一致;但我在 2026-12-23 讀到的 Artificial Analysis 頁面已改版為 AA-3D v2,榜首是 GPT-6.3 Astra(1360),Fable 5.2 為 1208,官方註明**v1 與 v2 分數不可比**,當時的 1318/1271 現已無法在官網重現。
+- **AA-3D 量什麼**(已核實,官方頁面):代理人依文字需求做一個可互動的 three.js 場景,先過自動檢查(30 秒內載入、至少 10 fps、無外部請求、無錯誤),再由招募的評審兩兩盲投。
+- 影片另提網頁開發榜 11/15 由 Fable 第一、當時 Astra 6.2 尚未上榜([1:48](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=98s)):**榜單名稱由 Whisper 轉錄,推定為 LMArena(原文聽成「Ella Marina」),未能核實**。
+- 影片結論:要快要省選 Astra,肯花時間預算追求完成度 Fable 常更出彩([2:45](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=155s));同時提醒 Astra 6.2 剛發布就有人抱怨長時間任務不穩([2:37](https://www.youtube.com/watch?v=ZVUxINYDzT8&t=147s)),細節見上述可靠性筆記。
+
 ## 6. 應用案例
 
 **案例一:估算自己的長時間 Agent 預算。** 想讓 Agent 跑一晚做一個小型網頁遊戲。先估「步數 × 每步平均上下文」得到輸入 token,再用 §3.2 的兩個極端框出範圍:全無快取是上限,全部快取命中是下限。若估出來輸入 4 億 token,上限約 3,200 美元、下限約 80 美元(輸出另計),落差 40 倍,所以**先確認任務的呼叫方式是否能穩定命中快取**(固定前綴、不要每輪改系統提示),再決定要不要跑。
@@ -171,3 +190,5 @@ flowchart TD
 - GDC 2026 State of the Game Industry:https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/
 - GDC 新聞稿(Business Wire):https://www.businesswire.com/news/home/20260129438528/en/2026-State-of-the-Game-Industry-Report-Reveals-Widening-Effect-of-Layoffs-Broader-Perspectives-on-Generative-AI-Unionization-Tariffs-and-More
 - 二手轉貼(僅標題核對 Lex 案例):https://zeli.app/story/50433659
+- 影片(§5):https://www.youtube.com/watch?v=ZVUxINYDzT8 、 https://www.youtube.com/watch?v=dKvC0nGW8dw (Why QQ,2026-11-19;無字幕,Whisper 轉錄)
+- Artificial Analysis AA-3D(2026-12-23 讀取):https://artificialanalysis.ai/evaluations/aa-3d

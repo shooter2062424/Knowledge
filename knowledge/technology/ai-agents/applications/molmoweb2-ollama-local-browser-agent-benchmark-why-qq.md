@@ -170,6 +170,7 @@ Ai2 模型卡與擴充功能說明的提醒:
 
 ## 相關筆記
 
+- [[vercel-ui-sdk-behaviors-agent-bridge-why-qq]] — 網站主動提供狀態與操作,省去看畫面猜測
 - [[chatgpt-browser-extension-agent]] — 同樣是在自己的瀏覽器裡代操作,雲端模型路線
 - [[claude-haiku-5-5-cheap-model-computer-use]] — 便宜雲端小模型做 computer use 的對照
 - [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]] — 跳出「截圖再推論」迴圈的另一種作法
