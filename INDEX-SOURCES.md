@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**736 個 YouTube video id**、**306 個 arXiv 編號**,涵蓋 **533 篇**筆記。
+> 統計:**738 個 YouTube video id**、**306 個 arXiv 編號**,涵蓋 **535 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(736 部,依 video id 排序)
+## YouTube(738 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -197,6 +197,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `BhHMGRcbPkQ` | 為什麼 Anthropic 工程師棄 Markdown 改用 HTML:當「理解」變成真正的瓶頸 | [knowledge/technology/ai-productivity/anthropic-html-work-pages.md](./knowledge/technology/ai-productivity/anthropic-html-work-pages.md) |
 | `bi2np7qc3Lw` | Kimi K3.1 Pro:Terminal-Bench 65.7 只差 Opus 5.5 0.7 分,但選型要看你的倉庫驗收 | [knowledge/technology/ai-industry/kimi-k3-1-pro-open-weight-coding-acceptance.md](./knowledge/technology/ai-industry/kimi-k3-1-pro-open-weight-coding-acceptance.md) |
 | `BkoCVZJcRHY` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
+| `blIeGYtV8JQ` | AR 眼鏡鏡片怎麼造:繞射光波導、奈米壓印 vs DUV 光刻 | [knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md](./knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md) |
 | `bLWJmz_uAco` | Anthropic 用 949 個 agent session 找到新酶系統 ART:科研 harness 怎麼分工,以及「模型會 ≠ Agent 會」 | [knowledge/technology/ai-agents/applications/anthropic-art-enzyme-discovery-research-harness.md](./knowledge/technology/ai-agents/applications/anthropic-art-enzyme-discovery-research-harness.md) |
 | `bniFQlzWVbc` | Claude Task Budgets:給模型「整輪工作」的軟性 token 倒數,不是帳單上限 | [knowledge/technology/ai-agents/foundations/claude-task-budgets-advisory-token-countdown.md](./knowledge/technology/ai-agents/foundations/claude-task-budgets-advisory-token-countdown.md) |
 | `bNMBbrplILM` | Fable 5.1:榜單全線第一,官方卻叫你先用 Opus 5 —— 旗艦模型開始為「可用性」讓路 | [knowledge/technology/ai-industry/fable-5-1-usability-over-capability.md](./knowledge/technology/ai-industry/fable-5-1-usability-over-capability.md) |
@@ -350,6 +351,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `i6Q7bXnWGlM` | Claude Code 30 個藏得最深的快捷鍵與功能:暫存、插隊、回退與 Agent 視圖 | [knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md](./knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md) |
 | `i6ynxFOfkFU` | Claude Fable 5.2:1000 個 Agent 的兩場實驗(作業系統原型與費馬大定理形式化),以及能搬進專案的四層檢查表(Why QQ) | [knowledge/technology/ai-industry/claude-fable-5-2-1000-agents-os-fermat-harness-why-qq.md](./knowledge/technology/ai-industry/claude-fable-5-2-1000-agents-os-fermat-harness-why-qq.md) |
 | `ib74sLgjIBM` | 用 Claude 蓋一個「會自我改進」的知識庫:三個資料夾 + 一個 CLAUDE.md + 五步驟 | [knowledge/technology/ai-agents/memory-retrieval/self-improving-knowledge-base-claude-cowork.md](./knowledge/technology/ai-agents/memory-retrieval/self-improving-knowledge-base-claude-cowork.md) |
+| `IBC2sW6FP9I` | OLED 螢幕怎麼造:蒸鍍、精細金屬遮罩(FMM)、維信諾 ViP 光刻與雙層 Tandem | [knowledge/technology/hardware/oled-manufacturing-fmm-vip-photolithography-tandem.md](./knowledge/technology/hardware/oled-manufacturing-fmm-vip-photolithography-tandem.md) |
 | `IBpVGtty3iU` | 不會虛幻引擎也能用 Claude 做遊戲?UE 5.8 官方 MCP 的接法、下指令習慣與真實成本 | [knowledge/technology/ai-agents/applications/unreal-engine-mcp-claude-game-dev-reality-check.md](./knowledge/technology/ai-agents/applications/unreal-engine-mcp-claude-game-dev-reality-check.md) |
 | `iD_2QFur7Q4` | 為什麼沙箱成了 AI 圈最捲的新基建:microVM、快照,與「快照要多快」這道題 | [knowledge/technology/system-design/agent-sandbox-microvm-snapshot-iaa.md](./knowledge/technology/system-design/agent-sandbox-microvm-snapshot-iaa.md) |
 | `IDGXr9VFyQw` | 編譯通過 ≠ 記憶體安全:Rust issue #164250——借用檢查器裡住了約 11 年的 soundness 洞(Why QQ + issue 原文) | [knowledge/technology/software-engineering/rust-issue-164250-borrow-checker-soundness-hole.md](./knowledge/technology/software-engineering/rust-issue-164250-borrow-checker-soundness-hole.md) |

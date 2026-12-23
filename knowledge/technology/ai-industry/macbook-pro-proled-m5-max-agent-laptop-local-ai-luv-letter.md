@@ -148,6 +148,7 @@ flowchart TD
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]]:Mac 上跑 MiniMax H3 影片生成
 - [[llmfit-local-model-hardware-fit]]:下載前先算機器跑不跑得動
 - [[issue-128]]:oMLX(為 Mac 優化的 LLM 推理伺服器)
+- [[oled-manufacturing-fmm-vip-photolithography-tandem]]:OLED 與 Tandem 雙層結構的製造原理
 
 ## 來源
 

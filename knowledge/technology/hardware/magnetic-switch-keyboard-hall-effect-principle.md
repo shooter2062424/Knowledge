@@ -69,6 +69,7 @@ CS2 還要多按一步反方向鍵才能剎停。機械軸「按下觸發點」�
 
 - [[ssd-nand-flash-floating-gate-engineering]] — 同系列硬體原理的拆解
 - [[hbm-high-bandwidth-memory-principle]] — 同為硬體元件內部結構的原理
+- [[oled-manufacturing-fmm-vip-photolithography-tandem]] — 同頻道的硬體原理拆解:OLED 製程
 
 ## 來源
 
