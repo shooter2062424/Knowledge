@@ -145,6 +145,22 @@ flowchart TD
 
 [統一框架分析](https://arxiv.org/abs/2503.04338) 也顯示:只給實體和關係、不給原文段落的做法多半最差。
 
+## 七、回頭看 2024 年的入門寫法(iThome 鐵人賽 Day 24)
+
+iThome 鐵人賽文章〈[【Day 24】GraphRAG:革新檢索增強生成的新範式](https://ithelp.ithome.com.tw/articles/10348910)〉(2024-09-22)是原版 GraphRAG 的中文導讀,內容由使用者存下網頁提供。它對索引(切塊、抽實體/關係/聲明、元素摘要、Leiden 分群、社群摘要)與查詢(global map-reduce、local)的說明仍可當入門。今天照著用要注意:
+
+| 文章寫法 | 現況 | 判定 |
+|---|---|---|
+| 全面性勝率 72–83% / 72–80%、多樣性 75–82% / 62–71%(Podcast / 新聞) | [論文 v1](https://arxiv.org/pdf/2404.16130v1) 原句一致,[v2](https://arxiv.org/pdf/2404.16130)(2025-02-19)同樣數字並加上顯著性 | ✅ 但要記得:是 **LLM 當評審的兩兩比較**,對手是 naive vector RAG,不是正確率 |
+| 「同時保持高度的忠實度」 | 論文沒有量忠實度;v1、v2 都把「比較捏造率」列為可改進處 | ⚠️ 需修正 |
+| 切塊 600 tokens 比 2400 抓到更多實體 | 論文:HotPotQA 樣本、零次補抽時,實體引用約兩倍 | ✅ |
+| `python -m graphrag.index --init`、`python -m graphrag.query` | [官方現行文件](https://github.com/microsoft/graphrag/blob/main/docs/get_started.md)是 `graphrag init`、`graphrag index`、`graphrag query "..."` | ⚠️ 指令已過時 |
+| 安裝就能用 | 專案已進入 maintenance mode,見第二節 | ⚠️ |
+
+文章用手搖飲店舉例,很好記:「熱河街分店上個月哪個品項賣最好」是查得到的事實,一般 RAG 就夠;「熱河街分店整體績效如何」要先歸納才答得出,才是社群摘要派得上用場的題型。這也符合第五節獨立基準的結論:**先分清你的問題是哪一種,再決定要不要建圖。**
+
+原文配圖沒有隨存檔附上(只存到廣告圖),本節未嵌圖。
+
 ## 應用案例
 
 1. **客服 FAQ**:單跳為主,不建圖。
@@ -172,3 +188,5 @@ flowchart TD
 - 文中各連結
 - [The $33,000 Problem(Medium,The AI Notebook,2026-10-10)](https://medium.com/@www.farabiahmedfahim5607/the-33-000-problem-building-a-knowledge-graph-without-llm-costs-ffcc528a4ab9)
 - [microsoft/graphrag](https://github.com/microsoft/graphrag)、[Foundry IQ knowledge graphs 公告](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683)
+- iThome 鐵人賽【Day 24】GraphRAG(2024-09-22,使用者提供存檔):https://ithelp.ithome.com.tw/articles/10348910
+- GraphRAG 論文 v1 / v2:https://arxiv.org/pdf/2404.16130v1 、https://arxiv.org/pdf/2404.16130
