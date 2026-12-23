@@ -53,6 +53,7 @@ Anthropic 的拼圖:**Claude Code(工程師)+ [[claude-cowork-vs-chat-four-quest
 
 ## 相關筆記
 
+- [[opendesign-claude-code-design-workbench-yaha]] — 用本機 Claude Code 當引擎的開源設計工作台,含權限與安裝範圍提醒
 - [[diagram-design-skill-rules-not-model-yaha]] — 同主題:diagram-design:Claude Code 畫圖 Skill 為什麼沒
 - [[nano-banana-3-layers-transparent-svg-model-card-juya]]:Nano Banana 3 的圖層拆分與可編輯 SVG,對照寫 SVG 路線
 

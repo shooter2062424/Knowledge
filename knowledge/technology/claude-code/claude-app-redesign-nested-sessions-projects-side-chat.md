@@ -128,8 +128,21 @@ flowchart TD
 | Ribbon mod 的實作 | ❓ 未能核實 | 程式碼未公開 |
 | 手機 Dispatch 與 Remote Control 的方案差異 | ✅ | Dispatch 無 Team/Enterprise |
 
+## 增補:YAHA學堂的桌面版導覽,兩處與現行文件不同(2026-11-09)
+
+> 影片:[Claude 2.0 更新整理](https://www.youtube.com/watch?v=SbP97CbptRY)(10 分 19 秒;無字幕,Whisper 轉錄;未見業配或聯盟連結)。功能清單與本篇大多重疊,只記新增與差異。
+
+- **從 Cowork 換到 Code 分頁的理由**(作者主張,[0:19](https://www.youtube.com/watch?v=SbP97CbptRY&t=9s) 起):版面補齊了待辦清單與連接器、技能、檔案卡片,新功能多半先出現在 Code。
+- **Projects 與子代理的差別**([3:48](https://www.youtube.com/watch?v=SbP97CbptRY&t=218s)):執行緒可以直接來回對話,自己還能再開子代理;協調者的情境不會被細節塞滿。作者的用法是一支影片一個專案,標題、大綱、剪輯各一條。
+- **方案範圍(需修正上文與影片)**:影片說「現在專案已開放給所有方案」([4:47](https://www.youtube.com/watch?v=SbP97CbptRY&t=277s))。2026-12-23 讀官方 Projects 文件,寫的是 **Pro、Max、Ultra、Team、Enterprise 公開測試**;Pro、Max、Ultra 仍逐步推出,Team、Enterprise 可能需 Owner 開啟;未列 Free。上方核實總表「Team/Enterprise 無」是較早的狀態。
+- **執行緒位置**:文件寫預設是雲端 session,也可讓它在你的電腦上跑。雲端執行緒**不會帶入本機的 Claude Code 設定**,repo 裡的 `.mcp.json` 與 `.claude/settings.json` 的 hooks、權限規則、`env` 也不載入(只讀 `CLAUDE.md`)。依賴這些護欄的流程搬上去前要先補。
+- **側聊與分割畫面**:`Ctrl+;` 或 `/btw` 開側聊,回答不會自動進主對話(✅ desktop 文件);影片另說側聊會保存、可把訊息送回主對話([5:27](https://www.youtube.com/watch?v=SbP97CbptRY&t=317s) 起),未能核實。分割畫面可在側欄按住 Alt 點另一個對話(✅)。
+
+**應用案例**:原本靠本機 hook 擋 `git push --force` 的人,開 Project 前先在雲端環境或 repo 保護分支設定等效限制,不要假設 hook 會跟上去。
+
 ## 來源
 
+- YAHA學堂〈Claude 2.0 更新整理〉:https://www.youtube.com/watch?v=SbP97CbptRY
 - 影片:https://www.youtube.com/watch?v=oH0j8HYeMAM(逐字稿為 faster-whisper large-v3-turbo 轉錄、非官方字幕;錯字依畫面校正)
 - 原素材:https://youtu.be/yMnFHFf43Qg 、https://youtu.be/J5EbL1UaqG8(本篇未逐支重看,只依 Andy Lin 的整理與其畫面)
 - Claude Code 桌面 App 文件:https://code.claude.com/docs/en/desktop.md(讀到 10 萬字元,後段未讀)

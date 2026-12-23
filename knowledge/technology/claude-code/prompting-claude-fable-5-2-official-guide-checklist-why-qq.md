@@ -142,6 +142,49 @@ flowchart TD
 | 「Claude Code 官方建議不加驗證提醒」 | 未能核實 |
 | Fable/Sonnet/Haiku 分工 | 影片自己的建議,官方未寫 |
 
+## 增補:升級前的 API 檢查,與一次四項小實測(YAHA學堂,2026-11-11、11-14)
+
+> 影片:[Fable 5.2 實測翻車了!API 升級前先看這些坑](https://www.youtube.com/watch?v=Q7Cih2-RnnM)(9 分 22 秒;官方資料整理,標題的「實測」在片中並無自跑)、[Fable 5.2 vs Opus 5.5:便宜的反而更貴?](https://www.youtube.com/watch?v=-Rp2jh1gJsw)(8 分 45 秒;作者自跑四項測試)。皆無字幕,Whisper 轉錄;未見業配或聯盟連結。
+> 時效:以下是 2026-11 的比較;2026-12-23 查官方文件,Claude Code 多數方案的預設模型已是 Opus 5.6。
+
+### API 側的四個檢查
+
+1. **拒答是 HTTP 200**([6:00](https://www.youtube.com/watch?v=Q7Cih2-RnnM&t=350s)):只看狀態碼與自動重試都抓不到,要看 `stop_reason == "refusal"` 再讀 `stop_details`(`category` 可能是 null)。官方另建議把拒答與備援回應分開計數。✅
+2. **改過 `system`、`tools` 或舊訊息再送回 thinking block 會得 400**(見上文 §2-5);換用別的模型,思考區塊會被丟掉而不報錯。✅ 遷移指南
+3. **工具**:`computer_20251124` 除 Bedrock 外回 400,改用 `computer_toolset_20260801`;顧問工具中 Fable 5.2 當執行者時,顧問只能是 Fable 5.2 或 Mythos 5.2;不能強制 `tool_choice`,不要帶 `temperature`、`top_p`、`top_k`。✅
+4. **資料保留 30 天**,Legacy ZDR 須 Anthropic 明確授權。✅
+
+```python
+resp = client.messages.create(model="claude-fable-5-2", max_tokens=1024, messages=msgs)
+if resp.stop_reason == "refusal":
+    log_refusal(resp.stop_details)  # 另外計數,不要當成功也不要原樣重試
+```
+
+### 四項小實測(Claude Code 2.1.323,預設 medium,2026-11-13)
+
+| 測試 | 結果(影片自述) | 費用或時間 |
+|---|---|---|
+| 90 行程式找 12 個錯([2:00](https://www.youtube.com/watch?v=-Rp2jh1gJsw&t=110s)) | 兩者 12/12,各三次 | 0.11 對 0.05 美元 |
+| 排程計算器,57 項隱藏測試([2:39](https://www.youtube.com/watch?v=-Rp2jh1gJsw&t=149s)) | 兩者全過,各三次 | Fable 時間與費用約三倍 |
+| 重力沙盒([3:23](https://www.youtube.com/watch?v=-Rp2jh1gJsw&t=193s)) | 兩者一次可用 | 1.18 對 0.45 美元 |
+| 無工具數學題([4:08](https://www.youtube.com/watch?v=-Rp2jh1gJsw&t=238s)) | 各得過 10 分與 9 分 | Opus 較慢;一輪 20 分鐘後被安全過濾擋下,仍計 2.86 美元([4:42](https://www.youtube.com/watch?v=-Rp2jh1gJsw&t=272s)) |
+
+作者結論:日常用 Opus;同一問題連敗兩次再換 Fable,解完換回([7:58](https://www.youtube.com/watch?v=-Rp2jh1gJsw&t=468s) 起)。**單價低不等於任務總價低**([5:56](https://www.youtube.com/watch?v=-Rp2jh1gJsw&t=346s)):數學題 Opus 用量超過兩倍,帳單反而較高。限制:每項次數很少、題目短、由作者出題,未公開題目與原始紀錄,只能當抽查。
+
+### 核實(2026-12-23 讀官方頁)
+
+| 說法 | 判定 |
+|---|---|
+| 公告跑分:OSWorld 2.1 89.3 對 87.2、FrontierSWE v2 69.9 對 62.3、Remote Labor Index 41.3(high)對 21.3 | ✅ 廠商自評,effort 條件不一 |
+| Fable 較低 effort 與 Opus 最佳成績約平手、每任務費用約一半 | ✅ 公告寫 FrontierCode 2.0 上 Fable high 約等於 Opus max;影片的 45.3 未在讀到的內容出現 |
+| 防護攔截比 5.1 少約 55% | ✅ |
+| 被擋時可改用 Opus 4.8 或 Opus 5 | ✅ 依類別(資安 4.8、生物與 LLM 研究 5);密碼分析類改用 Fable 5.1 |
+| 「Max 方案 Fable 最多用週額度一半」([6:48](https://www.youtube.com/watch?v=-Rp2jh1gJsw&t=398s)) | ❓ 公告寫的是 Pro 與 Team 標準席位 50%,未見 Max 的數字 |
+| `/model` 按 Enter 存成預設、按 `s` 只切本次 | ✅ model-config |
+| 「Claude Code 預設 medium」 | ✅ model-config:Fable 5.2 與 Opus 5.5 以上預設 medium(上文列為未能核實的一項,現已可核實) |
+
+**應用案例**:升級前挑三個每週真的會跑的任務,兩個模型用同一驗收標準各跑三次,記成功件數、總 token、耗時、人工收尾件數,並另列拒答次數。
+
 ## 相關筆記
 
 - [[opus-5-5-prompting-guide-13-points]] — Opus 5.5 官方提示指南要點
@@ -158,3 +201,9 @@ flowchart TD
 - Anthropic〈Pricing〉:https://platform.claude.com/docs/en/about-claude/pricing
 - Preserved thinking prefix check:https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks
 - Effort 文件(本篇未讀,僅作延伸入口):https://platform.claude.com/docs/en/build-with-claude/effort
+- YAHA学堂〈Fable 5.2 實測翻車了!API 升級前先看這些坑〉2026-11-11:https://www.youtube.com/watch?v=Q7Cih2-RnnM
+- YAHA学堂〈Fable 5.2 vs Opus 5.5:便宜的反而更貴?〉2026-11-14:https://www.youtube.com/watch?v=-Rp2jh1gJsw
+- Anthropic 發布公告:https://www.anthropic.com/claude-fable-and-mythos-5-2
+- Refusals and fallback:https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
+- Fable 5.2 遷移指南:https://platform.claude.com/docs/en/models/fable-5-2/migration-guide
+- Claude Code model-config:https://code.claude.com/docs/en/model-config

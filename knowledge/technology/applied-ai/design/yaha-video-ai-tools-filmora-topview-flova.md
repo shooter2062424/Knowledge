@@ -205,6 +205,76 @@ flowchart TD
 
 **應用案例**:想拿這個接案,先用目標店家的真實產品照做一支免費樣片,只呈現做得到、且實際成立的功能;報價前把點數、重做次數與自己的工時一起算。
 
+## 9. 增補:Claude Code 接 MCP 跑完一支不露臉短影音(2026-11-25,贊助)
+
+> ⚠️ **本片由 Higgsfield 贊助**([0:39](https://www.youtube.com/watch?v=kL8b53s3LlQ&t=29s) 與說明欄明講),附推廣連結與黑五折扣;促銷不轉述。
+> 影片:[我用 Claude Code 搭了台不露臉短視頻印鈔機](https://www.youtube.com/watch?v=kL8b53s3LlQ)(8 分 11 秒;無字幕,Whisper 轉錄)。⚠️非投資建議,也不是收入保證:片中沒有任何觀看數或收益資料。
+
+做法:一份 `channel.md`(定位、格式、視覺風格、旁白、字幕、硬規則、檔案結構)加一條八步提示詞:選題 → 查證 → 腳本 → 分鏡(先給點數預估)→ 配音 → 下載到資料夾 → ffmpeg 合成並抽幀自檢 → 打包標題與記錄表。兩個檔案在作者的公開 repo,已讀過,內容與影片一致。
+
+**可遷移的四點**
+
+- **規則寫在檔案、流程寫在提示詞**:`channel.md` 規定每項事實要兩個獨立來源、查不到就刪;該次砍掉五個流行說法([4:39](https://www.youtube.com/watch?v=kL8b53s3LlQ&t=269s))。
+- **只在花錢處設人工關卡**:「除確認積分費用外,全程不要停」,看過分鏡與約 55 點的預估才放行([4:57](https://www.youtube.com/watch?v=kL8b53s3LlQ&t=287s))。
+- **用記錄表去重**:`log.csv` 記日期、選題、點數與成品路徑。repo 內的記錄是 ep01 55.1 點、ep02 59.4 點,與影片的「約 55 點」相符。
+- **評分工具要看改動前後**:病毒性預測器第一次 50 分、開頭 33 分,改完仍 50 分、開頭 34 分([6:30](https://www.youtube.com/watch?v=kL8b53s3LlQ&t=380s)、[7:00](https://www.youtube.com/watch?v=kL8b53s3LlQ&t=410s))。這個分數與實際觀看的關係沒有任何佐證。
+
+**帳目**:55 點 × 45 美元 / 3,000 點 ≈ 0.83 美元,算術成立;方案價未核實,也沒算 Claude 訂閱費與重做。成本集中在動態鏡頭(一段 8.75 點,靜圖 2 點,[7:13](https://www.youtube.com/watch?v=kL8b53s3LlQ&t=423s) 起),靜圖加緩慢推鏡較省。全程約 18 分鐘([5:34](https://www.youtube.com/watch?v=kL8b53s3LlQ&t=324s))。MCP「235 個工具」為影片畫面口述,未能核實。
+
+**應用案例**:做冷知識短影音時,把「兩個來源」「不出現品牌與真人臉」寫進頻道檔,先跑一集,人工打開 `sources.md` 抽查連結是否真的支持腳本,再決定要不要排程量產。
+
+## 10. 增補:灰模換材質、草稿轉 4K 與角色設定圖(推廣)
+
+> ⚠️ 兩支影片的說明欄都是 Higgsfield 推廣或聯盟連結(新手教學明寫「通過我的連結首次購買最高 50% 折扣」)。
+> 影片:[像實拍一樣的 4K AI 視頻](https://www.youtube.com/watch?v=ZoexGoFe-HI)(8 分 7 秒)、[如何從零做出第一支 AI 視頻](https://www.youtube.com/watch?v=y-Kv0ZZeBGk)(9 分 25 秒);皆無字幕,Whisper 轉錄。
+
+**灰模法(對付「橡膠玩具」感)**
+
+1. 先生一張全灰黏土雕塑、黑背景的角色;**形體描述裡不寫任何顏色**,否則模型會上色([2:55](https://www.youtube.com/watch?v=ZoexGoFe-HI&t=165s))。
+2. 材質另做特寫圖,描述要具體(帶磨痕的馬鞍皮、粗糙手紡羊毛);不要直接抓網路圖當素材,要有使用權。
+3. 灰模放 Image 1,材質放 Image 2、3,寫明哪種材質用在哪個部位;場景另生一張。
+
+**草稿再放大**:作者的畫面報價(15 秒)480p 45 點、720p 105、1080p 240、4K 420([5:15](https://www.youtube.com/watch?v=ZoexGoFe-HI&t=305s))。一次 4K 約等於 9 份草稿,所以先做 3 份 480p 比動作與鏡頭,選定才出 4K。注意:重新生成的 4K 細節會和草稿不同([6:24](https://www.youtube.com/watch?v=ZoexGoFe-HI&t=374s) 起),不是單純放大。放大 200% 比臉部後仍有破綻:戴上兜帽時手上的弓消失([7:16](https://www.youtube.com/watch?v=ZoexGoFe-HI&t=426s))。標題的「像實拍」與 4K 優勢是作者自評,未能核實。
+
+**一致性:角色設定圖**。先出單人全身照,再編修成同一張圖的多個分區(正面、側面、臉部特寫)當參考([4:19](https://www.youtube.com/watch?v=y-Kv0ZZeBGk&t=249s))。要做 360 度環繞時擴成五分區(加另一側與背面),提示詞寫明「人物不轉身,攝影機繞她」、分秒指定經過哪一面、隨身物固定在哪一側([7:11](https://www.youtube.com/watch?v=y-Kv0ZZeBGk&t=421s))。檢查三項:臉是否同一人、服裝與顏色是否一致、動作是否自然([6:20](https://www.youtube.com/watch?v=y-Kv0ZZeBGk&t=370s))。作者自評「找不到瑕疵」只有一次示範。
+
+**應用案例**:做吉祥物短片,先固定一張五分區設定圖,任何換場景只改提示詞的場景段;成品逐一對側面與背面,對不上就回頭修設定圖,而不是一直重抽影片。
+
+## 11. 增補:多鏡頭短片的元素庫與鏡頭參數(聯盟連結)
+
+> ⚠️ 說明欄是 Higgsfield 推廣連結。
+> 影片:[我用 Cinema Studio 4.0 製作了一部電影級 AI 短劇](https://www.youtube.com/watch?v=2D6UZSlIXr0)(6 分 29 秒;無字幕,Whisper 轉錄)。作者 repo 的提示詞整理檔已讀過。
+
+單段好看不難,難在多段剪得起來:同一張臉、同一件外套、同一個場景、有故事([1:04](https://www.youtube.com/watch?v=2D6UZSlIXr0&t=54s) 起)。做法是把角色、道具、場景存成專案元素,提示詞用 `@` 引用([3:11](https://www.youtube.com/watch?v=2D6UZSlIXr0&t=181s)),再固定全片的年代、相機、鏡頭與色盤,每鏡只改光圈、運鏡、光線,並寫下理由:
+
+| 需要觀眾看什麼 | 設定 | 例子 |
+|---|---|---|
+| 交代空間 | f/11 深景深、推軌 | 大樓熄燈([4:39](https://www.youtube.com/watch?v=2D6UZSlIXr0&t=269s) 起) |
+| 只看一個物件 | f/1.4、固定機位 | 倒數的光環([5:06](https://www.youtube.com/watch?v=2D6UZSlIXr0&t=296s) 起),攝影機一動注意力就被帶走 |
+| 人與環境都要 | f/4、橫移或固定 | 機房中景 |
+
+repo 版本是 9 鏡頭、40 秒,每段只放一個鏡頭、剪接自己做,並用「上一鏡末格」當下一鏡參考;**該檔自己註明九鏡頭方案「尚未完整實測」**。影片只逐一示範前兩鏡。這裡的 f 值是寫給模型的風格指示,不是真實光學。
+
+**應用案例**:做 30 秒產品故事前先畫一張表:鏡頭、秒數、要觀眾看什麼、引用哪些元素、哪一鏡的末格接給誰;寫不出「要看什麼」的鏡頭直接刪。
+
+## 12. 增補:一份劇本做 AI 短劇(贊助)
+
+> ⚠️ **本片由 Higgsfield 贊助**(說明欄明講),附推廣連結;優惠與方案不轉述。
+> 影片:[ChatGPT 不只寫劇本,還能直接做 AI 短劇?](https://www.youtube.com/watch?v=AqUpkztK9yg)(8 分 48 秒;無字幕,Whisper 轉錄)。
+
+流程:上傳純文字劇本 → 工具拆出角色、場景、道具並生圖 → 分鏡生成;或在 ChatGPT 掛同一家的 MCP 與編劇 skill 全程對話完成。
+
+**不綁工具的劇本原則**([3:54](https://www.youtube.com/watch?v=AqUpkztK9yg&t=224s) 起,作者自述)
+
+- 開場不放空鏡,前三秒就有人當眾受到不公對待。
+- 一個目標加一個期限。
+- 數字讓角色說出來,不靠畫面文字(AI 影片的字容易錯)。
+- 不寫哭戲(帶淚的臉最容易壞),反轉要先埋伏筆。
+
+**帳目與限制**:480p 草稿約 15 分鐘、300 點,升 1080p 再要 900 多點([3:26](https://www.youtube.com/watch?v=AqUpkztK9yg&t=196s)),草稿價只是總價的一小部分。在 ChatGPT 端生成的片段一度不完整,要補生成([7:48](https://www.youtube.com/watch?v=AqUpkztK9yg&t=458s))。影片列的三種變現方向(置入、YouTube 營利、付費觀看)沒有任何收益資料;置入聯盟商品時須依平台與法規揭露。
+
+**應用案例**:先只寫第一集 60 秒:「櫃員七點要繳房租,店長當眾扣薪」,跑 480p 草稿看觀眾前三秒是否看得懂,再決定是否升解析度。
+
 ## 相關筆記
 
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 本地跑 AI 影片生成的實測
@@ -232,4 +302,10 @@ flowchart TD
 - Wondershare Filmora 16 上市新聞稿(PR Newswire):https://www.prnewswire.com/pt/comunicados-de-imprensa/wondershare-filmora-16-launches-to-make-professional-video-creation-more-accessible-with-ai-302902544.html
 - Filmora 16 韓文試用與 AI credits 規則頁:https://filmora.wondershare.kr/upgrade/16-free-download.html 、https://filmora.wondershare.kr/filmora-ai-credits-rule.html
 - PC World(德文)Filmora 16 評測:https://www.pcwelt.de/?p=3270178
+- YAHA学堂〈我用 Claude Code 搭了台不露臉短視頻印鈔機〉2026-11-25(贊助):https://www.youtube.com/watch?v=kL8b53s3LlQ
+- YAHA学堂〈怎麼做出像實拍一樣的 4K AI 視頻〉2026-11-22(推廣):https://www.youtube.com/watch?v=ZoexGoFe-HI
+- YAHA学堂〈如何從零做出你的第一支 AI 視頻〉2026-11-12(聯盟):https://www.youtube.com/watch?v=y-Kv0ZZeBGk
+- YAHA学堂〈我用 Cinema Studio 4.0 製作了一部電影級 AI 短劇〉2026-11-15(推廣):https://www.youtube.com/watch?v=2D6UZSlIXr0
+- YAHA学堂〈ChatGPT 不只寫劇本,還能直接做 AI 短劇?〉2026-11-19(贊助):https://www.youtube.com/watch?v=AqUpkztK9yg
+- 作者的提示詞 repo(頻道檔、八步提示詞、鏡頭參數):https://github.com/buildinpublichub/YAHAClass-Document
 - 以上皆非官方人工字幕:逐字稿為 YouTube 自動字幕,可能有同音字誤差。

@@ -221,6 +221,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[opendesign-claude-code-design-workbench-yaha]] — 用本機 Claude Code 當引擎的開源設計工作台,含權限與安裝範圍提醒
 - [[brainless-shadcn-registry-fake-claude-code-ui]] — 同主題:用 shadcn registry 做一個「假的 Claude Code」:br
 - [[issue-101]] — 同主題:GitHub Weekly 第 101 期:開源版 Cowork、資料工程實戰課
 - [[issue-117]] — 同主題:GitHub Weekly 第 117 期:開源 Claude Design、上

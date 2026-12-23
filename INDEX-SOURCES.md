@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**750 個 YouTube video id**、**307 個 arXiv 編號**,涵蓋 **539 篇**筆記。
+> 統計:**759 個 YouTube video id**、**307 個 arXiv 編號**,涵蓋 **540 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(750 部,依 video id 排序)
+## YouTube(759 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -36,6 +36,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `-ih9NBMHiU8` | AI 應用層 4 大前瞻趨勢:從財報季挖出的下一輪機會(流量、Agent 管理、ROI、AI 原生) | [knowledge/investing/equity-research/ai-application-layer-4-trends-earnings.md](./knowledge/investing/equity-research/ai-application-layer-4-trends-earnings.md) |
 | `-IpmrE558Fs` | AI 思維鏈:它為什麼有用、怎麼一路演進,以及「它是幻象嗎?」 | [knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md](./knowledge/technology/llm-internals/architecture/chain-of-thought-history-and-mirage.md) |
 | `-nnQ7uzPC_0` | AI 省下的三小時去哪了?AWS〈Reimagine〉154 場訪談:卡住的是會議、簽核與指標(Agent 煉金術士) | [knowledge/technology/ai-productivity/aws-reimagine-154-executives-ai-value-gap-agent-alchemist.md](./knowledge/technology/ai-productivity/aws-reimagine-154-executives-ai-value-gap-agent-alchemist.md) |
+| `-Rp2jh1gJsw` | Fable 5.2 該怎麼下提示:Anthropic 官方提示指南的十項調整與影片漏講的細節(Why QQ + 官方文件對照) | [knowledge/technology/claude-code/prompting-claude-fable-5-2-official-guide-checklist-why-qq.md](./knowledge/technology/claude-code/prompting-claude-fable-5-2-official-guide-checklist-why-qq.md) |
 | `-snid-l-rOA` | Claude Code 團隊怎麼做 code review:七層流水線,PR 翻倍、回滾降四成 | [knowledge/technology/software-engineering/claude-code-team-code-review-seven-layers.md](./knowledge/technology/software-engineering/claude-code-team-code-review-seven-layers.md) |
 | `-WVNwcl1wRM` | 睡覺時燒掉快過期的額度:sleepytoken 實測與原始碼核實(YAHA學堂) | [knowledge/technology/ai-agents/autonomy/sleepytoken-overnight-quota-burner-yaha.md](./knowledge/technology/ai-agents/autonomy/sleepytoken-overnight-quota-burner-yaha.md) |
 | `-XBnFO6FweQ` | CLAUDE.md 砍掉 82% 反而更聽話:三個篩選問題、五項該留的、以及一個減號的坑 | [knowledge/technology/claude-code/claude-md-cut-82-percent-and-maintain-it.md](./knowledge/technology/claude-code/claude-md-cut-82-percent-and-maintain-it.md) |
@@ -66,6 +67,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `25s5sR_rUu0` | 進化波浪理論:一套可照做的波浪分析方式(黃培碩「進化波浪實戰教學」全 8 集整理) | [knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
 | `27h5cTnSNi0` | Orca Bots 怎麼建、該建幾個:先分類 12 件事,再切成三個 Bot(AI随风) | [knowledge/technology/ai-agents/applications/orca-bots-how-many-bots-to-build-ai-suifeng.md](./knowledge/technology/ai-agents/applications/orca-bots-how-many-bots-to-build-ai-suifeng.md) |
 | `29F96QJEf6o` | Claude Code 新手觀念地圖:從 Terminal 到 Worktree,一次認清 25 個名詞 | [knowledge/technology/claude-code/claude-code-beginner-concept-map-gary.md](./knowledge/technology/claude-code/claude-code-beginner-concept-map-gary.md) |
+| `2D6UZSlIXr0` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `2DfBuY1kaAw` | 超級趨勢過濾策略:Supertrend + KD + EMA200 的六步驟 SOP | [knowledge/investing/technical-analysis/supertrend-kd-ema200-filter-strategy.md](./knowledge/investing/technical-analysis/supertrend-kd-ema200-filter-strategy.md) |
 | `2eq-8GM2bhg` | 什麼是 AI Harness?兩種「harness」的差別 | [knowledge/technology/ai-agents/foundations/ai-harness-explained.md](./knowledge/technology/ai-agents/foundations/ai-harness-explained.md) |
 | `2i3FT1vfcrA` | Claude Code Mods:從「調旋鈕」到「改程式本身」——事件關卡、三種動作、會畫介面(howie和小能熊 + 官方文件 + 範例原始碼) | [knowledge/technology/claude-code/claude-code-mods-explained.md](./knowledge/technology/claude-code/claude-code-mods-explained.md) |
@@ -173,6 +175,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Ane0wdhb4wo` | Looped Transformer:把同一組層重複跑,真的省顯存也更會推理嗎?從 Universal Transformer 到中間層循環(Caleb Writes Code) | [knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md](./knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md) |
 | `aPprnmM1f7g` | 黃仁勳 12/3 參議院聽證會:一顆輝達晶片賣出後的四站,與 Megaspeed、走私、租算力新規(Why QQ × Agent 煉金術士,核實版) | [knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md](./knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md) |
 | `ApTT9Eg2nlY` | AI 開始破解加密了嗎?Anthropic 格密碼論文與 Anthropic×OpenAI 聯合聲明是兩件事(Why QQ、橘鴉) | [knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
+| `AqUpkztK9yg` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `aR97E7aKEgg` | Matt Pocock 的 AI 開發 skills 全拆解:最紅的 skill 只有五行字,強在哪? | [knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md](./knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md) |
 | `aR97E7aKEgg` | 多數人該用「一個 Agent + Skills」:多 Agent 的三個痛點、三種值得拆的情況,與 Skill 的四個維護問題(Gary Chen) | [knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md](./knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md) |
 | `atqcAb7MFAM` | 給非技術人員的 Git / GitHub:Vibe Coding 必學的基礎技能 | [knowledge/technology/ai-productivity/git-github-for-vibe-coders.md](./knowledge/technology/ai-productivity/git-github-for-vibe-coders.md) |
@@ -406,6 +409,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `KG9M-8mvq7Q` | 五大風險集中爆發?把「真風險」和「導火線」分開:加息、美債、資料中心、中美談判、Anthropic 上市 | [knowledge/investing/strategy/us-stocks-five-risks-2026q4-hike-treasury-midterm.md](./knowledge/investing/strategy/us-stocks-five-risks-2026q4-hike-treasury-midterm.md) |
 | `kGYFSDd-ZVY` | Loop Engineering 實務:怎麼設計、什麼任務值得、失控的三個坑(Gary Chen) | [knowledge/technology/ai-agents/foundations/loop-engineering-when-and-how-gary-chen.md](./knowledge/technology/ai-agents/foundations/loop-engineering-when-and-how-gary-chen.md) |
 | `KjLmBefKvv4` | Agent Harness 已死?模型吃掉 harness、harness 去開下一片疆土 | [knowledge/technology/ai-agents/foundations/agent-harness-dead-data-flywheel-katz.md](./knowledge/technology/ai-agents/foundations/agent-harness-dead-data-flywheel-katz.md) |
+| `kL8b53s3LlQ` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `KNP9Mr1rUQY` | 你不是不會寫 Prompt,是不會「定義任務」:五個欄位把需求寫成 AI 接得住的 brief | [knowledge/technology/ai-productivity/defining-tasks-not-prompts.md](./knowledge/technology/ai-productivity/defining-tasks-not-prompts.md) |
 | `KOAKRtBHecs` | OpenAI DevDay 2026:主角不是模型,是常駐 agent「dots」——以及 Sol、Ultrafast、Decisions API 與 Codex 上雲 | [knowledge/technology/ai-industry/openai-devday-2026-dots-sol-codex.md](./knowledge/technology/ai-industry/openai-devday-2026-dots-sol-codex.md) |
 | `KOfeTp-9PI8` | 網路安全憑什麼成為 AI 新王?Agent 時代的兩大需求與兩大趨勢(美投君) | [knowledge/investing/equity-research/cybersecurity-ai-agent-identity-platformization.md](./knowledge/investing/equity-research/cybersecurity-ai-agent-identity-platformization.md) |
@@ -532,6 +536,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `q15jcI0T5wQ` | 進化波浪理論:一套可照做的波浪分析方式(黃培碩「進化波浪實戰教學」全 8 集整理) | [knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
 | `Q4hTr67ECLg` | 讓 Agent 自己花錢:硬上限、先查價、停下來問 —— 一次付費 API 調用的成本護欄實錄 | [knowledge/technology/ai-agents/applications/agent-paid-api-cost-guardrails-mcp.md](./knowledge/technology/ai-agents/applications/agent-paid-api-cost-guardrails-mcp.md) |
 | `q6SFeJqgkaQ` | Alpöge 與 Claude 的黎曼猜想 Lean 證明:短文、1,737 萬行、驗證到哪一步(Agent 煉金術士 + Why QQ) | [knowledge/technology/ai-industry/riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq.md](./knowledge/technology/ai-industry/riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq.md) |
+| `Q7Cih2-RnnM` | Fable 5.2 該怎麼下提示:Anthropic 官方提示指南的十項調整與影片漏講的細節(Why QQ + 官方文件對照) | [knowledge/technology/claude-code/prompting-claude-fable-5-2-official-guide-checklist-why-qq.md](./knowledge/technology/claude-code/prompting-claude-fable-5-2-official-guide-checklist-why-qq.md) |
 | `q7HMQLM93qY` | 第 132 期:Jev 開源復刻 Laya、Cloudflare 安全審計 Skill、Univer Office SDK、Google 的 Agent 編排器 AX 與長期記憶 Hindsight | [knowledge/technology/github-weekly/issue-132.md](./knowledge/technology/github-weekly/issue-132.md) |
 | `QAhJRYua62k` | 把 Hermes 爆改成「主 Agent 中樞」:統一調度 SubAgent 與 Claude / Gemini / Codex | [knowledge/technology/ai-agents/applications/hermes-main-agent-orchestration.md](./knowledge/technology/ai-agents/applications/hermes-main-agent-orchestration.md) |
 | `qANyQLdYC9E` | 記憶體五十年週期覆盤:四次科技革命都沒消滅週期,AI 這輪該盯哪三個信號? | [knowledge/investing/equity-research/memory-50-year-cycle-three-signals.md](./knowledge/investing/equity-research/memory-50-year-cycle-three-signals.md) |
@@ -578,6 +583,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `s48xeUP_2qI` | 英偉達的護城河究竟是什麼?從「CPU 為什麼跑不動大模型」一路算到 CUDA 軟體生態 | [knowledge/technology/ai-industry/nvidia-moat-memory-bandwidth-cuda-software.md](./knowledge/technology/ai-industry/nvidia-moat-memory-bandwidth-cuda-software.md) |
 | `S5Id5q2dz8k` | Windows 11 會記錄你用過哪些 AI 編程工具:MissionControlAggregator 逆向分析(Why QQ) | [knowledge/technology/ai-safety/windows-11-coding-agent-usage-telemetry-why-qq.md](./knowledge/technology/ai-safety/windows-11-coding-agent-usage-telemetry-why-qq.md) |
 | `s87lkkWk9rQ` | Claude Sonnet 5.5:價格不變、效率拉高,以及「檔位開最高反而更差」與五個會報 400 的遷移變更 | [knowledge/technology/ai-industry/claude-sonnet-5-5-release-effort-migration.md](./knowledge/technology/ai-industry/claude-sonnet-5-5-release-effort-migration.md) |
+| `SbP97CbptRY` | 「Claude 2.0」是什麼:一個對話管所有對話——巢狀對話、Projects、側聊與三個省額度的指令(Andy Lin 林玉堂整理 RoboNuggets × Ben AI) | [knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md](./knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md) |
 | `SDJAmOW2f_c` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `sdPCdzkPy9Q` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `se-dLUtIrIo` | 什麼是先進封裝?從有機基板到矽中介層、TSV、矽橋、玻璃基板一次看懂 | [knowledge/technology/ai-industry/advanced-packaging-explained.md](./knowledge/technology/ai-industry/advanced-packaging-explained.md) |
@@ -719,6 +725,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `XYnyLkFlX50` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `xzrvAERmvRk` | Cross-Model Review:用 stop hook + skill + marker 讓 Claude 跟 Codex 自動互審(自建 harness) | [knowledge/technology/ai-agents/applications/cross-model-review-claude-codex-harness.md](./knowledge/technology/ai-agents/applications/cross-model-review-claude-codex-harness.md) |
 | `xzrvAERmvRk` | 多數人該用「一個 Agent + Skills」:多 Agent 的三個痛點、三種值得拆的情況,與 Skill 的四個維護問題(Gary Chen) | [knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md](./knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md) |
+| `y-Kv0ZZeBGk` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `Y2yElMkwH_A` | Claude Code Hooks 完全指南:CLAUDE.md 是提醒紙條,Hook 才是自動門 | [knowledge/technology/claude-code/claude-code-hooks-complete-guide.md](./knowledge/technology/claude-code/claude-code-hooks-complete-guide.md) |
 | `Y31OgSV-S8k` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `ycfwZXnQO2Q` | 發明印刷機的人破產了,AI 呢?〈The Commanding Heights〉:模型每年便宜 13 倍,長期收錢的是入口與付款軌道(Agent 煉金術士) | [knowledge/technology/ai-industry/commanding-heights-ai-moat-distribution-payment-rails-agent-alchemist.md](./knowledge/technology/ai-industry/commanding-heights-ai-moat-distribution-payment-rails-agent-alchemist.md) |
@@ -756,6 +763,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Z613KdxJpKg` | Claude Design 使用評測:AI 設計工具,以及設計師的核心競爭力往哪移動 | [knowledge/technology/applied-ai/design/claude-design-review.md](./knowledge/technology/applied-ai/design/claude-design-review.md) |
 | `Z6AxbfCXeX8` | 一萬個 agent 破解千禧年難題:Navier-Stokes、抄襲指控,與「誰該被署名」 | [knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md](./knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md) |
 | `Z6uQdViE1Js` | OpenAI Skydive:用即時畫面串流操作 Mac,反應快 17–26 倍,但額度與隱私要先看清楚(Gary Chen、Agent 煉金術士、Mia 码上 AI 合寫) | [knowledge/technology/ai-industry/openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia.md](./knowledge/technology/ai-industry/openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia.md) |
+| `z_FOC_GvBVg` | OpenDesign + Claude Code:用本機的 coding agent 當設計工作台(YAHA學堂) | [knowledge/technology/applied-ai/design/opendesign-claude-code-design-workbench-yaha.md](./knowledge/technology/applied-ai/design/opendesign-claude-code-design-workbench-yaha.md) |
 | `z_pk4eBDaLA` | Druckenmiller:看不清未來 12 個月就不下注,但 AI 實驗室下一步是「賣任務不賣 token」(Agent 煉金術士) | [knowledge/investing/strategy/druckenmiller-ai-sell-tasks-not-tokens-capital-preservation-agent-alchemist.md](./knowledge/investing/strategy/druckenmiller-ai-sell-tasks-not-tokens-capital-preservation-agent-alchemist.md) |
 | `ZcCQeUlDCZw` | USACiv:Karpathy 讓 Claude Opus 5.5 把美國真實資料畫成《文明》風格地圖(Why QQ) | [knowledge/technology/ai-agents/applications/usaciv-karpathy-claude-opus-5-5-real-data-strategy-map-why-qq.md](./knowledge/technology/ai-agents/applications/usaciv-karpathy-claude-opus-5-5-real-data-strategy-map-why-qq.md) |
 | `zdbVtZIn9IM` | Leopold 的 167 頁投資人信:SA 基金單月跌 67% 後,仍說「市場看錯了」(Agent 煉金術士) | [knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md](./knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md) |
@@ -770,6 +778,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `ZLM6Qy7pAHk` | Model Routing:同一份任務,Token 成本從 $21.7 降到 $9.15 —— 重點是「算力分配」不是「挑模型」 | [knowledge/technology/ai-productivity/model-routing-compute-allocation.md](./knowledge/technology/ai-productivity/model-routing-compute-allocation.md) |
 | `zmUbbJYtxmM` | 一份 SKILL.md 兩邊跑:Gemini 技能(Skills)與 Claude Code 互通,與「分階段技能」 | [knowledge/technology/ai-productivity/gemini-skills-and-claude-code-shared-skill-md-yaha.md](./knowledge/technology/ai-productivity/gemini-skills-and-claude-code-shared-skill-md-yaha.md) |
 | `zN3-5rLblsQ` | 你的 AI 變好了?你可能根本測不出來:一套可落地的 LLM 評估(eval)方法(Why QQ) | [knowledge/technology/software-engineering/llm-evals-how-to-know-ai-works.md](./knowledge/technology/software-engineering/llm-evals-how-to-know-ai-works.md) |
+| `ZoexGoFe-HI` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `zPlrFloJZy4` | 進化波浪理論:一套可照做的波浪分析方式(黃培碩「進化波浪實戰教學」全 8 集整理) | [knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
 | `ztKRgSAwQfs` | Fable low 約等於 Sonnet max?模型與推理強度「斜著走」:四個模型 × 五個檔位怎麼選(Agent 煉金術士 + 官方文件核實) | [knowledge/technology/ai-industry/claude-model-vs-effort-diagonal-fable-low-sonnet-max-agent-alchemist.md](./knowledge/technology/ai-industry/claude-model-vs-effort-diagonal-fable-low-sonnet-max-agent-alchemist.md) |
 | `ZVUxINYDzT8` | Claude Fable 5.2 用三行提示詞做遊戲:Saltline、Gears 風格關卡、SNES 遊戲的帳單與長時間 Agent 成本結構(Why QQ) | [knowledge/technology/ai-industry/claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq.md](./knowledge/technology/ai-industry/claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq.md) |
