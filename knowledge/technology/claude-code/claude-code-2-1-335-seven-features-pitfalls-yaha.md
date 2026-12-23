@@ -127,6 +127,7 @@
 - [[ai-morning-news-weekly-2026-12-01-to-12-08-juya]] — 400K 自動壓縮在更新日誌的原文,以及「並行請求排隊」查無條目的紀錄
 - [[claude-code-advanced-configs-context-and-interruptions-yaha]] — 同頻道:進階設定、context 與中斷
 - [[claude-code-team-how-they-work]] — harness 會過期的維護觀
+- [[claude-code-code-mode-test-vs-docs-yaha]] — 同頻道:Code Mode 實測與官方文件對照
 
 ## 來源
 

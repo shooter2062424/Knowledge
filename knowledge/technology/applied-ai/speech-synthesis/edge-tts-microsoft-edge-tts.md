@@ -272,6 +272,7 @@ edge-playback --text "Hello, world!"
 ## 相關筆記
 
 - [[five-open-source-english-learning-tools]] — 同主題:五個開源英語學習專案:從聽力訓練流程到「把每天看的英文網頁變成教材」
+- [[claude-code-hooks-fish-audio-drama3-voice-yaha]] — 用 Claude Code hook 把回覆唸出來,附缺檔提醒
 
 ## 來源
 

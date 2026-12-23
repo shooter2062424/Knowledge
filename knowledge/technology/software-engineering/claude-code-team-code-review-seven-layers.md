@@ -244,6 +244,32 @@ flowchart TD
 
 ---
 
+## 九、增補:用 /eval-builder 拿自己的舊 bug 考 /code-review(2026-12-23)
+
+來源:YAHA學堂〈[Claude Code 代码审查 /eval-builder 实测教程](https://www.youtube.com/watch?v=YzRgr-pETBk)〉(2026-12-16,6 分 8 秒;無字幕,Whisper 轉錄)。說明欄無贊助或聯盟連結。第四節講的「事故變考題」,這個指令是給一般人用的版本。
+
+**做法**:在 repo 根目錄開 `claude` → `/eval-builder` → 它從 git 歷史挑出「後來被修掉的 bug」的 PR 與健康 PR → 你**逐一核對** bug 真的由該 PR 引入([1:23](https://www.youtube.com/watch?v=YzRgr-pETBk&t=73s))→ 存到 `.claude/code-review/eval/` → 每個 PR 預設以 `high` effort 審三次。過半次數把某問題標為重要才算抓到([2:25](https://www.youtube.com/watch?v=YzRgr-pETBk&t=135s))。
+
+**影片在 `pallets/click` 上的五輪**:
+
+| 輪次 | 結果 |
+|---|---|
+| 無規則,第一次 / 原樣重跑 | 2/3、2/3 |
+| 加一條 `REVIEW.md`(被測程式新增存取真實系統的能力一律算重要) | 3/3([3:22](https://www.youtube.com/watch?v=YzRgr-pETBk&t=192s)) |
+| 另開乾淨一輪、不加規則 | **也是 3/3**([3:40](https://www.youtube.com/watch?v=YzRgr-pETBk&t=210s)) |
+
+所以三個樣本分不出規則有沒有用。官方文件要求測規則前**至少 20 個有 bug 的 PR 加同數量健康 PR**,改規則前先把同一組原樣跑兩次看波動;滿 20 個後約三分之一保留當最終檢查,只給你總分。每次新建的測試集挑的 bug 可能不同,跨輪分數不能直接比。
+
+**噪音分數不能直接信**:影片第一輪健康 PR 平均每次約 7 則意見,其中一個「健康」PR 的意見是真 bug:打錯指令時的建議清單會把刻意隱藏的指令也推薦出來([4:31](https://www.youtube.com/watch?v=YzRgr-pETBk&t=261s))。本文查 Click `8.5.1`:`core.py` 丟 `NoSuchCommand(cmd_name, possibilities=self.commands)`,`self.commands` 含隱藏指令,**已核實**。把它標成真 bug 後就不算噪音。
+
+**使用條件**(官方文件,2026-12-23):公開 beta;需 Claude 訂閱(API key 不行,shell 裡有 `ANTHROPIC_API_KEY` 要先移除)、v2.1.346 以上、遙測不能關(`DISABLE_TELEMETRY` 等會讓指令停用)、完整 clone、session 模型不可是 Claude Opus 5、原生 Windows 要 Git Bash、啟用 HIPAA 的組織不可用。建集與跑評測都算用量;影片五輪折合 API 價約 8 美元([5:36](https://www.youtube.com/watch?v=YzRgr-pETBk&t=326s),自述)。`REVIEW.md` 要合併進預設分支,`/code-review` 才照做;託管的 Code Review 服務也讀同一份,但它另跑自己的審查,分數不代表它。
+
+**應用案例**:改根目錄 `REVIEW.md` 前,先 `claude code-review eval show` 看基準;原樣再跑一次;加一條針對漏掉類型的規則再跑,只有 Claude 判定「超過隨機波動」才合併。健康 PR 上的重要意見用 `claude code-review eval show --extras` 逐則看。沒沙箱的機器跑評測時,審查 Agent 的指令只靠權限檢查擋([2:08](https://www.youtube.com/watch?v=YzRgr-pETBk&t=118s))。
+
+官方文件:https://code.claude.com/docs/en/eval-builder
+
+---
+
 ## 相關筆記
 
 - [[ub-mode-uncle-bob-quality-gate-skill-crapper-dryer-mutator]] — 同主題:ub-mode:Bob 大叔給 coding agent 的「工程質量門禁」技能
@@ -261,3 +287,5 @@ flowchart TD
 - Addy Osmani X 貼文(兩張原圖出處):https://x.com/addyosmani/status/2114604912520921136
 - 繁中貼文導讀〈人工 Code Review 撐不住了〉(2026-12-02 貼入,對照原文見第八節)
 - InfoQ 報導:https://infoq.com/news/2026/11/claude-code-review(65→78%、8.9→1.5% 與原文一致)
+- YAHA學堂〈Claude Code 代码审查 /eval-builder 实测教程〉(§九,Whisper 轉錄):https://www.youtube.com/watch?v=YzRgr-pETBk
+- Claude Code Docs,eval-builder:https://code.claude.com/docs/en/eval-builder

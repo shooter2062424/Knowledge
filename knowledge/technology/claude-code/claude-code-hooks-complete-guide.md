@@ -663,6 +663,7 @@ Impeccable 的 PostToolUse / Stop 分工是可推廣的模式:
 - [[issue-108]] — 同主題:GitHub Weekly 第 108 期:Claude Code 終極優化、離
 - [[claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil]] — Anthropic 工程師的觀點:零例外規則做成 hook/deny,加檢查點與複審
 - [[claude-code-2-1-335-seven-features-pitfalls-yaha]] — 2.1.333–335 七項功能實測(REVIEW.md 子目錄、Interrupt hook 等)對照官方日誌
+- [[claude-code-hooks-fish-audio-drama3-voice-yaha]] — 用 Stop / Notification hook 做語音提醒
 
 ## 來源
 

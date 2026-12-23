@@ -172,6 +172,39 @@ flowchart TD
 
 手機拍一張瓶身正直、標籤清楚的照片 → 先生一支 16:9,逐格檢查標籤小字與瓶數 → 提示詞不動改 9:16 → 其他口味先出靜態圖確認醬色,再做全系列同框([6:42](https://www.youtube.com/watch?v=bGK_iIFtqEE&t=392s))。食品廣告若把原料種類畫錯,上架前必須換掉。
 
+## 7. 增補:一個 logo 到 30 秒廣告的四步與角色元素化(2026-11-27,推廣)
+
+> ⚠️ 說明欄與片尾是 Higgsfield 推廣連結與黑五折扣(推定為聯盟連結);方案與價格不轉述。品牌為作者虛構。
+> 影片:[零基础 | 花$0.5做出一条AI视频广告](https://www.youtube.com/watch?v=DcD77bx12wM)(10 分 21 秒;YouTube `zh` 字幕)。
+
+流程:Seedream 5.5 出產品圖(上傳 logo、要求原樣印上)→ MAGI-2 把圖變 10 秒影片(提示詞含聲音描述)→ 文字轉語音做旁白 → Cinema Studio 讓固定角色拿同一產品念台詞。
+
+**可遷移的一點**:先把**角色、場景、產品各存成可重用的元素**,之後每個鏡頭用 `@` 引用,避免每次生成換一張臉、換一個房間([5:29](https://www.youtube.com/watch?v=DcD77bx12wM&t=319s))。角色一次出 4 張三視圖挑一張,很便宜([5:58](https://www.youtube.com/watch?v=DcD77bx12wM&t=348s))。限制:人離鏡頭遠時標籤小字發虛,遞近才清楚([8:23](https://www.youtube.com/watch?v=DcD77bx12wM&t=493s))。
+
+**帳目**:說明欄各項相加 65.125 點,與畫面上餘額 14,953 → 14,888(65 點)相符([8:40](https://www.youtube.com/watch?v=DcD77bx12wM&t=510s));兩支共 25 秒影片 62.5 點,若 16 點/秒是 400 點,算術成立。單價與「便宜 6.4 倍」是該平台當時定價,未能核實。「$0.5」的標題與 65 點的換算依方案而定,未能核實。
+
+**應用案例**:做系列短廣告時,先花一點點數建立角色、場景、產品三個元素,第一支用短秒數試字樣與聲音大小(作者的旁白偏輕,後期要拉高),確認後才生成長鏡頭。
+
+## 8. 增補:三支 UGC 風格廣告的成本帳(2026-11-26,贊助)
+
+> ⚠️ **本片由 Higgsfield 贊助**([0:08](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=0s) 與說明欄明講),附推廣連結與黑五折扣;方案與價格不推薦、不轉述促銷。產品 Tidepine 與創作者都是 AI 虛構。
+> 影片:[商家花 300 美元买这套广告，我用 AI 只花了不到20美元](https://www.youtube.com/watch?v=gdggHLA8QQ8)(9 分 59 秒;無字幕,Whisper 轉錄)。⚠️非投資建議,也不是收入保證:**作者明說這套廣告還沒賣出去**([8:34](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=504s))。
+
+做法:在 Claude 加 Higgsfield 的 MCP 自訂連接器([2:40](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=150s)),用現成 skill 做測評、開箱、使用教學三支直式短片。一支好廣告看三件事:前兩秒的鉤子、實際使用示範、結尾明確的行動呼籲([1:39](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=89s))。
+
+**帳目可遷移的部分**
+
+- 工具沒有回傳單次價格,Claude 改拉交易紀錄,加總約 1,230 點([6:36](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=386s))。開工前先確認查得到價,否則設點數上限。
+- 按 45 美元 / 3,000 點換算是每點 1.5 美分,1,230 點約 18.45 美元,與片中 18.40 美元大致相符(算術核過;方案價未核實)。重做一次約 240 點,即約 3.6 美元([6:13](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=363s))。
+- 另花約兩個半小時寫提示詞與逐格檢查([7:19](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=429s)),這筆沒算進 18 美元。
+- 「真人創作者 15 秒起價約 100 美元」:說明欄只寫兩家平台、99 與 100 美元,未點名,**未能核實**。
+- 局部重做:用白話指出哪段不對,只重生那段([6:00](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=350s))。
+- 翻車:開箱第一版跳到對不上的廚房背景;「倒過來不漏水」是**生成畫面,不是實測**([5:53](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=343s))。拿 AI 畫面示範產品性能有誤導消費者的風險。
+
+**倫理底線**(作者自己提的,值得照做):不把 AI 創作者冒充真實顧客,告訴商家是 AI 廣告,平台要求就加標示([8:19](https://www.youtube.com/watch?v=gdggHLA8QQ8&t=489s))。
+
+**應用案例**:想拿這個接案,先用目標店家的真實產品照做一支免費樣片,只呈現做得到、且實際成立的功能;報價前把點數、重做次數與自己的工時一起算。
+
 ## 相關筆記
 
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 本地跑 AI 影片生成的實測
@@ -189,6 +222,8 @@ flowchart TD
 - YAHA学堂〈我让AI Agent做视频,它居然拒绝直接生成?实测Topview拆解3镜头电商广告〉2026-09-17(含聯盟連結):https://www.youtube.com/watch?v=CV7HX6qFglc
 - YAHA学堂〈AI视频角色一致性总是崩?Flova+Seedance 2.5…〉2026-08-26(贊助):https://www.youtube.com/watch?v=ahb8kfsZmIk
 - YAHA学堂〈MAGI-2 實測:一張照片做出商業大片級 AI 產品廣告〉2026-11-27(贊助):https://www.youtube.com/watch?v=bGK_iIFtqEE
+- YAHA学堂〈零基础 | 花$0.5做出一条AI视频广告〉2026-11-27(推廣):https://www.youtube.com/watch?v=DcD77bx12wM
+- YAHA学堂〈商家花 300 美元买这套广告…〉2026-11-26(贊助):https://www.youtube.com/watch?v=gdggHLA8QQ8
 - Higgsfield MAGI-2 介紹頁:https://higgsfield.ai/magi-2-intro
 - influee,UGC 價格:https://influee.co/blog/ugc-price
 - topviewai/plugins:https://github.com/topviewai/plugins

@@ -383,6 +383,32 @@ flowchart TB
 
 ---
 
+## 9. 增補:在 Claude Code 實跑 intent.md → spec.md → plan.md(YAHA學堂,2026-12-23)
+
+來源:〈[Claude Code intent.md 实测：我把 Anthropic 的工作流完整跑了一遍](https://www.youtube.com/watch?v=mF18A47sLkg)〉(2026-12-04,9 分 16 秒;無字幕,Whisper 轉錄;Claude Code 2.1.332)。說明欄無贊助;範例 skill 在[作者的倉庫](https://github.com/buildinpublichub/YAHAClass-Document/tree/main/intent)。
+
+**先破除誤解**:`intent.md` 不是 Claude Code 內建功能。作者在 `CLAUDE.md` 和 `intent.md` 各藏一句暗號、關掉所有工具再問,只看得到前者([1:00](https://www.youtube.com/watch?v=mF18A47sLkg&t=50s))。要它讀,得明講。
+
+**四步**(示範題:小費計算器加分帳):
+
+| 步驟 | 做法 | 實跑結果(自述) |
+|---|---|---|
+| 意圖 | `/capture-intent` skill:一次問一題、附建議答案、最多 6 題,寫成固定標題的 `intent/<slug>/intent.md`,不寫程式([2:06](https://www.youtube.com/watch?v=mF18A47sLkg&t=116s)) | 約 3 分鐘;問出「100 元三人除不盡」這個原本沒想到的情況 |
+| 規格 | `claude -p "/write-spec intent/split-the-bill/intent.md" --permission-mode acceptEdits`([3:53](https://www.youtube.com/watch?v=mF18A47sLkg&t=223s)) | 2.5 分鐘、23 條編號需求,回答了刻意留白的 3 個問題(列為待確認),還指出直接開 HTML 檔時 ES module 載不進來 |
+| 計畫 | `Shift+Tab` 到 plan mode,要求列改哪些檔、順序、風險、驗證方式、測試先行([5:00](https://www.youtube.com/watch?v=mF18A47sLkg&t=290s)) | 每步回指需求編號。⚠️ plan mode 預設把計畫存在家目錄 `~/.claude/plans`,要叫它另存進專案再一起 commit |
+| 實作 | 先寫測試再寫碼 | 14 項測試通過 |
+
+**Stop hook 把關**:測試失敗就以退出碼 2 擋下結束([7:21](https://www.youtube.com/watch?v=mF18A47sLkg&t=431s))。作者故意改壞公式再叫它改頁面標題,被擋下後它自己修回公式。兩個提醒:
+
+- 影片說「絕對繞不過去」**需修正**:官方 hooks 文件寫連續 8 次(期間沒呼叫工具)後 Claude Code 會略過阻擋、結束回合;腳本也該檢查 `stop_hook_active`。
+- 它會改**不是它改的**程式([7:59](https://www.youtube.com/watch?v=mF18A47sLkg&t=469s)),啟動前先 commit 自己的改動。
+
+**對照原文**:Anthropic playbook 與 Claude Academy 課程的 `intent.md` 欄位(問題、預期結果、受影響對象、限制、待決問題)與「讀 intent 產出 spec.md」的提示詞,和作者的兩個 skill 一致;原文是以 intent 被接受(合併)觸發下一階段,不是用 hook 生成規格。**已核實。**
+
+**應用案例**:團隊功能需求用這套,PM 回答訪談、commit `intent.md` 即表示核可;小改動不值得(作者自己也說為小費計算器寫 270 行 spec 是殺雞用牛刀,[8:36](https://www.youtube.com/watch?v=mF18A47sLkg&t=506s))。
+
+---
+
 ## 相關筆記
 
 - [[vercel-vgpu-agent-shader-verification-golden-image]] — 同主題:Vercel vgpu:讓 Agent 寫的 Shader「畫對了」能被機器驗收
@@ -404,3 +430,6 @@ flowchart TB
 
 > ⚠️ 本文為對一支公開影片的整理與查證。§8 已標示核實狀態。
 > **三家公司的數字均為自述、未經第三方稽核**,引用時請標明來源與這個限制。
+- YAHA學堂〈Claude Code intent.md 实测〉(§9,Whisper 轉錄):https://www.youtube.com/watch?v=mF18A47sLkg
+- Claude Academy,Capture as intent.md:https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent
+- Claude Code Docs,Hooks:https://code.claude.com/docs/en/hooks

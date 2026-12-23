@@ -238,6 +238,28 @@ flowchart TD
 | 反攻、漏的跑 | 返工、Node 跑 | 語意 |
 | 夜半開工 | 夜班開工 | 語意 |
 
+## 十二、增補:Orca 桌面端七個功能走一遍(YAHA學堂,2026-12-23)
+
+來源:〈[Orca 完整教程：Claude Code + Codex 多 Agent 并行实战](https://www.youtube.com/watch?v=27h5cTnSNi0)〉(2026-12-14,13 分 42 秒;無字幕,Whisper 轉錄;macOS、Orca 1.4.309)。說明欄無贊助或聯盟連結;示範倉庫 [shipwithclaude/bean-counter](https://github.com/shipwithclaude/bean-counter) 是故意埋三個 bug 的小網頁。
+
+| 功能 | 做法與時間 |
+|---|---|
+| 權限 | 先看 Settings → Agents:有 Ask for approval、Approve for me、Full access。作者裝好時預設是 **Full access**,他改成 Approve for me([2:36](https://www.youtube.com/watch?v=27h5cTnSNi0&t=146s))。同頁看得到實際拼出的啟動參數 |
+| Worktree | 一任務一分支一目錄;`orca.yaml` 的 `scripts.setup` 在建立時跑、`defaultTabs` 開分頁;`.worktreeinclude` 把 `.env` 之類被忽略的檔複製過去([4:52](https://www.youtube.com/watch?v=27h5cTnSNi0&t=282s)) |
+| 信任提示 | repo 自帶的指令執行前會列出來要你確認([3:45](https://www.youtube.com/watch?v=27h5cTnSNi0&t=215s))。`orca.yaml` 是 repo 作者寫的、會在你機器上跑,陌生 repo 要先讀 |
+| Design Mode | 內建瀏覽器點元素加註解,DOM、computed CSS、截圖一起送給 Agent([6:35](https://www.youtube.com/watch?v=27h5cTnSNi0&t=385s)) |
+| Diff 批注 | 在 diff 行上留言再 send,和 code review 一樣;AI 生成 commit 訊息前要先 stage([7:06](https://www.youtube.com/watch?v=27h5cTnSNi0&t=416s)) |
+| CLI | `orca status`;同一提示詞開兩個 worktree 讓 Claude 與 Codex 並跑(10 秒對 17 秒,單次小任務,不能當效能比較);`orca snapshot` 給頁面元素短編號供 Agent 點擊驗收([10:07](https://www.youtube.com/watch?v=27h5cTnSNi0&t=597s)) |
+| Automations 與 Bots | 排程 prompt,可選每次開新 worktree,有「錯過補跑」寬限(影片設 12 小時)([11:05](https://www.youtube.com/watch?v=27h5cTnSNi0&t=655s));Bot 在本機常駐,不需另註冊帳號 |
+
+其他:`⌘J` 切換、`⌘⇧J` 終端與聊天檢視互換、`⌘D` 分割、`⌘P` 搜檔;刪 worktree 前有未提交改動會先擋,確認不要才 force delete([12:28](https://www.youtube.com/watch?v=27h5cTnSNi0&t=738s))。
+
+**核實**(clone `main`,2026-12-22 的 `772cdaac`,只讀):`orca.yaml` / `.worktreeinclude`(`docs/site/content/docs/model/orca-yaml.mdx`)、Design Mode 帶 DOM、CSS、截圖、Automations 的 missed-run grace、MIT 授權皆**已核實**;示範倉庫的 `orca.yaml` 與影片一致,其中 `npm test || true` 讓測試失敗不擋建立。文件另寫 `.worktreeinclude` 只複製**已被 gitignore** 的字面路徑,不支援萬用字元。影片的「18.1 萬星」未能核實歷史值(2026-12-23 查得約 20.6 萬)。CPU 佔用、整合功能(Slack、Linear、SSH、手機、Orchestration)影片未展開。
+
+**應用案例**:改前端時先建 worktree,`.worktreeinclude` 寫 `.env`;按鈕太淡就用 Design Mode 點它直接講要求,邏輯問題在 diff 行上留註解;只跑一個 Agent、串行做事的人,用原本的終端機就夠(作者自己的結論,[13:21](https://www.youtube.com/watch?v=27h5cTnSNi0&t=791s))。
+
+---
+
 ## 相關筆記
 
 - [[ai-orchestrators-32-tools-seven-dimensions]] — 32 款編排器七個維度比較,Orca 在其中
@@ -246,6 +268,7 @@ flowchart TD
 - [[hermes-main-agent-orchestration]] — 用主 Agent 當調度者的另一種分工
 - [[superpowers-vs-matt-skills-strong-model]] — 同一頻道:精簡 Skills 的取捨
 - [[eight-multi-agent-orchestration-patterns-orca-flow-stage]] — 在 Orca 裡實作串行、並行、主管、黑板
+- [[sleepytoken-overnight-quota-burner-yaha]] — 無人值守夜跑的另一種做法與權限邊界
 
 ## 來源
 
@@ -255,3 +278,4 @@ flowchart TD
 - [stablyai/orca](https://github.com/stablyai/orca) —— 已 clone 核實:`README.md`、`src/shared/connector-bot-github-contract.ts`、`src/shared/bot-soul.ts`、`src/shared/bot-memory-lines.ts`、`src/shared/bots/bot-template-catalog/`
 - [Orca 官網](https://orca.dev)、[Orca Bots](https://orca.dev/bots)(影片畫面;官方文件頁本次**未讀**)
 - Claude Duet、Grok Bot、Dots 的發表日期:WebSearch 彙整,含 [Fortune](https://www.fortune.com/2026/10/23/anthropic-joins-meta-and-openais-personal-ai-assistant-race-with-duet/) 與 [9to5Mac](https://9to5mac.com/2026/10/21/anthropic-takes-on-chatgpt-dots-and-meta-muse-with-claude-duet/),**二手報導,未核對官方頁**
+- YAHA學堂〈Orca 完整教程〉(§十二,Whisper 轉錄):https://www.youtube.com/watch?v=27h5cTnSNi0
