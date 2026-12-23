@@ -75,6 +75,7 @@ flowchart LR
 - [[mark-tilbury-claude-boss-7-days-ai-ad-agency-agent-alchemist]] — 客戶端的「我們不要 AI slop」
 - [[pamela-reif-creator-to-entrepreneur-business-model]] — 有觀眾關係的創作者怎麼變現
 - [[programmer-meaning-crisis-hn-thread]] — slop 一詞在工程圈的脈絡
+- [[threads-recommendation-meta-guide-reach-agent-alchemist]] — Threads 端怎麼推薦陌生人的貼文
 
 ## 來源
 

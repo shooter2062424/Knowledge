@@ -223,6 +223,7 @@ flowchart LR
 - [[vhs-terminal-recording-tape-script]] — 同主題:VHS:把終端機操作寫成腳本,改一行就重新生成 GIF 和 MP4
 - [[issue-135]] — 同主題:第 135 期:藝術家的 AI IDE(ArtCraft)、互動式技術圖解 Sk
 - [[unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm]] — UE5 渲染底層(Nanite、Lumen、VSM)研究入口
+- [[kling-4-5-fan-animation-first-frame-prompt-agent-alchemist]] — 只靠首幀與提示詞控制演出的做法
 
 ## 來源
 

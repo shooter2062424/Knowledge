@@ -158,6 +158,7 @@ and transform <要改的東西> into <目標光線/天氣/色調>.
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 本機跑影片模型的另一條路
 - [[blender-previz-mcp-ai-video]] — 用 Blender 預演鎖鏡位再交給影片模型
 - [[ai-frame-interpolation-anime-60fps-rife-timing-mia]] — 生成後的補幀與時間處理
+- [[kling-4-5-fan-animation-first-frame-prompt-agent-alchemist]] — Kling 4.5 的首幀加長提示詞做法
 
 ## 來源
 

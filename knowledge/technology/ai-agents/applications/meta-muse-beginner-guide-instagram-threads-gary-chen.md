@@ -217,6 +217,7 @@ Meta 說明中心、新聞稿與條款原文讀到後,影片大部分說法成�
 - [[chatgpt-browser-extension-agent]] — 借用已登入瀏覽器做事的權限與 prompt injection 風險
 - [[hermes-agent-self-hosted-beginner-guide-gary-chen]] — 同作者的 Hermes 自架教學:記憶、Skills、排程、Kanban
 - [[eleven-ai-life-cases-bitcoin-hospital-bill-audit-gary-chen]] — 同作者的 11 個 AI 生活案例
+- [[threads-recommendation-meta-guide-reach-agent-alchemist]] — Threads 排序怎麼運作,發文前值得先懂
 
 ## 來源
 
