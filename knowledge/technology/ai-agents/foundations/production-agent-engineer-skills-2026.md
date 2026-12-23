@@ -446,4 +446,5 @@ flowchart TD
 - 白白說大模型(YouTube),〈26 年 Agent 開發工程師需要什麼能力?〉(2026-07-31,約 16 分鐘):<https://www.youtube.com/watch?v=oBy94l_48CQ>
   - ⚠️ 該片無官方字幕也無自動字幕,**逐字稿以 CPU 版 faster-whisper(small/int8,`vad_filter=True`)轉錄取得,非官方字幕**,可能有少量聽寫誤差(專有名詞如 ReAct、few-shot、P99、指數退避、LLM-as-a-Judge 等已依上下文校正)。
   - 影片開頭明確點名的兩道面試題(「三方接口斷了怎麼自動降級」「高並發下上下文怎麼壓縮」)即本文 Q1、Q2;其餘題目為依影片各章節內容整理的延伸題,**答案中的「加分點」為本文補充的業界標準實務,非影片原文**。
+- 同內容重傳:〈27年AI Agent开发工程师需要的能力〉(2026-12-13,約 16 分鐘):<https://www.youtube.com/watch?v=MLQIiI_p_rM>。經比對逐字稿,架構、指標數字(95%、千分之一、P99 500ms、5% 灰度)與本文相同,未新增內容。
 - 延伸(本庫):[Harness/Loop/Graph 三層排障地圖](./harness-loop-graph-troubleshooting-map.md) · [Loop Engineering 實務](./loop-engineering-when-and-how-gary-chen.md) · [Agent 最該具備的 Skill(白白說大模型)](../applications/top-skills-for-agents.md) · [工具調用:FC→MCP→CLI(白白說大模型)](./function-calling-mcp-cli-tool-evolution.md)

@@ -100,6 +100,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[china-compute-crunch-six-flagship-architectures-2026-q4-baibai]] — 算力受限下六大旗艦的架構取捨與查證
 - [[anthropic-threat-intelligence-2026-09]] — 蒸餾指控的原始報告與質疑
 - [[encrypted-reasoning-traces-portable-key-flaw]] — 推理軌跡保護機制的另一面
 - [[gpt-6-2-astra-sol-reliability-regression-theo-system-card-why-qq]] — 同期美國前沿模型的另一組評測與落差

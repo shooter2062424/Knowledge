@@ -87,6 +87,28 @@ flowchart TD
 
 核實小結(詳見該筆記第 5 節):Anjana 列出的 Agent 工作流五種模式與 Anthropic〈Building effective agents〉一致(已核實);其框架清單的 AutoGen 已封存(需修正);兩份素材都沒有薪資數字,本文的 15K/20K/30K/40K 仍為講者個人說法。
 
+## 7. 增補:先做減法,重點放在 Agent 除錯(2026-12-23)
+
+> 白白說大模型〈[普通程序员转行做 AI，到底该学什么？…](https://www.youtube.com/watch?v=iHmRszlT_WY)〉(2026-11-06,約 13.5 分;Whisper 轉錄)。說明欄導流公眾號領教程資料。提示詞、工作流、RAG 的內容與前文重疊,不重述。
+
+- **三條路只選一條([2:21](https://www.youtube.com/watch?v=iHmRszlT_WY&t=131s)):** 放棄預訓練;微調先放著(多數中小企業不需要);主攻模型應用。
+- **工作流裡不要讓模型做算術([5:18](https://www.youtube.com/watch?v=iHmRszlT_WY&t=308s)):** 財報比對應是解析 PDF → 模型抽數字 → Python 算成長率 → 模型寫風險摘要。
+- **「智能體是除錯出來的」([8:54](https://www.youtube.com/watch?v=iHmRszlT_WY&t=524s)):** 例:訂機票 Agent 把日期寫成斜線分隔,介面只收八位數字;又例:查到航班就沉默,要補上主動推薦的行為要求。
+- **看 trace 的四步([10:53](https://www.youtube.com/watch?v=iHmRszlT_WY&t=643s)):**
+
+```mermaid
+flowchart TD
+    A["1 找出偏航的節點<br/>呼叫前想錯,或拿到結果後理解錯"] --> B["2 查當時的上下文<br/>資訊被沖淡?提示太含糊?"]
+    B --> C["3 上下文沒問題<br/>任務超出模型能力?工具描述有歧義?"]
+    C --> D["4 改提示詞與輸入約束,再驗"]
+```
+
+- **面試([12:30](https://www.youtube.com/watch?v=iHmRszlT_WY&t=740s)):** 用 STAR 講一個真實除錯故事(死循環或參數漂移 → 打開 trace → 定位污染節點 → 改了哪句或補了哪個欄位限制 → 成功率變化)。影片的「60% 到 95%」是範例句型,**不要照抄**。
+
+**整理者補充:** 日期格式這類問題,只在工具說明裡寫規範仍是「請模型配合」;應同時在工具端做 schema 驗證與正規化,錯誤訊息回傳給模型重試。
+**未能核實:** 「傳統研發需求縮水超過一半、AI 原生應用職缺增近九倍」「月之暗面招聘反覆強調 trace 分析」影片未附來源。
+**應用案例:** 把自己專案的每個失敗案例記成一列「輸入/偏航節點/原因分類/修改/回歸題」,累積十列就是面試素材,也是評測集;trace 工具做法見 [[agent-trace-analysis-with-ai]]。
+
 ## 應用案例
 
 - **後端工程師,現職穩定**:選「慢軌」。先半個月把 Python 補到能寫 FastAPI 級的服務,再用公司內部制度文件做一個 RAG 問答:語意切片、混合檢索、重排,加一組自動評測(忠實度、相關性、召回)。履歷寫「垂直領域問答系統,召回準確率與 P99 延遲」的量化結果(用自己的實測數字,別照抄 38% / 400ms)。
@@ -140,6 +162,7 @@ flowchart TD
 - 白白說大模型〈後端轉AI應用開發學習路線:從基礎理論、框架選型到RAG與Agent生產級〉(2026-09-29):https://www.youtube.com/watch?v=0gtzVKkg3L0
 - 白白說大模型〈AI應用開發:從入行到高薪的4個階段〉(2026-10-24):https://www.youtube.com/watch?v=iy9-ab999VA
 - 白白說大模型〈2026十一月最新Agent零基礎教程(第一期:AI Agent入門介紹)〉(2026-10-27):https://www.youtube.com/watch?v=wTO77RICB1U
+- 白白說大模型〈普通程序员转行做 AI，到底该学什么？〉(2026-11-06):https://www.youtube.com/watch?v=iHmRszlT_WY(第 7 節)
 - 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`Complete_AI_Engineer_2027_Roadmap.pdf`(作者 Anjana「AI & Tech」,Instagram:https://www.instagram.com/aiwithanju/ ,社群引流型素材)
 - Eino:https://github.com/cloudwego/eino
 - Spring AI:https://docs.spring.io/spring-ai/reference/index.html

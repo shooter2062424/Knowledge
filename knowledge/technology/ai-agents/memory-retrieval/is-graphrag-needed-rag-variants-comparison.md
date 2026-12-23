@@ -177,6 +177,19 @@ flowchart TB
 
 ---
 
+## 6. 背景:RAG 的三代範式(白白说大模型,2026-11-24)
+
+〈[RAG技术的三大范式与技术演进](https://www.youtube.com/watch?v=V-coqrw5gcY)〉(約 7 分鐘)用 Gao 等人綜述(arXiv:2312.10997)的分法:
+
+| 範式 | 做法 | 適用(影片建議) |
+|---|---|---|
+| Naive([0:23](https://www.youtube.com/watch?v=V-coqrw5gcY&t=13s) 起) | 固定長度切塊、嵌入、取約 10 段直接塞提示詞,只查一輪 | 原型與概念驗證 |
+| Advanced([2:42](https://www.youtube.com/watch?v=V-coqrw5gcY&t=152s) 起) | 查詢改寫、關鍵字加向量混合檢索、重排 | 多數企業文件問答 |
+| Modular([4:44](https://www.youtube.com/watch?v=V-coqrw5gcY&t=274s) 起) | 模組化,由模型決定查什麼、查幾次 | 跨文件、需外部資料的任務 |
+
+⚠️ **需修正**:影片把 Modular RAG 說成「就是智能體 RAG」。綜述中 Modular RAG 指**可替換、可重排的模組**(Search、Memory、Routing 等,支援順序、迭代、自適應流程),並未等同 agentic;agent 主導的迴圈只是其中一種編排。
+**案例:** 使用者只打「你好」時固定流程照樣改寫、檢索、重排,白花成本;加一個意圖路由讓閒聊跳過檢索,就是最小的一步模組化。影片建議框架用 LangChain 或 LlamaIndex,向量庫驗證用 Chroma、正式用 Milvus(經驗建議,未做比較)。
+
 ## 延伸閱讀與深度補充(2026-11-07 核實增補)
 
 **已讀一手來源**:論文 arXiv HTML 版的 Table 1(RAG 方案結果)、Table 2(脈絡優化結果)、Table 3(位置分析)、Table 4(S5-Opt 深挖),以及 Algorithm 1(批次代理式檢索)。Table 5(S8/S9 深挖)僅讀到標題,未逐列核對。第 2、3、4 節的數字已逐一對照 Table 1/2/3/4;下列是比影片與前文多出、或修正前文的部分。
@@ -213,6 +226,8 @@ flowchart TB
 
 ## 來源
 
+- 〈RAG技术的三大范式与技术演进〉— 白白说大模型,2026-11-24(§6,CPU Whisper 轉錄):<https://www.youtube.com/watch?v=V-coqrw5gcY>
+- Gao et al.,〈Retrieval-Augmented Generation for Large Language Models: A Survey〉,arXiv:2312.10997:<https://arxiv.org/abs/2312.10997>
 - 〈突破单跳限制:真正的高阶 RAG 架构与落地实践〉— 白白说大模型,2026-09-07(§5):<https://www.youtube.com/watch?v=Uz7K757psEU>(無官方字幕,逐字稿以 CPU 版 Whisper 轉錄,可能有同音字誤差)
 - Liu et al.,〈Lost in the Middle: How Language Models Use Long Contexts〉,arXiv:2307.03172(TACL 2023):<https://arxiv.org/abs/2307.03172>
 - Xu et al.,〈ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models〉,arXiv:2305.18323(2023):<https://arxiv.org/abs/2305.18323>

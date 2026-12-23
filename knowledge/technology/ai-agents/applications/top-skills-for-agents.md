@@ -115,6 +115,23 @@ flowchart TB
 
 ---
 
+## ⑤ 後續影片:偏「真的動手做事」的四個能力(2026-12-07)
+
+〈[别只拿AI当聊天工具了，这4个Skill才能让它真干活](https://www.youtube.com/watch?v=y8iRPqEoZ9o)〉(約 13 分鐘)。⚠️ 片尾要觀眾領「部署手冊」(引流),並把用途包裝成副業變現。
+
+| 能力 | 影片示範 | 查證 |
+|---|---|---|
+| Computer Use([1:46](https://www.youtube.com/watch?v=y8iRPqEoZ9o&t=96s)) | 收信下載報價 PDF、填 Excel、寫週報草稿 | 模型廠商的桌面操作功能,不是某個 SKILL.md;要給螢幕與資料夾權限,付款、寄信等動作應留人工確認(本節建議) |
+| 剪映 / CapCut Skill([5:00](https://www.youtube.com/watch?v=y8iRPqEoZ9o&t=290s) 前後) | 口述刪停頓、加推近特效、雙語字幕,交付成片與工程檔 | **未能核實**影片用的是哪一個;GitHub 上是多個社群小專案,不是我能確認的官方版本 |
+| Deep Research([6:21](https://www.youtube.com/watch?v=y8iRPqEoZ9o&t=371s)) | 東南亞新能源供應鏈合規調研,翻 190 多個網站、逐條附來源 | 多家產品都有;引用仍要點開核對,「190 個」為片中示範,未能核實 |
+| 蒼穹 cangjie-skill 與女媧 nuwa-skill([9:23](https://www.youtube.com/watch?v=y8iRPqEoZ9o&t=553s) 起) | 把書或訪談「蒸餾」成可執行 Skill,不是摘要 | ✅ 兩個 repo 存在且讀過 SKILL.md |
+
+- **cangjie-skill**(kangarooking):蒸餾**內容**(書、長影片逐字稿、課程)。流程為整書理解、5 個子代理並行提取、三重驗證、晉級門、壓力測試、編譯;明定沒有原文就不做,「不要憑記憶蒸餾」,需要 Python 3.10 與 PyYAML。
+- **nuwa-skill**(alchaincyf,花叔):蒸餾**人**的心智模型、招式與邊界;強調只寫「模型不看它就答不好」的增量(推翻、加深、新增),附驗證步驟與多個人物範例。
+- 影片字幕「仓杰」即 cangjie(倉頡)。影片中的巴菲特決策表、「兩個否就謹慎、四個否跳過」為示範產出,不代表本人觀點。
+
+**案例:** 把團隊的事故復盤逐字稿丟給 cangjie 做成一組排障 Skill,每條規則要能回指原文;用 nuwa 做資深主管視角時,先用他沒教過你的新情境測試,答得像套話就代表沒有增量。
+
 ## 應用案例 / 怎麼搭配
 
 - **第一天就打地基**:不管你要做什麼,先全域裝 **Skill Creator + Find Skills**——前者把你每天重複的工作流凝固成 Skill,後者讓 Agent 缺能力時自己上網找,兩者讓 Agent 能「自我進化」。
@@ -147,6 +164,8 @@ flowchart TB
 
 ## 來源
 
+- 白白说大模型,〈别只拿AI当聊天工具了，这4个Skill才能让它真干活〉(2026-12-07,§⑤,CPU Whisper 轉錄):<https://www.youtube.com/watch?v=y8iRPqEoZ9o>
+- cangjie-skill:<https://github.com/kangarooking/cangjie-skill>;nuwa-skill:<https://github.com/alchaincyf/nuwa-skill>
 - 白白说大模型,〈別再亂裝 Skill 了!這 4 組 Skill 才是 Agent 的頂級生產力!〉,YouTube:<https://www.youtube.com/watch?v=diU-Nbb1P_c>(2026-06-08)
 - 各 Skill 之 GitHub repo(本筆記已逐一 clone 讀過原始碼/SKILL.md):
   - Skill Creator / Frontend Design:<https://github.com/anthropics/skills>

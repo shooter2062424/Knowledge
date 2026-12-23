@@ -119,6 +119,29 @@ flowchart LR
 
 ---
 
+## 第四部分:Agent 核心 11 考點裡,前三部分沒講到的(2026-12-23 增補,影片④)
+
+> 影片④〈[Agent核心知识体系：11个必考知识点,一次讲清！](https://www.youtube.com/watch?v=lX6_4jfB0ec)〉(2026-11-16,約 21.2 分;Whisper 轉錄)。說明欄導流公眾號「領配套教程籽料」。大模型與 Agent 之分、工作流與 Agent 之分、四模組、Function Calling 四步、ReAct / Plan-and-Execute / Reflection 等本庫已有(見 [[ai-concepts-layered-map-baibai]]、[[seven-agent-architectures-selection-guide]]),以下只記新增的部分。
+
+### 4.1 Runtime 崩潰恢復:難在外部副作用([6:40](https://www.youtube.com/watch?v=lX6_4jfB0ec&t=390s))
+從檢查點恢復狀態不難,難的是**已發出的郵件、已提交的工單不能再做一次**:工具要有**冪等性**,重放時已完成的步驟只讀當時快取的結果。LangGraph 官方文件的寫法相同:把寫檔、寄信等副作用放進 task,恢復時就不會重跑(已核實:[Functional API](https://docs.langchain.com/oss/python/langgraph/functional-api))。
+整理者補充:只靠「快取結果」仍有缺口。若動作已送出、結果還沒寫進檢查點就當機,重放會再送一次,所以**外部系統端也要認冪等鍵**。
+
+### 4.2 兩層迴圈與死循環防護([7:10](https://www.youtube.com/watch?v=lX6_4jfB0ec&t=420s))
+外層 Agent Loop(觀察 → 思考 → 行動 → 回填)之內,推理模型還有一層自己的 reasoning loop。防死循環三道:最大步數;連續兩三輪**同一工具加完全相同參數**或連續報錯就中斷;token 與成本熔斷([8:21](https://www.youtube.com/watch?v=lX6_4jfB0ec&t=491s))。
+
+### 4.3 MCP 長任務與 Skill 漸進式披露
+- **MCP Tasks:** 伺服器先回任務 ID,客戶端輪詢或收通知([11:25](https://www.youtube.com/watch?v=lX6_4jfB0ec&t=675s))。核實:屬實,但它是**擴充(extension)而非核心規格**,需雙方宣告支援,狀態含 `input_required` 供人工確認([MCP Tasks](https://modelcontextprotocol.io/extensions/tasks/overview))。
+- **Skill 三層載入:** 啟動只載名稱與描述 → 命中才讀 `SKILL.md` → 引用到的檔案再展開([12:24](https://www.youtube.com/watch?v=lX6_4jfB0ec&t=734s))。與 Anthropic 官方三層一致([Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview))。影片的分工:**Skill 給業務規程,MCP 給連接通道**。
+
+### 4.4 記憶:RAG 難在檢索端,Memory 難在寫入端([15:07](https://www.youtube.com/watch?v=lX6_4jfB0ec&t=897s))
+寫入時要判斷值不值得存、去重、新舊事實衝突怎麼覆蓋。檢索打分用**語意相似度、時間衰減、重要度**加權([16:05](https://www.youtube.com/watch?v=lX6_4jfB0ec&t=955s)),太多就 Top-K → rerank → 小模型壓成摘要再放進提示詞。
+
+### 4.5 回答技巧:三層結構([20:38](https://www.youtube.com/watch?v=lX6_4jfB0ec&t=1228s))
+先一句話講核心邏輯 → 解決什麼痛點 → **落地最常見的故障與你的防禦設計**。
+
+**應用案例(4.1):** 開工單工具以 `ticket:{task_id}:{step}` 當冪等鍵送給工單系統;測試時在「API 回應後、寫檢查點前」故意殺掉行程,恢復後工單系統裡仍只能有一張。
+
 ## 應用案例
 
 **案例 1:電商客服 Agent 面試的完整回答骨架(串十連問)**
@@ -176,6 +199,12 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[rag-chunk-level-access-control-permission-leaks-baibai]]:第五關「權限校驗」在 RAG 端的完整展開
+- [[agent-project-resume-enterprise-grade]]:同頻道的履歷專案分水嶺
+- [[agent-long-term-memory-layered-design-baibai]]:記憶分層的完整設計
+
 ## 來源
 
 - 〈月薪从25K冲到45K:字节Agent & RAG架构通关密码〉— 白白说大模型,2026-09-01:<https://www.youtube.com/watch?v=Pio4SrsPHCY>
@@ -183,3 +212,5 @@ flowchart LR
 - 〈简历上Agent项目必须避开的 5 个坑:从存储选型、代码能力到业务落地的实战排雷手册〉— 白白说大模型,2026-10-22:<https://www.youtube.com/watch?v=W-gdYr3Vj8s>
 
 > 三片均無官方字幕,逐字稿以 CPU 版 Whisper 轉錄,可能有同音字誤差。
+- 〈Agent核心知识体系：11个必考知识点,一次讲清！〉— 白白说大模型,2026-11-16:<https://www.youtube.com/watch?v=lX6_4jfB0ec>(第四部分;Whisper 轉錄)
+- [LangGraph Functional API](https://docs.langchain.com/oss/python/langgraph/functional-api) · [MCP Tasks](https://modelcontextprotocol.io/extensions/tasks/overview) · [Agent Skills 概覽](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)

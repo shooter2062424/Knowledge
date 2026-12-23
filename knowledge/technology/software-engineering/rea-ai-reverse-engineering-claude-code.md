@@ -6,6 +6,7 @@
 **增補來源(§8):** YouTube〈五天七万星：逆向工程被 AI 重写了〉(Why QQ,2026-10-12,約 9.7 分;官方 zh-Hans 字幕),數字已對照 6.4.0 原始碼、CHANGELOG 與 HN 公開 API
 **增補來源(§9):** YouTube〈REA 到底在紅什麼？原理、實測，以及我的看法〉(Gary Chen,2026-10-15,約 13.4 分;官方 zh-TW 字幕;作者導流自家 Skool 付費社群,本文不轉述付費素材)
 **增補來源(§10):** YouTube〈逆向一切的REA，到底是个啥？…〉(軒轅的編程宇宙,2026-10-13,約 12.7 分;Whisper 轉錄、無業配)
+**增補來源(§11):** YouTube〈全网最新！REA逆向复刻软件保姆级教程…〉(白白说大模型,2026-11-08,約 12 分;Whisper 轉錄;導流自家資料)
 **整理日期:** 2026-10-12(2026-10-13 增補 §8、2026-10-16 增補 §9、2026-11-05 增補 §10、2026-11-07 核實增補,見文末附錄 D)
 
 > 📌 立場:本片未見業配或聯盟連結(片尾請觀眾按 YouTube 的 Hype 助推)。
@@ -459,6 +460,24 @@ flowchart TB
 
 ---
 
+## 11. 增補:「復刻任何軟體」示範的實際內容與授權界線(白白说大模型)
+
+> 來源:〈[全网最新！REA逆向复刻软件保姆级教程…](https://www.youtube.com/watch?v=PQ2v8BKQfsQ)〉(2026-11-08,約 12 分;Whisper 轉錄,關鍵處以畫面核對)。影片畫面角落與說明欄持續導流「大模型全套資料」與公眾號。安裝指令與 §5 相同,不重述;本節**不記錄任何繞過保護的做法**。
+
+**畫面核對到的事實([0:36](https://www.youtube.com/watch?v=PQ2v8BKQfsQ&t=26s) 前後):** 復刻出的程式叫 `ZoomItMini`(螢幕放大與標註,Ctrl+1 / Ctrl+2),agent 使用 DeepSeek V4.1 Flash,該次耗時 18 分 20 秒。AI 的輸出自己寫明結論來自**靜態推證(匯入表、字串、呼叫點),沒有執行原程式驗證**,IDA 也無法使用。所以它是「依推斷出的功能重寫一個迷你版」,不是與原版比對過的復刻。「七百多萬 token 花五毛八」([10:35](https://www.youtube.com/watch?v=PQ2v8BKQfsQ&t=625s))**未能核實**。
+
+**⚠️ 授權:這個示範目標本身就有問題**
+- ZoomIt 是微軟 Sysinternals 工具,[Sysinternals 授權條款](https://learn.microsoft.com/en-us/sysinternals/license-terms)寫明不得 reverse engineer、decompile 或 disassemble(適用法律明文允許者除外),也不得發布供他人複製(已核實)。
+- 而且**根本不需要逆向**:ZoomIt 原始碼已收在 [microsoft/PowerToys 的 `src/modules/ZoomIt`](https://github.com/microsoft/PowerToys/tree/main/src/modules/ZoomIt),repo 為 MIT 授權(已核實目錄與授權)。想學怎麼做放大與畫線,直接讀原始碼;改用時保留授權與版權聲明。
+
+| 影片建議 | 問題 |
+|---|---|
+| 復刻出來「打上自己的名字」([11:30](https://www.youtube.com/watch?v=PQ2v8BKQfsQ&t=680s)) | 掛自己名字發布他人軟體的復刻,可能涉及著作權與商標;MIT 授權的程式也要保留原版權聲明 |
+| 權限提示「全部給它就可以了」([9:24](https://www.youtube.com/watch?v=PQ2v8BKQfsQ&t=554s)) | Agent 以你的帳號權限執行指令,應逐項看清楚再同意(風險見 §3、§5) |
+| 「什麼軟體都能寫、一天幾十個」 | 講者自己也說官網宣傳略誇張;本次只驗到放大與標註兩個功能 |
+
+**應用案例:動手前的四個問題** ① 這軟體的授權/EULA 允許分析嗎?② 有沒有公開原始碼或官方 API?(本例有)③ 成果只自用,還是要散布?④ agent 要求的每個權限,拒絕會怎樣?任一題答不出來就先不做;需要法律判斷時找專業人士。
+
 ## 附錄:查證紀錄
 
 ### 附錄 A:原 §7 核實總表
@@ -537,6 +556,8 @@ flowchart TB
 - [YouTube:GitHub Trending爆火：Claude Code接入REA，小白也能做逆向 | AI逆向入门教程(YAHA學堂,2026-10-11)](https://www.youtube.com/watch?v=o8Ca8Y9LG_0)(自動字幕被限流,逐字稿以 CPU faster-whisper 轉錄、非官方字幕;已還原專有名詞:「Rea / Rei / 瑞」→ REA、「分枫 / 分枂引擎」→ 分析引擎、「GDI / Gidera」→ Ghidra、「Dexpo / DXBall」→ DX-Ball、「伟代码」→ 偽程式碼、「绘编」→ 組合語言、「mcps」→ MCP)
 - [YouTube:逆向一切的REA，到底是个啥？是真的厉害还是又一场流量狂欢？(轩辕的编程宇宙,2026-10-13)](https://www.youtube.com/watch?v=K9kk0e5xgCI)(§10;該片無官方字幕,逐字稿以 CPU 版 Whisper 轉錄,可能有同音字誤差;未見業配)
 - [morluto/rea GitHub repo](https://github.com/morluto/rea)
+- [YouTube:全网最新！REA逆向复刻软件保姆级教程(白白说大模型,2026-11-08)](https://www.youtube.com/watch?v=PQ2v8BKQfsQ)(§11;Whisper 轉錄)
+- [Sysinternals Software License Terms](https://learn.microsoft.com/en-us/sysinternals/license-terms) · [PowerToys ZoomIt 原始碼](https://github.com/microsoft/PowerToys/tree/main/src/modules/ZoomIt)
 - [YouTube:五天七万星：逆向工程被 AI 重写了(Why QQ,2026-10-12)](https://www.youtube.com/watch?v=hLIX_1AyL_Q)(官方 zh-Hans 字幕)
 - [YouTube:REA 到底在紅什麼？原理、實測，以及我的看法(Gary Chen,2026-10-15)](https://www.youtube.com/watch?v=r1jHxwwg5tk)(官方 zh-TW 字幕)
 - [tuunanet/rea-ski-or-die-reconstruction(打雪仗 Rust 重建)](https://github.com/tuunanet/rea-ski-or-die-reconstruction) · [rea.run 社群站:魂斗羅網頁復刻案例(非官方)](https://rea.run/zh/showcase/contra-notion-rea-lab/)

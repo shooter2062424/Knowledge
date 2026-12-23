@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**816 個 YouTube video id**、**316 個 arXiv 編號**,涵蓋 **558 篇**筆記。
+> 統計:**830 個 YouTube video id**、**318 個 arXiv 編號**,涵蓋 **560 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(816 部,依 video id 排序)
+## YouTube(830 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -177,6 +177,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `aCvEYczBVSY` | 用 AI 寫程式為什麼要懂 CI/CD:Lint、Typecheck、Test、Build 四道關卡與「CI 全綠只是底線」 | [knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md](./knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md) |
 | `acvK103404s` | Skill 實戰:從製作到維護一份「agent 會自動觸發、產出穩定、人類維護得了」的 skill | [knowledge/technology/ai-agents/applications/building-claude-skills.md](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
 | `agL7gb_aFEQ` | 自己人原理(Unity):讓人信任你的五個方法與「圈子詐騙」陷阱(維思維〈人性盲點〉EP8) | [knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md](./knowledge/life/communication/unity-principle-five-ways-affinity-fraud-influence-weisway.md) |
+| `aGpyWKtgjoU` | 企業 RAG 的權限防洩密:切片級權限、前後雙重把關、拼圖攻擊與人員異動(白白说大模型) | [knowledge/technology/ai-agents/memory-retrieval/rag-chunk-level-access-control-permission-leaks-baibai.md](./knowledge/technology/ai-agents/memory-retrieval/rag-chunk-level-access-control-permission-leaks-baibai.md) |
 | `aHAmg_1q41M` | 用 Hugging Face Transformers 在本機跑 DeepSeek-R1 蒸餾模型:載入、tokenizer、padding、chat template 一次講清(程序员老王) | [knowledge/technology/llm-internals/inference/transformers-local-deepseek-r1-distill.md](./knowledge/technology/llm-internals/inference/transformers-local-deepseek-r1-distill.md) |
 | `ahb8kfsZmIk` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `aHKYWEEB84g` | ShipFast 營收掉 99.6%,Marc Lou 怎麼撐住?獨立開發者的產品組合與「AI 抄不走」的三種押注(Agent 煉金術士) | [knowledge/career/creator-business/marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist.md](./knowledge/career/creator-business/marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist.md) |
@@ -222,6 +223,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `bNMBbrplILM` | Fable 5.1:榜單全線第一,官方卻叫你先用 Opus 5 —— 旗艦模型開始為「可用性」讓路 | [knowledge/technology/ai-industry/fable-5-1-usability-over-capability.md](./knowledge/technology/ai-industry/fable-5-1-usability-over-capability.md) |
 | `bp5VQw9FAGw` | 把課程做成遊戲:即時回饋、提取練習,和不要亂發獎勵(Mia 码上 AI) | [knowledge/technology/ai-productivity/learning-as-game-testing-effect-overjustification-mia.md](./knowledge/technology/ai-productivity/learning-as-game-testing-effect-overjustification-mia.md) |
 | `bPWcSxkD6Uo` | WiFi 是怎麼傳遞資訊的?把資訊裝進電磁波的硬核原理 | [knowledge/technology/telecom/wifi-how-it-works.md](./knowledge/technology/telecom/wifi-how-it-works.md) |
+| `BqaEPMolUS8` | 普通人的 AI 入局點:FDE(前線部署工程師)與應用層落地(白白說大模型 2 支影片 + Anjana FDE 路線圖 PDF 合併) | [knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md](./knowledge/career/ai-transition/fde-and-ordinary-people-ai-entry-guide.md) |
 | `Bqg1Udg0zwA` | 「已徹底解決 JEPA」?INTACT、SADL 兩篇前置論文讀原文對帳,加非官方復現與 360°-JEPA(Why QQ) | [knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md](./knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md) |
 | `BQveePDWavA` | Token 與 Embedding 的分工:為什麼 LLM 的 embedding 和 RAG 的 embedding 不是同一回事 | [knowledge/technology/llm-internals/architecture/token-vs-embedding-llm-and-rag.md](./knowledge/technology/llm-internals/architecture/token-vs-embedding-llm-and-rag.md) |
 | `bs0IXxThe3o` | 同樣 200 美元，Claude 訂閱值 OpenAI 的五倍？SemiAnalysis 訂閱額度實測與「補貼算力」的生意 | [knowledge/technology/ai-industry/ai-subscription-api-equivalent-value-semianalysis.md](./knowledge/technology/ai-industry/ai-subscription-api-equivalent-value-semianalysis.md) |
@@ -315,6 +317,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `f4mI3d-nTrI` | MCP 無狀態化的維運視角:砍掉 Redis、恢復 round robin、伺服器能縮到零 | [knowledge/technology/ai-agents/foundations/mcp-stateless-deployment-ops-view.md](./knowledge/technology/ai-agents/foundations/mcp-stateless-deployment-ops-view.md) |
 | `F7oNfszczVc` | 再訪田淵棟:46.5 億美金估值的 RSI,押注「AI 自進化」與前沿實驗室的組織架構之爭 | [knowledge/technology/ai-industry/tian-yuandong-rsi-recursive-self-improvement.md](./knowledge/technology/ai-industry/tian-yuandong-rsi-recursive-self-improvement.md) |
 | `fA7gNVUkkc8` | whisper.cpp vs faster-whisper:本機 CPU 轉錄 Benchmark(中英文速度與準確度) | [knowledge/technology/dev-tools/whisper-cpp-vs-faster-whisper-benchmark.md](./knowledge/technology/dev-tools/whisper-cpp-vs-faster-whisper-benchmark.md) |
+| `Fcd_Xvkx8Ww` | Agent 長期記憶分層設計:別把一切丟進向量庫(四層記憶 + LVP + 雙時間戳 / 三層記憶 + 影子 Agent) | [knowledge/technology/ai-agents/memory-retrieval/agent-long-term-memory-layered-design-baibai.md](./knowledge/technology/ai-agents/memory-retrieval/agent-long-term-memory-layered-design-baibai.md) |
 | `FESIfabbzy8` | 為什麼 Anthropic 工程師棄 Markdown 改用 HTML:當「理解」變成真正的瓶頸 | [knowledge/technology/ai-productivity/anthropic-html-work-pages.md](./knowledge/technology/ai-productivity/anthropic-html-work-pages.md) |
 | `fHh0y240SMw` | 幾百個 Agent 跑一週的系統怎麼搭:最小迴圈、Swarm、三層記憶、Hillclimbing 與驗證器(gdymind,核實版) | [knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md](./knowledge/technology/ai-agents/foundations/agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind.md) |
 | `FJxgz5pN4wU` | Pi Agent:用「留白」的極簡 harness,對沖 agent 框架的易變 | [knowledge/technology/ai-agents/foundations/pi-agent-minimal-harness.md](./knowledge/technology/ai-agents/foundations/pi-agent-minimal-harness.md) |
@@ -347,6 +350,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `GKZVZJlLKNg` | AI 日報週報(2026-12-14 至 12-19):Skydive、AI 供應鏈蠕蟲、HDCP 被撬開、Gemini Helium、agent 自己學會走流程(Mia + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-14-to-12-18-mia.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-14-to-12-18-mia.md) |
 | `gM5wm2x7fi8` | 美股狂熱會終結嗎?三大短期風險與「市場需要一個觸發點來解毒」 | [knowledge/investing/strategy/us-stocks-three-risks-detox-trigger.md](./knowledge/investing/strategy/us-stocks-three-risks-detox-trigger.md) |
 | `goriyhI3cKc` | 專為 AI 設計的程式語言?Rust、Rattle、Zero 的 72 回合隱藏測試實驗(Why QQ) | [knowledge/technology/ai-agents/applications/rust-rattle-zero-ai-coding-languages-72-rounds-hidden-tests-why-qq.md](./knowledge/technology/ai-agents/applications/rust-rattle-zero-ai-coding-languages-72-rounds-hidden-tests-why-qq.md) |
+| `gPmPOP6kNvM` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `gQmPD4I62rU` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
 | `GrNbuWWJYiI` | 19 分鐘搞懂四個 AI Agent 熱詞:Harness、Loop、LLM Ops、Eval(一張圖串起記憶/RAG/Tracing) | [knowledge/technology/ai-agents/foundations/agent-harness-loop-llmops-eval-explained.md](./knowledge/technology/ai-agents/foundations/agent-harness-loop-llmops-eval-explained.md) |
 | `GU9dkt2r1AA` | AI 把碎紙拼回來:碎紙機的安全假設變了 | [knowledge/technology/ai-safety/ai-reassembles-shredded-documents-shredder-privacy-mia.md](./knowledge/technology/ai-safety/ai-reassembles-shredded-documents-shredder-privacy-mia.md) |
@@ -389,6 +393,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `I3bnBM4vNnY` | LLMentalist 效應:AI 像通靈師一樣「冷讀」你,以及驗證器能管到哪裡為止 | [knowledge/technology/ai-productivity/llmentalist-effect-cold-reading-and-verifiers.md](./knowledge/technology/ai-productivity/llmentalist-effect-cold-reading-and-verifiers.md) |
 | `i6Q7bXnWGlM` | Claude Code 30 個藏得最深的快捷鍵與功能:暫存、插隊、回退與 Agent 視圖 | [knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md](./knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md) |
 | `i6ynxFOfkFU` | Claude Fable 5.2:1000 個 Agent 的兩場實驗(作業系統原型與費馬大定理形式化),以及能搬進專案的四層檢查表(Why QQ) | [knowledge/technology/ai-industry/claude-fable-5-2-1000-agents-os-fermat-harness-why-qq.md](./knowledge/technology/ai-industry/claude-fable-5-2-1000-agents-os-fermat-harness-why-qq.md) |
+| `I9h42ul4dTI` | 國產算力瓶頸與 2026 年末六大開源旗艦的架構變局:省顯存、查表記憶、循環 Transformer | [knowledge/technology/llm-internals/architecture/china-compute-crunch-six-flagship-architectures-2026-q4-baibai.md](./knowledge/technology/llm-internals/architecture/china-compute-crunch-six-flagship-architectures-2026-q4-baibai.md) |
 | `ib74sLgjIBM` | 用 Claude 蓋一個「會自我改進」的知識庫:三個資料夾 + 一個 CLAUDE.md + 五步驟 | [knowledge/technology/ai-agents/memory-retrieval/self-improving-knowledge-base-claude-cowork.md](./knowledge/technology/ai-agents/memory-retrieval/self-improving-knowledge-base-claude-cowork.md) |
 | `IBC2sW6FP9I` | OLED 螢幕怎麼造:蒸鍍、精細金屬遮罩(FMM)、維信諾 ViP 光刻與雙層 Tandem | [knowledge/technology/hardware/oled-manufacturing-fmm-vip-photolithography-tandem.md](./knowledge/technology/hardware/oled-manufacturing-fmm-vip-photolithography-tandem.md) |
 | `IBpVGtty3iU` | 不會虛幻引擎也能用 Claude 做遊戲?UE 5.8 官方 MCP 的接法、下指令習慣與真實成本 | [knowledge/technology/ai-agents/applications/unreal-engine-mcp-claude-game-dev-reality-check.md](./knowledge/technology/ai-agents/applications/unreal-engine-mcp-claude-game-dev-reality-check.md) |
@@ -396,6 +401,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `IDGXr9VFyQw` | 編譯通過 ≠ 記憶體安全:Rust issue #164250——借用檢查器裡住了約 11 年的 soundness 洞(Why QQ + issue 原文) | [knowledge/technology/software-engineering/rust-issue-164250-borrow-checker-soundness-hole.md](./knowledge/technology/software-engineering/rust-issue-164250-borrow-checker-soundness-hole.md) |
 | `IE6TXR86WjQ` | Claude Fable 5.2 用三行提示詞做遊戲:Saltline、Gears 風格關卡、SNES 遊戲的帳單與長時間 Agent 成本結構(Why QQ) | [knowledge/technology/ai-industry/claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq.md](./knowledge/technology/ai-industry/claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq.md) |
 | `IfiTVZS-dhk` | CoreWeave 跌 50%:Neocloud「十倍股」的債務壓力測試(2026-10) | [knowledge/investing/equity-research/coreweave-neocloud-debt-stress.md](./knowledge/investing/equity-research/coreweave-neocloud-debt-stress.md) |
+| `iHmRszlT_WY` | 轉做 AI 應用開發的學習路線:從零基礎到 40K 架構的四個階段(白白說大模型 4 支影片合併) | [knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md](./knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md) |
 | `ihOMQ3LY3-Y` | 身分驗證入門:OAuth、API Key、密碼雜湊、Session 與 JWT 各解決什麼(Caleb Writes Code) | [knowledge/technology/system-design/authentication-oauth-api-key-password-hash-session-jwt-caleb.md](./knowledge/technology/system-design/authentication-oauth-api-key-password-hash-session-jwt-caleb.md) |
 | `iHVpk9IM1Uk` | Windows 原生安裝 Claude Code:一行指令,與五個報錯的官方修法 | [knowledge/technology/claude-code/claude-code-windows-native-install-troubleshooting.md](./knowledge/technology/claude-code/claude-code-windows-native-install-troubleshooting.md) |
 | `ikI8Yx7BYj0` | 5 筆投資看懂巴菲特的一生:煙蒂股、關合夥公司、喜詩糖果、能力圈、2008 抄底(美投君悼念篇) | [knowledge/investing/strategy/buffett-five-key-investments-life-lessons-meitoujun-tribute.md](./knowledge/investing/strategy/buffett-five-key-investments-life-lessons-meitoujun-tribute.md) |
@@ -475,6 +481,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `luN-yydHpYY` | Graphify 實戰壓測:10 萬 Star 的程式碼知識圖譜,打不贏 grep?「找」與「看」的分水嶺 | [knowledge/technology/ai-agents/memory-retrieval/graphify-code-knowledge-graph-real-world-test.md](./knowledge/technology/ai-agents/memory-retrieval/graphify-code-knowledge-graph-real-world-test.md) |
 | `LvyC-FTblTM` | 第 139 期:Sure 個人財務帳本、AG-UI 協議、大象金魚評審插件、Modern Web Guidance 與 NVIDIA Auto Ontology | [knowledge/technology/github-weekly/issue-139.md](./knowledge/technology/github-weekly/issue-139.md) |
 | `Lx22N9R_0As` | Claude Code 30 個藏得最深的快捷鍵與功能:暫存、插隊、回退與 Agent 視圖 | [knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md](./knowledge/technology/claude-code/claude-code-30-hidden-shortcuts.md) |
+| `lX6_4jfB0ec` | Agent / RAG 生產級面試題庫:字節 8 題 + 落地十連問 + 履歷五大雷區 | [knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md](./knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md) |
 | `m25Ovc0LZuE` | 「猜下一個字」怎麼變成 AI 的智力量尺:OpenAI 的對數困惑度圖、問號那一格與停止線提議(Mia 码上 AI + 原文核實) | [knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md](./knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md) |
 | `M6sOWI1QLEc` | 先給 Agent 驗證,再談規模:Lauren Tan 訪談的「人肉代理」、抽檢與自動合併 | [knowledge/technology/ai-agents/applications/agent-verification-before-scale-lauren-tan-reaction.md](./knowledge/technology/ai-agents/applications/agent-verification-before-scale-lauren-tan-reaction.md) |
 | `m6U_TGf9Z_M` | 新版 Codex 全流程實戰:從資料夾、辦公文件、生圖,到 Skill / Hook / Worktree / 一鍵部署 | [knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md](./knowledge/technology/ai-agents/applications/codex-desktop-full-workflow-guide.md) |
@@ -488,7 +495,9 @@ grep -rlF --include=*.md -- "<id>" .
 | `mHNKuH-9OxU` | 推理比訓練重要 12 倍?輸出為何比輸入貴、拼車(批次)、KV Cache 與「同一模型換家店就變笨」(Mia 码上 AI × YC Paper Club,核實版) | [knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md](./knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md) |
 | `Mhq6IS2vSQM` | ChatGPT 瀏覽器擴充功能:借用你「已經登入」的瀏覽器,在背景跨分頁做事 | [knowledge/technology/ai-productivity/chatgpt-browser-extension-agent.md](./knowledge/technology/ai-productivity/chatgpt-browser-extension-agent.md) |
 | `mhqz6MkQpWY` | Gemini 4 Argon:跑分領先但分布不均、定價是「首發優惠」、先給網安防禦者(Why QQ) | [knowledge/technology/ai-industry/gemini-4-argon-release-benchmarks-pricing.md](./knowledge/technology/ai-industry/gemini-4-argon-release-benchmarks-pricing.md) |
+| `MKmT4oMKzxk` | 30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白說大模型 2 支影片合併) | [knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) |
 | `MlhsoWmyEKE` | 落地競賽:OpenAI 與 Anthropic 同日進軍企業導入,承認「只有模型沒用」 | [knowledge/technology/ai-agents/applications/enterprise-ai-adoption-race.md](./knowledge/technology/ai-agents/applications/enterprise-ai-adoption-race.md) |
+| `MLQIiI_p_rM` | 2026 年 Agent 開發工程師要什麼能力:從 Demo 到生產系統的四塊拼圖(附面試題與標準答案) | [knowledge/technology/ai-agents/foundations/production-agent-engineer-skills-2026.md](./knowledge/technology/ai-agents/foundations/production-agent-engineer-skills-2026.md) |
 | `mnuk1GkJxDU` | 股癌選股心法:籌碼/技術都是工具,本質是「選對題材的好股」 | [knowledge/investing/strategy/gooaye-stock-picking-philosophy.md](./knowledge/investing/strategy/gooaye-stock-picking-philosophy.md) |
 | `mpGiFuRYrDk` | 從零看懂神經網路與 Transformer:程序员老王「Transformer 結構拆解」系列五講 | [knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md](./knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md) |
 | `MrPEhOvqX-k` | TPU 與 GPU 到底差在哪:專才的脈動陣列、通才的 CUDA,以及 Anthropic 為什麼四種晶片都買 | [knowledge/technology/ai-industry/tpu-vs-gpu-systolic-array-cuda-anthropic-four-chips-agent-alchemist.md](./knowledge/technology/ai-industry/tpu-vs-gpu-systolic-array-cuda-anthropic-four-chips-agent-alchemist.md) |
@@ -555,11 +564,13 @@ grep -rlF --include=*.md -- "<id>" .
 | `pGYrWsNQ8A0` | Attention Residuals:把注意力「轉 90 度」用在網路深度上 | [knowledge/technology/llm-internals/architecture/attention-residuals.md](./knowledge/technology/llm-internals/architecture/attention-residuals.md) |
 | `Pio4SrsPHCY` | Agent / RAG 生產級面試題庫:字節 8 題 + 落地十連問 + 履歷五大雷區 | [knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md](./knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md) |
 | `pJR6I9_06e4` | Codex 2.0 新功能實戰:懸停導航 + Fork、側邊對話/引導、Record & Replay、手機遠端操控 | [knowledge/technology/ai-productivity/codex-2-record-replay-mobile-remote.md](./knowledge/technology/ai-productivity/codex-2-record-replay-mobile-remote.md) |
+| `PKMn3quHhZM` | 語言稅:中文問 AI 真的更貴嗎?Tokenizer、文字系統與多語言成本實測方法 | [knowledge/technology/llm-internals/architecture/tokenizer-tax-chinese-vs-english-token-cost.md](./knowledge/technology/llm-internals/architecture/tokenizer-tax-chinese-vs-english-token-cost.md) |
 | `pmWgyZM7mB8` | CLAUDE.md 砍掉 82% 反而更聽話:三個篩選問題、五項該留的、以及一個減號的坑 | [knowledge/technology/claude-code/claude-md-cut-82-percent-and-maintain-it.md](./knowledge/technology/claude-code/claude-md-cut-82-percent-and-maintain-it.md) |
 | `PoQLjK2hlZk` | 從零看懂神經網路與 Transformer:程序员老王「Transformer 結構拆解」系列五講 | [knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md](./knowledge/technology/machine-learning/pytorch-from-zero-transformer-series.md) |
 | `PowFk00xIig` | Lam Research:估值低於 ASML 才買回、為何不選美光(Nick 美股咖啡館) | [knowledge/investing/equity-research/lam-research-valuation-vs-asml-cycle-nick.md](./knowledge/investing/equity-research/lam-research-valuation-vs-asml-cycle-nick.md) |
 | `PowFk00xIig` | Nvidia 股東的六週:CEO 風暴、情緒管理、Barron's 喊賣與「只租不賣」(Nick 美股咖啡館) | [knowledge/investing/equity-research/nick-nvidia-holder-ceo-crisis-barrons-rental-model.md](./knowledge/investing/equity-research/nick-nvidia-holder-ceo-crisis-barrons-rental-model.md) |
 | `PpeCur6fEXc` | 讓 AI agent 連續跑 27 小時:/goal 功能與「Evaluation 才是關鍵」 | [knowledge/technology/ai-agents/autonomy/long-running-agents-goal-evaluation.md](./knowledge/technology/ai-agents/autonomy/long-running-agents-goal-evaluation.md) |
+| `PQ2v8BKQfsQ` | REA:讓 Claude Code 帶著證據做逆向工程——分工、三類成品、四個案例與五個新手坑(YAHA學堂 + 原始碼) | [knowledge/technology/software-engineering/rea-ai-reverse-engineering-claude-code.md](./knowledge/technology/software-engineering/rea-ai-reverse-engineering-claude-code.md) |
 | `PQj7cB4sqG4` | 麥當勞跌三成是一生一次的機會嗎?客流、加盟商與兩次歷史翻身 | [knowledge/investing/equity-research/mcdonalds-traffic-decline-franchisee-turnaround.md](./knowledge/investing/equity-research/mcdonalds-traffic-decline-franchisee-turnaround.md) |
 | `pR7teM31_wI` | AI 學會了裝傻和欺騙:為什麼現有 Safety Evaluation 跟不上大模型 | [knowledge/technology/ai-safety/safety-evaluation-crisis.md](./knowledge/technology/ai-safety/safety-evaluation-crisis.md) |
 | `pS_P2P0bO48` | RSA-260 被分解:一條推文、一次除法,全世界同時確認 —— 以及「可驗證性是一種設計」 | [knowledge/technology/system-design/rsa-260-factored-verifiability-as-design.md](./knowledge/technology/system-design/rsa-260-factored-verifiability-as-design.md) |
@@ -700,6 +711,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `uWiu8e5uWmY` | AI 老板 Luna 開除了第一個真人:Andon Market 的心軟、健忘與看走眼(Mia 码上 AI) | [knowledge/technology/ai-agents/applications/ai-boss-luna-andon-market-fired-human-mia.md](./knowledge/technology/ai-agents/applications/ai-boss-luna-andon-market-fired-human-mia.md) |
 | `uX5HOd7Xiw4` | Palo Alto 花 45 億美元買下 Applied Compute:「不擁有自己的 AI 就會被擁有」,開放權重 + 強化學習,以及訓練與監督合一 | [knowledge/technology/ai-industry/palo-alto-applied-compute-own-your-ai-open-weight-rl-agent-alchemist.md](./knowledge/technology/ai-industry/palo-alto-applied-compute-own-your-ai-open-weight-rl-agent-alchemist.md) |
 | `Uz7K757psEU` | 到底需不需要 GraphRAG?9 種 RAG 方案實測對照 + 脈絡優化省 19–53% token | [knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md](./knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md) |
+| `V-coqrw5gcY` | 到底需不需要 GraphRAG?9 種 RAG 方案實測對照 + 脈絡優化省 19–53% token | [knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md](./knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md) |
 | `v0tNOeirrO0` | FlashProve:用零知識證明驗「你調用的真的是那個模型」——能證明什麼、不能證明什麼、貴在哪 | [knowledge/technology/ai-safety/flashprove-zk-proof-of-model-identity-api-gateway.md](./knowledge/technology/ai-safety/flashprove-zk-proof-of-model-identity-api-gateway.md) |
 | `V1MQCYjfdJI` | SemiAnalysis 把 2028 年 AI 晶片支出砍 28%:為什麼多半落在 NVIDIA(Agent 煉金術士) | [knowledge/investing/equity-research/semianalysis-2028-ai-accelerator-forecast-cut-nvidia-agent-alchemist.md](./knowledge/investing/equity-research/semianalysis-2028-ai-accelerator-forecast-cut-nvidia-agent-alchemist.md) |
 | `V8g7KyqIzE4` | 32 個 AI 編排器怎麼挑:星數第一的不是編排器,七個維度與四類場景選型清單(Why QQ) | [knowledge/technology/ai-agents/resources/ai-orchestrators-32-tools-seven-dimensions.md](./knowledge/technology/ai-agents/resources/ai-orchestrators-32-tools-seven-dimensions.md) |
@@ -782,6 +794,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Y2yElMkwH_A` | Claude Code Hooks 完全指南:CLAUDE.md 是提醒紙條,Hook 才是自動門 | [knowledge/technology/claude-code/claude-code-hooks-complete-guide.md](./knowledge/technology/claude-code/claude-code-hooks-complete-guide.md) |
 | `Y31OgSV-S8k` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `Y5BGRE7XfHo` | AI 日報週報(2026-12-10 至 12-12):Astra 的第三方成績、「搜索走私」、Claude 學到安全論文裡的壞毛病、GitLab 藏給 AI 的指令(Mia + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-12-mia.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-12-mia.md) |
+| `y8iRPqEoZ9o` | 4 組頂級 Agent Skill:從「自我進化」到「工程／設計／內容」生產力套件 | [knowledge/technology/ai-agents/applications/top-skills-for-agents.md](./knowledge/technology/ai-agents/applications/top-skills-for-agents.md) |
 | `ycfwZXnQO2Q` | 發明印刷機的人破產了,AI 呢?〈The Commanding Heights〉:模型每年便宜 13 倍,長期收錢的是入口與付款軌道(Agent 煉金術士) | [knowledge/technology/ai-industry/commanding-heights-ai-moat-distribution-payment-rails-agent-alchemist.md](./knowledge/technology/ai-industry/commanding-heights-ai-moat-distribution-payment-rails-agent-alchemist.md) |
 | `YCswP_xmxu0` | 一段提示詞把 Gemini CLI 變成自動化 Agent:拆成輸入/輸出/過程,再讓 AI 記「工作筆記」 | [knowledge/technology/ai-agents/applications/gemini-cli-prompt-to-agent-progress-notes.md](./knowledge/technology/ai-agents/applications/gemini-cli-prompt-to-agent-progress-notes.md) |
 | `yDGpqBKJBpc` | 英偉達 FY27Q2:三十年來第一次提前給全年指引,以及「循環融資」如何改寫它的估值結構 | [knowledge/investing/equity-research/nvda-fy27q2-guidance-and-circular-financing.md](./knowledge/investing/equity-research/nvda-fy27q2-guidance-and-circular-financing.md) |
@@ -824,6 +837,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `ZcCQeUlDCZw` | USACiv:Karpathy 讓 Claude Opus 5.5 把美國真實資料畫成《文明》風格地圖(Why QQ) | [knowledge/technology/ai-agents/applications/usaciv-karpathy-claude-opus-5-5-real-data-strategy-map-why-qq.md](./knowledge/technology/ai-agents/applications/usaciv-karpathy-claude-opus-5-5-real-data-strategy-map-why-qq.md) |
 | `zdbVtZIn9IM` | Leopold 的 167 頁投資人信:SA 基金單月跌 67% 後,仍說「市場看錯了」(Agent 煉金術士) | [knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md](./knowledge/investing/equity-research/leopold-situational-awareness-167-page-letter-agent-alchemist.md) |
 | `ZDiujjkRyec` | 把一群 AI 放進遊戲裡:誘因怎麼寫,行為就怎麼走(Mia 码上 AI 三支實驗) | [knowledge/technology/ai-agents/autonomy/llm-agents-minecraft-incentive-experiments-pokemon-draft-mia.md](./knowledge/technology/ai-agents/autonomy/llm-agents-minecraft-incentive-experiments-pokemon-draft-mia.md) |
+| `Zek_fAIZdnA` | 從零搞懂 RAG:用「巴菲特分身」走完 R、A、G 三步,以及答錯時的排查順序 | [knowledge/technology/ai-agents/memory-retrieval/rag-from-scratch-buffett-clone-gary.md](./knowledge/technology/ai-agents/memory-retrieval/rag-from-scratch-buffett-clone-gary.md) |
 | `Zez7CMkSZsI` | AI 名詞地圖:從 Token 到 Agent Skills——三種分層框架對照(八概念演進鏈 / 四層技術全景 / 職場四層選型) | [knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md](./knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md) |
 | `zfScEvQh0hg` | 推理比訓練重要 12 倍?輸出為何比輸入貴、拼車(批次)、KV Cache 與「同一模型換家店就變笨」(Mia 码上 AI × YC Paper Club,核實版) | [knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md](./knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md) |
 | `zFSWbN7VKB8` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
@@ -847,7 +861,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(316 篇,依編號排序)
+## arXiv(318 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -949,12 +963,14 @@ grep -rlF --include=*.md -- "<id>" .
 | `2309.15217` | 30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白說大模型 2 支影片合併) | [knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) |
 | `2310.01831` | Code-to-Spec:從既有大型程式碼庫反推規格(CodeConcise、Clang、ACSL、C→Rust) | [knowledge/technology/code-dev/spec-code-flow/code-to-spec-reverse-engineering-legacy-codebase.md](./knowledge/technology/code-dev/spec-code-flow/code-to-spec-reverse-engineering-legacy-codebase.md) |
 | `2310.02446` | AI 越獄實測:奶奶漏洞擋得住,一句「我過敏」卻撬得開(Mia 碼上 AI) | [knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md](./knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md) |
+| `2310.06816` | 企業 RAG 的權限防洩密:切片級權限、前後雙重把關、拼圖攻擊與人員異動(白白说大模型) | [knowledge/technology/ai-agents/memory-retrieval/rag-chunk-level-access-control-permission-leaks-baibai.md](./knowledge/technology/ai-agents/memory-retrieval/rag-chunk-level-access-control-permission-leaks-baibai.md) |
 | `2310.06824` | LLM Abliteration 是什麼:「拒絕」原來只是殘差流裡的一個方向 | [knowledge/technology/ai-safety/llm-abliteration-refusal-direction.md](./knowledge/technology/ai-safety/llm-abliteration-refusal-direction.md) |
 | `2310.08560` | Agent 記憶實作八種策略:從全量記憶、滑動窗口到 MemoryOS | [knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md](./knowledge/technology/ai-agents/memory-retrieval/agent-memory-eight-strategies-window-to-memoryos.md) |
 | `2310.10537` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
 | `2310.11453` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
 | `2311.11538` | AI 越獄實測:奶奶漏洞擋得住,一句「我過敏」卻撬得開(Mia 碼上 AI) | [knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md](./knowledge/technology/ai-safety/jailbreak-bakery-test-allergy-prompt-mia.md) |
 | `2312.07104` | 推論引擎為什麼有這麼多?llama.cpp、vLLM、SGLang、TensorRT-LLM 各自在解哪個問題 | [knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md](./knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md) |
+| `2312.10997` | 到底需不需要 GraphRAG?9 種 RAG 方案實測對照 + 脈絡優化省 19–53% token | [knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md](./knowledge/technology/ai-agents/memory-retrieval/is-graphrag-needed-rag-variants-comparison.md) |
 | `2401.01301` | AI 為什麼會幻覺?「評分制度逼它硬猜」、四個高危場景與四句核查提示詞 | [knowledge/technology/ai-safety/why-llms-hallucinate-benchmarks-reward-guessing.md](./knowledge/technology/ai-safety/why-llms-hallucinate-benchmarks-reward-guessing.md) |
 | `2401.06066` | MoE 為什麼這麼快:從前饋網路、注意力、Dense 到混合專家(程序员老王) | [knowledge/technology/llm-internals/architecture/moe-mixture-of-experts-from-ffn.md](./knowledge/technology/llm-internals/architecture/moe-mixture-of-experts-from-ffn.md) |
 | `2401.07883` | 轉做 AI 應用開發的學習路線:從零基礎到 40K 架構的四個階段(白白說大模型 4 支影片合併) | [knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md](./knowledge/career/ai-transition/ai-app-dev-learning-roadmap-four-tiers.md) |

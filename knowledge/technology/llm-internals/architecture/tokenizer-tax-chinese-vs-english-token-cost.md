@@ -69,6 +69,21 @@ print(n)  # 本次實測為 13
 - 純文字計數與完整請求常對不上:角色、邊界標記、工具 Schema、圖片與檔案都會增加輸入。OpenAI 文件也提醒這點。做預算先本地相對實驗,再用官方輸入計數介面核對,請求後把回應的 `usage`(`input_tokens`、`output_tokens`)與總耗時寫進日誌。
 - CLEAR 的建議:模型卡公開最大最小比值與「兩倍以內語言占比」,並按字元或語言做價格歸一化。
 
+## 6. 常見科普說法的修正(白白说大模型,2026-12-04)
+
+〈[大模型工作原理与Token全解析（上下两期全）](https://www.youtube.com/watch?v=PKMn3quHhZM)〉(約 39 分鐘)是入門講解(下一詞機率、溫度、幻覺四因、思考模式、多輪成本),基本觀念本庫 [[llm-explained-3blue1brown]] 已有;以下是**引用前要改**的幾處:
+
+| 影片說法 | 修正 |
+|---|---|
+| 一個漢字約 2–3 個 token,「你好」要 6 個([28:14](https://www.youtube.com/watch?v=PKMn3quHhZM&t=1694s) 後) | ❌ 我以 tiktoken 實測 `o200k_base`:「你好」1 個;一句 34 字的中文 22 個(約 0.65/字)。舊的 `cl100k_base`:「你好」2 個、同句 39 個(約 1.15/字)。其他模型請自測 |
+| 128K 只能裝約 6 萬漢字([32:42](https://www.youtube.com/watch?v=PKMn3quHhZM&t=1952s) 後) | ❌ 依上列比例約 11–20 萬字,視分詞器而定 |
+| 思考時間越久,模型通常越弱([25:08](https://www.youtube.com/watch?v=PKMn3quHhZM&t=1498s)) | ⚠️ 過度概括:同一模型提高推理強度本來就會想更久、常更準;跨模型要比準確率與 token 用量,不能只看秒數 |
+| 多輪對話費用「指數級」上升([35:30](https://www.youtube.com/watch?v=PKMn3quHhZM&t=2120s) 後) | ⚠️ 每輪輸入隨歷史約**線性**增加,累計約**二次方**;有 prompt caching 的 API 重複前綴更便宜 |
+| GPT-4 讀了網路約 4% 的公開文本 | 未能核實 |
+
+仍然成立的實用建議:**一個話題一個對話**,推理草稿與系統提示都計費,別把舊話題一直帶著。
+**案例:** 估 3 萬字中文文件能否放進 128K 視窗:不要用「一字 2.5 token」(會得到 7.5 萬而誤以為快滿),用目標模型的計數介面實算。
+
 ## 應用案例
 
 > 你要做一個中日韓英四語客服機器人,預算以 API 輸入費為主。
@@ -108,6 +123,7 @@ print(n)  # 本次實測為 13
 
 ## 來源
 
+- 白白说大模型〈大模型工作原理与Token全解析（上下两期全）〉(2026-12-04,§6,CPU Whisper 轉錄;說明欄以公眾號領教程引流):https://www.youtube.com/watch?v=PKMn3quHhZM
 - 為什麼叫 QQ(Why QQ):〈中文問 AI,真的更貴嗎?〉 https://www.youtube.com/watch?v=B7I0HBXbty8 (官方簡中字幕)
 - CLEAR:The Tokenizer Tax https://clear-languages.org/blog/the-tokenizer-tax
 - CLEAR 公開倉庫 https://github.com/clear-coalition-ai/token-cost-equity

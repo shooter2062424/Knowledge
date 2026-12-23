@@ -126,6 +126,22 @@ flowchart LR
 - **前 90 天**:1-30 天學產品、跟資深 FDE 旁聽、交一個小修正;31-60 天擁有客戶專案的一塊、第一次客戶示範、第一份範圍或週報、做一個團隊可重用的腳本;61-90 天端到端帶一條工作流、對客戶報告成果、提交有證據的產品回饋。
 - **範圍文件模板(原稿範例 33)**欄位:問題、目標/指標(基準 → 目標)、範圍內、範圍外、做法、資料與存取、時程(週 1 存取與資料、週 2 原型、週 3 使用者測試、週 4 對照指標檢討)、風險、決策點。
 
+## 4. 增補:FDE 的一個完整現場例子與面試四能力(2026-12-23)
+
+> 白白說大模型〈[FDE为什么突然火了?企业开出百万年薪,到底在抢谁？](https://www.youtube.com/watch?v=BqaEPMolUS8)〉(2026-11-10,約 8.2 分;Whisper 轉錄)。片尾請觀眾留言;說明欄導流公眾號領教程資料。與第 2 節重疊的論點不重述。
+
+**零售庫存案例(講者虛構的示範情境,[2:04](https://www.youtube.com/watch?v=BqaEPMolUS8&t=114s))**
+1. 第一週不寫程式,住到客戶倉庫、辦公室,分別問倉管、財務、銷售。
+2. 客戶說要「AI 庫存管理」,實際痛點可能是預測不準導致排程亂、人工統計落後三天。
+3. 逐環節決定用大模型、Agent / 工作流,還是**根本不需要 AI**(Excel 或傳統資料庫就夠)。
+4. 洗資料、建權限、接系統;上線後盯員工有沒有用,直到指標真的改善(例中庫存積壓率降 15%,**示意數字**)。
+
+**面試四能力([4:11](https://www.youtube.com/watch?v=BqaEPMolUS8&t=241s)):** 軟體與 AI 基建(部署、API、資料清洗、RAG、Agent);商業直覺與行話(BOM、排產、動銷率、周轉天數、合規風控);拓荒與抗壓;溝通與專案掌控。
+
+**需修正:** 開頭說這職位「不要求你多會寫代碼」([0:18](https://www.youtube.com/watch?v=BqaEPMolUS8&t=8s)),同片後段又要求軟體工程底座,而且「得親手把系統搭起來」([3:25](https://www.youtube.com/watch?v=BqaEPMolUS8&t=195s))。以可讀到的一手職缺看,Anthropic 的 Forward Deployed Engineer 要求 4 年以上面客技術職經驗、**Python 熟練且交付過生產應用**、LLM 生產經驗,出差約 25%,年薪 28 至 32 萬美元(美國職缺;已核實 2026-12-23,[職缺頁](https://job-boards.greenhouse.io/anthropic/jobs/5302966008))。「30 萬起步、百萬」「字節等大廠瘋搶」幣別與來源影片未交代,**未能核實**;美國這個數字也不能代表中文市場或入門職位。
+
+**應用案例:** 用影片第 3 步做一張表,欄位為「環節/痛點指標/需要判斷還是固定規則/做法(SQL、工作流、LLM、不做)」,拿公司一個實際流程填滿,面試時就有自己的現場故事。
+
 ## 應用案例
 
 - **後端工程師想轉 FDE(第 3 節)**:拿畢業專案「發票對採購單」當作品集:先寫驗證並隔離壞列的管線(章節 3)→ 用 FastAPI 包起來並加重試與冪等(章節 4)→ 加 LLM 擷取發票欄位與 20 題黃金集(章節 5)→ Docker + 健康檢查(章節 6)→ 附一頁範圍文件與 ROI 表(章節 7)。面試被問「試辦達標但沒人用」,能講出「回頭補訓練場次與使用者回饋,見 ROI 敏感度曲線」。
@@ -180,6 +196,8 @@ flowchart LR
 
 - 白白說大模型〈AI時代的新「包工頭」:FDE賽道商業變現全景拆解〉(2026-09-09):https://www.youtube.com/watch?v=dThNVDU64ew
 - 白白說大模型〈面向普通人的AI時代入局指南〉(2026-09-10):https://www.youtube.com/watch?v=wt2kiCU6sA0
+- 白白說大模型〈FDE为什么突然火了?〉(2026-11-10):https://www.youtube.com/watch?v=BqaEPMolUS8(第 4 節)
+- Anthropic Forward Deployed Engineer 職缺(2026-12-23 查閱):https://job-boards.greenhouse.io/anthropic/jobs/5302966008
 - 傑文斯 *The Coal Question*(1865)第七章原文:https://www.econlib.org/library/YPDBooks/Jevons/jvnCQ.html?chapter_num=9
 - Anthropic〈Building effective agents〉:https://www.anthropic.com/research/building-effective-agents
 - 使用者提供的本機素材批次 `new/ai-guide/`(2026-11-07 收件),檔案:`Forward_Deployed_Engineer_Roadmap_AI_with_Anju.pdf`(作者 Anjana「AI & Tech」,Instagram:https://www.instagram.com/aiwithanju/ ,社群引流型素材)

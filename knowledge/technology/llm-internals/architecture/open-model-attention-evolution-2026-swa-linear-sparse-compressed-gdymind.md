@@ -268,6 +268,7 @@ M1 用 7:1 Linear 混搭 → M2 退回純 Full Attention 並寫了一篇文章�
 
 ## 相關筆記
 
+- [[china-compute-crunch-six-flagship-architectures-2026-q4-baibai]] — 算力受限下六大旗艦的架構取捨與查證
 - [[kv-cache]] — KV cache 基礎與顯存/頻寬瓶頸
 - [[long-context-attention-mha-to-csa-xuanyuan]] — 從 MHA 到 CSA 的長上下文注意力演進
 - [[deepseek-v4-engineering]] — DeepSeek V4 的工程細節(CSA/HCA、MoE)

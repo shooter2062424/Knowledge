@@ -136,6 +136,61 @@ model.save_pretrained("lora-wenyan")       # 只存 LoRA 權重,檔案只有幾 
 
 ---
 
+## 6. 增補:免費雲端微調 DeepSeek-R1 1.5B 實作,以及它其實沒學起來(白白说大模型)
+
+> 來源:〈[手把手教你微调DeepSeek R1！0成本实战!保姆级教程！](https://www.youtube.com/watch?v=gPmPOP6kNvM)〉(2026-11-11,約 19 分;Whisper 轉錄,程式碼與數字以影片畫面核對)。片中程式與資料集以「打包資料」形式導流(說明欄:公眾號回覆關鍵詞領取)。
+
+### 6.1 流程
+
+```mermaid
+flowchart LR
+    A["ModelScope 免費 GPU Notebook<br/>畫面顯示 24G 顯存"] --> B["下載 DeepSeek-R1-Distill-Qwen-1.5B"]
+    B --> C["50 筆唱歌技巧問答<br/>JSONL,45 訓練 5 驗證"]
+    C --> D["tokenizer<br/>長度 512,補齊"]
+    D --> E["8-bit 載入"]
+    E --> F["LoRA r 8, alpha 16, dropout 0.05"]
+    F --> G["Trainer 10 epochs<br/>batch 4,梯度累積 8,fp16"]
+    G --> H["只存 adapter"]
+```
+
+- ✅ **0.0613% 可驗算:** 畫面輸出 `trainable params: 1,089,536 || all params: 1,778,177,536`([15:03](https://www.youtube.com/watch?v=gPmPOP6kNvM&t=893s))。畫面的 `LoraConfig` 沒寫 `target_modules`;用模型的 `config.json`(hidden 1536、28 層、12 個注意力頭、2 個 KV 頭)計算,只在 `q_proj` 與 `v_proj` 加 r=8 恰好是 1,089,536,基底 1,777,088,000 參數也與 Hugging Face 一致。所以是 PEFT 對此架構的預設目標(整理者由數字反推)。
+- ✅ adapter 檔約 4.2 MB(畫面),就是 6.1 流程最後的全部產物([17:29](https://www.youtube.com/watch?v=gPmPOP6kNvM&t=1039s))。
+- 「超過一小時沒操作會自動關閉」([5:02](https://www.youtube.com/watch?v=gPmPOP6kNvM&t=292s))與免費額度條款**未能核實**。
+
+### 6.2 ⚠️⚠️ 需修正:「損失值確實降低了」不成立
+
+影片口述 loss 有下降、模型學會了唱歌技巧([16:47](https://www.youtube.com/watch?v=gPmPOP6kNvM&t=997s)、[17:05](https://www.youtube.com/watch?v=gPmPOP6kNvM&t=1015s)),但同一支影片的畫面是:
+
+![訓練紀錄表:第 10 步訓練損失 14.97、驗證損失 15.26;第 20 步訓練損失 15.18、驗證損失 15.66](assets/lora-fine-tuning-explained/r1-lora-loss-table.jpg)
+
+圖出處:影片 [17:19](https://www.youtube.com/watch?v=gPmPOP6kNvM&t=1029s) 前後畫面(裁切)。
+
+| Step | 訓練損失 | 驗證損失 |
+|---|---|---|
+| 10 | 14.97 | 15.26 |
+| 20 | 15.18 | 15.66 |
+
+- 兩個損失**都上升**。
+- 數值本身也不合理(整理者推算):詞表 151,936,完全亂猜的交叉熵約 `ln(151936) ≈ 11.9`,15 比亂猜還差,代表訓練管線有問題。
+- 影片沒有做**訓練前後的推論對照**,所以「已經懂業務」沒有任何證據。
+
+### 6.3 畫面程式裡該改的地方
+
+| 畫面上的寫法 | 問題 | 建議 |
+|---|---|---|
+| `labels = input_ids.copy()` 加 `padding="max_length"` | 補齊的 token 也進了損失 | 把 padding 位置的 labels 設成 -100(PyTorch 會忽略;Transformers 的 `DataCollatorForLanguageModeling(mlm=False)` 會自動做,[官方文件](https://huggingface.co/docs/transformers/main_classes/data_collator)) |
+| 8-bit 載入後直接 `get_peft_model` | 少了量化訓練的前處理 | PEFT 文件要求先呼叫 `prepare_model_for_kbit_training()`([官方文件](https://huggingface.co/docs/peft/developer_guides/quantization)) |
+| `f"{prompt}\n{completion}"` 直接串接 | 沒套對話格式、沒有結束符 | 用 `tokenizer.apply_chat_template`,見 [[transformers-local-deepseek-r1-distill]] |
+| 45 筆、batch 4、梯度累積 8 | 10 個 epoch 只有 20 次更新(畫面 `20/20`) | 小資料先把梯度累積設 1 |
+
+以上哪一項是 loss 異常的主因,整理者沒有實跑,**未能判定**。講者口述的「50 條夠練」與「LoRA 效果不輸全量微調」也沒有評測支持。
+
+### 6.4 應用案例:跑完任何微調教學後的四項驗收
+1. **看第 0 步:** 訓練前先 `trainer.evaluate()`,之後的驗證損失必須比它低。
+2. **看量級:** 對話資料的 loss 若高於 `ln(詞表大小)`,先查資料管線,不要加 epoch。
+3. **解一筆 batch:** 把 `labels` 不是 -100 的 token 解碼出來,確認只剩要學的文字。
+4. **同題對照:** 固定 5 個不在訓練集的問題,比對掛 adapter 前後的回答;說不出差別就算沒學到。
+
 ## 相關筆記
 
 - [[weight-space-programming-llm-edits-weights]] — 同主題:權重空間編程(Weight-Space Programming):讓 LLM 直
@@ -150,6 +205,8 @@ model.save_pretrained("lora-wenyan")       # 只存 LoRA 權重,檔案只有幾 
 - 論文:[QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)(Dettmers et al.,2023)
 - [Qwen3 Technical Report](https://arxiv.org/abs/2505.09388)(預訓練約 36T token)
 - 工具:[Hugging Face PEFT](https://github.com/huggingface/peft)
+- [YouTube:手把手教你微调DeepSeek R1！0成本实战!保姆级教程！(白白说大模型,2026-11-11)](https://www.youtube.com/watch?v=gPmPOP6kNvM)(§6;Whisper 轉錄)
+- [PEFT 量化指南](https://huggingface.co/docs/peft/developer_guides/quantization) · [Transformers Data Collator](https://huggingface.co/docs/transformers/main_classes/data_collator) · [模型 config.json](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B/blob/main/config.json)
 
 📎 相關筆記:[[pytorch-from-zero-transformer-series]]、[[multi-head-attention-explained]]、[[llm-abliteration-refusal-direction]](另一種不重訓、直接改權重的方法)
 

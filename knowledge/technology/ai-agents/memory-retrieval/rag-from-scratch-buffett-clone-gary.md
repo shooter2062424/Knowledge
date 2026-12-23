@@ -194,6 +194,35 @@ flowchart TB
 
 ---
 
+## 補充:約 50 行手寫版(白白说大模型,2026-12-08)
+
+〈[50行手写代码做个会查资料的问答工具](https://www.youtube.com/watch?v=Zek_fAIZdnA)〉(約 10 分鐘)用 NumPy 算餘弦相似度、阿里 DashScope 呼叫嵌入與生成模型,把 RAG 拆成四個函式([5:40](https://www.youtube.com/watch?v=Zek_fAIZdnA&t=330s) 起):切塊(每 200 字、重疊 50、過短的尾段併回前段)、嵌入、取最相近 3 段、把資料拼進提示詞並要求「資料沒有就說不知道」。建庫(切塊、嵌入)只做一次並存檔,問答時才檢索與生成。作者主張先手寫看懂每一步,再用框架。
+
+下面是我依口述重寫的骨架(不是影片原始碼;`embed`、`chat` 換成你的供應商):
+
+```python
+import numpy as np
+
+def split_text(text, size=200, overlap=50, min_tail=50):
+    step = size - overlap
+    chunks = [text[i:i + size] for i in range(0, max(len(text) - overlap, 1), step)]
+    if len(chunks) > 1 and len(chunks[-1]) < min_tail + overlap:
+        tail = chunks.pop()
+        chunks[-1] += tail[overlap:]
+    return chunks
+
+def retrieve(question, chunks, vectors, embed, top_k=3):
+    q = np.asarray(embed([question])[0])
+    scores = vectors @ q / (np.linalg.norm(vectors, axis=1) * np.linalg.norm(q) + 1e-9)
+    return [chunks[i] for i in np.argsort(-scores)[:top_k]]
+
+def answer(question, chunks, vectors, embed, chat):
+    context = "\n\n".join(retrieve(question, chunks, vectors, embed))
+    return chat(f"只根據資料回答,資料裡沒有就說不知道。\n資料:\n{context}\n問題:{question}")
+```
+
+限制(本節判斷):按字數硬切會切斷語意;top-k 永遠會回傳 3 段,即使都不相關,所以「不知道」只靠提示詞,正式系統要加相似度門檻。
+
 ## 九、應用案例
 
 ### 案例 1:把公司內部 SOP 做成知識庫
@@ -233,6 +262,7 @@ RAG 的本質是**在有限的視窗裡,把最高密度、最正確的資料端�
 
 ## 相關筆記
 
+- [[rag-chunk-level-access-control-permission-leaks-baibai]]:把權限過濾展開成切片打標、雙重把關與故障降級
 - [[grep-vs-vector-agentic-search]]:agent 用 grep 還是向量搜尋。
 - [[vectorless-rag-structure-navigation]]:不用向量的 RAG(依文件結構導航)。
 - [[is-graphrag-needed-rag-variants-comparison]]:GraphRAG 與其他 RAG 變體比較。
@@ -245,6 +275,7 @@ RAG 的本質是**在有限的視窗裡,把最高密度、最正確的資料端�
 
 ## 來源
 
+- YouTube:白白说大模型〈50行手写代码做个会查资料的问答工具〉(2026-12-08,CPU Whisper 轉錄;片尾以留言索取資料引流):https://www.youtube.com/watch?v=Zek_fAIZdnA
 - YouTube:Gary Chen〈從零搞懂 RAG，要搭個人或企業知識庫必學！〉 https://www.youtube.com/watch?v=YM-6-QhGHgI (2026-10-28,官方繁中字幕;含 Skool 與 Gary AI 實戰營推廣)
 - Lewis 等,〈Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks〉(2020): https://arxiv.org/abs/2005.11401
 - 作者 Skool 社群(推廣連結,未收錄內容): https://www.skool.com/gary-chen
