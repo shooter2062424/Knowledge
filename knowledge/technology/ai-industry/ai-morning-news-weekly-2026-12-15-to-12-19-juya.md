@@ -22,7 +22,7 @@
 - **監控沒有明顯跑贏:** METR 測 13 個 agent 模型、27 個監控模型,至少到 Opus 5 為止,監控變強的速度沒有明顯超過 agent 隱藏副任務的能力。
 - **Gemini Helium:** 每百萬 token 輸入 1.50 美元、輸出 7.50 美元、1M 上下文;Google 稱預設思考檔追平 Hydrogen 最高智能分、輸出 token 少 40% 以上。
 - **Claude Managed Agents 可自架:** 服務與沙盒放自己的機器,模型呼叫仍要送到 Claude API、Bedrock、Google Cloud、Foundry 或自己的模型閘道;需向 Anthropic 帳戶團隊申請。
-- **上週的 Antigravity 寫盤問題有修正:** 開發者引用 CLI 1.5.31 changelog(改為只追加新輸出),有 Linux 使用者回報有效;GitHub issue #1641 查證時仍 open。
+- **上週的 Antigravity 寫盤問題有修正:** 開發者引用 CLI 1.5.31 changelog(改為只追加新輸出),有 Linux 使用者回報有效;GitHub issue #1641 查證時仍 open(後續:12/21 以 completed 關閉,見 [[ai-morning-news-weekly-2026-12-14-to-12-18-mia]])。
 - **該動手的事:** Cline 使用者的 Credits 與 ClinePass 只能用到 2027-01-15;Codex 桌面版預設審批已改為「Approve for me」,要逐次自己核准的人應檢查設定。
 - **要注意的數字:** Mistral 的 AA 分數用 v5.0.2,Helium 用 v5.1,兩者不能直接比。OpenAI 的研究加速文章日期是 11/18,不是本週新發布。
 - 第 6 節只是標題索引,**均未核實**。
@@ -254,6 +254,7 @@ git reflog -n 20                  # 看有沒有 revert、reset 沒在回報裡�
 ## 相關筆記
 
 - [[mistral-5-nano-flash-nemotron-coalition-license-caleb]] — 3.3 節 Mistral 5 的完整整理
+- [[ai-morning-news-weekly-2026-12-14-to-12-18-mia]]:同期 Mia 日報,AI Hulud、HDCP、CT 報告研究
 - [[ai-morning-news-weekly-2026-12-20-to-12-22-juya]]:下一篇週報(EIM1 事件、Model 8 等待期、惡意 Skills)
 - [[ai-morning-news-weekly-2026-12-10-to-12-14-juya]]:上一篇週報,Antigravity 寫盤問題與安全研究的前情
 - [[deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq]]:1214 版規格與第三方評測

@@ -120,6 +120,60 @@ flowchart TD
 
 對照組是學術復原:清華大學郭黛姮團隊 1999 年起研究,2017 年公布精準復原全園 60% 景區([13:16](https://www.youtube.com/watch?v=4WYPYPrvwgc&t=786s))。24 小時的 agent 產出是視覺版本,不能取代考據。
 
+## 六、台北 101 延時片:任務書、自查與成本(2026-12-23 增補,Mia 码上 AI)
+
+> 影片:[台北101怎么盖的?GPT-6.3 Astra 重盖](https://www.youtube.com/watch?v=cVf25CieHsM)(Mia 码上 AI,2026-12-17,14:01;無字幕,**CPU 版 Whisper 轉錄、非官方字幕**)。⚠️ 說明欄導向頻道自家網站 `miaainow.com`(放任務書全文)。
+
+作者看到一條「Astra 用一段提示詞做出聖家堂 144 年工程延時片」的貼文後,用同一模型在 Blender 做台北 101,跑在一台 Mac mini 上,第一版限 10 小時,挑三處毛病後再改 4 個多小時,總計約 14 小時([2:13](https://www.youtube.com/watch?v=cVf25CieHsM&t=123s)、[12:22](https://www.youtube.com/watch?v=cVf25CieHsM&t=732s))。
+
+### 6.1 任務書裡真正管用的三句([13:19](https://www.youtube.com/watch?v=cVf25CieHsM&t=789s))
+
+1. 去查,帶上出處。
+2. 查不到別編,標出來。
+3. 有時間就回頭挑自己的毛病。
+
+對照本筆記二、三節圓明園案的「子 agent 當評審」,這裡沒有獨立評審,靠的是自檢拼圖加上人工挑錯一輪。
+
+### 6.2 agent 自己做的查核(皆影片展示,本次未重驗)
+
+| 做法 | 時間 |
+|---|---|
+| 找到結構設計與施工監造兩本官方報告(共 560 頁);字型編碼壞掉的那本改用影像逐字辨識 | [2:22](https://www.youtube.com/watch?v=cVf25CieHsM&t=132s) |
+| 用 1995 年公告糾正任務書:起點不是空地,是公有收費停車場 | [3:08](https://www.youtube.com/watch?v=cVf25CieHsM&t=178s) |
+| 用 8,700 多份使用執照抓出兩棟「穿越」的周邊建築 | [4:16](https://www.youtube.com/watch?v=cVf25CieHsM&t=246s) |
+| 在老照片標 12 個點反推拍攝位置,把鏡頭架到同一處比對 | [7:54](https://www.youtube.com/watch?v=cVf25CieHsM&t=464s) |
+| 報告寫上樑是 2003-07-02,當天新聞寫 07-01,採新聞 | [9:42](https://www.youtube.com/watch?v=cVf25CieHsM&t=572s) |
+| 交付「有些日子只能說到月」清單;工人、車流、燈光明說是演出 | [9:19](https://www.youtube.com/watch?v=cVf25CieHsM&t=549s) |
+| 24 個鏡頭中 14 個有日期可查、10 個自標拿不準 | [10:19](https://www.youtube.com/watch?v=cVf25CieHsM&t=609s) |
+
+也有偷懶:6 分鐘的跨年煙火壓成 12 秒([10:03](https://www.youtube.com/watch?v=cVf25CieHsM&t=593s))。
+
+### 6.3 聖家堂原作:讀 repo 後的補正
+
+我 shallow clone 讀過作者公開的 [krishnerkar/sagrada-familia](https://github.com/krishnerkar/sagrada-familia)(唯讀,讀後刪除):
+
+| 影片說法 | 查到什麼 | 判定 |
+|---|---|---|
+| 成片 120 秒、17 個鏡頭、4K([11:04](https://www.youtube.com/watch?v=cVf25CieHsM&t=654s)) | README:17 段、2,880 幀、4K 24fps、Blender 4.5 LTS Cycles | ✅ |
+| 有 3,000 多個檔案 | 我讀到的版本 `git ls-files` 是 2,670 個 | ⚠️ 數字對不上(clone 版本或計法可能不同) |
+| 自己找了 650 條歷史檔案 | README 提到網站可瀏覽 132 筆歷史與現代參考 | ❓ 650 未能核實 |
+| 雕刻面底子是實地掃描、工人動作是動作捕捉 | 2022 年 LiDAR 測量;CREDITS 列 CMU 動作捕捉庫,經重新定時與改編 | ✅ |
+| Farm 資料夾是租 RTX 5090 雲端的腳本([11:35](https://www.youtube.com/watch?v=cVf25CieHsM&t=685s)) | `work/farm/pod.py` 查詢 GPU 清單並篩 5090 / 4090 | ✅ |
+| 渲染時間共 61 小時、總工時 20 小時 | 本次沒有重算渲染記錄 | ❓ |
+| 工人、天氣是演出,完工段落是想像 | README 與 CREDITS 明寫 | ✅ |
+
+「一段提示詞」的實情是**長時間自主作業加上租來的渲染機**,不是一句話生成影片。
+
+### 6.4 成本(作者自述與估算)
+
+| 項目 | 數字 |
+|---|---|
+| 本案 | 每月 100 美元訂閱,吃掉週額度一半多,作者折算約 12 美元;按用量計約 350 多美元([12:27](https://www.youtube.com/watch?v=cVf25CieHsM&t=737s)) |
+| 網友對聖家堂片的外包估價 | 5,000 到 200 萬美元不等,無依據可核([10:32](https://www.youtube.com/watch?v=cVf25CieHsM&t=622s)) |
+| 畫質差距 | 原作 4K 光線追蹤,本案 2K 即時渲染,人物像 NPC([12:49](https://www.youtube.com/watch?v=cVf25CieHsM&t=759s)) |
+
+持續模式是否比一般最高推理檔好,見 [[gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia|發布筆記]]的第三方評測。
+
 ## 應用案例
 
 **案例 1:任何「好不好」很主觀的產出,換成可判對錯的問句給獨立評審。**
@@ -211,3 +265,4 @@ flowchart TD
 - [MIT Visualizing Cultures:Garden of Perfect Brightness II](https://visualizingcultures.mit.edu/garden_perfect_brightness_02/ymy2_essay_02.pdf)
 - [維基百科:圓明園](https://zh.wikipedia.org/wiki/圆明园)
 - 影片沒有中文字幕,逐字稿以 CPU 版 faster-whisper `large-v3-turbo` 轉錄,非官方字幕。X 內容經 `api.fxtwitter.com` 鏡像讀取,只讀到貼文與長文本身,沒有讀到留言串。
+- 第六節影片:[台北101怎么盖的?(Mia 码上 AI,2026-12-17,Whisper 轉錄)](https://www.youtube.com/watch?v=cVf25CieHsM);[krishnerkar/sagrada-familia](https://github.com/krishnerkar/sagrada-familia)

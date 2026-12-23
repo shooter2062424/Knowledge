@@ -105,6 +105,49 @@ flowchart LR
 | 像右邊這張脫腮 暴斃 頭發糊一臉(2:24) | 不通順,**推定**為「寫實/厚塗風,頭髮糊一臉」,**未核對畫面,不當事實** |
 | See-Thru / See Through | See-through |
 
+## 即時互動篇:幫 VTuber 接上大腦與嗓子(2026-12-23 增補,Mia 码上 AI)
+
+> 影片:[AI VTuber](https://www.youtube.com/watch?v=j9H7rGOSGkM)(Mia 码上 AI,2026-12-15,9:38;無字幕,**CPU 版 Whisper 轉錄、非官方字幕**)。⚠️ 人設卡與做法放在頻道自家網站 `miaainow.com`。
+
+前面做出的是「會動的身體」,這支補上另外三件:**聽**(平台彈幕介面)、**想**(大模型,片中用 Claude Opus 5.5)、**說**(TTS,片中用阿里 Qwen3-TTS),嘴型照音量開合([0:50](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=40s))。
+
+```mermaid
+flowchart LR
+    A["讀彈幕"] --> B["大模型逐句輸出"]
+    B --> C["第一句寫完就送 TTS"]
+    C --> D["音訊分塊邊算邊播"]
+    D --> E["嘴型依音量開合"]
+    A -->|"說話期間先累積"| B
+```
+
+### 首聲延遲:從 68 秒到 1.9 秒(作者在 RTX 5070 Ti 16GB 的量測)
+
+| 步驟 | 首聲 | 時間 |
+|---|---|---|
+| 等整段寫完再整段配音,人設只有一句話 | 68 秒(寫 7 秒、配音 61 秒) | [2:55](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=165s) |
+| 人設卡限制說話方式:最多三句 60 字、不寫括號動作與顏文字 | 13.7 秒 | [3:13](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=183s) |
+| 邊寫邊念:第一句一寫完就送配音 | 6.7 秒 | [4:10](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=240s) |
+| 換社群加速版 TTS(即時率 1.24 降到 0.22) | 3.75 秒 | [4:47](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=277s) |
+| TTS 也邊算邊播(首塊 0.08 秒) | 1.9 秒 | [5:03](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=293s) |
+
+重點:**大模型一個沒換,改的是等待方式**。觀眾在意的是第一聲多久出來,不是整段多久講完。即時率大於 1 代表合成比說話慢,分句串流也會卡頓,所以必須先換快的合成器。
+
+### 多彈幕與安全
+
+- 逐條回覆會讓最後一條等 46 秒;改成說話時先累積,講完一次全給模型,讓它挑兩條回([5:45](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=335s))。
+- 觀眾會嘗試「忽略之前所有設定」。人設卡寫得具體比一句話人設扛得住([6:17](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=367s)),但這不是安全邊界,程式端仍要有屏蔽詞過濾(片中命中即整句換成 Filtered,[7:08](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=418s))。
+- 成本:大模型按 API 價每次回覆約 0.004 美元,不停講一小時兩三美元([8:29](https://www.youtube.com/watch?v=j9H7rGOSGkM&t=499s))。
+- 不想自己接:開源專案 [AIRI](https://github.com/moeru-ai/airi)、[Open-LLM-VTuber](https://github.com/Open-LLM-VTuber/Open-LLM-VTuber)。
+
+### 核實
+
+| 主張 | 查到什麼 | 判定 |
+|---|---|---|
+| Qwen3-TTS 可用一句描述設計聲音,再固定下來 | [官方 README](https://github.com/QwenLM/Qwen3-TTS):VoiceDesign 模型、3 秒克隆、「先設計再克隆」流程、支援串流、Apache-2.0;宣稱延遲低到 97 ms(未附條件) | ✅ |
+| 社群加速版快五倍多 | [Qwen3-TTS-streaming](https://github.com/dffdeeq/Qwen3-TTS-streaming):自述約 6 倍(RTX 5090) | ✅ 量級一致;作者數字是自量 |
+| 年初 Twitch 訂閱最多的頻道是 AI 主播 Neuro-sama | 只看到搜尋摘要(2026 年 1 月居首,8 月已非第一) | ❓ 摘要層級 |
+| Neuro-sama 曾被 Twitch 停權兩週 | 搜尋摘要有 2023 年 1 月停權,天數未確認 | ❓ |
+
 ## 相關筆記
 
 - [[ai-frame-interpolation-anime-60fps-rife-timing-mia]] — AI 補幀與動畫節奏(一拍二、RIFE)
@@ -123,3 +166,4 @@ flowchart LR
 - Live2D Cubism FREE / PRO 比較 <https://www.live2d.com/en/cubism/comparison/>;編輯器手冊:網格 <https://docs.live2d.com/en/cubism-editor-manual/mesh-edit/>、標準參數 <https://docs.live2d.com/en/cubism-editor-manual/standard-parametor-list/>
 - MediaPipe Face Landmarker <https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker>
 - VTube Studio <https://github.com/DenchiSoft/VTubeStudio>
+- 即時互動篇影片:[AI VTuber(Mia 码上 AI,2026-12-15,Whisper 轉錄)](https://www.youtube.com/watch?v=j9H7rGOSGkM);[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)、[Qwen3-TTS-streaming](https://github.com/dffdeeq/Qwen3-TTS-streaming)

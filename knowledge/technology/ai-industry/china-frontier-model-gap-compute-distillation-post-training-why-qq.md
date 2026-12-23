@@ -46,6 +46,40 @@ flowchart TD
 - 影片舉 DeepSeek-R1-Zero:不以監督微調為起點、靠大規模強化學習長出推理能力([6:58](https://www.youtube.com/watch?v=VKD4v_a03Vk&t=408s))。DeepSeek-R1 論文摘要確實寫「以純強化學習激發推理能力」(R1-Zero 名稱出現在內文,我只讀了摘要)。
 - 影片的三種可能走向([7:29](https://www.youtube.com/watch?v=VKD4v_a03Vk&t=439s)):①架構、國產晶片適配與訓練效率;②自產任務、自我驗證、自累回饋;③轉向更便宜的推理、實用的程式模型與 Agent 系統。三條可同時發生。
 
+## 5. 2026-12-23 增補:中美以外的「第三名」去哪了(Mia 码上 AI)
+
+> 影片:[AI 只剩中美](https://www.youtube.com/watch?v=Jb3uG8JWjyo)(Mia 码上 AI,2026-12-11,11:35;無字幕,**CPU 版 Whisper 轉錄、非官方字幕**)。⚠️ 頻道自我推廣(訂閱)。⚠️ 非投資建議(片中提到多家公司估值與投資額)。
+
+影片的框架是三堵牆,夾住想當老三的國家:
+
+```mermaid
+flowchart TD
+    T["想做第三極的模型公司"] --> W1["入場費:算力資本支出"]
+    T --> W2["高價客戶集中在最頂尖的美國模型"]
+    T --> W3["夠用的一檔由中國開放權重免費供應"]
+    W1 --> R["轉向掌握供應鏈,或採用他人模型"]
+    W2 --> R
+    W3 --> R
+```
+
+([4:11](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=241s)、[5:14](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=304s)、[5:47](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=337s))「收過路費」的環節:ASML 的 EUV、台積電代工、SK 海力士的 HBM([8:01](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=471s) 起)。
+
+| 主張 | 時間 | 查到什麼 | 判定 |
+|---|---|---|---|
+| Mistral 2026 年 9 月融 30 億歐元、估值 210 億歐元,三星領投 | [1:07](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=57s) | [TechCrunch](https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/):Series D,投後逾 210 億歐元,三星電子領投 | ✅ |
+| Mistral 12/2 在自家雲端上架智譜 GLM-5.4 | [1:26](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=76s) | [Mistral 公告](https://mistral.ai/news/glm-5-4/):歐洲基礎設施、歐盟端點、零資料保留 | ✅ |
+| Aleph Alpha 2026 年 4 月被 Cohere 併走 | [1:57](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=107s) | 搜尋摘要:4 月宣布、9 月簽定合併協議,尚待監管核准 | ⚠️ 4 月是宣布,未確認完成 |
+| 斯坦福 2026 AI 指數:AI 硬體供應鏈依賴台灣單一代工廠 | [8:36](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=506s) | [AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report):台積電製造幾乎所有領先 AI 晶片;同報告稱美中模型效能差距「實質上已消失」 | ✅ |
+| 德拉吉報告:50 年沒有從零長出市值逾 1,000 億歐元的歐盟公司 | [7:44](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=454s) | 多家二手引述一致;原報告未讀。原句比較對象是美國 6 家逾 1 兆歐元公司 | ✅(二手) |
+| 6/12 美國商務部指令,Anthropic 全球下架兩款模型 | [9:12](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=542s) | [Mayer Brown](https://www.mayerbrown.com/en/insights/publications/2026/06/commerce-department-extends-export-controls-to-advanced-ai-models-authorizes-release-to-specific-trusted-partners):要求對任何外國人出口或境內轉移先取得許可;Anthropic 稱短時間內無法只擋外國人,全面停用;6/26 部分豁免 | ✅ |
+| 前後 18 天完全恢復 | [9:41](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=571s) | 搜尋摘要:6/30 解除管制、7/1 起恢復 | ✅(摘要層級) |
+| 只給 90 分鐘 | [9:28](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=558s) | 讀到的資料沒有這個數字 | ❓ |
+| 四大雲 2026 資本支出約 7,300 億美元、全球算力美七成中一成歐盟 5%、SoftBank 投 OpenAI 646 億、Anthropic 估值 9,650 億、各榜單名次與價格 | [2:47](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=157s)–[6:28](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=378s) | 本次未逐一讀一手;算力占比與第 4 節的二手摘要一致 | ❓ |
+
+**和本筆記前四節的關係:** 前面問「中國追得多近」,這支問「中美之外為什麼沒人」。同一個事實的兩面:開放權重讓中國模型成為第三國的預設底座(影片舉新加坡 SEA-LION 換用 Qwen、西班牙業者基於 GLM,[6:42](https://www.youtube.com/watch?v=Jb3uG8JWjyo&t=392s),本次未核實)。
+
+**應用:** 依賴單一國家 API 的產品,應預先備好第二供應者或可自架的開放權重模型;6 月事件說明「服務突然停用」不是假想情境。
+
 ## 應用案例
 
 - **讀「某國模型落後了」的報導時**:把句子拆成三問:分數是哪一版評測、哪一天讀的?歸因是算力、資料還是訓練法?哪些是當事人自述、哪些可由第三方驗證?
@@ -81,3 +115,4 @@ flowchart TD
 - Artificial Analysis 排行(2026-12-23 讀取):https://artificialanalysis.ai/leaderboards/models
 - DeepSeek-R1 論文:https://arxiv.org/abs/2501.12948
 - Epoch AI 二手摘要:https://dealroom.co/news/167570-us-holds-72-of-global-ai-compute-eu-trails-at-5/ (僅搜尋摘要)
+- 第 5 節影片:[AI 只剩中美(Mia 码上 AI,2026-12-11,Whisper 轉錄)](https://www.youtube.com/watch?v=Jb3uG8JWjyo)(其餘連結見該節表格)

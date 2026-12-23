@@ -259,6 +259,7 @@ Leo Stehlik 做的前端設計 skill,給 Claude Code 與 Codex 用,MIT 授權。
 - [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]] — 用 Lean 當驗收器的另一個例子(費馬大定理形式化)
 - [[impeccable-frontend-design-skill-ai-slop]] — 另一個「去 AI 味」前端 skill,對照 No Slop UI
 - [[mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis]] — 同頻道前一期日報
+- [[ai-morning-news-weekly-2026-12-14-to-12-18-mia]] — 同頻道下一週的日報週報
 
 ## 來源
 

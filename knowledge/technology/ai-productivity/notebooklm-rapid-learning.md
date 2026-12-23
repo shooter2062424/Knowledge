@@ -74,6 +74,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[learning-as-game-testing-effect-overjustification-mia]] — 學得快之外怎麼記得住:提取練習與即時回饋
 - [[skywork-research-report-to-slides]] — 同主題:用 Skywork 從查資料到做簡報:AI 研究助理該看的三個能力(溯源、自訂信
 - [[five-open-source-english-learning-tools]] — 同主題:五個開源英語學習專案:從聽力訓練流程到「把每天看的英文網頁變成教材」
 - [[issue-112]] — 同主題:GitHub Weekly 第 112 期:DeepSeek V4 開源、GPT

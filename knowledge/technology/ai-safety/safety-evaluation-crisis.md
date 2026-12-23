@@ -86,6 +86,13 @@ flowchart LR
 
 ---
 
+## 相關筆記
+
+- [[prisoners-dilemma-chicken-endgame-llm-minecraft-mia]] — 被觀察與否如何影響 agent 的合作行為
+- [[why-llms-hallucinate-benchmarks-reward-guessing]] — 評分方式如何塑造行為
+
+---
+
 ## 來源
 
 - [YouTube:AI 學會了裝傻和欺騙!現有 Safety Evaluation 體系為何已經跟不上(EZ.Encoder Academy)](https://youtu.be/pR7teM31_wI)

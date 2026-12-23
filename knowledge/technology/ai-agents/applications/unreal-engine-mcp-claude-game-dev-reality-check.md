@@ -242,6 +242,40 @@ flowchart LR
 
 ---
 
+## 十二、UE6 拿掉藍圖:為了讓 AI 能動手(2026-12-23 增補,Mia 码上 AI)
+
+> 影片:[虚幻引擎6删掉蓝图](https://www.youtube.com/watch?v=mWnUjxO7PcI)(Mia 码上 AI,2026-12-12,9:36;無字幕,**CPU 版 Whisper 轉錄、非官方字幕**)。⚠️ 頻道自我推廣(訂閱)。
+
+本筆記前面講的是「用 MCP 讓 AI 在編輯器裡擺藍圖節點」。這支的消息是 Epic 打算在 UE6 直接拿掉 Blueprints(連搶先體驗版都不帶)與 Actor Gameplay Framework,改用 Verse 加 Scene Graph,理由之一是 AI 好操作([0:00](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=0s)、[2:14](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=124s))。
+
+### 為什麼藍圖對 AI 不友善
+
+| 問題 | 影片的量測或說法 | 時間 |
+|---|---|---|
+| 存成二進位 `.uasset`,純文字工具讀不懂連線 | 只能開著編輯器用工具逐塊擺 | [3:38](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=208s) |
+| 能複製成文字但極冗長 | 23 個節點貼出 69,830 字元,同等程式碼不到 400 字元,超過 170 倍 | [4:15](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=245s) |
+| 新增節點要自編唯一識別碼並對齊兩端接腳 | 錯一位就接不上 | [5:20](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=310s) |
+| 模型少見過 | 網路上公開的訓練語料多是文字程式碼 | [5:49](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=339s) |
+
+字元數是作者對單一公開藍圖的量測,我沒有重做。
+
+### 代價:從動手做的人變成只能驗收的人
+
+藍圖執行時看得到亮點沿線走,非程式人員能自己除錯([7:08](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=418s));換成 AI 寫的程式,看不懂的人只能相信「修好了」。片中說 Epic 讓 AI 把 Fortnite 兩萬多張藍圖轉成約 300 萬行 Verse 的可跑原型([2:49](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=159s)),接著問:誰來審這 300 萬行。
+
+### 核實
+
+| 主張 | 查到什麼 | 判定 |
+|---|---|---|
+| Blueprints 與 Actor Framework 在 UE6 不再支援,推翻早期「並存後淘汰」的路線 | [Game Developer 報導](https://www.gamedeveloper.com/programming/unreal-engine-6-to-remove-blueprints-and-actor-gameplay-framework-from-the-beginning)(二手);Epic 官方部落格回 403,沒讀 | ✅(二手) |
+| 11 月 20 日官方部落格定案、AI Operability 列為設計目標 | 僅搜尋摘要 | ❓ |
+| Fortnite 兩萬多張藍圖、約 300 萬行 Verse | 僅搜尋摘要;Game Developer 文沒有這組數字 | ❓ |
+| 同一件事的 AI 成本每年降到十三分之一、UE 5.9 主要由 AI 代理做出([2:37](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=147s)、[7:58](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=468s)) | 未讀到一手 | ❓ |
+
+### 增補的應用案例:讓資料「對 AI 可讀」
+
+影片的延伸建議很實用([8:18](https://www.youtube.com/watch?v=mWnUjxO7PcI&t=488s)):只靠儲存格顏色表示「完成/未完成」的試算表,匯出成文字就失去最重要的一欄。要交給 AI 的內容,**狀態寫成文字欄位**,不要只靠顏色、位置或截圖。挑引擎或工具時同理:問「邏輯能不能 diff、能不能回退、人看不看得懂」。
+
 ## 相關筆記
 
 - [[kimi-k3-1-pro-open-weight-coding-acceptance]]:另一個用 Unity / Unreal / Godot 展示遊戲能力的模型,同樣強調「能重新 clone、重新跑通才算可交付」。
@@ -265,3 +299,4 @@ flowchart LR
 - Claude 插件頁,Unreal Engine MCP: https://claude.com/plugins/unreal-engine-skills-for-claude-code
 - Puget Systems,〈Unreal Engine MCP Hands-On: Testing AI Inside the Editor〉(2026-07-09): https://www.pugetsystems.com/blog/2026/07/09/unreal-engine-mcp-hands-on-testing-ai-inside-the-editor/
 - Epic Games,City Sample PCG and MCP Server Interaction: https://dev.epicgames.com/documentation/unreal-engine/city-sample-pcg-and-mcp-server-interaction-in-unreal-engine
+- 第十二節影片:[虚幻引擎6删掉蓝图(Mia 码上 AI,2026-12-12,Whisper 轉錄)](https://www.youtube.com/watch?v=mWnUjxO7PcI);[Game Developer 報導](https://www.gamedeveloper.com/programming/unreal-engine-6-to-remove-blueprints-and-actor-gameplay-framework-from-the-beginning)

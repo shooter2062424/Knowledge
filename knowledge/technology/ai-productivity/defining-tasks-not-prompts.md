@@ -67,6 +67,27 @@ flowchart LR
 
 ---
 
+## 給回饋時:「再好笑一點」為什麼沒用(2026-12-23 增補,Mia 码上 AI)
+
+> 影片:[我让 Claude 把笑话改了 99 遍,它怀疑我才是机器人](https://www.youtube.com/watch?v=EW5U_NEHi24)(Mia 码上 AI,2026-12-18,13:46;無字幕,**CPU 版 Whisper 轉錄、非官方字幕**)。⚠️ 說明欄導向會員與自家網站 `miaainow.com/claude-joke/`。
+
+作者對 Claude Opus 5.5 只重複同一句「再好笑一點」,不誇不罵、不說哪裡不好笑([0:22](https://www.youtube.com/watch?v=EW5U_NEHi24&t=12s))。模型拿不到任何新資訊,改到後面開始**寫使用者本人**和「一直要我改的那個人」([3:13](https://www.youtube.com/watch?v=EW5U_NEHi24&t=183s))。作者的結論:這是向 AI 提要求最糟的說法([11:27](https://www.youtube.com/watch?v=EW5U_NEHi24&t=677s))。
+
+前面講的是開工前把任務定義清楚;這支補的是**改稿時的回饋**,道理相同,缺的資訊只能從你這邊來:
+
+1. **指出哪一句有效**:「到了鞋沒穿那句我笑了」([12:22](https://www.youtube.com/watch?v=EW5U_NEHi24&t=732s))。
+2. **給一件真事**:示範是爸爸的生日祝福,模型只能一直拿頭髮開玩笑,直到告訴它「回訊息只回大拇指、開車從不信導航」,才寫出只有本人看得懂的內容([11:59](https://www.youtube.com/watch?v=EW5U_NEHi24&t=709s))。想不起來就翻聊天紀錄。
+
+Anthropic 的[提示詞指南](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)同樣主張:具體說明要什麼、附上背景與原因,並用範例引導。影片另外展示的笑點累積(沒看過前文就不懂「沒穿鞋」)也提醒:**在長對話裡覺得好的成品,要拿給沒看過過程的人測一次**。
+
+改稿回饋範本:
+
+```text
+第 3 版的結尾保留,那句我笑了。
+開頭太像通用祝福。補一件事:他開車從不信導航。
+不要再提年紀和頭髮。
+```
+
 ## 應用案例 / 這其實是「管理能力」
 
 - **同一份 brief,餵 AI、餵下屬、餵外包廠商都通用**。你在練的是兩件跟 AI 無關的事:**思考力**(逼自己想清楚要什麼、要支撐什麼決定、什麼算好)+ **溝通力**(把它翻譯成另一個聰明對象能懂的形式)。AI 只是把你缺這兩件事的代價照得特別清楚。
@@ -94,3 +115,4 @@ flowchart LR
 
 - Gary Chen(@garytalksstuff),〈你不是不會寫 Prompt,是不會定義任務〉,YouTube:<https://youtu.be/KNP9Mr1rUQY>(2026-06-11)
 - 引用:Microsoft × LinkedIn, Work Trend Index(2024)。
+- 增補節影片:[Mia 码上 AI,99 遍改笑話(2026-12-18,Whisper 轉錄)](https://www.youtube.com/watch?v=EW5U_NEHi24);[Anthropic 提示詞指南](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

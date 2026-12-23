@@ -192,6 +192,7 @@
 
 ## 相關筆記
 
+- [[lean-checks-proof-not-statement-unsolved-math-mia]]:檢查器通過不代表解了原題。
 - [[system-one-models-jev-calibrated-decisions]]:校準後的決策模型與「知道自己不知道」。
 - [[llm-evals-how-to-know-ai-works]]:評測怎麼設計,才不獎勵猜測。
 - [[safety-evaluation-crisis]]:安全評測本身的信度問題。

@@ -187,6 +187,44 @@ flowchart LR
 
 ---
 
+## 6. 2026-12-23 增補:AI 這幾個月到底撬開了哪幾把鎖(Mia 码上 AI)
+
+> 影片:[AI 真的破解了加密吗?到底撬开的是哪把锁](https://www.youtube.com/watch?v=uneLaGsn0L8)(Mia 码上 AI,2026-12-16,12:31;無字幕,**CPU 版 Whisper 轉錄、非官方字幕**)。⚠️ 頻道自我推廣(訂閱)。⚠️ 片中提到比特幣行情,非投資建議。
+
+這支的增量是**按時間把各家成果分級**:撬開的多半是「還在比賽的新方案」或「早就淘汰的舊鑰匙」,衝著現行後量子標準的那一下不實用,真正讓人不安的是一把未公開名稱的現役公鑰。
+
+```mermaid
+flowchart LR
+    A["候選中的新簽章 HAWK"] --> A1["金鑰被實際算出,團隊退賽"]
+    B["已淘汰的 RSA-1024"] --> B1["同一招跑得更省"]
+    C["舊參賽方案與 ARADI"] --> C1["拆開或推進輪數"]
+    D["6 輪 Keccak 挑戰題"] --> D1["找到碰撞"]
+    E["ML-KEM 背後的格"] --> E1["漸近結果,參數上不實用"]
+    F["現役公鑰密碼"] --> F1["聲明有弱點,未公開是哪個"]
+```
+
+### 6.1 逐項核實
+
+| 主張 | 時間 | 查到什麼 | 判定 |
+|---|---|---|---|
+| Claude 在測試用小參數上算出 HAWK 金鑰,次日團隊退賽 | [4:38](https://www.youtube.com/watch?v=uneLaGsn0L8&t=268s) | [Anthropic 研究文](https://www.anthropic.com/research/discovering-cryptographic-weaknesses)(2026-07-28):HAWK-256 完整金鑰恢復的預期成本 2^64 降到實際展示的 2^38,約 60 小時、約 10 萬美元 API 費;[hawk-sign.info](https://hawk-sign.info/) 記 7/29 自 NIST 額外簽章徵選撤回 | ✅;⚠️ 耗時說法以 60 小時(研究過程)為準,「幾小時」指的應是最後的計算,未能核實 |
+| 同一篇另有 AES 成果 | 影片未提 | 7 輪 AES-128 中間相遇攻擊快 200 到 800 倍;**完整 AES 未被破** | ⭐ 影片沒講 |
+| DeepMind 兩個 agent 重跑 RSA-1024 因數分解攻擊,算力省七成多,研究員只發約 20 則訊息 | [5:00](https://www.youtube.com/watch?v=uneLaGsn0L8&t=290s) | [PostQuantum 整理](https://postquantum.com/security-pqc/deepmind-rsa-1024-attacks/)(2026-11-06,二手):391 對約 1,380 CPU 核心年,約省 72%;不到 4 天;理論上約 1,600 倍的版本沒有實跑 | ✅(二手) |
+| MiniMax 11/20 一口氣公布 8 項成果 | [5:25](https://www.youtube.com/watch?v=uneLaGsn0L8&t=315s) | [MiniMax 官方文](https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model):多個舊 PQC 參賽方案秒級拆解、SBC-VOLE 金鑰恢復、ARADI 由 5 輪推到 8 輪、HAWK 安全位元降 9.3 到 23.8 | ✅(公司自述) |
+| NSA 2024 年發布的「RRD」 | [5:38](https://www.youtube.com/watch?v=uneLaGsn0L8&t=328s) | 正確名稱是 **ARADI**(Whisper 誤聽);只推進到 8 輪,未完整破解 | ✅ |
+| 王小雲團隊用多家模型、不到 1,000 美元解開 2011 年的挑戰題 | [5:48](https://www.youtube.com/watch?v=uneLaGsn0L8&t=338s) | [鳳凰網科技](https://tech.ifeng.com/c/8yJJ8dItJPJ)(2026-11-24):清華、紐創信安、山東大學的「天問」agent,解的是 Crunchy 競賽的 **6 輪 Keccak[r=640,c=160] 碰撞**;1,000 美元指 LLM 推理費,不含算力叢集 | ⚠️ 需加條件:是減輪版挑戰,SHA-3 沒事 |
+| 格攻擊第一步要約 2^840 個量子態 | [6:26](https://www.youtube.com/watch?v=uneLaGsn0L8&t=376s) | 本次沒讀到論文中的這個數字 | ❓ |
+| Chrome 2027-03-15 起不認 P-256 的 CA,約四分之一憑證受影響 | [7:33](https://www.youtube.com/watch?v=uneLaGsn0L8&t=443s) | 日期見第 4 節;受影響比例本次未讀原文 | ✅日期 / ❓比例 |
+| Cloudflare:73% 瀏覽器連線已是後量子 | [4:11](https://www.youtube.com/watch?v=uneLaGsn0L8&t=241s) | 見第 4 節 | ✅ |
+| iOS 26 預設帶混合金鑰交換 | [4:09](https://www.youtube.com/watch?v=uneLaGsn0L8&t=239s) | 只看到 Apple 支援文件的搜尋摘要(X25519MLKEM768) | ❓ |
+| 比特幣同日跌 12% | [0:13](https://www.youtube.com/watch?v=uneLaGsn0L8&t=3s) | 搜尋摘要寫最多 14%,未讀原文 | ❓ |
+
+### 6.2 三個值得留下的觀念
+
+- **混合模式:** 現行瀏覽器是傳統橢圓曲線加 ML-KEM 兩把鎖一起上,其中一把被打穿,連線仍有另一把([9:22](https://www.youtube.com/watch?v=uneLaGsn0L8&t=552s))。
+- **Mosca 的保密期判斷:** 資料需要保密的年數,加上換鎖要花的年數,若超過可用量子電腦出現的時間,現在就有風險。影片只講了保密年數這一半([9:59](https://www.youtube.com/watch?v=uneLaGsn0L8&t=589s))。
+- **不用做的事:** 這次事件與密碼外洩無關,不需要因此改密碼;該做的是更新系統與淘汰收不到更新的舊裝置([9:24](https://www.youtube.com/watch?v=uneLaGsn0L8&t=554s)、[10:30](https://www.youtube.com/watch?v=uneLaGsn0L8&t=620s))。帳號防護見 [[authentication-oauth-api-key-password-hash-session-jwt-caleb]]。
+
 ## 應用案例
 
 ### 案例 1|盤點自家系統用了哪些公鑰演算法
@@ -200,6 +238,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[authentication-oauth-api-key-password-hash-session-jwt-caleb]]:同樣是「鎖」,但講日常帳號的登入防護
 - [[mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis]] — 後續:Anthropic 12/8 起禁止用 Claude 研究破解廣泛使用的密碼,與 Grubbs 的反對文
 - [[encrypted-reasoning-traces-portable-key-flaw]]:另一個密碼學與 AI 安全的案例
 - [[flashprove-zk-proof-of-model-identity-api-gateway]]:密碼學技術用於驗證模型身分
@@ -218,3 +257,4 @@ flowchart LR
 - [OpenAI:Joint statement from OpenAI and Anthropic on recent advances in cryptography(2026-12-05)](https://openai.com/index/joint-statement-recent-advances-cryptography/)
 - [GitHub:anthropics/formal-math(lattices/)](https://github.com/anthropics/formal-math/tree/main/lattices)(讀根 README 與 `lattices/README.md`;Apache-2.0,約 2,122 星;**未讀四篇論文 PDF 與 Lean 原始碼**)
 - 二手報導(僅用於 CIRG 結論,未讀全文):[Quantum Computing Report](https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/)、[DataCamp](https://www.datacamp.com/blog/anthropic-post-quantum-cryptography-breakthrough)
+- 第 6 節:[AI 真的破解了加密吗?(Mia 码上 AI,2026-12-16,Whisper 轉錄)](https://www.youtube.com/watch?v=uneLaGsn0L8);[Anthropic 研究文](https://www.anthropic.com/research/discovering-cryptographic-weaknesses)、[HAWK](https://hawk-sign.info/)、[MiniMax](https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model)、[PostQuantum(二手)](https://postquantum.com/security-pqc/deepmind-rsa-1024-attacks/)、[鳳凰網科技](https://tech.ifeng.com/c/8yJJ8dItJPJ)
