@@ -90,6 +90,32 @@ flowchart TD
 | 倖存者偏差 | 影片只談成功的決策;他也有賭氣買伯克希爾、投資德士古與航空股等失誤,他自己多次公開承認 |
 | 最值得學的 | 寫下「我什麼情況不買」「我的能力圈邊界」,而不是模仿他的持股 |
 
+## 8. 追加:Nick 整理的巴菲特 12 句話
+
+影片:[巴菲特用這10句話拯救過無數投資人：但99%的散戶都聽錯了？！](https://www.youtube.com/watch?v=oWm5MD7NSzs)(2026-12-03)。
+
+> ⚠️ 非投資建議。官方 zh-TW 字幕,時間點取自帶時間逐字稿,連結提前 10 秒;說明欄與片中推廣 IB 盈透證券推薦連結(點擊作者有回饋)與 Seeking Alpha / Alpha Picks 黑五聯盟連結。片名寫 10 句,實際講 12 句([1:50](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=100s))。
+
+| 時間 | 句子(中譯) | 作者的解讀 |
+|---|---|---|
+| [2:19](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=129s) | 成功是得到你想要的,快樂是想要你已得到的 | 不必一直升級物質 |
+| [3:40](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=210s) | 找九個孕婦也不能一個月生出孩子 | 投資要耐心 |
+| [4:34](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=264s) | 價格是你付出的,價值是你得到的 | 時間也是價格 |
+| [5:30](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=320s) | 不要為想要的東西,冒失去需要的東西的風險 | 不要抵押房子買股 |
+| [6:27](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=377s) | 無知加槓桿會有「有趣」的結果 | 覺得自己能預測市場就別開槓桿 |
+| [7:48](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=458s) | 真正成功的人幾乎對所有事說不 | 他因此幾乎不接業配 |
+| [9:33](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=563s) | 別人恐懼我貪婪 | 大前提是知道自己買了什麼 |
+| [10:27](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=617s) | 最大的風險是不知道自己在做什麼 | 與上一句成對 |
+| [10:54](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=644s) | 最好的投資是投資自己 | 與蒙格「讓自己配得上」並讀 |
+| [11:49](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=699s) | 找一份即使不缺錢也願意做的工作 | 熱情 |
+| [12:47](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=757s) | 投資人整體而言,動作越多報酬越低 | 學會什麼都不做 |
+| [14:07](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=837s) | 給孩子的錢足以做任何事、但不足以什麼都不做 | 中庸 |
+| [15:59](https://www.youtube.com/watch?v=oWm5MD7NSzs&t=949s) | 有人今天乘涼,是因為很久以前有人種樹 | 感恩 |
+
+- **核實**:「Price is what you pay; value is what you get」見 2008 年股東信,信中寫明是**葛拉漢教他的**(✅ 已讀原文)。其餘各句未逐一對原始出處(未能核實)。「別人恐懼我貪婪」作者補的前提是本段最有用的部分。
+
+**應用案例**:套用「別人恐懼我貪婪」前,先用三句話寫出公司怎麼賺錢、什麼情況論點失效、打算用什麼價位買;寫不出來就不加碼。
+
 ## 應用案例
 
 ### 案例 1|寫一份「不買清單」
@@ -119,3 +145,5 @@ flowchart TD
 - 喜詩糖果:[Motley Fool:How Buffett made a killing in chocolate](https://www.fool.com/investing/value/2007/11/15/how-buffett-made-a-killing-in-chocolate.aspx)、[Quartr:See's Candies](https://quartr.com/insights/company-research/tasting-quality-berkshires-defining-bet-on-sees-candies)
 - 合夥公司:[Buffett Partnership 1969 年 1 月信(摘錄頁)](https://buffett-knowledge-map.pages.dev/partnership/1969_01_22)、[Buffett Partnership Letters PDF](https://test2.ivey.uwo.ca/media/2975913/buffett-partnership-letters.pdf)
 - Whisper 還原:「煙地/燕地股」→ 煙蒂股、「喜食/喜事糖果」→ 喜詩糖果(See's)、「蒙哥」→ 芒格、「阿貝爾」(Greg Abel)、「美頭軍」→ 美投君
+- Nick 美股咖啡館〈巴菲特用這10句話拯救過無數投資人：但99%的散戶都聽錯了？！〉(2026-12-03):https://www.youtube.com/watch?v=oWm5MD7NSzs
+- Berkshire 2008 股東信:https://www.berkshirehathaway.com/letters/2008ltr.pdf

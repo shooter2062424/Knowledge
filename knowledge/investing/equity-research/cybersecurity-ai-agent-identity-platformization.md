@@ -156,6 +156,27 @@ flowchart TD
 
 ---
 
+## 追加:加密恐慌下的兩家公司 Fortinet 與 ServiceNow(Nick 美股咖啡館,2026-12-06)
+
+影片:[AI＆虛擬貨幣大難臨頭：這「兩家」公司成最大受益者！現在買入？](https://www.youtube.com/watch?v=2ObiEHiaR8g)(2026-12-06)(官方 zh-TW 字幕,時間點取自帶時間逐字稿,連結提前 10 秒)。
+
+> ⚠️ 非投資建議。作者**持有 Fortinet**(約 60 至 70 美元買入)與少量比特幣,**未持有 ServiceNow**;說明欄與片中推廣 IB 盈透證券推薦連結(點擊作者有回饋)與 Seeking Alpha / Alpha Picks 黑五聯盟連結。
+
+- 事件:比特幣跌破 5 萬美元、半導體重挫,資安股兩天大漲;作者歸因於美方警告前沿模型能解高難數學、應儘快遷移後量子密碼([0:27](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=17s)–[4:11](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=241s)、[6:29](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=379s))。密碼學細節見 [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]]:官方聲明寫**不構成立即且廣泛的威脅**,「比特幣已被破解」沒有公開證據。
+- **Fortinet**:前次財報因服務營收僅 +13% 大跌,CFO 稱是認列時點,遞延收入持續成長([8:17](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=487s)–[11:00](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=650s))。但股價對營業現金流約 35 倍、是十年上緣,分析師長期成長約 15 至 16%,他**不加碼**,到 40 倍考慮賣一半([11:27](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=677s)–[13:16](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=786s))。
+- **ServiceNow**:兩個疑慮是併購拖累 EPS、下季 cRPO 成長指引只有 18.5%([15:06](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=896s)–[17:24](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=1034s));更大的風險是**AI 原生新公司是否還會採用**,公司只揭露大客戶升級,看不到新客流入([19:39](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=1169s)–[21:59](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=1309s))。看多理由是 Agent 需要治理層(他引黃仁勳與 McDermott 的說法,兩者有利益關係)([22:26](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=1336s));他判斷約 16 倍現金流倍數被低估,但沒買([23:49](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=1419s)–[25:39](https://www.youtube.com/watch?v=2ObiEHiaR8g&t=1529s))。
+
+| 影片說法 | 判定 | 依據 |
+|---|---|---|
+| 比特幣跌破 5 萬美元 | ✅(二手) | Motley Fool:12/4 約 48,000 美元,2024 年 8 月以來首次 |
+| Fortinet 服務營收 +13%、遞延收入成長 | ✅ | 10-Q:服務 13.13 億(+12.7%)、產品 7.65 億(+36.8%)、總營收 +20.5%、遞延收入 79.3 億 |
+| ServiceNow 下季 cRPO +18.5%、超過 500 萬美元客戶 680 家 | ✅ | Q3 8-K;Q3 cRPO 136.5 億(+20.5%) |
+| ServiceNow 目前成長 28% 以上 | ⚠️ 需修正 | Q3 訂閱營收年增 21% |
+| EPS 1.00 對預期 1.02 | ⚠️ 部分 | 非 GAAP EPS 1.00 ✅;市場預期值未核 |
+| Fortinet 財報日跌近三成、兩天漲二三十%、倍數與分析師成長率、Poland Capital 評語 | 未能核實 | 未查行情與原文 |
+
+**應用案例**:「新聞利好」與「可以買」分兩步:先確認誰受惠,再把現價倍數放到十年區間;在上緣時,利好多半已反映。評估軟體公司被 AI 取代的風險,要找「新客數」,不是只看大客戶金額。
+
 ## 應用案例
 
 1. **用「時代換王」框架檢查自己的持股:** 拿手上任何一檔資安股問三個問題——它的產品是為哪個時代設計的?它有沒有 Agent 身份 / AI 防護產品?它是平台還是單點?例如一檔只做傳統防毒的公司,在這個框架下就屬於「上個時代的產品」;而作者的論點是「這次是整合不是新賽道」,所以**平台化巨頭與身份龍頭較有利**。但這是作者的推論,要自己追蹤收購與產品進度驗證。
@@ -191,5 +212,9 @@ flowchart TD
   - 資安股創新高(Calcalist):<https://www.calcalistech.com/ctechnews/article/lbovgj3wu>
   - Palo Alto 年初至今漲幅(24/7 Wall St.):<https://247wallst.com/investing/2026/09/02/palo-alto-sinks-8-despite-34-revenue-growth-crowdstrike-falls-3-fortinet-slips/>
 - 延伸(本庫):[軟體股選股邏輯:按量計費](./ai-software-stocks-usage-based.md) · [軟體股大漲:降 Token 成本與當 Agent 基礎設施](./software-stocks-ai-token-cost-and-agent-infrastructure.md) · [RSI 與 Hugging Face 事件兩種說法](../../technology/ai-safety/rsi-recursive-self-improvement-anthropic.md)
+- Nick 美股咖啡館〈AI＆虛擬貨幣大難臨頭：這「兩家」公司成最大受益者！現在買入？〉(2026-12-06):https://www.youtube.com/watch?v=2ObiEHiaR8g
+  - Fortinet 10-Q:https://www.sec.gov/Archives/edgar/data/0001262039/000126203926000027/ftnt-20260930.htm
+  - ServiceNow Q3 8-K:https://www.sec.gov/Archives/edgar/data/0001373715/000137371526000092/erq3fy26.htm
+  - Motley Fool 比特幣下跌:https://www.fool.com/investing/2026/12/04/why-bitcoin-keeps-falling/
 
 > ⚠️ **再次提醒:非投資建議。** 資安股年初至今已大漲、估值處於歷史高位;作者看多是其個人觀點,且其付費服務與推薦標的存在商業利益。

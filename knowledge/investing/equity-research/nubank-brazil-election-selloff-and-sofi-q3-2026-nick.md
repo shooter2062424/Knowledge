@@ -217,6 +217,31 @@ flowchart TB
 
 ---
 
+## 八、追加:SoFi 一年腰斬與 2030 路線圖(2026-12-20)
+
+影片:[一年完美腰斬：SOFI真的那麼拉嗎？暴漲前奏已經響起！？](https://www.youtube.com/watch?v=DswVRUWu2hc)(2026-12-20)。
+
+> ⚠️ 非投資建議。作者自約 7 美元起持有 SoFi,稱明顯回撤時願加碼([21:53](https://www.youtube.com/watch?v=DswVRUWu2hc&t=1303s));說明欄與片中推廣 IB 盈透證券推薦連結(點擊作者有回饋)。影片時股價約 13 美元。
+
+- 股價一年跌逾 50%,他主張看業務:八個業務營收破 1 億美元([2:12](https://www.youtube.com/watch?v=DswVRUWu2hc&t=122s)–[4:07](https://www.youtube.com/watch?v=DswVRUWu2hc&t=237s));用 Peter Lynch「四次對一次就夠」解釋公司大膽嘗試([5:54](https://www.youtube.com/watch?v=DswVRUWu2hc&t=344s)–[6:49](https://www.youtube.com/watch?v=DswVRUWu2hc&t=399s))。
+- 過去指引常超標,但 2026 EPS 只到原指引 0.55 至 0.80 的下段,管理層稱原假設降息、實際升息([19:11](https://www.youtube.com/watch?v=DswVRUWu2hc&t=1141s)–[20:05](https://www.youtube.com/watch?v=DswVRUWu2hc&t=1195s))。
+- 估值:預估本益比約 20 倍高於大銀行約 10 倍,但成長快;股價淨值比約 1.5 低於摩根大通 2.3([11:58](https://www.youtube.com/watch?v=DswVRUWu2hc&t=708s)–[13:40](https://www.youtube.com/watch?v=DswVRUWu2hc&t=810s),未能核實)。
+- 他的 2030 算術:現在每產品營收約 174 美元 × 1 億產品 ≈ 174 億;淨利率 25%、本益比 20 倍 ≈ 市值約 870 億,相當於每年約 +50%([16:53](https://www.youtube.com/watch?v=DswVRUWu2hc&t=1003s)–[18:43](https://www.youtube.com/watch?v=DswVRUWu2hc&t=1113s))。10 倍本益比則約一半。
+
+| 影片說法 | 判定 | Q3 2026 財報新聞稿 |
+|---|---|---|
+| 2027 指引營收約 64 億(+27%)、EPS 約 0.90 | ✅ | 調整後淨營收約 64 億、EPS 約 0.90 |
+| 2030 年 1 億產品、5+5+5 業務目標 | ✅ | 5 個超過 10 億、5 個超過 5 億、5 個超過 1 億 |
+| 2030 年 1,500 萬會員 | 未能核實 | 新聞稿無會員目標;搜尋摘要稱法說會說 5,000 萬,推定是字幕把 fifty 聽成 fifteen |
+| 貸款每產品營收約 942 美元 | ✅ | 年化約 942(去年同期 782) |
+| 金融服務每產品營收 59 升至 90 美元 | ⚠️ 需補充 | 本季約 90,但**去年同期 104,年減**;「產品變多、每產品營收就變高」在這個部門當季並不成立 |
+| 個人貸款沖銷率 2.26% | ✅ | 含出售逾期貸款影響約 3.4%(見 §四) |
+| 2028 年中期指引(營收年增 38% 等) | 未能核實 | 新聞稿沒有 2028 目標 |
+
+**我的判讀**:1 億產品是目前約 2,670 萬的近四倍(約四年),870 億情境把產品數、單價、利潤率、倍數四個假設全部取樂觀值,而且沒算股本稀釋。可當上檔情境,不是基本情境。
+
+**應用案例**:用「產品數 × 單價 × 利潤率 × 倍數」拆目標價,每項各降兩成,看結果剩多少(0.8 的四次方約 0.41)。
+
 ## 附錄:查證紀錄
 
 ### A. §二 歷史表現對照
@@ -303,7 +328,7 @@ flowchart TB
 - [[insider-buying-signal-five-companies]]:另一篇 Nick 頻道的選股文章。
 - [[viking-holdings-river-cruise-moat]]:消費股研究中「新聞稿看不到的風險在法說會」。
 - [[google-amazon-q3-2026-selloff-nick]]:同作者同季,大科技財報後大跌與加碼邏輯。
-
+- [[mercadolibre-margin-investment-credit-nick]]:同作者的拉美電商加放款公司分部估值
 
 ## 來源
 
@@ -319,3 +344,4 @@ flowchart TB
 - SoFi,2026 Q3 Investor Presentation 第 10、26 頁(影片畫面截圖核對)
 - Rio Times,巴西選前報導與 Ibovespa 位置: https://www.riotimesonline.com/brazil-stocks-election-week-risk-2026/
 - 巴西 Copom 降息至 14.00% 報導(未讀央行公告): https://www.mnimarkets.com/articles/mni-bcb-review-aug-2026-sep-live-data-dependence-continues-1786011233718
+- Nick 美股咖啡館〈一年完美腰斬：SOFI真的那麼拉嗎？暴漲前奏已經響起！？〉(2026-12-20):https://www.youtube.com/watch?v=DswVRUWu2hc

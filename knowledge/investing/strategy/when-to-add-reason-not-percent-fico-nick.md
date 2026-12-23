@@ -90,6 +90,37 @@ flowchart TD
 
 **影片畫面核對**:已截取 5 個畫面(影片 [5:17]、[5:36]、[5:44]、[8:33]、[10:08] 附近)。畫面與字幕相符的部分:「FICO 有史以來第一個競爭對手出現了」、「價格少它十倍」、Rocket 新聞稿、券商 NU 買進紀錄、Lululemon 同店銷售 −9% 的投影片。
 
+## 追加:大跌時的持續投入(2026-11 兩支影片)
+
+> ⚠️ 非投資建議。作者在兩支影片中都有買進(Nvidia、QQQ、SoFi、Meta、Amazon);說明欄與片中推廣 IB 盈透證券推薦連結(點擊作者有回饋),11/20 另有 Seeking Alpha / Alpha Picks 黑五聯盟連結。
+
+### 11/06:期中選舉後的半導體重挫
+
+影片:[血流成河！一覺醒來發現人在公園：趁「真正的」大跌之前快逃？](https://www.youtube.com/watch?v=dZ4skQnxewo)(2026-11-06)。
+
+- 影片稱 Nvidia 單日約 −10%、AMD −15%,他歸因市場擔心民主黨放緩 AI;他認為長期不改,當場買 20 股 Nvidia,但聲明不是抓底([0:57](https://www.youtube.com/watch?v=dZ4skQnxewo&t=47s)–[6:27](https://www.youtube.com/watch?v=dZ4skQnxewo&t=377s))。
+- 比喻:塔斯馬尼亞鐵路,初期虧損、加稅、抗議,最後通車受益([2:17](https://www.youtube.com/watch?v=dZ4skQnxewo&t=127s)–[5:30](https://www.youtube.com/watch?v=dZ4skQnxewo&t=320s))。⚠️ 類比只說明「陣痛」,不能推出每個基建投資人都賺錢。
+- 短線交易者照自己的停損停利;擔心的人可改買 Google 或什麼都不買([6:57](https://www.youtube.com/watch?v=dZ4skQnxewo&t=407s)–[7:26](https://www.youtube.com/watch?v=dZ4skQnxewo&t=436s))。
+
+### 11/20:熊市買股
+
+影片:[我剛花了一百多萬買入四檔股票：熊市買股瘋了嗎？](https://www.youtube.com/watch?v=8TdPg5AFx4M)(2026-11-20)。
+
+- Nasdaq 自高點回落約 15% 時,他花一百多萬台幣買 40 股 QQQ 與 SoFi、Meta、Amazon([0:27](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=17s)、[13:41](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=811s))。
+- **持續性比時機重要**:他稱回測二十年,每次買在最低點與每月定期投入差距很小([5:26](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=316s)–[6:23](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=373s))。
+- **把指數當謙虛的提醒**:分一部分給大盤,因為很難贏過市場([14:08](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=838s))。
+- **子彈與收入**:不必靠投資養活自己,保留現金與賺錢能力,心態才穩;他展示的帳戶 30 萬美元中約 28 萬仍是現金([10:57](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=647s)–[11:24](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=674s))。
+- 引 Peter Lynch:因等崩盤而少賺的錢多於崩盤本身造成的損失([7:18](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=428s)–[7:44](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=454s))。
+- 前提:只用短期用不到的錢;受不了再跌就分批([9:34](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=564s)–[10:00](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=590s))。
+
+| 影片說法 | 判定 |
+|---|---|
+| 2008 年 8 月投 100 萬,到 2026 年變約 1,350 萬([8:12](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=482s)–[9:08](https://www.youtube.com/watch?v=8TdPg5AFx4M&t=538s)) | ⚠️ 未能核實。標普 500 同期推估達不到約 13 倍,可能指那斯達克 100 一類指數(推定) |
+| 最低點買入與定期定額差距很小 | 未能核實;差距取決於期間與標的 |
+| Peter Lynch 長期績效為大盤兩倍以上與該名言 | 未對原始出處 |
+
+**應用案例**:下跌前先寫好規則,例如「每月固定投指數;個股下跌且論點未變時,用現金部位的固定比例分三次加」。跌的當天只照規則做,不臨時找陰謀論解釋。
+
 ## 字幕還原
 
 字幕整體清楚。「Vantage score」= VantageScore;「Rocket Mortgage / Rocket Companies」= Rocket Companies(房貸公司);「盈透證券」= Interactive Brokers(推廣連結,未納入)。「NU」指 Nu Holdings(Nubank 母公司),字幕寫法正確。無股票需送台股查表(皆為美股)。
@@ -113,5 +144,7 @@ flowchart TD
 - (2026-11-07 增補,搜尋摘要)PayPal 8-K 管理層更替:https://www.boardroomalpha.com/sec/pypl-8-k-2026-02-03-0001193125-26-035860
 - (2026-11-07 增補,搜尋摘要)Nu / Monzo 媒體報導:https://www.axios.com/2026/09/28/nu-monzo-acquisition-talks (403,未能直接讀取)
 - (2026-11-07 增補,搜尋摘要)TransUnion 0.99 定價:https://nationalmortgageprofessional.com/news/transunion-locks-99-cent-vantagescore-pricing-through-2028 (403,未能直接讀取)
+- Nick 美股咖啡館〈血流成河！一覺醒來發現人在公園：趁「真正的」大跌之前快逃？〉(2026-11-06):https://www.youtube.com/watch?v=dZ4skQnxewo
+- Nick 美股咖啡館〈我剛花了一百多萬買入四檔股票：熊市買股瘋了嗎？〉(2026-11-20):https://www.youtube.com/watch?v=8TdPg5AFx4M
 
 > 以上數字來自二手媒體整理,**未直接讀 FICO / TransUnion 公司公告**;下單前請對照一手來源。⚠️ 非投資建議。

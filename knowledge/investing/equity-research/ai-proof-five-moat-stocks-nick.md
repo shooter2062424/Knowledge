@@ -73,6 +73,30 @@ flowchart LR
 - **情境:想買 Costco 但覺得貴。** 作者給了明確條件:P/FCF 跌到 40 倍以下才算「非常好的機會」,47 倍「難下手」。你可以改寫成自己的條件(如 P/FCF 區間),先設好再等待,避免追高。
 - **情境:看到「續約率」數字。** 先確認是人數還是金額、是美加還是全球(Costco 美加 92.3%、全球 89.8%)再比較。
 
+## 追加:作者持股 Grab 的 Q3 2026
+
+影片:[緊急更新：Nvidia股票現在怎辦？| Grab揚眉吐氣大漲：財報卻藏隱患！](https://www.youtube.com/watch?v=SNuUJYtD2L4)(2026-11-09)。
+
+> ⚠️ 非投資建議。作者**持有 Grab** 並表示續抱;說明欄與片中推廣 IB 盈透證券推薦連結(點擊作者有回饋)。該片前半是 Nvidia 事件,見 [[nick-nvidia-holder-ceo-crisis-barrons-rental-model]]。
+
+- 作者看到的亮點:營收超預期、AI 合作(訓練夥伴、Meta 代理購物履約)、金融部門首次轉正、回購([5:29](https://www.youtube.com/watch?v=SNuUJYtD2L4&t=319s)–[11:00](https://www.youtube.com/watch?v=SNuUJYtD2L4&t=650s))。
+- 挑的骨頭:營收成長落後 GMV,代表抽成率下滑。外送是補貼消費者對抗蝦皮;出行是油價高漲時補貼司機([11:57](https://www.youtube.com/watch?v=SNuUJYtD2L4&t=707s)–[14:46](https://www.youtube.com/watch?v=SNuUJYtD2L4&t=876s)),油價回落後可望收回。
+- 放款快速成長,需看壞帳:NPL 穩定、準備金覆蓋充足([9:10](https://www.youtube.com/watch?v=SNuUJYtD2L4&t=540s)–[10:07](https://www.youtube.com/watch?v=SNuUJYtD2L4&t=597s))。
+- 估值:GAAP 本益比約 26 倍、指引營收年增約 30%,他認為不貴([18:02](https://www.youtube.com/watch?v=SNuUJYtD2L4&t=1072s)–[18:59](https://www.youtube.com/watch?v=SNuUJYtD2L4&t=1129s))。
+
+| 影片說法 | 判定 | Grab Q3 2026 新聞稿 |
+|---|---|---|
+| 外送 GMV +24%、營收 +22%(固定匯率) | ✅ | 相符 |
+| 出行 GMV +17%、營收 +12% | ✅ | 相符 |
+| 金融部門首次轉正 | ✅(二手摘要) | 搜尋摘要:調整後 EBITDA 1,200 萬美元 |
+| 放款餘額由 0.6 增至 27 億 | ⚠️ 需修正 | 27 億、年增 200%(即去年約 9 億);不含 Superbank 為 +115% |
+| NPL 2.6%、準備 6.5%、覆蓋約 2.4 倍 | ✅ | 相符 |
+| 9、10 月回購 4 億美元 | ✅ | 另有 5 億額度 |
+| 出行夥伴補貼 4.8% 升至 5.6% | 未能核實 | 新聞稿文字只給整體 On-Demand 補貼占 GMV 10.7%(年增 64 基點) |
+| 2028 年目標、本益比 26 倍 | 未能核實 | 本次未讀投資人日資料 |
+
+**應用案例**:平台公司「GMV 長得比營收快」時,把差額歸到消費者補貼或夥伴補貼,再問哪一項是油價這類可逆因素。
+
 ## 附錄:查證紀錄
 
 ### 五家公司對照與核實表
@@ -130,5 +154,7 @@ flowchart LR
 - Hermès 2026 上半年:https://www.mfn.se/one/a/hermes/hermes-international-2026-half-year-results-be9f20c4 ;https://pulse2.com/hermes-h1-2026-revenue-reaches-e8-2-billion-as-operating-margin-holds-at-41/
 - Cheesecake Factory Q3 2026 8-K:https://www.sec.gov/Archives/edgar/data/0000887596/000110465926119176/tm2628239d1_ex99-1.htm ;https://stockstory.org/us/stocks/nasdaq/cake/news/earnings/the-cheesecake-factorys-nasdaqcake-q3-2026-sales-top-estimates
 - Mastercard Q3 2026 10-Q:https://www.sec.gov/Archives/edgar/data/0001141391/000114139126000124/ma-20260930.htm ;https://ppc.land/mastercard-revenue-gains-14-to-9-8bn-as-services-rise-19/
+- Nick 美股咖啡館〈緊急更新：Nvidia股票現在怎辦？| Grab揚眉吐氣大漲：財報卻藏隱患！〉(2026-11-09):https://www.youtube.com/watch?v=SNuUJYtD2L4
+- Grab Q3 2026 新聞稿:https://www.grab.com/sg/press/others/grab-reports-third-quarter-2026-results-raises-full-year-guidance/
 
 > 2026-11-07 增補:Hermès 半年報、SEC 8-K 已直接讀取;Ferrari 2025 數字僅來自二手報導,毛利率與 ROE **未能核實**;⚠️ 非投資建議,數字以公司公告/SEC 為準。

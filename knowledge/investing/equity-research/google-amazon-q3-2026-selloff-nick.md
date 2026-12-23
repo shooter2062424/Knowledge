@@ -125,6 +125,30 @@ flowchart TD
 - 二手整理:https://www.xtb.com/ae-en/market-analysis/news-and-research/amazon-record-breaking-operating-margin-outshined-by-capex-growth
 
 ---
+## 6. 追加:七巨頭估值排序(2026-11-12)
+
+影片:[Nvidia完蛋後，七巨頭最新投資優先次序...第一名是「它」](https://www.youtube.com/watch?v=9tG-8r3jBGY)(2026-11-12)。
+
+> ⚠️ 非投資建議。作者持有其中多檔(含 Amazon、Google、Nvidia);片中含 Seeking Alpha / Alpha Picks 黑五聯盟連結 與 IB 推薦。影片把特斯拉換成台積電,另六家為 Nvidia、Apple、Google、Meta、Microsoft、Amazon。
+
+**方法**([0:54](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=44s)–[1:49](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=99s)):估值要放在「了解公司」之後看,同時看成長是加速還是減速、與自己十年歷史比、再橫向比。
+
+| 公司 | 作者判斷 |
+|---|---|
+| Apple | 約 38 倍、十年高檔,成長預期放緩至個位數,偏貴([7:40](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=450s)–[9:00](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=530s)) |
+| Google | GAAP 本益比約 15 倍**因投資收益失真**,看現金流約 20 倍、成長加速,大致合理偏低([9:28](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=558s)–[10:50](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=640s)) |
+| Meta | 成長減速但估值中段;現金流倍數最低,另有詐騙廣告與兒少風險([11:17](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=667s)、[19:57](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=1187s)–[20:24](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=1214s)) |
+| Microsoft | 中間偏低,預期成長小幅加速([12:37](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=747s)–[13:06](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=776s)) |
+| 台積電 | 對歷史偏貴,但約 50% 的成長可解釋([13:33](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=803s)–[14:53](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=883s)) |
+| Amazon | 本益比與現金流倍數是十年低點,作者首選([14:53](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=883s)、[19:01](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=1131s)) |
+| Nvidia | 由三年前最貴變最便宜之一,但要能接受沒有黃仁勳([17:12](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=1022s)–[18:06](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=1076s)) |
+
+- **PEG 的陷阱**([21:45](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=1295s)–[22:11](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=1321s)):非 GAAP PEG 對 Google 約 1.68,並不便宜;最低的是成長最快的 Nvidia 與台積電。
+- 他的首選是 Amazon(有自研晶片,抗 Nvidia 風險),另看好 Google([22:40](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=1350s)–[23:06](https://www.youtube.com/watch?v=9tG-8r3jBGY&t=1376s))。
+- **核實**:倍數與分析師預估均來自 Seeking Alpha 畫面,隨股價變動,**未能核實**;Nvidia 成長數字的修正見 [[nick-nvidia-holder-ceo-crisis-barrons-rental-model]]。
+
+**應用案例**:做同業比較表時固定三欄「倍數、十年分位、成長加速或減速」,並把含投資收益的 GAAP 本益比另外標註,避免把 Google 這類公司看得太便宜。
+
 ## 附:前半段的「旅居花費」(生活雜談,僅摘要)
 
 - 作者自述在墨爾本一個月含機票共約 NT$235,100(長途搭商務艙,單程近 NT$10 萬;身高 187 公分;短途搭最便宜經濟艙;住獨立 Airbnb)。
@@ -191,5 +215,6 @@ flowchart TD
 - Alphabet 第三季搜尋營收與 AI Mode 變現:https://www.relevantaudience.com/google-ads-en/alphabet-q3-2026-search-revenue-ai-mode-monetization/ ;https://tech-insider.org/google-ai-mode-lower-monetization-ads-search-63-4b-2026/
 - Alphabet 財報股價反應與雲端、資本支出:https://www.xtb.com/en/market-analysis/alphabet-disappoints-wall-street-despite-record-results-shares-plunge-over-8-and-test-300 ;https://pasqualepillitteri.it/en/news/28390/alphabet-stock-falls-12-6-ai-mode
 - Amazon 第三季:https://aiweekly.co/alerts/amazons-aws-growth-hits-39-in-q3-as-capex-guide-jolts-stock ;https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow
+- Nick 美股咖啡館〈Nvidia完蛋後，七巨頭最新投資優先次序...第一名是「它」〉(2026-11-12):https://www.youtube.com/watch?v=9tG-8r3jBGY
 
 > 說明:Alphabet 的數字來自二手媒體整理,未直接讀 SEC 8-K 與 Alphabet 新聞稿;Amazon 第三季數字已讀官方新聞稿(見 §5.2)。下單前請對照兩家 IR 官方發布。⚠️ 非投資建議。

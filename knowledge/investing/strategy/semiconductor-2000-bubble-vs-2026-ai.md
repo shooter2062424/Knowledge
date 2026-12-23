@@ -66,6 +66,7 @@ flowchart LR
 
 - [[us-stocks-rate-hike-three-stages-ai-vs-2000]] — 同主題:加息會引發美股大跌嗎?用 2000 泡沫「三階段」對照 AI 這輪革命(美投君)
 - [[taiex-elliott-wave-relay-pattern-huang-20261027]] — 同主題:颱風假躲過重挫,接下來補跌還是主跌?黃培碩用波浪結構看大盤、台積電與個股(202
+- [[lam-research-valuation-vs-asml-cycle-nick]]:設備股為何比記憶體股抗週期的看法
 
 ## 來源
 
