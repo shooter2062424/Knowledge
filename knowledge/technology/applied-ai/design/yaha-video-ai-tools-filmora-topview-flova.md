@@ -26,6 +26,7 @@
 - Filmora 16 調色:https://www.youtube.com/watch?v=5gHSazZA2OU
 - Topview 拆解三鏡頭電商廣告:https://www.youtube.com/watch?v=CV7HX6qFglc
 - Flova + Seedance 2.5 角色一致性:https://www.youtube.com/watch?v=ahb8kfsZmIk
+- MAGI-2 產品廣告(2026-12-23 增補,第 6 節,贊助):https://www.youtube.com/watch?v=bGK_iIFtqEE
 
 ## 1. Filmora 16(剪輯軟體,疑似推廣)
 
@@ -124,6 +125,53 @@ flowchart TD
 - **需修正(字幕):** Topview「40A」→ **40 OZ**(已核實,見 Topview 節)。
 - **未能核實:** Filmora 與 Flova 皆無公開原始碼可對;所有功能操作、單次扣點數、成效對比皆為影片自述。Flova 的「探照燈參考圖含麥架」截圖未能直接看到參考圖內容。Seedance 2.5 發布日與參考圖上限為第三方說法。「Identity Lock」為講者念出且畫面上為計畫標題,repo 內無此字樣。
 
+## 6. 增補:MAGI-2 一張照片做產品廣告(2026-11-27,贊助)
+
+> ⚠️ **本片由 Higgsfield 贊助**(影片 [0:56](https://www.youtube.com/watch?v=bGK_iIFtqEE&t=46s) 與說明欄明講),說明欄連結帶推廣路徑,片中並介紹黑五促銷。促銷內容不轉述。
+> 影片:[MAGI-2 實測:一張照片做出商業大片級 AI 產品廣告](https://www.youtube.com/watch?v=bGK_iIFtqEE)(12 分 41 秒;**YouTube 自動字幕**)。示範品牌是作者虛構的辣醬。
+
+### 六到七個視覺招式(與工具無關)
+
+影片逐幀拆解範例廣告([2:14](https://www.youtube.com/watch?v=bGK_iIFtqEE&t=124s)):
+
+1. 用原料堆出奇幻場景,鏡頭低空掠過。
+2. 液體繞瓶身炸成皇冠狀。
+3. 高飽和純色背景,原料繞著產品轉。
+4. 用水花、煙霧、漩渦轉場,不硬切。
+5. 一隻真人的手入鏡(拉環、擰蓋、劃火柴)。
+6. 一味一色,結尾全系列排排站。
+7. 不加人聲,只留音樂與音效。
+
+### 提示詞寫法
+
+按鏡頭編號、每鏡一個特效,並固定三句([4:22](https://www.youtube.com/watch?v=bGK_iIFtqEE&t=252s)、[9:32](https://www.youtube.com/watch?v=bGK_iIFtqEE&t=562s)):`the bottle from the reference image`、`label facing the camera, straight and readable`、`Only one bottle in the whole video`。完整四段骨架在說明欄。
+
+### 翻車點(作者自述,[8:58](https://www.youtube.com/watch?v=bGK_iIFtqEE&t=528s))
+
+- 特定食材畫錯:哈瓦那辣椒兩次變成別種辣椒。
+- 「旋轉」常只是漂浮;要求的快速搖攝多半只出模糊或淡入淡出。
+- 大 logo 穩,小字會糊或跑到別的口味;多瓶同框尤其要逐格檢查。
+- 畫面憑空多出一瓶,加上「只能有一瓶」後改善。
+
+### 帳目要怎麼看
+
+| 影片說法 | 判定 |
+|---|---|
+| MAGI-2 支援 4–30 秒、1080p、含音訊 | ✅ Higgsfield 介紹頁(另寫 25 fps、開發者為 Sand.ai) |
+| 每秒 2.5 點,15 秒 37.5 點 | ❓ 頁面只寫每秒 0.08 美元,未列點數 |
+| 盲測排行六款中第二、勝率約 60% | ✅ 但是**販售平台自家頁面**的評測(Seedance 2.5 第一:1,219 對 1,146) |
+| 4 支影片加 3 張圖只花 81 點 | ⚠️ 含 2 支免費生成;4 × 37.5 再加圖,全付費約 156 點 |
+| 整月 12 支約 487.5 點,約 7.31 美元(促銷年付)或 20.96 美元(月付) | ✅ 算術(以每月 3,000 點、45 或 129 美元計);價格未核實 |
+| UGC 創作者中位數約 175 美元 | ❌ 需修正:所引 influee 頁寫的是平均約 154 美元、其平台美國平均 90 美元,沒有中位數 |
+| 攝影師日薪 600–1,200 美元 | ❓ 所引頁面拒絕自動抓取,未能核實 |
+| 十次測試七次一次過、三次小改 | ❓ 作者自述 |
+
+「不到 30 美元對 1,100 美元以上」比的不是同一種東西:AI 版沒有真實產品質感與真人背書,作者自己也說大型發布仍該實拍([11:18](https://www.youtube.com/watch?v=bGK_iIFtqEE&t=668s))。
+
+### 應用案例:小品牌新口味的每週素材
+
+手機拍一張瓶身正直、標籤清楚的照片 → 先生一支 16:9,逐格檢查標籤小字與瓶數 → 提示詞不動改 9:16 → 其他口味先出靜態圖確認醬色,再做全系列同框([6:42](https://www.youtube.com/watch?v=bGK_iIFtqEE&t=392s))。食品廣告若把原料種類畫錯,上架前必須換掉。
+
 ## 相關筆記
 
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 本地跑 AI 影片生成的實測
@@ -140,6 +188,9 @@ flowchart TD
 - YAHA学堂〈Filmora 16 调色根本不用动脑?…〉2026-10-23:https://www.youtube.com/watch?v=5gHSazZA2OU
 - YAHA学堂〈我让AI Agent做视频,它居然拒绝直接生成?实测Topview拆解3镜头电商广告〉2026-09-17(含聯盟連結):https://www.youtube.com/watch?v=CV7HX6qFglc
 - YAHA学堂〈AI视频角色一致性总是崩?Flova+Seedance 2.5…〉2026-08-26(贊助):https://www.youtube.com/watch?v=ahb8kfsZmIk
+- YAHA学堂〈MAGI-2 實測:一張照片做出商業大片級 AI 產品廣告〉2026-11-27(贊助):https://www.youtube.com/watch?v=bGK_iIFtqEE
+- Higgsfield MAGI-2 介紹頁:https://higgsfield.ai/magi-2-intro
+- influee,UGC 價格:https://influee.co/blog/ugc-price
 - topviewai/plugins:https://github.com/topviewai/plugins
 - Kapwing,〈Is Seedance 2.5 Actually Better Than 2.0? Here's What I Found〉:https://www.kapwing.com/resources/is-seedance-2-5-actually-better-than-2-0-heres-what-i-found/
 - barchart,〈Seedance 2.5 released…〉:https://www.barchart.com/story/news/2563727/seedance-2-5-released-next-level-multi-shot-ai-video-generation-with-enhanced-consistency(頁面抓取為空,僅作發布消息來源)

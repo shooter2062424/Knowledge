@@ -142,6 +142,7 @@ flowchart LR
 - [[gemini-4-neon-harness-swe-sweep-12-8-vs-39-why-qq]] — Neon 模型與 harness 差異
 - [[gemini-4-argon-release-benchmarks-pricing]] — Gemini 4 系列定價脈絡
 - [[claude-code-team-code-review-seven-layers]] — 多層檢查,單一閘門不夠
+- [[antigravity-cli-agy-hooks-plugins-headless-yaha]] — agy 的 Hook 改寫、無頭管線、外掛匯入與 Sidecar
 
 ## 來源
 

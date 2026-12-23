@@ -102,6 +102,54 @@ flowchart TD
 | 寒窄入 | 疑為「含載入」(含載入約 103 秒);說明欄文字為準 |
 | 第一針 | 第一幀 |
 
+## 增補:同一批單元拿來架私有 LLM 介面(YAHA學堂,2026-12-06)
+
+> 影片:[別讓 Google AI 會員白送的顯卡過期!官方 Colab CLI 零本地跑 Gemma 4 26B 大模型實測](https://www.youtube.com/watch?v=5TZtmpzfixU)(YAHA學堂,10 分 2 秒;**YouTube 自動字幕**,有機器翻譯痕跡;說明欄未見贊助或聯盟連結)。
+> 我另讀了 Colab CLI 原始碼(commit `8ba63ff`)、Colab FAQ、Ollama 模型頁與 FAQ、Gemma 4 26B 模型卡。**速度與扣點數字是作者實測,我沒有複現。**
+
+### 流程
+
+```mermaid
+flowchart LR
+    A["colab new --gpu L4"] --> B["colab exec 送腳本<br/>加 --timeout 0"]
+    B --> C["雲端裝 Ollama<br/>下載 gemma4:26b"]
+    C --> D["cloudflared 臨時隧道<br/>OpenAI 相容網址"]
+    D --> E["colab log 匯出<br/>colab stop"]
+```
+
+- 影片的卡表([2:41](https://www.youtube.com/watch?v=5TZtmpzfixU&t=151s)):T4 約 15GB、每小時 1.32 單元;L4 22.5GB、每小時 2.73 單元。
+- 安裝 Ollama 31 秒、下載模型約 2 分鐘,模型與推理都在雲端,本機不存任何檔案([3:39](https://www.youtube.com/watch?v=5TZtmpzfixU&t=209s))。
+- 熱啟動約每秒 74 token,峰值 87.9([5:28](https://www.youtube.com/watch?v=5TZtmpzfixU&t=318s))。
+- 26B 在 L4 上比 12B 在 T4 上快 2.18 倍,每 1k token 0.0103 對 0.0108 單元([6:36](https://www.youtube.com/watch?v=5TZtmpzfixU&t=386s))。整輪示範扣不到 1 單元(997.79 → 996.88,[7:33](https://www.youtube.com/watch?v=5TZtmpzfixU&t=443s))。
+
+### 四個坑
+
+1. 作者在 L4 與 T4 上 `colab ssh` 都回 403,改用 `colab exec`([7:55](https://www.youtube.com/watch?v=5TZtmpzfixU&t=465s))。CHANGELOG 顯示 `colab ssh` 近期改動很多,這可能是一時的狀況。
+2. 經 Cloudflare Tunnel 轉 Ollama 要加 `--http-host-header="localhost:11434"`,否則 403([8:28](https://www.youtube.com/watch?v=5TZtmpzfixU&t=498s));Ollama 官方 FAQ 就是這樣寫。
+3. CLI 不支援原生 Windows,要用 WSL2([9:07](https://www.youtube.com/watch?v=5TZtmpzfixU&t=537s))。
+4. `colab exec` 預設 30 秒沒有輸出就失敗,長任務加 `--timeout 0`;閒置照樣扣單元,跑完 `colab stop`([9:12](https://www.youtube.com/watch?v=5TZtmpzfixU&t=542s))。
+
+搶卡指令(說明欄,環境變數名稱已在原始碼確認):`COLAB_CLI_ASSIGN_RETRIES=0 COLAB_CLI_REQUEST_TIMEOUT=90 colab new -s llm --gpu L4`(預設重試 3 次)。
+
+### 影片沒講的兩個風險
+
+- ⚠️ **使用條款**:Colab FAQ 列出所有受管執行階段都禁止「與互動運算無關的檔案代管、媒體服務或其他網頁服務」與「connecting to remote proxies」。把 Colab 當對外的模型 API 伺服器有被判違規或中斷的可能,別當正式服務用。
+- ⚠️ **網址沒有驗證**:臨時隧道網址任何人拿到都能呼叫,燒的是你的單元。不要貼出去,不要送敏感資料,用完就停。
+
+### 核實
+
+| 說法 | 判定 |
+|---|---|
+| Gemma 4 26B 是 MoE,每次只啟用約 4B | ✅ 模型卡:26B A4B,啟用 3.8B,Apache 2.0。自動字幕把它寫成「Mixtral 8x7B」,是字幕錯誤 |
+| 26B 約 18GB、22.5GB 卡放得下,15GB 的 T4 放不下 | ✅ Ollama 標示 `gemma4:26b` 16–19GB |
+| Plus 50、Pro 200、Ultra 5x 1,000、Ultra 20x 2,000 單元 | ✅ 與上文方案頁一致 |
+| 每批約 90 天過期、家庭成員與試用不含 | ❓ 未能核實(FAQ 未寫效期) |
+| `colab skill` 輸出給 AI 助理的手冊、`--env` 傳參數 | ✅ 原始碼 |
+
+### 應用案例:臨時跑一批不敏感的批次
+
+有 200 單元快過期、要替幾百段公開文字做摘要:開 L4,腳本直接在虛擬機內讀檔呼叫本機 Ollama,結果寫回檔案下載,**不開對外隧道**,也就避開上面兩個風險;跑完 `colab log` 匯出紀錄、`colab stop`。
+
 ## 相關筆記
 
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]]:另一條本地跑影片生成的路線(Mac mini)
@@ -112,6 +160,8 @@ flowchart TD
 
 ## 來源
 
+- YAHA學堂〈別讓 Google AI 會員白送的顯卡過期!〉2026-12-06:https://www.youtube.com/watch?v=5TZtmpzfixU(YouTube 自動字幕)
+- [Gemma 4 26B A4B 模型卡](https://huggingface.co/google/gemma-4-26B-A4B-it)、[Ollama gemma4](https://ollama.com/library/gemma4/tags)、[Ollama FAQ](https://docs.ollama.com/faq)
 - 影片:[https://youtu.be/wVjCUuNQBuU](https://youtu.be/wVjCUuNQBuU)(見新科技,2026-12-06;無字幕,逐字稿以 CPU 版 Whisper 轉錄,非官方字幕;說明欄含完整文字稿)
 - [googlecolab/google-colab-cli(GitHub)](https://github.com/googlecolab/google-colab-cli)(讀 README:Linux/macOS、指令、GPU 清單)
 - [Google AI 方案頁](https://one.google.com/about/google-ai-plans/)(各方案 Colab 單元與 Flow 點數)

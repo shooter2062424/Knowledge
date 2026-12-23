@@ -224,6 +224,7 @@ def phase(name); def log(*values)
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]] — Swarm 的四種組織方式與長跑工程手段(隔離、oracle、斷點、免 token 等待)
 - [[agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq]] — 另一種去中心化 board 設計(Gitea + Mattermost + Shared Context),無中央調度
 - [[antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele]] — 從需求到上線的全流程,以及 Hook fail-open 與 Remote 預設權限
+- [[antigravity-cli-agy-hooks-plugins-headless-yaha]] — agy 的 Hook 改寫、無頭管線、外掛匯入與 Sidecar
 
 ## 來源
 
