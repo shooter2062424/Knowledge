@@ -149,10 +149,72 @@ KV cache 大小約 ≈ `2(K 與 V)× 層數 × KV 頭數 × 每頭維度 × 序�
 
 ---
 
+## 8. 增補:DeepInfer,模型廠自家的推理引擎(2026-12-23,轩辕的编程宇宙 + 原始碼)
+
+> 影片:[DeepSeek最新开源的DeepInfer是什么？能撬动CUDA生态吗？](https://www.youtube.com/watch?v=Md1jYMKzGRw)(轩辕的编程宇宙,2026-12-03,10:04;無字幕,**Whisper 轉錄、非官方字幕**)。⚠️ 說明欄推作者自家動畫製作網站(svganimate.ai),屬自我推廣。
+> 我 clone 讀了 `deepseek-ai/DeepInfer` 的 README、`doc/inference_deployment_qa.md` 與目錄結構(未執行、未跑基準)。
+
+### 8.1 先把時間線講正確
+
+⚠️ **需修正**:影片開頭說「昨天 DeepSeek 開源上新,推出基於昇騰的 DeepInfer」。依 GitHub 紀錄,**DeepInfer 在 2026-10-20 首次提交,第一版 README 就已列出昇騰 950**;12 月初附近的新東西是昇騰 950DT 的效能更新(README News 標 11-28,12-01 有一次大更新提交),加上昇騰的基準圖。vLLM 官方部落格 10-23 就已拿它對照。
+
+### 8.2 影片的入門講解([0:21 起](https://www.youtube.com/watch?v=Md1jYMKzGRw&t=11s))
+
+模型檔只是一堆數字;推理引擎是把它變成線上服務的那套系統。影片舉三個難題,正好對到本篇前面幾節:
+
+| 難題 | 解法 | 影片時間 |
+|---|---|---|
+| GPU 常在等資料 | 批次、**連續批次**(誰生成完誰下車) | [2:15](https://www.youtube.com/watch?v=Md1jYMKzGRw&t=125s) |
+| 顯存不夠、回答長度無法預知 | **PagedAttention**(見 §3) | [2:40](https://www.youtube.com/watch?v=Md1jYMKzGRw&t=150s) |
+| 模型一張卡裝不下 | MoE 的**專家並行**(EP) | [3:00](https://www.youtube.com/watch?v=Md1jYMKzGRw&t=170s) |
+
+比喻:開源模型是菜譜,推理引擎是後廚的火候與流水線([4:13](https://www.youtube.com/watch?v=Md1jYMKzGRw&t=243s))。
+
+### 8.3 repo 實際是什麼
+
+| 項目 | 內容(README / Q&A) |
+|---|---|
+| 定位 | DeepSeek 線上服務用的推理框架;本次開源的是**離線推理**與核心功能 |
+| 支援模型 | 只有 **DeepSeek-V4.1-Flash** |
+| 硬體 | NVIDIA **SM100**(B200 / GB200 一代)、**昇騰 950**(aarch64 主機) |
+| 功能 | FlashMLA / DeepGEMM / DeepEP 等核心、EP 與 EPLB、DSpark 推測解碼、SWA 有界重放、非同步排程、確定性取樣、結構化輸出 |
+| **沒有開源** | KV cache 系統、EPD(視覺、prefill、decode)分離、多副本負載均衡 |
+| 血統 | 主要建立在 vLLM 上,參考 SGLang 與 TensorRT-LLM(影片 [4:43](https://www.youtube.com/watch?v=Md1jYMKzGRw&t=273s) 說法正確) |
+
+原始碼的實際樣子:`deepinfer/model_executor/layers/tilelang_ops/` 底下分 `cuda/` 與 `asc/` 兩套同名的 [[deepseek-v4-engineering|TileLang]] 核心,這就是影片說的「兩條硬體路線各寫一套底層算子」([7:49](https://www.youtube.com/watch?v=Md1jYMKzGRw&t=459s))。
+
+Q&A 給的生產架構很值得讀:prefill 用小 EP(2–8),decode 用 EP64–128 的 Wide-EP;KV cache 存在專用的 3FS 叢集(約 100 PiB,agent 流量 TTL 3 天),不放本機記憶體,讓任何 prefill 機器都能命中任意前綴。
+
+### 8.4 數字與影片說法核對
+
+| 影片說法 | 判定 | 依據 |
+|---|---|---|
+| 某競品欄位 = SM100 = B200 / GB200 系列 | ⚠️ 部分核實 | README 支援清單有 SM100;**影片展示的那張圖我沒看到原圖** |
+| SemiAnalysis 比較各引擎的每卡每小時收益,DeepInfer 較高;DeepSeek 按 80% 負載、對方按 60% | ❓ 未能核實 | 找不到該推文原文 |
+| 950DT:144 GB 自研 HBM、4 TB/s、FP8 約 1 PFLOPS | ✅ | 華為 2025-09 全聯接大會徐直軍演講:144 GB、4 TB/s、FP8 1 PFLOPS、FP4 2 PFLOPS(規格值) |
+| 華為用超節點以數量補單卡差距 | ✅ 方向正確 | 本篇未另查超節點規格 |
+| 只支援自家模型、關鍵部署元件沒開源、訓練仍難離開 NVIDIA | ✅ / ✅ / 作者判斷 | 前兩項見 README |
+
+**影片沒講的數字**:Q&A 寫單叢集每天服務 155 兆 token,**離峰價下每加速卡每小時營收** 950DT 超節點(PC16 UBL128)17.6 美元、SM100 47.5 美元。這是**按牌價算的營收,不是利潤**,且兩邊部署型態不同,不能直接當單卡效能比;但它顯示昇騰目前的每卡產出大約是 SM100 的三分之一多一點。
+
+對照:vLLM 官方部落格(10-23)稱在 GB200 上,vLLM 的 decode 吞吐落在 DeepInfer 公布值的 6% 以內(vLLM 自測)。所以「DeepInfer 比通用引擎賺得多」這類結論,要看比的是哪個版本、哪一天。
+
+### 8.5 應用案例
+
+- **要部署 V4.1 Flash**:沒有自研 KV cache 與 PD 分離能力的團隊,先用 vLLM 或 SGLang;DeepInfer 適合拿來讀 kernel 組合與排程設計,或做離線批次推理。
+- **想把模型移到昇騰**:對照 `cuda/` 與 `asc/` 兩套同名檔案,看哪些核心需要重寫,比從文件摸索快。注意它只是 V4.1 這種架構的範例。
+- **估自架成本**:用自己的負載率重算營收,不要直接引 17.6 / 47.5 美元;那是 DeepSeek 的流量型態與快取命中率下的數字。
+
+**Whisper 校正**:「生腾」→ 昇騰;「Deepsec」→ DeepSeek;「Deep-Infra」→ DeepInfer;「SG-LUN / SGLAM」→ SGLang;「Paget Attention」→ PagedAttention;「Profile」→ prefill;「领取互联」→ 靈衢互聯(**推定**,華為互聯協定名);「推力引擎」→ 推理引擎。
+
+---
+
 ## 相關筆記
 
 - [[vllm-explained-pagedattention-chunked-prefill-parallelism-caleb]] — 同頻道續集:vLLM 內部(PagedAttention、chunked prefill、多卡切分),對回論文與原始碼
 - [[inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia]] — 推理為何比訓練重要:解碼頻寬上限、批次、前綴快取實測與供應商差異(YC Paper Club 核實)
+- [[deepseek-v4-engineering]] — DeepInfer 用的 FlashMLA、DeepGEMM、TileLang 與昇騰雙後端
+- [[mflashkv-kv-cache-on-ssd-sparse-attention-xuanyuan]] — KV cache 放 SSD 的另一條路(MiniMax)
 - [[tinyml-efficient-ai-mit-6-5940-course-map]] — TinyML 與 MIT 6.5940:把量化、剪枝推到只有幾百 KB 記憶體的 MCU
 - [[issue-121]] — 同主題:第 121 期:DeepSeek 推理加速、Google 設計記憶規範、AI 投
 - [[issue-128]] — 同主題:第 128 期:圖片生成 Three.js 3D 模型、Omarchy、Mac 
@@ -165,4 +227,7 @@ KV cache 大小約 ≈ `2(K 與 V)× 層數 × KV 頭數 × 每頭維度 × 序�
 - 論文:[Efficient Memory Management for Large Language Model Serving with PagedAttention(vLLM, SOSP 2023)](https://arxiv.org/abs/2309.06180)
 - 論文:[SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
 - 專案:[llama.cpp](https://github.com/ggml-org/llama.cpp)、[vLLM](https://github.com/vllm-project/vllm)、[SGLang](https://github.com/sgl-project/sglang)、[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)
+- 影片:[DeepSeek最新开源的DeepInfer是什么？能撬动CUDA生态吗？](https://www.youtube.com/watch?v=Md1jYMKzGRw)(轩辕的编程宇宙,2026-12-03,Whisper 轉錄)
+- [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) 與 [部署 Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)
+- [華為:徐直軍 2025 全聯接大會演講](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)、[vLLM:Serving DeepSeek-V4.1-Flash at Scale](https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep)
 - 比較文章:[Spheron — vLLM vs SGLang 2026](https://www.spheron.network/blog/vllm-vs-sglang-2026/)

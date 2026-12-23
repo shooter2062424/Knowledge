@@ -145,6 +145,48 @@ done
 - **看到「X 天內全部作廢」類消息**:去讀 CA 官方公告原文(本例影片的「90 天」在原文是「3/15 以前」),日期差 12 天就可能決定換證排程。
 - **對外溝通**:分開說「官方已證實(時間表、日期)」與「社群推測(哪條曲線被打)」,避免把 Valsorda 的推測說成事實。
 
+## 5. 2026-12-23 增補:從凱撒密碼到這次風波的入門版(轩辕的编程宇宙)
+
+> 影片:[密码学到底出什么事儿了？AI真的攻破加密算法了吗？](https://www.youtube.com/watch?v=ApTT9Eg2nlY)(2026-12-06,11:14;無字幕,**Whisper 轉錄、非官方字幕**)。⚠️ 說明欄推作者自家動畫製作網站(svganimate.ai)與「同款風格復刻工具」,屬自我推廣。⚠️ 非投資建議(片中提到比特幣與量子概念股漲跌)。
+
+事件本身前面四節已核實,這支的價值是**給非密碼學背景的人一條完整的理解路徑**:
+
+| 主題 | 白話講法 | 時間 |
+|---|---|---|
+| 對稱加密 | 凱撒密碼到 AES:加解密同一把鑰匙,難題是鑰匙怎麼交給對方 | [0:26](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=16s)–[1:12](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=62s) |
+| 非對稱加密 | 公開發掛鎖(公鑰),只有自己有鑰匙(私鑰) | [1:18](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=68s) |
+| RSA | 61 × 53 = 3233 容易,由 3233 拆回去難;實際用的質數各三百多位 | [1:55](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=105s) |
+| 橢圓曲線 | 從起點 G 跳 K 次到 P,知道 G 和 P 難反推 K;256 位元約等於 RSA 3072 位元 | [3:07](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=177s) |
+| Shor 演算法 | 兩種難題都藏著週期規律,量子電腦擅長找週期 | [3:59](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=229s) |
+| 先存後解 | 今天解不開的密文先囤起來,需長期保密的資料有實際風險 | [4:50](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=280s) |
+| 格密碼 | 幾百維、故意扭歪的點陣裡找最近點,再加噪聲 | [5:21](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=311s) |
+
+```mermaid
+flowchart LR
+    A["對稱加密 AES"] -->|"鑰匙怎麼傳"| B["非對稱:RSA 與橢圓曲線"]
+    B -->|"量子電腦 Shor"| C["後量子密碼:格"]
+```
+
+### 逐項核對本支新增的說法
+
+| 說法 | 時間 | 判定 |
+|---|---|---|
+| 破解用的量子位元最新理論估算是 10 萬量級 | [4:44](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=274s) | ✅ 但要加條件:Iceberg Quantum〈Pinnacle Architecture〉([arXiv 2602.11457](https://arxiv.org/abs/2602.11457),讀摘要)稱 RSA-2048 可用**不到 10 萬個實體量子位元**,前提是錯誤率 10⁻³、碼週期 1 µs、反應時間 10 µs,並用 QLDPC 碼;是理論架構,硬體還做不到 |
+| NSA 要清查的全是橢圓曲線,RSA 只要金鑰夠長仍在過渡方案裡 | [6:50](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=400s) | ⚠️ 部分核實:二手整理稱清查 P-384 / P-521 以外的橢圓曲線,根憑證以 RSA 3072 或 P-384 為基準(見 4.4);**NSA 原文仍未讀** |
+| 12/3 沉睡 17 年的比特幣地址被啟動,市場恐慌 | [8:00](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=470s) | ⚠️ 事件屬實、解讀要小心(見下) |
+| 量子概念股大漲 | [8:16](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=486s) | ❓ 未查行情 |
+| 「AI 公司可能有炒作成分」 | [8:57](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=527s) | 作者個人判斷;聲明方法不公開,外界無法驗證也無法否定 |
+
+**比特幣地址那件事**:[Cryptonomist 12/8 整理 Galaxy 與 Kairos 的鏈上分析](https://en.cryptonomist.ch/2026/12/08/dormant-bitcoin-movement/):一個早期礦工相關錢包自 12/2 起移出約 15,400 BTC;Kairos 追蹤到 12/3 起 43,079 BTC 的休眠幣移動,只有 9.7% 進交易所,分析者認為是**把舊式 P2PK 地址(公鑰裸露)搬到 SegWit / 多簽**的保管升級,**沒有任何密碼被破解的證據**。影片用「被啟動」帶出「是不是被破解了」的疑問,讀者要知道移動比特幣本來就可能是持有人自己的操作。
+
+### 增補的應用案例:跟家人解釋「我的錢包還安全嗎」
+
+用三句話:①這次聲明沒有說哪個演算法被打穿,也沒有證據有人拿到私鑰;②公鑰已經公開在鏈上的舊地址,在未來量子電腦出現時風險較高,把資產換到新型地址是合理的預防(照官方錢包的流程做,不要點來路不明的「遷移工具」連結);③任何要你輸入助記詞「升級抗量子」的訊息都是詐騙。
+
+**Whisper 校正**:「轩源」= 軒轅(作者);「蘿三位」→ 挪三位;「Peter Shaw」→ Peter Shor;「火源曲線」→ 橢圓曲線;「隔密碼」→ 格密碼;「泥山對樹」→ 離散對數;「後量子」的 PQC 第一批標準 2024 年發布([5:08](https://www.youtube.com/watch?v=ApTT9Eg2nlY&t=298s),即 FIPS 203–205)。
+
+---
+
 ## 應用案例
 
 ### 案例 1|盤點自家系統用了哪些公鑰演算法
@@ -169,6 +211,7 @@ done
 - 第 4 節影片:[AI还没破解密码,Google和Cloudflare为什么急着换锁?(Why QQ,2026-12,Whisper 轉錄)](https://www.youtube.com/watch?v=xUqhgG2zflE)、[AI is coming after RSA, ECC, PQC..?(Caleb Writes Code,2026-12,自動英文字幕)](https://www.youtube.com/watch?v=rUmQxcWlpBk)
 - 第 4 節一手與內文來源:[Cloudflare:Project Quantum Leap](https://blog.cloudflare.com/project-quantum-leap/)(讀內文)、[Google Trust Services:December 2026 Issuing CA Defaults](https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults)(讀內文)、[Help Net Security:Chrome 2027 年 3 月憑證變更](https://helpnetsecurity.com/2026/12/04/google-chrome-ca-trust-changes)(讀內文)、[CSO Online:NSA urges immediate post-quantum shift](https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html)(讀內文,含 Valsorda 解讀)
 - 第 4 節未讀原文:NSA/CISA/ONCD 聯合聲明與 NSA 公告、Reuters 12/6 報導(僅見多家轉述,如 [The Next Web](https://thenextweb.com/news/nsa-ai-cryptography-security-clearances-reuters))、Valsorda 部落格、Chrome Root Program 原始公告
+- 第 5 節:[密码学到底出什么事儿了？AI真的攻破加密算法了吗？(轩辕的编程宇宙,2026-12-06,Whisper 轉錄)](https://www.youtube.com/watch?v=ApTT9Eg2nlY)、[Pinnacle Architecture(arXiv 2602.11457,讀摘要)](https://arxiv.org/abs/2602.11457)、[Cryptonomist:休眠比特幣移動](https://en.cryptonomist.ch/2026/12/08/dormant-bitcoin-movement/)
 - 影片:[https://youtu.be/VCFqlgm5kZQ](https://youtu.be/VCFqlgm5kZQ)(Why QQ,2026-12-02,官方 zh-Hans 字幕;說明欄附 `anthropics/formal-math/tree/main/lattices`)
 - 對照新聞:橘鴉 Juya 早報 `-Ikh1jXZz-s`(2026-12-06),說明欄列出該聯合聲明的 Anthropic 與 OpenAI 官方連結
 - [Anthropic:Joint statement from Anthropic and OpenAI on recent advances in cryptography(2026-12-05)](https://anthropic.com/news/joint-statement-cryptography)

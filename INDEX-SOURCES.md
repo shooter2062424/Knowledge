@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**746 個 YouTube video id**、**306 個 arXiv 編號**,涵蓋 **538 篇**筆記。
+> 統計:**750 個 YouTube video id**、**307 個 arXiv 編號**,涵蓋 **539 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(746 部,依 video id 排序)
+## YouTube(750 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -172,9 +172,11 @@ grep -rlF --include=*.md -- "<id>" .
 | `amRPTgPhkaM` | 代碼驅動的 AI 繪圖:讓模型直接寫 SVG、HTML、Blender 腳本,與圖像模型怎麼分工(Why QQ × Simon Willison) | [knowledge/technology/applied-ai/design/code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq.md](./knowledge/technology/applied-ai/design/code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq.md) |
 | `Ane0wdhb4wo` | Looped Transformer:把同一組層重複跑,真的省顯存也更會推理嗎?從 Universal Transformer 到中間層循環(Caleb Writes Code) | [knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md](./knowledge/technology/llm-internals/architecture/looped-transformers-universal-transformer-latent-reasoning-caleb.md) |
 | `aPprnmM1f7g` | 黃仁勳 12/3 參議院聽證會:一顆輝達晶片賣出後的四站,與 Megaspeed、走私、租算力新規(Why QQ × Agent 煉金術士,核實版) | [knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md](./knowledge/technology/ai-industry/jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist.md) |
+| `ApTT9Eg2nlY` | AI 開始破解加密了嗎?Anthropic 格密碼論文與 Anthropic×OpenAI 聯合聲明是兩件事(Why QQ、橘鴉) | [knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
 | `aR97E7aKEgg` | Matt Pocock 的 AI 開發 skills 全拆解:最紅的 skill 只有五行字,強在哪? | [knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md](./knowledge/technology/ai-agents/applications/matt-pocock-skills-teardown.md) |
 | `aR97E7aKEgg` | 多數人該用「一個 Agent + Skills」:多 Agent 的三個痛點、三種值得拆的情況,與 Skill 的四個維護問題(Gary Chen) | [knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md](./knowledge/technology/ai-agents/foundations/single-agent-plus-skills-vs-multi-agent-gary-chen.md) |
 | `atqcAb7MFAM` | 給非技術人員的 Git / GitHub:Vibe Coding 必學的基礎技能 | [knowledge/technology/ai-productivity/git-github-for-vibe-coders.md](./knowledge/technology/ai-productivity/git-github-for-vibe-coders.md) |
+| `ATwBqOV5CyY` | Blender + Three.js 三種玩法:GLB 管線、AI + Blender MCP、AI 直接寫 Three.js(愛文芒果 / oceanads_dev) | [knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md](./knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md) |
 | `auolAJmicpg` | 一萬個 agent 破解千禧年難題:Navier-Stokes、抄襲指控,與「誰該被署名」 | [knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md](./knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md) |
 | `aYfZN8t6AQs` | Mem0 記憶架構拆解:三個儲存、抽取管線,與那個「加起來再除以 2.5」的混合排序 | [knowledge/technology/ai-agents/memory-retrieval/mem0-memory-architecture-teardown.md](./knowledge/technology/ai-agents/memory-retrieval/mem0-memory-architecture-teardown.md) |
 | `aZ4ISFax7z8` | AI 早報週報(2026-11-05 至 11-10):Gemini Omni 1.2 Flash、GPT-6 Cyber、METR 的 2 倍加速、Claude Dreams、OpenAI Control Room、TPU 8tx(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
@@ -389,6 +391,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `jiG3V1WuhM8` | 碼上 AI 日報 2026-12-09:Claude 禁止研究破解加密、5 小時找到矮行星候選、高德納被 AI 勘誤淹沒、NemesIIS 漏洞(Mia + 一手來源核實) | [knowledge/technology/ai-industry/mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis.md](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis.md) |
 | `jJ5WAKs0eGE` | Make 與 n8n 還值得學嗎:當維護的人從你換成 Agent,視覺化就從資產變成阻礙 | [knowledge/technology/ai-productivity/lowcode-automation-vs-agent-first.md](./knowledge/technology/ai-productivity/lowcode-automation-vs-agent-first.md) |
 | `jLeYfSBXG_E` | DeepSeek「Super Agent」是什麼:從 ReAct 單會話,到 Router / Walker 的五個模組 | [knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md](./knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md) |
+| `jlzn0KLOFik` | MFlashKV:把 KV cache 放到 SSD 上,推理速度還能接近全放顯存(MiniMax,模型與儲存協同設計) | [knowledge/technology/llm-internals/inference/mflashkv-kv-cache-on-ssd-sparse-attention-xuanyuan.md](./knowledge/technology/llm-internals/inference/mflashkv-kv-cache-on-ssd-sparse-attention-xuanyuan.md) |
 | `jmJz4viiTHU` | 12/16 盤中破底、尾盤大漲:黃培碩的「B 波假跌破、C 波啟動」解盤(2026-12-16) | [knowledge/investing/technical-analysis/taiex-wave-b-false-breakdown-c-wave-start-huang-20261216.md](./knowledge/investing/technical-analysis/taiex-wave-b-false-breakdown-c-wave-start-huang-20261216.md) |
 | `jNOQ4yQRn3M` | 進化波浪理論:一套可照做的波浪分析方式(黃培碩「進化波浪實戰教學」全 8 集整理) | [knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
 | `JNVK-fd2pH4` | AI 名詞地圖:從 Token 到 Agent Skills——三種分層框架對照(八概念演進鏈 / 四層技術全景 / 職場四層選型) | [knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md](./knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md) |
@@ -439,6 +442,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `mBePcvqLX88` | Graph Engineering 八分鐘講清楚:從 1736 年的柯尼斯堡七橋,到 108 個 agent 的 DAG | [knowledge/technology/ai-agents/foundations/graph-engineering-explained-euler-to-agents.md](./knowledge/technology/ai-agents/foundations/graph-engineering-explained-euler-to-agents.md) |
 | `MckZDhetbVo` | 人人都會用 AI 之後比什麼:Anthropic agent 團隊報告與 DeepMind《Organizing Intelligence》 | [knowledge/technology/ai-productivity/managing-agent-teams-anthropic-scaling-report-deepmind-organizing-intelligence-ez-encoder.md](./knowledge/technology/ai-productivity/managing-agent-teams-anthropic-scaling-report-deepmind-organizing-intelligence-ez-encoder.md) |
 | `mcTAHffEkIw` | 存儲還能漲嗎?用 1995、2018 兩輪暴漲對照 AI 這一輪的記憶體週期 | [knowledge/investing/equity-research/memory-cycle-history-1995-2018-vs-ai.md](./knowledge/investing/equity-research/memory-cycle-history-1995-2018-vs-ai.md) |
+| `Md1jYMKzGRw` | 推論引擎為什麼有這麼多?llama.cpp、vLLM、SGLang、TensorRT-LLM 各自在解哪個問題 | [knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md](./knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md) |
 | `MdZWB8eC83Q` | Bitter Lesson:模型變強後,你的舊 prompt 正在拖垮新模型 | [knowledge/technology/ai-agents/foundations/bitter-lesson-cut-old-patterns.md](./knowledge/technology/ai-agents/foundations/bitter-lesson-cut-old-patterns.md) |
 | `mF18A47sLkg` | AI 原生 SDLC 怎麼落地:程式碼變快之後,真正塞住的是驗證與評審 | [knowledge/technology/software-engineering/ai-native-sdlc-landing-checklist.md](./knowledge/technology/software-engineering/ai-native-sdlc-landing-checklist.md) |
 | `mHNKuH-9OxU` | 推理比訓練重要 12 倍?輸出為何比輸入貴、拼車(批次)、KV Cache 與「同一模型換家店就變笨」(Mia 码上 AI × YC Paper Club,核實版) | [knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md](./knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md) |
@@ -777,7 +781,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(306 篇,依編號排序)
+## arXiv(307 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -987,6 +991,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2601.02778` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2602.00180` | Spec-to-Code 現況(2026):Spec Kit、Kiro、OpenSpec、BMAD 與大型專案的穩定做法 | [knowledge/technology/code-dev/spec-code-flow/spec-driven-development-landscape-2026.md](./knowledge/technology/code-dev/spec-code-flow/spec-driven-development-landscape-2026.md) |
 | `2602.03749` | 一張圖變成會動的 VTuber:See-through 拆層 + Anime2.5DRig 綁骨,以及離真正 Live2D 還差多遠(Mia 码上 AI) | [knowledge/technology/applied-ai/design/ai-live2d-vtuber-see-through-anime25drig-pipeline-mia.md](./knowledge/technology/applied-ai/design/ai-live2d-vtuber-see-through-anime25drig-pipeline-mia.md) |
+| `2602.11457` | AI 開始破解加密了嗎?Anthropic 格密碼論文與 Anthropic×OpenAI 聯合聲明是兩件事(Why QQ、橘鴉) | [knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
 | `2602.14174` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2602.15922` | 機械手臂 Sim-to-Real 的四棒循環:重建場景、擴增資料、搬到實機、實機修正 | [knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md](./knowledge/technology/applied-ai/robotics/sim-to-real-four-leg-loop-robot-arm-physical-ai.md) |
 | `2602.16666` | Stanford CS329Z 第 1 講:什麼是 AI Agent——歷史、五大元件、workflow 與 agent 的差別、可靠性挑戰(Diyi Yang) | [knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md](./knowledge/technology/ai-agents/foundations/stanford-cs329z-lecture1-what-are-ai-agents-diyi-yang.md) |

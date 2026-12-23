@@ -147,6 +147,45 @@ flowchart TD
 
 只給人看 → ①(認準官方連接器、裝在沒重要資料的電腦);給人玩 → ②;又要美又要玩 → ③([10:03 起](https://youtu.be/EDYSEqb5YeE?t=593))。**我的判斷**:口訣好記,但「②最適合規矩的硬東西」與「③最完整但最費工」都沒有失敗率與成本的統計,仍是轉述案例的歸納;與上一支一樣屬展示型內容。
 
+## 補充二:軒轅的編程宇宙 — 什麼時候用生影片模型、Blender、Three.js(2026-12-23)
+
+> 影片:[这居然是Fable5.2用代码做出来的视频？怎么实现的？](https://www.youtube.com/watch?v=ATwBqOV5CyY)(2026-11-19,9:44;無字幕,**Whisper 轉錄、非官方字幕**)。
+> ⚠️ **贊助與推廣**:[2:26](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=136s)–[3:21](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=191s) 與片尾 [9:23](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=553s) 起推遠端桌面軟體 StarDesk,說明欄附下載連結(**推定為置入廣告**)。
+> 片中的成品是作者展示,我沒有重做;畫面效果未能核實。
+
+### 兩種接法([3:22 起](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=192s))
+
+| 接法 | 做法 | 適合 |
+|---|---|---|
+| 命令列 | 讓 Claude Code、Codex 等寫 Python 腳本,後台呼叫 Blender 直接渲染 | 批次、可多開 |
+| MCP | 裝 Blender MCP(現名 MCP for Blender),agent 即時看到場景;作者較推薦([3:53](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=223s)) | 邊看邊改 |
+
+Blender 適合 AI 操作的理由:介面上的操作幾乎都有對應的 Python API([1:39](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=89s))。
+
+### 選哪條路([6:34 起](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=384s))
+
+```mermaid
+flowchart TD
+    Q["要做 3D 影片"] --> A{"文字、結構、位置<br/>必須準確?"}
+    A -->|"否:要氣氛、人物動作、特效"| V["AI 生影片模型"]
+    A -->|"是"| B{"要精細建模、材質與實拍質感?"}
+    B -->|"否:粒子、資料視覺化、要快"| T["Three.js"]
+    B -->|"是"| BL["Blender"]
+```
+
+作者舉的四類成品:科技產品拆解(他用 Codex 加 Blender 做 GPU 原理動畫,[4:19](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=249s))、3D 卡通、電影式 CG、建築工程科普([5:18](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=308s))。他猜央視某支標示 AI 生成的動畫出自 Claude 系模型,他自己說是「不負責任的猜測」([5:46](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=336s)),**不可引用為事實**。
+
+### 四個實務經驗([8:07 起](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=477s))
+
+1. **先生圖定風格,再讓 agent 照圖建模**:生圖便宜、好改;agent 操作 Blender 很耗 token([8:09](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=479s)–[8:38](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=508s))。
+2. **先別渲染**:提示詞加「先別渲染 MP4,讓我在 Blender 裡預覽」,確認後再匯出([8:53](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=523s))。
+3. **模型選擇**(作者個人體感,無對照):首推 Claude(Fable 5.2、Opus 5.5),其次 Codex;國產 agent 簡單任務可測試,複雜的不行([9:00](https://www.youtube.com/watch?v=ATwBqOV5CyY&t=530s))。
+4. 渲染很慢,掛著讓它跑,人離開電腦。
+
+⚠️ 照上面第一節的風險:MCP 的 `execute_blender_code` 等於讓 agent 在你電腦跑任意 Python。搭配遠端遙控軟體與「離開電腦讓它跑」時,**權限放行要更保守**,不要為了方便全部自動同意。repo 2026-12-23 查詢約 40,800 星。
+
+**Whisper 校正**:「Facebook 5.2 / Fibo 5.2」→ Fable 5.2;「OPS 5.5」→ Opus 5.5;「Astrung」→ Astra、「Sore」→ Sol(**推定**);「Cdance」→ Seedance;「3.js / 碎点GS」→ Three.js;「薛元」→ 軒轅;「A镜头」→ agent。
+
 ## 應用案例
 
 - **產品展示頁**:Blender 建產品、烘焙光影、Meshopt 壓縮成 GLB,Three.js 做可旋轉頁面;先量手機載入時間再上線。
@@ -172,6 +211,7 @@ flowchart TD
 - Three.js:https://github.com/mrdoob/three.js 、官方範例 https://threejs.org/examples/
 - 說明欄另列(未讀):Codrops〈Blender to Three.js and Back: 10 Tips〉https://tympanus.net/codrops/2026/08/24/blender-to-three-js-and-back-10-tips-for-a-better-workflow ;X 貼文清單 @DDJCXX、@0xKense1、@DVLPLONDON、@scottstts 等
 - 無業配聲明;作者推廣自家免費遊戲。
+- 補充二影片:[这居然是Fable5.2用代码做出来的视频？怎么实现的？](https://www.youtube.com/watch?v=ATwBqOV5CyY)(轩辕的编程宇宙,2026-11-19,Whisper 轉錄;含遠端桌面軟體置入)
 - 補充段影片:[https://youtu.be/EDYSEqb5YeE](https://youtu.be/EDYSEqb5YeE)(三少科技,2026-12-06,Whisper `large-v3-turbo` 轉錄+畫面截圖;說明欄有置入廣告連結)
 - Anthropic:[Claude for Creative Work](https://www.anthropic.com/news/claude-for-creative-work)、[Claude 更新日誌 2026-04-28](https://claude.com/changelog/creative-tool-connectors)、[官方教學:Using the Blender Connector in Claude](https://claude.com/resources/tutorials/using-the-blender-connector-in-claude)(Blender 4.2 或更新)
 - GitHub API 查 ahujasid/mcp-for-blender:LICENSE 2026-11-29 更動、現為 GPL-3.0、37,567 星(2026-12-07);README Premium 區塊

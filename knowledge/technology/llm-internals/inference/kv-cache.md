@@ -424,6 +424,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[mflashkv-kv-cache-on-ssd-sparse-attention-xuanyuan]] — KV cache 放到 SSD:MiniMax 改模型讓索引器提前兩層決定要讀什麼
 - [[vllm-explained-pagedattention-chunked-prefill-parallelism-caleb]] — vLLM 如何用 PagedAttention 與前綴快取管理 KV cache
 - [[inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia]] — 推理為何比訓練重要:解碼頻寬上限、批次、前綴快取實測與供應商差異(YC Paper Club 核實)
 - [[multi-head-attention-explained]] — 多頭注意力,理解 GQA 為何能共享 K、V

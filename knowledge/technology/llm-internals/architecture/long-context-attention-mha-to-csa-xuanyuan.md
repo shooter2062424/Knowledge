@@ -230,6 +230,7 @@ DSA 的新問題:為了從 100 萬個 token 挑 top-k,indexer 自己面對的候
 
 ## 相關筆記
 
+- [[mflashkv-kv-cache-on-ssd-sparse-attention-xuanyuan]]:續集:稀疏注意力挑中的區塊之外,KV 可以放到 SSD。
 - [[kv-cache]]:KV cache 的基本原理與快取命中計價。
 - [[multi-head-attention-explained]]:MHA 的 Q、K、V 直觀講法,是本篇的前置。
 - [[deepseek-v4-engineering]]:V4 的 CSA / HCA / 滑動視窗與 KV 縮小倍數。
