@@ -148,6 +148,7 @@ Ship or Die 是他第一個「非單人」專案,與 Jack Friks 對半分,月報
 - [[commanding-heights-ai-moat-distribution-payment-rails-agent-alchemist]] — 同頻道:AI 時代護城河在入口與付款軌道
 - [[fde-and-ordinary-people-ai-entry-guide]] — 普通人切入 AI 的位置
 - [[ai-proof-five-moat-stocks-nick]] — 「AI 取代不了」的護城河在投資面的對照(⚠️非投資建議)
+- [[openshorts-open-core-shorts-tool-mrr-agent-alchemist]] — 開源加代管服務的 open-core 收費實例
 
 ## 來源
 

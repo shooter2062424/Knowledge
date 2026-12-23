@@ -326,6 +326,7 @@ flowchart TB
 
 - [[sell-put-early-close-roll-delta-nick]] — 同主題:Sell Put 不必放到到期:提前買回、把資金換到下一張合約(Nick 美股咖
 - [[probability-distribution-transformation-map-chihua]] — 機率分布轉換地圖:從 Uniform 一路串到 Chi-square,每條轉換用模擬核實
+- [[druckenmiller-ai-sell-tasks-not-tokens-capital-preservation-agent-alchemist]] — 看不清就縮手、先投資再研究的實務做法
 
 ## 來源
 

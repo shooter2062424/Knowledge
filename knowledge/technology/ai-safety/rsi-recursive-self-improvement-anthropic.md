@@ -1535,6 +1535,22 @@ p_i ∝ s_i * h_i
 
 ---
 
+## 十五、Jeff Dean 對李飛飛:自動化會讓研究變快,但不會無限快(2026-11-11 影片,Agent 煉金術士)
+
+〈[前 Google 首席科學家：RSI 不會無限快](https://www.youtube.com/watch?v=yX_kdGYLpR4)〉(9 分 6 秒,官方 zh-Hant 字幕;無業配),整理史丹佛 HAI 的閉幕對談〈Discovery Loop〉。**原對談字幕抓取遇 429,我沒有讀到原話**,以下對談內容屬影片轉述。
+
+- **兩個詞要分開**([2:15](https://youtu.be/yX_kdGYLpR4?t=125)):自我改進是目標(例如準確率)越來越好,但**出主意的系統沒變**;RSI 是出主意的系統也一起變強。李飛飛的比喻:煎蛋越煎越好是前者,煎蛋改造了你的大腦再去煎才是後者。
+- **凌晨兩點的實驗**([4:41](https://youtu.be/yX_kdGYLpR4?t=271)):實驗兩點跑完、研究員八點才看;自動化能拿掉這六小時,但訓練與實驗本身仍要真的跑完。
+- **阿姆達爾上限**([5:38](https://youtu.be/yX_kdGYLpR4?t=328)):agent 快人 50 倍,若工具占時間很大,即使模型無限快,整體延遲大約只改善 2–3 倍。✅ 這兩個數字與 Jeff Dean 在 GTC 2026 的發言相符([officechai 引述](https://officechai.com/ai/will-need-to-re-engineer-tools-so-that-they-can-keep-up-with-the-speeds-of-ai-agents-googles-jeff-dean));注意它是**假設情境與條件式估計**,不是量測值。
+- **先加速驗證那一步**:用大量算好的分子模擬結果訓練神經網路代理,影片稱快 30 萬倍(本次未核)。找出最慢處換掉後,下一個最慢處就是新上限。
+- **Discovery Loop 公司**:✅ TechCrunch 2026-12-02 報導種子輪 12 億美元,創辦人含 Jeff Dean、Sanjay Ghemawat、Quoc Le、Oriol Vinyals;自建版本控制、檔案系統、排程器與協作 coding harness,agent 自動改進內部工具。影片說先做機器學習研究、機器學習工程、硬體設計三個「整圈都在電腦裡」的領域,TechCrunch 未列出具體領域。
+- **數學為什麼快**:證明可寫成 Lean,電腦自己逐行檢查,整圈都在電腦裡。
+- METR 的 1.9 倍實測見 §十三。
+
+**對照本篇框架:** Jeff Dean 的論點與 §九「驗證器是所有路線的共同卡點」一致:循環速度上限由「非等機器跑完不可的那一步」決定。
+
+**應用案例:** 想自動化自己的實驗迴圈(改提示詞 → 跑評測 → 看結果),先量一圈各段耗時。若評測占 70%,換更快的模型最多省 30%;該做的是快取、抽樣評測、平行跑,而不是升級模型。
+
 ## 應用案例 / 怎麼看
 
 - **判斷「RSI 到了沒」別只看 demo**:用 Cotra 的「足夠/對等/超越」三門檻問——**移除所有人類後它還能研究嗎?** 純用 AI 工具加速研究還不算 RSI。
@@ -1695,6 +1711,7 @@ p_i ∝ s_i * h_i
 - [[errorbook-rsi-gain-loss-two-ledger-why-qq]] — DGM 後繼系統的能力回歸問題
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]] — 爬山迴圈與鑽評分空子
 - [[anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist]] — Anthropic 為防算力優化算法擴散而封鎖預訓練研究
+- [[aws-reimagine-154-executives-ai-value-gap-agent-alchemist]] — 同一個阿姆達爾結構在企業流程:簽核與會議是最慢的那一段
 
 ## 來源
 
@@ -1742,3 +1759,5 @@ p_i ∝ s_i * h_i
 - ⭐⭐⭐ §十三:[AI 开始研发下一代 AI,人类可能跟不上了 — Why QQ](https://www.youtube.com/watch?v=l5EBH6Y9AsE)(官方 zh-Hans 字幕);[METR:Independent Assessment of AI R&D Acceleration at Anthropic in October 2026](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment)(已讀全文);[Anthropic:Measuring the pace of AI development](https://www.anthropic.com/institute/measuring-pace-of-ai-development)(僅見整理頁 [implicator.ai](https://www.implicator.ai/anthropic-claude-leads-26-percent-ai-research/));OpenAI 3.1 與納維—斯托克斯 <https://openai.com/index/navier-stokes-solution/>(WebFetch 403,僅見報導摘要)
 - §十四:[What is Recursive Self-Improvement (RSI)..? — Caleb Writes Code](https://www.youtube.com/watch?v=dPesXIRFC2U)(2026-12-18,英文自動字幕;含 Factory 付費業配)
 - §十四一手素材:[arXiv 2505.22954 Darwin Gödel Machine](https://arxiv.org/abs/2505.22954)、[jennyzzt/dgm](https://github.com/jennyzzt/dgm)、[arXiv cs/0309048 Gödel Machines](https://arxiv.org/abs/cs/0309048)、[arXiv 2607.07663](https://arxiv.org/abs/2607.07663)、[karpathy/autoresearch](https://github.com/karpathy/autoresearch)、[MIRI:A reply to Francois Chollet](https://intelligence.org/2017/12/06/chollet/)、[Chollet 原文(本文未能讀取)](https://medium.com/@francois.chollet/the-impossibility-of-intelligence-explosion-5be4a9eda6ec)、[Wikipedia:I. J. Good](https://en.wikipedia.org/wiki/I._J._Good)
+- [前 Google 首席科學家：RSI 不會無限快(Agent 煉金術士,2026-11-11)](https://www.youtube.com/watch?v=yX_kdGYLpR4)
+- §十五:[Stanford HAI:Discovery Loop 閉幕對談](https://www.youtube.com/watch?v=ooGKNwJWdb8)(僅讀說明欄)、[TechCrunch:Discovery Loop 種子輪](https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/)、[officechai:Jeff Dean GTC 發言](https://officechai.com/ai/will-need-to-re-engineer-tools-so-that-they-can-keep-up-with-the-speeds-of-ai-agents-googles-jeff-dean)

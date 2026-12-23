@@ -111,6 +111,33 @@ ADAM 自己的三點(作者觀點,非事實):①盯不是管理,規則、範圍�
 - **Windows 使用者:** 官方 `/sandbox` 不支援原生 Windows,想要 OS 層門禁卡要用 WSL2;否則就更依賴 deny 規則與只在專用資料夾工作。
 - **投資或換工作等人生決定(ADAM 的延伸):** 先問「做錯我收得回來嗎」。收不回來的(全倉、簽約、送出履歷)寫成事前規則,別當下憑感覺。
 
+## 7. 第二支導讀:CLAUDE.md、/doctor prompt-audit 與 exit code(Agent 煉金術士,2026-12-04)
+
+〈[Claude 工程師教你 Claude Code 最佳用法](https://www.youtube.com/watch?v=yZV2WU3-jwA)〉(9 分 50 秒,官方 zh-Hant 字幕;無業配),整理同一場演講。與上文重複的(13.6% vs 89%、收得回來嗎、檢查點、風險分級)不再重寫,新增的是操作細節。
+
+- **IMPORTANT 可以刪**:示意圖裡任務只是修登入測試,因為一行「IMPORTANT:一定要用登入工具」,agent 跑去翻帳單、搜尋、設定檔([2:00](https://youtu.be/yZV2WU3-jwA?t=110))。影片稱官方文件說「普通講一次就會照做,強調越多越容易套過頭」(本次未找到原句)。
+- **CLAUDE.md 只寫程式碼看不出來的事**,例如某個舊資料夾手機 App 仍在用([2:27](https://youtu.be/yZV2WU3-jwA?t=137))。
+- **`/doctor prompt-audit`**(✅ 官方 commands 文件:`/doctor [prompt-audit [path]]`,需 Claude Code v2.1.283 以上,別名 `/checkup`):檢查指示檔中的問題並在你確認後套用。換了模型值得再跑一次。
+- **deny 規則擋得住「開始」,擋不住「跑起來以後」**:`npm test` 在 auto mode 放行,但套件裡藏的程式可讀 `.env` 送出去([4:56](https://youtu.be/yZV2WU3-jwA?t=286));要靠沙盒或雲端 session。沙盒只管 shell 指令,MCP server 與 hook 仍直接跑在你電腦上([5:42](https://youtu.be/yZV2WU3-jwA?t=332),影片轉述)。
+- **hook 的 exit code(✅ 官方 hooks 文件)**:exit 2 才阻擋;**exit 1 是非阻擋錯誤,動作照常進行**([7:26](https://youtu.be/yZV2WU3-jwA?t=436))。多數測試工具失敗回 1,直接接上去等於沒擋。
+- **orchestrator**:只留一個主 session,不寫程式,只拆工、開 session、驗收([8:15](https://youtu.be/yZV2WU3-jwA?t=485))。
+- 兩個合理質疑:CLAUDE.md 變短結果是否真的更好,沒有公開比較數字;測試由 agent 自己寫,等於自己出題自己考。放手前先確認 CI 抓得到你在意的問題。
+
+**應用案例(TaskCompleted hook,把失敗碼轉成 2):**
+
+```bash
+#!/bin/bash
+if ! npm test --silent >/dev/null 2>&1; then
+  echo "Tests are failing. Fix them before marking this task complete." >&2
+  exit 2
+fi
+exit 0
+```
+
+(取自官方 hooks 文件範例;Windows 上需要 Git Bash 或改寫成 PowerShell。)
+
+換新模型時三件事:①重跑 `/doctor prompt-audit`,刪掉舊提醒;②每條規則問「做錯收得回來嗎」,收不回來的寫成 deny 並開沙盒;③一定要做到的檢查寫成 hook,失敗回 exit 2。
+
 ## 相關筆記
 
 - [[claude-code-dont-ask-again-secrets-leak-checklist-why-qq]] — 同一類問題:一次「永遠允許」就把風險寫進設定檔
@@ -120,6 +147,7 @@ ADAM 自己的三點(作者觀點,非事實):①盯不是管理,規則、範圍�
 - [[claude-md-cut-82-percent-and-maintain-it]] — 設定檔瘦身,對照「別寫一堆絕對不要」
 - [[cross-model-review-claude-codex-harness]] — 讓另一個沒參與的 AI 複審的實作
 - [[long-running-agents-goal-evaluation]] — 長時間 agent 的驗收與 /goal
+- [[anthropic-skills-over-agents-six-levels-andy-lin]] — 同頻道同期主題:skill 與指示檔怎麼隨模型更新
 
 ## 來源
 
@@ -129,3 +157,6 @@ ADAM 自己的三點(作者觀點,非事實):①盯不是管理,規則、範圍�
 - [Anthropic 研究:Claude Code auto mode(2026-03-25)](https://www.anthropic.com/research/claude-code-auto-mode)(已讀)
 - [Anthropic 工程:Redesigning source control(2026-10-13)](https://www.anthropic.com/engineering/redesigning-source-control)(已讀)
 - [Claude Code 官方文件:Best practices](https://code.claude.com/docs/en/best-practices)(已讀全文)
+- [Claude 工程師教你 Claude Code 最佳用法(Agent 煉金術士,2026-12-04)](https://www.youtube.com/watch?v=yZV2WU3-jwA)
+- [原演講(AI Engineer,YouTube)](https://www.youtube.com/watch?v=vlfCjWuv4es)(影片說明欄連結;字幕未取得,未讀)
+- [Claude Code:Hooks](https://code.claude.com/docs/en/hooks)、[Commands](https://code.claude.com/docs/en/commands)

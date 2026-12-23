@@ -167,6 +167,7 @@ flowchart TD
 - [[not-maximizing-income-social-assets-nick]] — 創作者為何不急著擴張、留出空間
 - [[trump-second-term-income-sources-2025]] — 把個人名字與 IP 變現的同類模式
 - [[marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist]] — 獨立開發者用多產品組合撐住營收、因應 AI 衝擊
+- [[youtube-ai-slop-crackdown-shorts-pool-agent-alchemist]] — 只靠平台分潤的模板量產路線正被收緊
 
 ## 來源
 

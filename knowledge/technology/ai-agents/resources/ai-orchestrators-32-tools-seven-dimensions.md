@@ -267,12 +267,51 @@ gh api repos/getpaseo/paseo/license --jq '.content | @base64d' | head -20
 
 ---
 
+## 12. ADE 四選一:Herdr、Orca、T3 Code、Paseo(Agent 煉金術士,2026-12-01)
+
+〈[What Is an ADE? Herdr vs Orca vs T3 Code vs Paseo](https://www.youtube.com/watch?v=V8g7KyqIzE4)〉(12 分 28 秒,官方字幕;說明欄無業配)。ADE(Agent Development Environment)指同時管很多 coding agent 的工作環境:agent 照跑在你的電腦上,ADE 告訴你**現在該看哪一個**([0:24](https://youtu.be/V8g7KyqIzE4?t=14))。tmux 分不出「在等你」和「在跑很久的測試」([1:26](https://youtu.be/V8g7KyqIzE4?t=76))。
+
+```mermaid
+flowchart LR
+    Q{"你卡在哪?"}
+    Q -->|"不知道誰在等你"| H["Herdr<br/>單位:pane"]
+    Q -->|"分支太多要審"| O["Orca<br/>單位:worktree"]
+    Q -->|"多家 agent 要互相交辦"| T["T3 Code<br/>單位:thread"]
+    Q -->|"人不在電腦前"| P["Paseo<br/>單位:每台電腦一個 daemon"]
+    Q -->|"兩三個、單一廠牌"| V["原廠工具就夠<br/>claude agents / Codex app"]
+```
+
+星數(2026-12-23 查 GitHub API,影片是 11-28 數字):
+
+| 專案 | 星數 | 影片數字 | 建立 | 授權 |
+|---|---|---|---|---|
+| Orca | 205,174 | 約 142,000 | 2026-03 | MIT |
+| T3 Code | 108,901 | 約 82,000 | 2026-02 | MIT |
+| Herdr | 56,218 | 約 53,000 | 2026-03 | Apache-2.0 |
+| Paseo | 28,667 | 約 26,000 | 2025-10 | Apache-2.0(GitHub 欄顯示 NOASSERTION) |
+| 對照 tmux | 51,047 | 約 50,000 | 2015(上 GitHub) | — |
+
+對照原始碼與文件:
+
+- ⚠️ **Orca 預設跳過權限確認(✅ repo 文件)**:每個支援的 CLI 都預填 bypass 旗標,Claude 是 `--dangerously-skip-permissions`、Codex 是 `--dangerously-bypass-approvals-and-sandbox`;文件的理由是「worktree 就是沙盒」。但 worktree **只隔離程式碼**,不隔離你的檔案系統、金鑰或網路,想把關要自己改設定。
+- **Herdr 判斷狀態(✅ 官方 agents 頁)**:讀 pane 底部畫面配規則;有整合回報(hooks)時用回報;不認得的提示可能被當成 idle。支援清單有二十多個。影片的桌面 App 改聽 Claude Code 狀態訊號,本次未核。
+- **Herdr 募資(✅ 官方部落格,2026-09-08)**:600 萬美元種子輪,Bessemer 領投,Y Combinator 參與。
+- **Paseo(✅ repo)**:端對端加密中繼是選配,新安裝在配對同意前維持關閉;可改用 TCP、Tailscale 或 VPN 直連;README 稱沒有遙測。
+- **T3 Code 與 Orca(✅ package.json)**、Paseo 都依賴 `@anthropic-ai/claude-agent-sdk`;T3 Code 文件確認 `delegate_task` 可指定別家模型、獨立 worktree 或連結機器,子代理權限不超過父 thread。細節見 [[t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist]]。
+- **Claude Code agent view(✅ 官方文件)**:`claude agents` 列出背景 session,有 Needs input 分組,屬 research preview。
+- 「訂閱登入走 Agent SDK 扣額度較快」是使用者自述,未核實;Hacker News、Reddit 使用者評價(輕/太重/手機終端很慢)本次未逐則核對。
+- 三件不分工具的事([11:11](https://youtu.be/V8g7KyqIzE4?t=661)):agent 越多不一定越快(瓶頸是審查速度);worktree 只隔離程式碼,`.env`、套件、port、資料庫要自己處理;第三方 ADE 可能活不久(影片舉 Vibe Kanban、Crystal、Conductor 雲端,本次未核)。
+
+**應用案例:** 同一個 repo 同時修三個 bug 又要跑 CI → 用 Orca,但先把 Claude 改回手動或 auto 模式,`.env` 換成測試用金鑰;只用 Claude Code 跑兩個任務 → 直接 `claude agents`,不裝任何東西。
+
 ## 相關筆記
 
 - [[issue-132]] — 同主題:第 132 期:Jev 開源復刻 Laya、Cloudflare 安全審計 Sk
 - [[issue-133]] — 同主題:第 133 期:給 Agent 開家公司(Paperclip)、讓 Agent 
 - [[t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist]] — 同影片的多機、手機與遙測核實版(Agent 煉金術士)
 - [[orca-bots-how-many-bots-to-build-ai-suifeng]] — Orca 的 Bot 功能實作:建法、核實,以及「先分類再分三個 Bot」(AI随风)
+- [[herdr-terminal-runtime-agent-to-agent]] — Herdr 的 agent 對 agent 用法
+- [[anthropic-skills-over-agents-six-levels-andy-lin]] — 管很多 agent 之外,先把做法寫成 skill
 
 ## 來源
 
@@ -281,3 +320,5 @@ gh api repos/getpaseo/paseo/license --jq '.content | @base64d' | head -20
 - [X 上的 AI 編排器天梯榜原帖](https://x.com/Ga_Vasques/status/2106391784913772883)
 - [Databricks:Benchmarking Coding Agents on Databricks' Multi-Million Line Codebase](https://databricks.com/blog/benchmarking-coding-agents-databricks-multi-million-line-codebase)
 - GitHub 倉庫:[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)、[earendil-works/pi](https://github.com/earendil-works/pi)、[stablyai/orca](https://github.com/stablyai/orca)、[herdrdev/herdr](https://github.com/herdrdev/herdr)、[can1357/oh-my-pi](https://github.com/can1357/oh-my-pi)、[pingdotgg/t3code](https://github.com/pingdotgg/t3code)、[getpaseo/paseo](https://github.com/getpaseo/paseo)、[lidge-jun/opencodex](https://github.com/lidge-jun/opencodex)、[superset-sh/superset](https://github.com/superset-sh/superset)、[OrchestratorInc/agent-orchestrator](https://github.com/OrchestratorInc/agent-orchestrator)、[omnigent-ai/omnigent](https://github.com/omnigent-ai/omnigent)、[generalaction/emdash](https://github.com/generalaction/emdash)
+- [What Is an ADE? Herdr vs Orca vs T3 Code vs Paseo(Agent 煉金術士,2026-12-01)](https://www.youtube.com/watch?v=V8g7KyqIzE4)
+- [Orca 文件:supported agents(repo)](https://github.com/stablyai/orca)、[Herdr:Supported agents](https://herdr.dev/docs/agents/)、[Herdr 募資公告](https://herdr.dev/blog/herdr-raised-a-seed/)、[Claude Code agent view](https://code.claude.com/docs/en/agent-view)

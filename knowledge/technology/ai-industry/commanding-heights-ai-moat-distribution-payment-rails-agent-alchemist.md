@@ -117,7 +117,7 @@ flowchart TB
 - [[personal-agent-muse-meta-google-race]] — 個人 agent 入口之爭
 - [[marc-lou-shipfast-revenue-collapse-portfolio-ai-proof-agent-alchemist]] — 獨立開發者如何選「AI 抄不走」的產品(信任、社群)
 - [[pickle-ai-calls-customer-service-agent-delegation-mia]] — 韓國平台封鎖外部 agent,入口之爭的實例
-
+- [[druckenmiller-ai-sell-tasks-not-tokens-capital-preservation-agent-alchemist]] — 從賣 token 轉向賣任務的主張
 
 ## 來源
 

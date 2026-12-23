@@ -6,6 +6,7 @@
 
 ## 重點整理
 
+- ⚠️ **後續更新:黃仁勳已於 2026-11-23 復職**(見 §七);以下各節是離職當下的分析。
 - 2026-11-12 SEC 8-K:黃仁勳辭去總裁、CEO 與董事,即時生效;Colette Kress 任臨時 CEO 並續任 CFO,前 Synopsys CEO Harvey C. Jones 任首任董事長。他 1993 年共同創辦、領導 33 年。
 - 8-K 未說明辭任原因;PBS 彙整的媒體報導涉及婚外情、與被懷疑為中國間諜的商人關係、與直屬高管的關係,英偉達與中方均未證實,本庫不作定論。
 - 依 PBS 報導,離職當天股價收盤跌逾 4%;另有二手報導該週累計跌約 13%、連續第六週下跌(本篇未逐筆核對行情,未證實)。
@@ -70,6 +71,28 @@ flowchart TD
 1. **關鍵人風險檢查表**:持有任何由創辦人主導的公司時,列出「技術判斷、冒險決策、關係網、市場信任」四項,各自問「離開後有誰能替代、有沒有制度化」。
 2. **短中長分層**:把「已鎖定的訂單與產能」(短期)和「路線判斷與人才留任」(長期)分開看,避免用單一估值倍數決定。
 3. **事件驅動的驗證順序**:先看 8-K 與財報電話會,再看媒體引述,最後才看影片或社群的說法;本篇的核實表就是這個順序。
+## 七、「誰想要他下台」:六個誘因不等於動手,以及 11/23 復職(Agent 煉金術士,2026-11-13)
+
+〈[扳倒黃仁勳的，真的是那段外遇嗎？](https://www.youtube.com/watch?v=jA48wHhIjxM)〉(9 分 1 秒,官方 zh-Hant 字幕;無業配)。影片在 11/13 發布。
+
+> ⚠️ **重要更新:本篇前述是離職當下的狀態。NVIDIA 董事會已於 2026-11-23 全體一致恢復黃仁勳的總裁、CEO 與董事職務**([官方新聞稿](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)),Kress 回任 CFO,董事會另設國安與出口管制委員會,並由獨立委員會調查他是否被外國情報行動鎖定。細節見 [[jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist]]。上面各節「離任風險」的框架仍可用,但「他已離開」的前提不成立。
+
+影片把事情分三層:舊聞與兩波新消息、為何沒有接班人、誰有誘因。
+
+- 舊聞:情報據報約一年前就被掌握、5 月做空報告寫過;新消息是 11/7 FT、11/11 紐約時報報導他與直屬下屬 Kimberly Powell 的關係(⚠️ 匿名消息來源,當事人與公司未證實;本庫不作定論)。
+- 公司結構([2:26](https://youtu.be/jA48wHhIjxM?t=136)):約 60 人直接向他報告、沒有營運長、沒公開接班人,一出事沒有緩衝。
+- 六個「誰有誘因」(影片所稱「AI 集中派」,即希望 AI 集中在少數大公司手裡的人):①晶片定價權②缺貨時的分貨權(NVIDIA 也賣給 neocloud 與主權 AI)③他偏好模型便宜、開放權重普及④換個外來 CEO 較好談(影片自承是推論)⑤雙方往對方地盤走(Nemotron vs 自研晶片)⑥「每個國家要有自己的智慧」vs「前沿模型只能少數人掌握」。
+- 影片自己的結論([7:14](https://youtu.be/jA48wHhIjxM?t=424)):**誘因只能告訴你誰想要他下台,不能告訴你誰動了手**;公開證據連不上任何一方,且大型 AI 公司仍大量向 NVIDIA 採購、NVIDIA 也投資多家 AI 公司。第二條線是國安(出口管制鷹派)。
+
+**讀這類「誰得利」論述的判準:** ①分清誘因與行動證據;②檢查有沒有反向利益(供應商與大客戶互相綁定);③看後續事件是否推翻前提。本例十天後就復職了,說明「誰得利」分析不能預測董事會行為。
+
+| 影片說法 | 核實 |
+|---|---|
+| 11/12 辭職、Kress 代理 | ✅ 官方新聞稿 |
+| 董事會先表示對他有信心、川普 11/9 說應續任、集體訴訟、眾議院三主席要求閉門說明 | 本次未核 |
+| Powell 關係違反行為準則 | ⚠️ 僅媒體引述紐約時報,未證實;紐時原文未讀 |
+| 資料中心 GPU 市占九成以上、毛利約 75%、AI 伺服器漲價 15% 以上 | 本次未核 |
+
 ## 附錄:查證紀錄
 
 ### A. 事件事實核實表
@@ -117,7 +140,8 @@ flowchart TD
 - [[nvidia-ceo-exit-ecosystem-commitments-three-scenarios-why-qq]] — 同事件:Why QQ 的財務與生態結構分析,對官方申報核實並補 11/17 第三季財報
 - [[us-stocks-freefall-fed-put-ai-demand-meitoujun-20261122]] — 同作者 11/22:美股自由落體、Fed Put 與 AI 需求(美投君)
 - [[us-stocks-2018-analog-december-fed-warsh-meitoujun-20261129]] — 同頻道下一週:股市與 2018 年的對照
-
+- [[semianalysis-2028-ai-accelerator-forecast-cut-nvidia-agent-alchemist]] — 同一週 NVIDIA 的需求端壓力:晶片支出預測下修
+- [[nick-nvidia-holder-ceo-crisis-barrons-rental-model]]:散戶股東角度的情緒檢查與 Barron's 喊賣
 
 ## 來源
 
@@ -127,3 +151,6 @@ flowchart TD
 - CNBC 即時報導:https://www.cnbc.com/2026/11/12/nvidia-jensen-huang-ceo-live-updates.html (僅見搜尋摘要,未讀全文)
 - Al Jazeera〈Why did Nvidia CEO Jensen Huang resign, and who is Colette Kress?〉:https://www.aljazeera.com/news/2026/11/12/why-did-nvidia-ceo-jensen-huang-resign-and-who-is-colette-kress (僅見搜尋摘要)
 - OpenAI 兜底報導:https://axios.com/2026/07/27/nvidia-openai-financing-ai-jensen-huang-ssi (僅見搜尋摘要)
+- [扳倒黃仁勳的，真的是那段外遇嗎？(Agent 煉金術士,2026-11-13)](https://www.youtube.com/watch?v=jA48wHhIjxM)
+- [NVIDIA:CEO Transition(11/12)](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)
+- [NVIDIA:Board Reinstates Jensen Huang(11/23)](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)

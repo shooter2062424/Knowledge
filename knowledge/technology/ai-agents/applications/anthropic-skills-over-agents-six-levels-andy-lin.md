@@ -68,6 +68,30 @@ flowchart TB
 - **一人公司 / 小企業**:不開十個「行銷 Agent、客服 Agent」,留一個 Claude Code,裝「品牌語氣」「報價單格式」「客訴回覆流程」三個 Skill,換模型時 Skill 還能帶走。
 - **每季體檢**:把現有 Skills 與 CLAUDE.md 備份(例如 git 分支)後暫時停用,用同一批任務比較有無 Skill 的結果,只留真的提升表現的。這是 Level 6 想法的**安全版**,不必真的刪光。
 
+## 五、原演講與一年後的進展:該學 agent 還是 skill(Agent 煉金術士,2026-12-04)
+
+來源影片〈[該學 agent 還是 skill？Anthropic 演講怎麼說](https://www.youtube.com/watch?v=CYu_FxAv1eo)〉(9 分 24 秒,官方 zh-Hant 字幕;無業配)。這次我讀了**原演講的英文自動字幕**,補上 §三 原本只能轉述的部分。
+
+- 兩位講者的起點:原以為每個領域要各做一個 agent,後來發現底下的 agent 比想像通用,**程式碼是通用介面**([0:39](https://youtu.be/CYu_FxAv1eo?t=29))。
+- 缺的是專業:寧可找有經驗的稅務專家,不要讓 300 IQ 天才從零推導稅法(✅ 原演講)。
+- skill 就是資料夾;Claude 反覆重寫同一支投影片套格式程式,乾脆叫它存進 skill 給未來的自己(✅ 原演講)。
+- 分工:**MCP 負責連到外面,skill 負責專業**([3:44](https://youtu.be/CYu_FxAv1eo?t=214))。
+- **一年後(✅ Anthropic 2026-10-22 公告)**:Agent Skills 捐給 Agentic AI Foundation;官方稱 70 多個 agent 平台整合(含 ChatGPT、Cursor、GitHub Copilot)、已發布 100 萬個、安裝近 2.8 億次,Mahesh Murag 是兩位 Lead Maintainer 之一。這補上了上面〈查證紀錄〉裡「70 個平台」原本未能核實的缺口(仍是 Anthropic 自報數字)。
+- **回答「先學哪個」**:要交付 agent 產品的人要懂 agent;多數人用的是現成通用 agent,缺的是自己行業與公司的做法,先學寫 skill([6:42](https://youtu.be/CYu_FxAv1eo?t=392))。
+
+三種做法(由簡到繁):
+
+| 方法 | 怎麼做 | 適合 |
+|---|---|---|
+| 跟 skill-creator 對話 | 說明要做什麼,它會追問觸發時機與例外 | 從零開始 |
+| 先做一次再整理 | 做到滿意後說「turn this into a skill」 | 週報、對帳、客戶回饋等每週任務 |
+| Record a skill 錄螢幕 | Claude for Mac 的 Cowork,+ 選單 → Record a skill,邊做邊講;Pro / Max / Team | 沒有 API 的舊系統 |
+
+- ✅ **Record a skill 已找到官方出處**([Claude changelog](https://claude.com/changelog/record-a-skill),2026-07-21 正式推出),所以上面 Level 3「官方文件未查到」可改為已核實;影片另提到 Ultra 方案,changelog 只列 Pro、Max、Team。
+- ⚠️ 錄影時畫面與語音會傳給 Claude:先關掉私人視窗、全程不要輸入密碼。
+
+**應用案例:** 每月把發票填進報帳系統的行政人員,錄一次並口述「跳過這一欄是因為公司不補助」,產生 skill 後先用一張測試發票跑,確認欄位正確再交給它做整批。
+
 ## 附錄:查證紀錄
 
 ### TL;DR 核實表(原版)
@@ -116,6 +140,7 @@ flowchart TB
 - [[matt-pocock-skills-teardown]] — 實際 Skills 拆解案例
 - [[claude-app-redesign-nested-sessions-projects-side-chat]] — 同作者的另一篇二次整理(RoboNuggets 素材)
 - [[single-agent-plus-skills-vs-multi-agent-gary-chen]] — 多數人該用一個 Agent + Skills:多 Agent 痛點與 Skill 四個維護問題(含論文數字核實)
+- [[claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil]] — 寫進 skill / 設定檔之後,哪些事要改成 hook 與 deny 規則
 
 ## 來源
 
@@ -125,3 +150,8 @@ flowchart TB
 - [Agent Skills 客戶展示頁(動態清單,未能取得名單)](https://agentskills.io/clients.md)
 - [AI Engineer:Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic(2025-11)](https://www.ai.engineer/talks/CEvIs9y1uog-agent-skills)
 - 搜尋所見二手轉述(非一手):[Delete your CLAUDE.md(Substack)](https://charliehills.substack.com/p/delete-your-claudemd)
+- [該學 agent 還是 skill？Anthropic 演講怎麼說(Agent 煉金術士,2026-12-04)](https://www.youtube.com/watch?v=CYu_FxAv1eo)
+- [原演講 Don't Build Agents, Build Skills Instead(AI Engineer,YouTube)](https://www.youtube.com/watch?v=CEvIs9y1uog)(讀英文自動字幕)
+- [Anthropic:Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+- [Anthropic:Donating Agent Skills to the Agentic AI Foundation](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)
+- [Claude changelog:Record a skill](https://claude.com/changelog/record-a-skill)

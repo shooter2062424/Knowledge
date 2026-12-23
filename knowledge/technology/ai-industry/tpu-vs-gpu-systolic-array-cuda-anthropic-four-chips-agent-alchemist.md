@@ -94,7 +94,7 @@ flowchart LR
 - [[ai-compute-token-economics]] — AI 算力與 token 經濟
 - [[nvidia-ceo-exit-ecosystem-commitments-three-scenarios-why-qq]] — NVIDIA 生態承諾的情境分析
 - [[leopold-situational-awareness-167-page-letter-agent-alchemist]] — 同頻道:「Anthropic 3 天換上 AMD 晶片」被信拿來論證 CUDA 護城河
-
+- [[semianalysis-2028-ai-accelerator-forecast-cut-nvidia-agent-alchemist]] — 支出下修時自研晶片與 GPU 誰受傷較重
 
 ## 來源
 

@@ -119,6 +119,7 @@ team scaling factor:0 表示多一個 agent 沒幫助,1 表示和前一個貢獻
 - [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]] — 上千 agent 的實驗與檢查清單
 - [[dhh-16-threads-bottleneck-migration]] — 寫碼變便宜後瓶頸移到哪
 - [[karpathy-ai-capability-funnel-perception-gap]] — 為何不同人看到的 AI 能力差很多
+- [[aws-reimagine-154-executives-ai-value-gap-agent-alchemist]] — 企業端的同一問題:agent 快了,組織時鐘沒變
 
 ## 來源
 

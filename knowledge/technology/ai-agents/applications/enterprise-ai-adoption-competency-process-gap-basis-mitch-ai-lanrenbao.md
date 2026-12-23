@@ -111,6 +111,7 @@ agent 要擴散必須簡單,團隊要信任必須可靠;做法是對 agent 行�
 - [[defining-tasks-not-prompts]] — 能力落差的一半是定義任務的能力
 - [[addy-osmani-critical-thinking-when-agents-do-the-work]] — Agent 代勞時的當責與批判思考
 - [[ai-adoption-electricity-revolution-analogy]] — 同主題:AI 像 100 年前的電力革命:真正的商機不在「AI 應用」,而在「AI 採納
+- [[aws-reimagine-154-executives-ai-value-gap-agent-alchemist]] — AWS 154 場訪談:採用率不是成效,瓶頸在簽核與指標
 
 ## 七、來源
 

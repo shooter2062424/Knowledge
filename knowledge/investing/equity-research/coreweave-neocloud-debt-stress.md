@@ -134,6 +134,7 @@ NVIDIA 同時是供應商、股東與資金來源。這種「互相捆綁」的�
 
 - [[tesla-q2-2026-capex-shock-vs-narrative]] — 同主題:特斯拉暴跌 20% 拆解:資本開支才是恐慌根源,以及「大跌後持有半年 9 成賺」
 - [[wanda-wang-jianlin-vam-bets-and-asset-unwinding]] — 同主題:萬達怎麼一步步賣掉自己:兩份對賭、四次遞表失敗,與「名字還在、公司換人」
+- [[semianalysis-2028-ai-accelerator-forecast-cut-nvidia-agent-alchemist]] — 需求端預測下修對 neocloud 的衝擊
 
 ## 來源
 

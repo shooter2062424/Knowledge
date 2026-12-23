@@ -321,6 +321,7 @@ flowchart LR
 ## 相關筆記
 
 - [[ten-toxic-manager-traits]] — 同主題:十大恐怖主管特質:從竹科裸辭看「只做向上管理」如何逼走一個好員工
+- [[youtube-ai-slop-crackdown-shorts-pool-agent-alchemist]] — AI slop 在影音平台的規模與處置
 
 ## 來源
 
