@@ -85,6 +85,40 @@
 
 ---
 
+## 六、增補:2.1.339 的 123 項變更(2026-12-23)
+
+來源:YAHA学堂〈[Claude Code 2 1 339 重磅更新:123 项变更全解析](https://www.youtube.com/watch?v=CtKztpfAR_g)〉(上傳 2026-12-08,6 分 43 秒;無字幕,Whisper 轉錄)。對照官方 [CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) 的 `2.1.339` 段落全文。抓取時日誌最新已到 2.1.356,這段是回頭整理。
+
+**數字已核實**:共 123 條(新增 16、修復 69、變更 25、改善 10、移除 2、回滾 1),其中 `[VSCode]` 42 條、含 28 條修復。日誌沒有 2.1.338。
+
+### 6.1 升級前要注意的
+
+| 項目 | 影片時間 | 日誌內容 | 判定 |
+|---|---|---|---|
+| Auto Mode 安全檢查 | [0:56](https://www.youtube.com/watch?v=CtKztpfAR_g&t=46s) | 這版是**警告**內建檢查即將結束;對象是直連或經閘道、且拿不到「取代它的伺服器端檢查」的 session | ⚠️ 需修正:是改由伺服器端檢查取代,不是單純下線 |
+| 檢查跑不起來時改為詢問 | [1:16](https://www.youtube.com/watch?v=CtKztpfAR_g&t=66s) | 動作與沙箱指令要連的新主機都改問你 | ✅ |
+| 移除首次讀取目錄外檔案的詢問 | [1:22](https://www.youtube.com/watch?v=CtKztpfAR_g&t=72s) | `permissions.blockReadsOutsideWorkingDirectories` 仍會擋 | ✅ |
+| Remote Control | [1:34](https://www.youtube.com/watch?v=CtKztpfAR_g&t=84s) | 預設開啟前先在終端機問;要恢復就刪掉 `disableRemoteControl: true` | ✅ |
+| 預先編譯的執行檔 | [1:54](https://www.youtube.com/watch?v=CtKztpfAR_g&t=104s) | Linux/macOS 堆疊上限至少 540 KB;Linux `vm.overcommit_memory=2`、部分 `ulimit -d` 低於 7 GB 或開快取的 Rosetta 可能啟動失敗 | ✅ |
+| 自架 Runner 兩項 breaking | [2:15](https://www.youtube.com/watch?v=CtKztpfAR_g&t=125s) | `--trust-workspace false` 與 Kubernetes 唯讀設定的讀法 | ✅ |
+
+### 6.2 新功能與修復
+
+- Haiku 5.5 進 `/model`:日誌寫的是 **Bedrock、Vertex、Foundry** 上加入。影片([2:35](https://www.youtube.com/watch?v=CtKztpfAR_g&t=145s))講成「進模型選擇器,並支援」三家,範圍說大了。
+- 換帳號或組織續接對話前會先問;選擇題可直接打字回答;`/plugin install <名稱>@<市集>` 直接裝到 user scope,開著的 session 自動載入;Code Mode 加上 Remote Control、`/background`、`/fork`。
+- 修復:停頓或續接後第一則訊息重複送出並重複計量;`/btw` 讓下一則重付整段對話;worktree 被誤刪;Edit 改寫混用 CRLF/LF 檔案的換行;`64k` 現在是 64000;權限提示時輸入的中日韓文字不再遺失。
+- 子代理較不會自己挑比目前 session 貴的模型。
+
+### 6.3 影片沒講、但值得看的
+
+- ⭐ **排程**:修掉續接或重啟後漏跑一次,以及 `*/11`、`*/55` 多跑的問題。
+- ⭐ **Windows**:`%TEMP%` 是 8.3 短名時,暫存路徑改成長名;**寫死短名的 hooks 與權限規則要把長名也加上**。雲端硬碟上 online-only 的 `.claude.json` 不再被預設值蓋掉。worktree 改用主 checkout 的信任與 MCP 設定,在 worktree 加的 server 要重加。
+- 公司 proxy 加 Bash 沙箱時,HTTP hook 的主機要列進 `sandbox.network.allowedDomains`。
+- 本機資料夾市集載入的 plugin,修改前會先問。
+- Stop hook 在回合沒有文字時拿到上一回合回覆的問題已修。
+
+---
+
 ## 相關筆記
 
 - [[claude-code-team-code-review-seven-layers]] — REVIEW.md 在 Anthropic 自家審查流程中的角色
@@ -98,3 +132,5 @@
 
 - YAHA学堂〈Claude Code 2.1.335 重大更新实测!7 个最实用新功能 + 3 个必看避坑〉:https://www.youtube.com/watch?v=-49ZjWMDKNA(該片字幕 429 無法下載,逐字稿以 CPU 版 Whisper `large-v3-turbo` 轉錄,非官方字幕)
 - Anthropic 官方更新日誌(2.1.333–2.1.335):https://code.claude.com/docs/en/changelog
+- YAHA学堂〈Claude Code 2 1 339 重磅更新:123 项变更全解析〉:https://www.youtube.com/watch?v=CtKztpfAR_g(無字幕,faster-whisper `large-v3-turbo` 轉錄,非官方字幕)
+- Claude Code CHANGELOG(2.1.339):https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md

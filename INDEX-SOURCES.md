@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**690 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **516 篇**筆記。
+> 統計:**691 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **516 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(690 部,依 video id 排序)
+## YouTube(691 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -211,6 +211,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `cr1EiCPcDFs` | 別讓 AI 寫到你看不懂:Thariq 的 /human 資料夾、遊戲平衡與「做了卻不用」的個人軟體(AI風向標) | [knowledge/technology/ai-productivity/thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane.md](./knowledge/technology/ai-productivity/thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane.md) |
 | `CSfhmC_tUh8` | Claude Code Mods:從「調旋鈕」到「改程式本身」——事件關卡、三種動作、會畫介面(howie和小能熊 + 官方文件 + 範例原始碼) | [knowledge/technology/claude-code/claude-code-mods-explained.md](./knowledge/technology/claude-code/claude-code-mods-explained.md) |
 | `CsyDVkVUp9E` | Orca Bots 怎麼建、該建幾個:先分類 12 件事,再切成三個 Bot(AI随风) | [knowledge/technology/ai-agents/applications/orca-bots-how-many-bots-to-build-ai-suifeng.md](./knowledge/technology/ai-agents/applications/orca-bots-how-many-bots-to-build-ai-suifeng.md) |
+| `CtKztpfAR_g` | Claude Code 2.1.333–2.1.335:七項實測功能與三個避坑,逐項對照官方更新日誌 | [knowledge/technology/claude-code/claude-code-2-1-335-seven-features-pitfalls-yaha.md](./knowledge/technology/claude-code/claude-code-2-1-335-seven-features-pitfalls-yaha.md) |
 | `CV7HX6qFglc` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `Cx-pVoBR7C0` | 在家跑 27B 比雲端便宜 8 倍?Qwen3.8 27B 的本地經濟學,與八月「三天四個模型」的 checkpoint 浪潮 | [knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md](./knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md) |
 | `D0JL8tR1xhA` | AI 早報週報(2026-12-01 至 12-08):放慢前沿之爭、Amazon Ergo、MiniMax M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K 自動壓縮(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) |
