@@ -110,6 +110,7 @@ Kimi/Moonshot 的例子**不在**這篇公告,出處是 [2026-10-12 的蒸餾防
 - [[mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis]]
 - [[palo-alto-applied-compute-own-your-ai-open-weight-rl-agent-alchemist]]
 - [[jensen-huang-senate-hearing-megaspeed-chip-smuggling-four-stations-whyqq-agent-alchemist]]
+- [[claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist]] — 5.6 發布:改派分類器實際範圍與 API opt in
 
 ## 來源
 

@@ -360,6 +360,7 @@ flowchart TD
 ## 相關筆記
 
 - [[claude-model-vs-effort-diagonal-fable-low-sonnet-max-agent-alchemist]] — 四個模型 × 五個檔位怎麼選:斜著走與官方三步順序(Agent 煉金術士)
+- [[claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist]] — 5.6 發布:改派分類器實際範圍與 API opt in
 
 ## 來源
 

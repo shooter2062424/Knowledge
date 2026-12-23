@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**691 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **516 篇**筆記。
+> 統計:**693 個 YouTube video id**、**305 個 arXiv 編號**,涵蓋 **517 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(691 部,依 video id 排序)
+## YouTube(693 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -319,6 +319,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `huGHec7mpm8` | Claude Cowork 與 Chat 怎麼選:四個問題、一句話判準、三個坑 | [knowledge/technology/ai-productivity/claude-cowork-vs-chat-four-questions.md](./knowledge/technology/ai-productivity/claude-cowork-vs-chat-four-questions.md) |
 | `HuKl6fR2JYM` | AI 早報週報(2026-12-01 至 12-08):放慢前沿之爭、Amazon Ergo、MiniMax M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K 自動壓縮(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) |
 | `huzZi422Ni0` | 颱風假躲過重挫,接下來補跌還是主跌?黃培碩用波浪結構看大盤、台積電與個股(2026-10-27) | [knowledge/investing/technical-analysis/taiex-elliott-wave-relay-pattern-huang-20261027.md](./knowledge/investing/technical-analysis/taiex-elliott-wave-relay-pattern-huang-20261027.md) |
+| `hvof8sOmj1E` | Claude Opus 5.6 與 Sonnet 5.6:單價不變、帳單會變,遷移有坑,部分研究會改派舊模型 | [knowledge/technology/ai-industry/claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist.md](./knowledge/technology/ai-industry/claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist.md) |
 | `HyHKizkVuVM` | Skill 不是能力,是能力的施工圖:Agent 交不出活的三層工程棧「跑 / 做 / 驗」 | [knowledge/technology/ai-agents/foundations/agent-skill-three-layer-run-do-verify.md](./knowledge/technology/ai-agents/foundations/agent-skill-three-layer-run-do-verify.md) |
 | `hZ6fSjPGQWM` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `HzvpACdLsms` | 100 萬上下文為什麼貴、又為什麼會變笨?從 MHA、MQA、GQA 到 MLA、DSA、CSA | [knowledge/technology/llm-internals/architecture/long-context-attention-mha-to-csa-xuanyuan.md](./knowledge/technology/llm-internals/architecture/long-context-attention-mha-to-csa-xuanyuan.md) |
@@ -650,6 +651,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `XjGJHa7URPQ` | GPT-6.3 Astra 發布:原生音視訊、持久模式(最長 24 小時)與「分數小贏、成本大降」(Gary Chen × Why QQ × Mia) | [knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md](./knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md) |
 | `XJUpuOBpT-4` | DeepSeek V4 的瘋狂工程:用「不夠的資源」做出頂尖模型 | [knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md](./knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md) |
 | `xmRKlzMYS_w` | 第 142 期:Freefall、Decepticon、Ponytail、Context Mode 與 Horizon | [knowledge/technology/github-weekly/issue-142.md](./knowledge/technology/github-weekly/issue-142.md) |
+| `xOHkyxlJcn0` | Claude Opus 5.6 與 Sonnet 5.6:單價不變、帳單會變,遷移有坑,部分研究會改派舊模型 | [knowledge/technology/ai-industry/claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist.md](./knowledge/technology/ai-industry/claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist.md) |
 | `XOpYP4ZTbQA` | Codex 平台化:OpenAI 把 harness 開源、模型留著 —— 以及一個「同模型換 harness 就 13.3% → 38.3%」的數字 | [knowledge/technology/ai-agents/applications/codex-as-a-platform-open-agent-harness.md](./knowledge/technology/ai-agents/applications/codex-as-a-platform-open-agent-harness.md) |
 | `XOyG9mE-6KY` | 特斯拉財報深挖:FSD 拐點、馬斯克造芯片、四象限投資邏輯與 SpaceX 合併的隱藏風險 | [knowledge/investing/equity-research/tesla-earnings-fsd-chip-spacex-four-quadrant.md](./knowledge/investing/equity-research/tesla-earnings-fsd-chip-spacex-four-quadrant.md) |
 | `xqP_4umh55I` | Linus 用 Claude Code 寫內核補丁、GCC 劃下 15 行紅線:AI 寫的程式碼能不能進專案,看兩個維度 | [knowledge/technology/software-engineering/linus-llm-kernel-patch-vs-gcc-ai-policy.md](./knowledge/technology/software-engineering/linus-llm-kernel-patch-vs-gcc-ai-policy.md) |
