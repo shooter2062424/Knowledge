@@ -254,6 +254,7 @@ git reflog -n 20                  # 看有沒有 revert、reset 沒在回報裡�
 ## 相關筆記
 
 - [[mistral-5-nano-flash-nemotron-coalition-license-caleb]] — 3.3 節 Mistral 5 的完整整理
+- [[ai-morning-news-weekly-2026-12-20-to-12-22-juya]]:下一篇週報(EIM1 事件、Model 8 等待期、惡意 Skills)
 - [[ai-morning-news-weekly-2026-12-10-to-12-14-juya]]:上一篇週報,Antigravity 寫盤問題與安全研究的前情
 - [[deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq]]:1214 版規格與第三方評測
 - [[flashprove-zk-proof-of-model-identity-api-gateway]]:FlashProve 原理,本篇補 30 倍更新
