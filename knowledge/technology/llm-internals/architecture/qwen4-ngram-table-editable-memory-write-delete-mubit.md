@@ -81,8 +81,47 @@ flowchart TD
 ### 案例 4|評估要不要換 Qwen4
 - 這項能力是「額外加值」,不是選型主因;**先看核心任務與部署成本**,再把可編輯記憶當作實驗項目。
 
+---
+
+## 4. 本地部署視角:量化、NVFP4 KV cache 與 Engram 放哪裡(Caleb,2026-12)
+
+> **來源:** Caleb Writes Code〈[Qwen4-35B explained in 12min..](https://www.youtube.com/watch?v=qkvfKK3NP8A)〉(2026-12-05,英文;無字幕,CPU 版 Whisper 轉錄,非官方字幕)。⚠️ 本片有 Firecrawl 業配。
+
+### 4.1 量化檔案怎麼選
+
+[0:28](https://www.youtube.com/watch?v=qkvfKK3NP8A&t=18s) Unsloth 把模型量化成多種 GGUF。官方頁數字(下載量含 N-gram 表):
+
+| 量化 | 下載 GB | 表放磁碟時的權重 GB | top-1 一致率 |
+|---|---|---|---|
+| UD-IQ1_S | 21.3 | 9.8 | 80.10% |
+| UD-IQ3_XXS | 28.7 | 17.2 | 89.96% |
+| UD-Q4_K_M | 35.2 | 23.7 | 93.20% |
+| UD-Q8_K_XL | 62.3 | 40.5 | 95.49% |
+
+[2:09](https://www.youtube.com/watch?v=qkvfKK3NP8A&t=119s) 影片的提醒很重要:top-1 一致率掉 10 個百分點**不等於能力掉 10%**,因為實際是從機率分布取樣;請用自己的任務測。
+
+### 4.2 原生 NVFP4 KV cache
+
+[3:16](https://www.youtube.com/watch?v=qkvfKK3NP8A&t=186s) 百萬 token 上下文讓 KV cache 很重,阿里在訓練時就模擬量化誤差(QAT)。vLLM recipe 寫明:原生 NVFP4 KV cache,約比 BF16 小 3.6 倍;FP8 權重常駐 GPU 約 39.7 GB、BF16 約 72.7 GB。影片認為完整的運算加速主要在資料中心 Blackwell 上([5:13](https://www.youtube.com/watch?v=qkvfKK3NP8A&t=303s),未能核實);品質影響我沒看到獨立評測。
+
+### 4.3 20B 的表為什麼不怕慢
+
+- [8:31](https://www.youtube.com/watch?v=qkvfKK3NP8A&t=501s) 每個 token 只查幾 KB(影片數字),而且只在第 2 層注入(模型卡:bigram/trigram 表在 layer 2,共 40 層),所以可放 RAM 或 SSD;vLLM 預設放主機 RAM,Unsloth 會自動放 SSD。
+- [9:19](https://www.youtube.com/watch?v=qkvfKK3NP8A&t=549s) 影片引 DeepSeek Engram 論文,說掛 100B 表只慢約 3%。**需修正(小):** 論文表格是 4B 模型 9,031.6 降到 8,858.3 tok/s(約 1.9%),8B 模型 6,315.5 降到 6,140.0(約 2.8%),環境是 H800。
+- [10:59](https://www.youtube.com/watch?v=qkvfKK3NP8A&t=649s) 目的是把重建常見詞組表示的算力省下來給推理;[11:24](https://www.youtube.com/watch?v=qkvfKK3NP8A&t=674s) 索引由 token id 決定,可以非同步預取。
+
+```mermaid
+flowchart LR
+    T["token id"] --> L["查 N-gram 表<br/>RAM 或 SSD"]
+    L --> G["注入第 2 層<br/>GPU"]
+    G --> R["其餘解碼層<br/>KV cache 用 NVFP4"]
+```
+
+**應用案例:** 只有 24 GB 顯卡時,先試 UD-IQ3 級(權重約 17 GB,表放 SSD),留空間給 KV cache;拿 20 題自己的寫程式任務和 Q4 版對打,差距可接受再用小檔。
+
 ## 相關筆記
 
+- [[mistral-5-nano-flash-nemotron-coalition-license-caleb]]:同期開源模型,架構走傳統稀疏 MoE
 - [[moe-mixture-of-experts-from-ffn]]:MoE 的基礎,對照 Qwen4 的 35B 總參數、3B 啟用
 - [[open-model-attention-evolution-2026-swa-linear-sparse-compressed-gdymind]]:2026 開源模型的注意力與架構演進
 - [[token-vs-embedding-llm-and-rag]]:token、嵌入與 RAG 的關係
@@ -96,3 +135,5 @@ flowchart TD
 - [MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-10K](https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-10K)(讀原始 README:10,000 筆 99.77%、改問法 96.0%、移除 500 筆 0.78 ms)
 - [AGI Hunt:Editing n-gram tables beats weight edits(2026-12-06)](https://agihunt.info/en/p/1a24811760437f93537e9708fc1)(二手摘要,用於「baseline 為疊加式權重編輯」的說法)
 - [arXiv 2610.14921:Representation Drift in Continual Learning: LoRA versus N-gram Memory](https://arxiv.org/abs/2610.14921)、[arXiv 2610.31125:Delta N-gram](https://arxiv.org/abs/2610.31125)、[arXiv 2610.21553:Writability and the Pathway](https://arxiv.org/abs/2610.21553)(僅讀摘要,未讀全文)
+- [Caleb Writes Code:Qwen4-35B explained in 12min..](https://www.youtube.com/watch?v=qkvfKK3NP8A)(2026-12-05,Whisper 轉錄)
+- [Unsloth:Qwen4](https://unsloth.ai/docs/models/qwen4)、[vLLM recipe:Qwen4-35B-A3B](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)、[DeepSeek Engram(arXiv 2601.07372)](https://arxiv.org/abs/2601.07372)

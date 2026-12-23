@@ -130,6 +130,29 @@ NVIDIA 同時是供應商、股東與資金來源。這種「互相捆綁」的�
 
 ---
 
+---
+
+## 八、誰在出資、誰扛風險:超大雲與 neocloud 的差別(Caleb,2026-11)
+
+> **來源:** Caleb Writes Code〈[AI stocks are crashing..](https://www.youtube.com/watch?v=IfiTVZS-dhk)〉(2026-11-07,英文;無字幕,CPU 版 Whisper 轉錄,非官方字幕)。⚠️ 本片有 求職服務 Dex 業配。
+
+> ⚠️ 非投資建議。
+
+- [0:27](https://www.youtube.com/watch?v=IfiTVZS-dhk&t=17s) 影片稱 CoreWeave、IREN、Cipher、Nebius 一個月內都跌逾 50%(未能核實各檔精確跌幅)。
+- [1:21](https://www.youtube.com/watch?v=IfiTVZS-dhk&t=71s) 超大雲過去主要靠營運現金流蓋資料中心;[1:57](https://www.youtube.com/watch?v=IfiTVZS-dhk&t=107s) 需求超過之後,缺口由私募、銀行、neocloud 補上(未另查財報)。
+- [2:42](https://www.youtube.com/watch?v=IfiTVZS-dhk&t=152s) Meta 與 Blue Owl 的 Hyperion:官方公告是合資公司 Meta 持 20%、Blue Owl 80%,開發總成本約 270 億美元,租約首期 4 年可續,Meta 給前 16 年的**有上限**殘值保證。**需修正:** 影片把 270 億說成 Blue Owl 借的債,公告只說部分資金來自向 PIMCO 等發行的債券。
+- [4:48](https://www.youtube.com/watch?v=IfiTVZS-dhk&t=278s) OpenAI 俄亥俄案:20 年租約、NVIDIA 擔保最高 1,050 億美元,已核實;擔保只涵蓋部分租金電費與場地最低價值,OpenAI 違約才觸發。
+- [7:41](https://www.youtube.com/watch?v=IfiTVZS-dhk&t=451s) SoftBank CDS 升到 466 基點(僅見搜尋摘要,原文頁面拒絕抓取,未能核實);[8:02](https://www.youtube.com/watch?v=IfiTVZS-dhk&t=472s) SB Energy IPO 因估值談不攏延後(IFRE,已核實);[7:53](https://www.youtube.com/watch?v=IfiTVZS-dhk&t=463s) 渦輪訂單違約是影片自己標明的傳聞。
+- [9:49](https://www.youtube.com/watch?v=IfiTVZS-dhk&t=579s) 德州州長當選人主張暫停資料中心許可直到議會立法(Texas Tribune,已核實)。
+
+```mermaid
+flowchart TD
+    H["超大雲<br/>現金流為主"] --> P["能吸收延後與回檔"]
+    N["neocloud<br/>舉債為主"] --> Q["信用利差上升<br/>擴建中最脆弱"]
+```
+
+**應用案例:** 看到任何「某某蓋 X GW」的新聞,先填四格:誰出股權、誰舉債、誰簽租約且多久、誰在違約時補差額。租約比債務短、又靠第三方擔保的,列為再融資風險觀察對象。
+
 ## 相關筆記
 
 - [[tesla-q2-2026-capex-shock-vs-narrative]] — 同主題:特斯拉暴跌 20% 拆解:資本開支才是恐慌根源,以及「大跌後持有半年 9 成賺」
@@ -141,3 +164,5 @@ NVIDIA 同時是供應商、股東與資金來源。這種「互相捆綁」的�
 - Nick 美股咖啡館〈投資人公認最具「十倍潛力」的股票:暴跌50%後機會真的來了?!〉:https://www.youtube.com/watch?v=sr3y1-iQ1vI(官方 zh-TW 字幕)
 - SEC EDGAR XBRL companyfacts — CoreWeave(CIK 0001769628):https://data.sec.gov/api/xbrl/companyfacts/CIK0001769628.json(查詢日 2026-10-19)
 - 揭露:說明欄 IB 盈透證券與 Seeking Alpha 為推薦 / 聯盟連結,本文不收錄
+- [Caleb Writes Code:AI stocks are crashing..](https://www.youtube.com/watch?v=IfiTVZS-dhk)(2026-11-07,Whisper 轉錄)
+- [Meta:Hyperion 合資公告](https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/)、[The Star:NVIDIA 擔保](https://www.thestar.com.my/tech/tech-news/2026/08/17/nvidia-to-invest-15-billion-in-sb-energy-under-openai-data-center-deal)、[IFRE:SB Energy](https://www.ifre.com/equities/2490131/sb-energy-delays-ipo-launch-amid-data-centre-backlash)、[Texas Tribune](https://texastribune.org/2026/11/04/data-center-texas-pause-gina-hinojosa-governor-policies/)

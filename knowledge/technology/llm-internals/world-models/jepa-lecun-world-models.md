@@ -98,6 +98,38 @@ flowchart LR
 
 ---
 
+---
+
+## 9. 續篇:I-JEPA、V-JEPA 2 與階層規劃的訓練細節(Caleb,2026-11)
+
+> **來源:** Caleb Writes Code〈[JEPA is hard..](https://www.youtube.com/watch?v=cmBD5u7F5zQ)〉(2026-11-13,英文;無字幕,CPU 版 Whisper 轉錄,非官方字幕)。⚠️ 本片有 Verda 業配。
+
+### 9.1 I-JEPA 怎麼訓練
+
+- [2:24](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=134s) 不預測像素,預測被遮區塊的**表示**。論文:通常 4 個目標區塊,尺度 0.15 到 0.2;context 區塊尺度 0.85 到 1.0 並挖掉重疊部分;損失是表示間的平均 L2。
+- [4:31](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=261s) 老師(target encoder)是學生權重的指數移動平均,動量從 0.996 線性升到 1.0,也就是學生的影響從每步 0.4% 降到 0。
+- [5:04](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=294s) 影片認為 EMA 是避免**表示崩潰**的權宜手段;[5:51](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=341s) 兩個假設值得懷疑:L2 距離是好目標、預測老師的表示就足以學到重點。對照第 5 節的降冗餘路線。
+- [3:30](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=200s) 與更早的 data2vec 做法很像,但更省算力。論文數字:I-JEPA ViT-L/16 600 epochs 得 ImageNet linear top-1 77.5,data2vec 1600 epochs 得 77.3。
+
+### 9.2 V-JEPA 2
+
+- [9:04](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=534s) 影像擴到影片,改用 L1 損失,遮罩跨時間維持同一空間區域([9:15](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=545s))。
+- [10:05](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=595s) 超過 100 萬小時網路影片加影像預訓練;[10:57](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=647s) 再用不到 62 小時的 Droid 機器人資料訓出動作條件版本。
+- [11:14](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=664s) Something-Something v2 top-1 77.3;[11:21](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=671s) Epic-Kitchens-100 動作預期 recall@5 為 39.7,對比先前最強的 PlausiVL 27.6。
+
+### 9.3 階層規劃
+
+- [11:30](https://www.youtube.com/watch?v=cmBD5u7F5zQ&t=680s) 影片說 V-JEPA 上又加了多時間尺度的階層規劃。**需修正:** 這是後續的獨立研究,例如 HWM(arXiv 2604.03208,共享潛在空間、推論時分層)與 H-JEPA(arXiv 2610.06805,各層各自的潛在空間端到端學),不是 V-JEPA 2 本體的功能(我只看到搜尋摘要,未讀全文)。
+
+```mermaid
+flowchart LR
+    I["I-JEPA<br/>影像"] --> V["V-JEPA<br/>影片"]
+    V --> V2["V-JEPA 2<br/>理解、預測、規劃"]
+    V2 --> H["階層世界模型<br/>多時間尺度"]
+```
+
+**應用案例:** 工廠瑕疵辨識只有少量標註時,先用 JEPA 類的預訓練編碼器凍結抽特徵,再訓一個小的 attentive probe;比從頭訓練省標註,也能和 DINO 類編碼器直接比較。
+
 ## 相關筆記
 
 - [[jepa-intact-sadl-solved-claim-verification-why-qq]] — 同主題:INTACT、SADL 兩篇前置論文對帳與「已徹底解決 JEPA」聲明查證
@@ -107,3 +139,5 @@ flowchart LR
 ## 來源
 
 - [YouTube:Yann LeCun's $1B Bet Against LLMs(Welch Labs,Part 1)](https://youtu.be/kYkIdXwW2AE)
+- [Caleb Writes Code:JEPA is hard..](https://www.youtube.com/watch?v=cmBD5u7F5zQ)(2026-11-13,Whisper 轉錄)
+- [I-JEPA(arXiv 2301.08243)](https://arxiv.org/abs/2301.08243)、[V-JEPA 2(arXiv 2506.09985)](https://arxiv.org/abs/2506.09985)(HTML 版讀前 10 萬字元)

@@ -178,8 +178,44 @@ flowchart LR
 - **練習 Pre-mortem**:把一個你正在做的計畫丟給 AI,指令寫「假設一年後徹底失敗,寫驗屍報告:三個主因、一個目前看不見的盲點、第一個月的警訊」,再對照 AI 預設的「好評式」回答,感受差異。
 - **逆向工作法**:規劃新功能前先叫 AI 寫「一年後上市新聞稿」與「最尖銳客戶質疑」,再倒推功能,不要先列功能。
 
+---
+
+## 九、補數學背景:從歐拉乘積到臨界線(Caleb,2026-12 併入)
+
+> **來源:** Caleb Writes Code〈[Riemann Hypothesis solved, but what is it..?](https://www.youtube.com/watch?v=NOids3JEzGc)〉(2026-12-01,英文;無字幕,CPU 版 Whisper 轉錄,非官方字幕)。⚠️ 本片有 Wispr Flow 業配。
+
+前八節講「證明事件」,這一節補「猜想本身在問什麼」。
+
+- [0:52](https://www.youtube.com/watch?v=NOids3JEzGc&t=42s) 先分兩件事:**找出或數出質數的演算法**(篩法西元前就有)與**說明質數為何這樣分布的數學**。
+- [2:34](https://www.youtube.com/watch?v=NOids3JEzGc&t=144s) 2 的次方、完全平方數的倒數和會收斂;[4:54](https://www.youtube.com/watch?v=NOids3JEzGc&t=284s) 質數倒數和卻發散,所以質數比平方數「密」得多。
+- [4:08](https://www.youtube.com/watch?v=NOids3JEzGc&t=238s) 歐拉在 1730 年代把對所有自然數的和寫成只含質數的乘積,開啟解析數論:ζ(s) = Σ 1/n^s = Π 1/(1 - p^(-s)),在 s 實部大於 1 時成立。
+- [7:23](https://www.youtube.com/watch?v=NOids3JEzGc&t=433s) 高斯少年時注意到質數密度約為 1/ln x,積分後得到計數近似。
+- [8:54](https://www.youtube.com/watch?v=NOids3JEzGc&t=524s) 黎曼把 s 換成複數 σ + it,用解析延拓到原級數不收斂的區域;[10:37](https://www.youtube.com/watch?v=NOids3JEzGc&t=627s) 猜想所有**非平凡零點**的實部都是 1/2。
+- [10:51](https://www.youtube.com/watch?v=NOids3JEzGc&t=641s) 零點對高斯的平滑曲線提供振盪修正,計入越多越貼近真實的質數階梯;猜想成立等於給誤差成長一個很緊的上界([11:59](https://www.youtube.com/watch?v=NOids3JEzGc&t=709s))。
+
+```mermaid
+flowchart LR
+    E["歐拉乘積<br/>自然數和等於質數乘積"] --> G["高斯近似<br/>密度約 1 除以 ln x"]
+    G --> R["黎曼 1859<br/>複數 zeta 函數"]
+    R --> Z["非平凡零點<br/>決定誤差振盪"]
+    Z --> H["猜想:實部全是 1/2"]
+```
+
+我用數值積分(從 2 起算的 Li)核算影片的例子:
+
+| x | 近似值 | 實際質數個數 | 相對誤差 |
+|---|---|---|---|
+| 10 | 5.12 | 4 | 約 28% |
+| 100 | 29.08 | 25 | 約 16% |
+| 1,000,000 | 約 78,627 | 78,498 | 約 0.16% |
+
+**需修正:** 影片 [8:17](https://www.youtube.com/watch?v=NOids3JEzGc&t=487s) 說百萬時「誤差 0.16」、10 時「28.1」,單位是**百分比**,百萬時的絕對誤差約 129 個。
+
+**應用案例:** 教學時可用幾行 Python 畫 π(x)、x/ln x、Li(x) 三條線,自己看「平滑近似加振盪誤差」;黎曼猜想談的正是那個振盪有多大。聽到「AI 證明了」時,回到前八節看驗收狀態(影片 [13:18](https://www.youtube.com/watch?v=NOids3JEzGc&t=788s) 也說人類可讀的完整證明尚未出現)。
+
 ## 相關筆記
 
+- [[p-vs-np-turing-machine-reduction-np-complete-caleb]] — 同系列:另一個千禧年難題 P vs NP
 - [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]] — Claude 用 Lean 當驗收器做費馬大定理形式化
 - [[openai-navier-stokes-agent-swarm-and-attribution]] — 九月 Navier–Stokes 風波與 Alpöge、Buckmaster 的貢獻歸屬爭議
 - [[agent-verification-before-scale-lauren-tan-reaction]] — 先有確定性驗證再擴大 agent 規模
@@ -197,3 +233,5 @@ flowchart LR
 - 二手:[Aaronson:The stochastic parrots have apparently proved the Riemann Hypothesis](https://scottaaronson.blog/?p=10344)、[Scientific American 報導](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/)
 - 未讀:Numberphile〈No More Heroes - Terence Tao Talks to Numberphile About AI〉(https://www.youtube.com/watch?v=bAnwMdfcMVw)、陶哲軒 11/20 部落格、Rubinstein 164 頁工作稿。
 - 附註:搜尋另見 Anthropic 研究頁〈riemann zeta〉(https://anthropic.com/research/riemann-zeta),搜尋摘要稱較早有一項「零點落在臨界線比例的下界改進」結果,與本次完整證明是不同事件;我只看到摘要、**未讀內文**,不採信其數字。
+- 第九節影片:https://www.youtube.com/watch?v=NOids3JEzGc(Caleb Writes Code;無字幕,Whisper 轉錄)
+- 第九節查證:[Wikipedia:Prime number theorem](https://en.wikipedia.org/wiki/Prime_number_theorem)(高斯與 li(x) 史實);表格數值為自行核算

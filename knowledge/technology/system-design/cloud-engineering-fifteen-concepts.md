@@ -102,6 +102,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[authentication-oauth-api-key-password-hash-session-jwt-caleb]] — 登入與權杖的細節:OAuth、密碼雜湊、Session、JWT
 - [[scaling-web-architecture-bubble-tea]] — 網站擴展與負載的入門比喻
 - [[dawo-nixos-laptop-as-code-dutch-government]] — IaC 與 GitOps 的實際案例
 - [[raid-explained-why-raid5-unsafe]] — 儲存冗餘與容錯的基礎原理

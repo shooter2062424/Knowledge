@@ -88,6 +88,35 @@ flowchart LR
 ### 案例 4|設計企業內部的利益衝突審查
 - 影片提到的做法([8:21](https://youtu.be/iYtjUFH8xB0?t=491)):高管申報、關聯交易審查、決策迴避、審計;**董事會要有人主動問,不是等當事人主動說**(他說董事會直到最近才直接問過他,[7:40](https://youtu.be/iYtjUFH8xB0?t=450))。
 
+---
+
+## 五、補:Megaspeed 的資金與時間線(Caleb,11/17 的整理)
+
+> **來源:** Caleb Writes Code〈[Jensen leaves NVIDIA for good..?](https://www.youtube.com/watch?v=HebScUFYFQA)〉(2026-11-17,英文;無字幕,CPU 版 Whisper 轉錄,非官方字幕)。⚠️ 本片有 JetBrains Junie Lite 業配。
+
+⚠️ 影片標題問黃仁勳是否「永遠離開」,但上面第一節已記:**11/23 公告他恢復職務**,標題所問已過時。以下指控多半尚在調查中,不等於事實認定。
+
+| 時間點 | 影片說法 | 判定 |
+|---|---|---|
+| 2023-03 | [1:42](https://www.youtube.com/watch?v=HebScUFYFQA&t=92s) Alice Huang 接手新加坡遊戲公司並改名 Megaspeed | 二手:原名 7Road International、2023-03 改名(僅見搜尋摘要) |
+| 2023-11 | [2:11](https://www.youtube.com/watch?v=HebScUFYFQA&t=121s) 她卸任董事、股權轉給新加坡公司 SwiftData,4 天後公司進 NVIDIA 雲夥伴計畫 | 未能核實 |
+| 2023 至 2024 | [3:09](https://www.youtube.com/watch?v=HebScUFYFQA&t=179s) 總資產由約 3,200 萬美元增到約 29 億 | 未能核實:只見搜尋摘要轉述申報,未讀原件 |
+| 2024-06-18 | [4:13](https://www.youtube.com/watch?v=HebScUFYFQA&t=243s) 馬來西亞子公司 Speedmatrix 與阿里巴巴子公司 Apex 簽資產權利協議 | 未能核實:出自做空機構指控脈絡(逐字稿的 Copper research 推定為 Culper Research) |
+| 2024-06 至 2026-01 | [4:49](https://www.youtube.com/watch?v=HebScUFYFQA&t=279s) 進口設備約 46 億美元 | 未能核實:搜尋摘要稱 46 億是 C4ADS 的數字、區間寫 2022 至 2025,與影片不同 |
+| 2025-08-30 | [9:41](https://www.youtube.com/watch?v=HebScUFYFQA&t=571s) 她才正式離開公司 | 已核實:公司 2026-11-15 聲明(Mothership) |
+| 2026-02 | [8:37](https://www.youtube.com/watch?v=HebScUFYFQA&t=507s) 新加坡警方約談、扣護照六個月,之後禁止入境 | 部分核實:警告並禁止再入境屬實;**同一報導指內政部稱證據不足以認定相關虛假申報罪行,且她未因間諜活動受調查**;扣護照期間未核實 |
+
+影片自己也講了兩個重要保留:[3:50](https://www.youtube.com/watch?v=HebScUFYFQA&t=220s) 兩份財報的大數字**沒有直接交易紀錄可連起來**;[10:45](https://www.youtube.com/watch?v=HebScUFYFQA&t=635s) 沒有證據顯示她與中國政府有關。
+
+```mermaid
+flowchart TD
+    A["可核實<br/>離職聲明、警方處置"] --> D["讀者判斷"]
+    B["指控<br/>做空報告、研究機構推論"] --> D
+    C["傳聞<br/>間諜、私人關係"] --> D
+```
+
+**應用案例:** 做客戶盡職調查時,照這條時間線設紅旗:公司剛改行、總資產一年放大數十倍、名義負責人卸任後仍出面代表公司、貨到後長期未上架([7:24](https://www.youtube.com/watch?v=HebScUFYFQA&t=434s) 影片稱美國商務部 2024-09 看到設備仍在箱中;未能核實)。任一項出現就要求最終使用者與資金來源文件。
+
 ## 相關筆記
 
 - [[jensen-huang-succession-and-vision]] — 黃仁勳的接班與願景,對照這場聽證會談的關鍵人物風險
@@ -106,3 +135,5 @@ flowchart LR
 - [DOJ:三人被控轉運 AI 伺服器](https://justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence)
 - [Focus Taiwan:基隆起訴(2026-08-24)](https://focustaiwan.tw/society/202608240023)
 - [CASRAI:BIS 把 Megaspeed 等 7 家列入實體清單](https://casrai.org/news/bis-adds-megaspeed-seven-entities-entity-list-final-rule-2026)(二手)、[CNAS:遠端存取新規](https://www.cnas.org/publications/cnas-insights/insights-unpacking-the-remote-access-rule)、[ITDaily:Fleet Intelligence](https://itdaily.com/news/business/nvidia-fleet-intelligence-mandatory-neoclouds/)(二手)、[WLOS 報導](https://wlos.com/news/nation-world/nvidia-ceo-jensen-huang-to-face-senate-banking-committee-grilling-over-china-chip-exports-alleged-spy-ties-alice-huang-megaspeed-national-security-artificial-intelligence-export-controls-technology-safeguards)、[CFO Dive](https://www.cfodive.com/news/senators-say-huang-prioritized-nvidia-profit-over-national-security/876363/)
+- Caleb Writes Code:[https://www.youtube.com/watch?v=HebScUFYFQA](https://www.youtube.com/watch?v=HebScUFYFQA)(2026-11-17,Whisper 轉錄)
+- [Mothership:Megaspeed 聲明與警方處置](https://mothership.sg/2026/11/alice-huang-megaspeed/)

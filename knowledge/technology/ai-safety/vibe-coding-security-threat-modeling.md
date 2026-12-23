@@ -448,6 +448,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[authentication-oauth-api-key-password-hash-session-jwt-caleb]] — AI 生成應用最常出錯的身分驗證基礎
 - [[issue-132]] — 同主題:第 132 期:Jev 開源復刻 Laya、Cloudflare 安全審計 Sk
 
 ## 來源

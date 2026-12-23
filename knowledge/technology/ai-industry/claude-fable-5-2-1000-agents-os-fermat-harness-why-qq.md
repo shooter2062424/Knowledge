@@ -254,6 +254,41 @@ Helper 的迴圈(官方):查計畫 → 認領任務 → 寫 Lean 證明並檢查
 
 官方簡體字幕與官方一手文章用語一致,沒有需要還原的詞(Agent、Harness、Lead、Helper、grader、PostgreSQL、Lean 等拼寫都正確)。
 
+---
+
+## 13. 補:機器人成績怎麼來、同一 benchmark 為何多個答案(Caleb,2026-11)
+
+> **來源:** Caleb Writes Code〈[why Fable 5.2 is the next frontier..](https://www.youtube.com/watch?v=8ZLhSNvG2aY)〉(2026-11-11,英文;無字幕,CPU 版 Whisper 轉錄,非官方字幕)。⚠️ 本片有 Micro Center 業配。
+
+### 13.1 LLM 控制機器人的幾種介面
+
+[0:57](https://www.youtube.com/watch?v=8ZLhSNvG2aY&t=47s) 影片引 Anthropic 研究:LLM 可直接下低階指令、寫控制程式,或指揮預訓練策略。原文〈Claude plays robotics〉(2026-07-09,早於 Fable 5.2)分四種:直接控制、寫程式、指揮策略、設計並訓練 RL 策略。重點是**成績很吃介面**:
+
+- 直接控制做 LIBERO 操作任務,完整成功率只有 0 到 5.5%。
+- 指揮 VLA 策略時,在熟悉任務上各模型都輸給該 VLA 單獨執行。
+- 介面越高階進步越快;人形機器人從倒地起身沒有任何模型成功。
+
+[1:59](https://www.youtube.com/watch?v=8ZLhSNvG2aY&t=109s) RoboDojo 的 64.9% 是 Anthropic 自己跑的模擬成績。Humanoids Daily 指出它不在官方排行榜上,Anthropic 也沒說是分數還是成功率。[2:23](https://www.youtube.com/watch?v=8ZLhSNvG2aY&t=133s) 影片的結論合理:這不代表 LLM 會取代 VLA 與世界動作模型,而是可能疊在上面指揮。
+
+### 13.2 harness 改變排名
+
+| 量測 | 條件 | Fable 5.2 | GPT-6 Astra |
+|---|---|---|---|
+| ARC-AGI-3(ARC Prize) | 標準 harness | 81.2% | 62.7% |
+| ARC-AGI-3(ARC Prize) | 供應商 adapter | 97.7% | 99.9% |
+
+[4:49](https://www.youtube.com/watch?v=8ZLhSNvG2aY&t=279s) 影片說法成立:用各自的 harness 時 Astra 略高,用標準 harness 時 Fable 大幅領先。[5:25](https://www.youtube.com/watch?v=8ZLhSNvG2aY&t=315s) Terminal-Bench 4.0 也因執行環境不同得到不同名次;Artificial Analysis 版(mini-swe-agent、三次平均)查證時前三是 Kimi K3.1 Pro 67.2%、Gemini 4 Carbon 65.2%、GPT-6.2 Astra 64.1%(影片發布後榜單可能已更新)。
+
+```mermaid
+flowchart LR
+    M["同一模型"] --> A["標準 harness<br/>比模型本體"]
+    M --> B["廠商 harness<br/>比產品組合"]
+    A --> S["兩個分數、兩種問題"]
+    B --> S
+```
+
+**應用案例:** 選型時先寫下你要回答哪個問題。要換產品(Claude Code 對 Codex)就用各自原生 harness 跑自家任務;只換 API 模型就固定自己的 harness。兩種結果不要放進同一欄。
+
 ## 相關筆記
 
 - [[riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq]] — Alpöge 與 Claude 的黎曼猜想 Lean 證明:短文、1,737 萬行、驗證範圍與保留(Agent 煉金術士 + Why QQ)
@@ -269,3 +304,5 @@ Helper 的迴圈(官方):查計畫 → 認領任務 → 寫 Lean 證明並檢查
 - Anthropic 研究〈Formalizing Fermat's Last Theorem〉(2026-09-04):https://www.anthropic.com/research/formalizing-fermats-last-theorem
 - Claude 官方定價頁:https://platform.claude.com/docs/en/about-claude/pricing
 - 公告引用但**本篇未讀**:System Card https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card 、電子設計 https://www.anthropic.com/research/claude-electronics-design 、物理預印本 https://hexagonmath.org/2611.00175v1 與 https://hexagonmath.org/2611.00174v1 、促銷說明 https://support.claude.com/en/articles/17506494
+- [Caleb Writes Code:why Fable 5.2 is the next frontier..](https://www.youtube.com/watch?v=8ZLhSNvG2aY)(2026-11-11,Whisper 轉錄)
+- [Anthropic:Claude plays robotics](https://www.anthropic.com/research/claude-plays-robotics)、[ARC Prize 排行榜](https://arcprize.org/leaderboard)、[Artificial Analysis:Terminal-Bench 4.0](https://artificialanalysis.ai/evaluations/terminalbench-4-0)、[Humanoids Daily](https://www.humanoidsdaily.com/news/anthropic-claude-fable-5-2-robotics-robodojo)
