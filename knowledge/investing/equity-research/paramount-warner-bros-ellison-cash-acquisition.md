@@ -303,6 +303,7 @@ flowchart TB
 - [[tesla-earnings-fsd-chip-spacex-four-quadrant]] — SpaceX 合併與資本操作的隱藏風險
 - [[trump-second-term-income-sources-2025]] — 同主題:川普第二任期的賺錢秘笈:從地產 IP 到加密貨幣
 - [[netflix-ackman-turnaround-engagement-nick]]:退出併購後 Netflix 的股價與觀看時數疑慮
+- [[take-two-gta-3a-gamble-recurring-revenue-xiaolin]] — 另一個內容公司案例:單一大 IP 的風險與併購整併
 
 ## 來源
 

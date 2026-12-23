@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**759 個 YouTube video id**、**307 個 arXiv 編號**,涵蓋 **540 篇**筆記。
+> 統計:**762 個 YouTube video id**、**307 個 arXiv 編號**,涵蓋 **541 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(759 部,依 video id 排序)
+## YouTube(762 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -202,6 +202,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `bhfBWHPYC-I` | 把安全審計當流程工程做:Cloudflare 開源的 security-audit skill,與「記帳比聰明重要」 | [knowledge/technology/ai-agents/applications/cloudflare-security-audit-skill-pipeline.md](./knowledge/technology/ai-agents/applications/cloudflare-security-audit-skill-pipeline.md) |
 | `bHFlbVUR26E` | AI 早報週報(2026-11-05 至 11-10):Gemini Omni 1.2 Flash、GPT-6 Cyber、METR 的 2 倍加速、Claude Dreams、OpenAI Control Room、TPU 8tx(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
 | `BhHMGRcbPkQ` | 為什麼 Anthropic 工程師棄 Markdown 改用 HTML:當「理解」變成真正的瓶頸 | [knowledge/technology/ai-productivity/anthropic-html-work-pages.md](./knowledge/technology/ai-productivity/anthropic-html-work-pages.md) |
+| `BHQEtI_JZhg` | Take-Two 與 GTA:3A 大作如何從一次性豪賭走向經常性收入 | [knowledge/investing/equity-research/take-two-gta-3a-gamble-recurring-revenue-xiaolin.md](./knowledge/investing/equity-research/take-two-gta-3a-gamble-recurring-revenue-xiaolin.md) |
 | `bi2np7qc3Lw` | Kimi K3.1 Pro:Terminal-Bench 65.7 只差 Opus 5.5 0.7 分,但選型要看你的倉庫驗收 | [knowledge/technology/ai-industry/kimi-k3-1-pro-open-weight-coding-acceptance.md](./knowledge/technology/ai-industry/kimi-k3-1-pro-open-weight-coding-acceptance.md) |
 | `BkoCVZJcRHY` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `blIeGYtV8JQ` | AR 眼鏡鏡片怎麼造:繞射光波導、奈米壓印 vs DUV 光刻 | [knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md](./knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md) |
@@ -435,6 +436,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `LPv1KfUXLCo` | 一張餐巾紙算完 LLM 訓練成本:Stanford CS336 前六講的三個判斷 | [knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md](./knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md) |
 | `LPZh9BOjkQs` | 大型語言模型,簡單講(3Blue1Brown) | [knowledge/technology/llm-internals/architecture/llm-explained-3blue1brown.md](./knowledge/technology/llm-internals/architecture/llm-explained-3blue1brown.md) |
 | `LRJV5lcsnfA` | herdr:讓 Agent 互相指揮的終端 runtime —— 用 Claude Code 做計畫、Codex 審核、便宜模型執行 | [knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md](./knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md) |
+| `LtN0pAsmgjc` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `LTSHPjxuwlw` | Blender + Three.js 三種玩法:GLB 管線、AI + Blender MCP、AI 直接寫 Three.js(愛文芒果 / oceanads_dev) | [knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md](./knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md) |
 | `luN-yydHpYY` | Graphify 實戰壓測:10 萬 Star 的程式碼知識圖譜,打不贏 grep?「找」與「看」的分水嶺 | [knowledge/technology/ai-agents/memory-retrieval/graphify-code-knowledge-graph-real-world-test.md](./knowledge/technology/ai-agents/memory-retrieval/graphify-code-knowledge-graph-real-world-test.md) |
 | `LvyC-FTblTM` | 第 139 期:Sure 個人財務帳本、AG-UI 協議、大象金魚評審插件、Modern Web Guidance 與 NVIDIA Auto Ontology | [knowledge/technology/github-weekly/issue-139.md](./knowledge/technology/github-weekly/issue-139.md) |
@@ -508,6 +510,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `oZ_E4cnmTyg` | AI 早報週報(2026-12-15 至 12-19):agent 團隊的規模化數據、模型藏匿行為、自架 Managed Agents、Gemini Helium 與 Titanium(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md) |
 | `oZC00ImTJt8` | 存量邏輯下的四條投資原則:把握價值而非趨勢,以及該盯的那個訊號 | [knowledge/investing/strategy/ai-investing-four-principles-stock-logic.md](./knowledge/investing/strategy/ai-investing-four-principles-stock-logic.md) |
 | `OzFszgfi5eI` | 第 131 期:讓 Agent 少說廢話的 Skill、飛書官方 CLI、消費級硬體跑兆級 MoE、CAD Agent 技能庫與原生 macOS 啟動器 | [knowledge/technology/github-weekly/issue-131.md](./knowledge/technology/github-weekly/issue-131.md) |
+| `p5bC9gIP3hQ` | 政府欠債怎麼辦:緊縮、增長、違約、通膨、圈買家,五條出路與「金融抑制」 | [knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md](./knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md) |
 | `P6UWIA_bvt8` | 大模型 API「中轉站」起底:0.5 折的 GPT/Claude 到底摻了多少水? | [knowledge/technology/ai-industry/llm-api-relay-stations.md](./knowledge/technology/ai-industry/llm-api-relay-stations.md) |
 | `pEMIF2Cu1mA` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `PEUs59xg-uo` | 個人用 AI 快 100 倍、公司卻沒感覺:能力落差與流程落差,以及原演講沒被摘要的後半(AI懶人報 × Basis Mitch) | [knowledge/technology/ai-agents/applications/enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao.md](./knowledge/technology/ai-agents/applications/enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao.md) |

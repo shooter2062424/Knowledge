@@ -24,6 +24,7 @@
 
 - Filmora 16 AI 媒體分析:https://www.youtube.com/watch?v=51z1s4rrkdg
 - Filmora 16 調色:https://www.youtube.com/watch?v=5gHSazZA2OU
+- Filmora 16 字幕與智慧校正(第 13 節,疑似推廣):https://www.youtube.com/watch?v=LtN0pAsmgjc
 - Topview 拆解三鏡頭電商廣告:https://www.youtube.com/watch?v=CV7HX6qFglc
 - Flova + Seedance 2.5 角色一致性:https://www.youtube.com/watch?v=ahb8kfsZmIk
 - MAGI-2 產品廣告(2026-12-23 增補,第 6 節,贊助):https://www.youtube.com/watch?v=bGK_iIFtqEE
@@ -275,6 +276,22 @@ repo 版本是 9 鏡頭、40 秒,每段只放一個鏡頭、剪接自己做,並�
 
 **應用案例**:先只寫第一集 60 秒:「櫃員七點要繳房租,店長當眾扣薪」,跑 480p 草稿看觀眾前三秒是否看得懂,再決定是否升解析度。
 
+## 13. 增補:Filmora 16 字幕工作流與智慧文字校正(疑似推廣)
+
+> 影片:[剪影片最花時間的不是剪接!實測 Filmora 16 智慧校對](https://www.youtube.com/watch?v=LtN0pAsmgjc)(2026-11-06,6 分 12 秒;語音轉文字取得,該片無字幕軌)。說明欄的官網連結是 **go.link 追蹤短連結**,片尾推薦觀眾照做([5:55](https://www.youtube.com/watch?v=LtN0pAsmgjc&t=345s)),頻道未明示是否業配。
+
+流程:
+
+1. **語音轉文字**:標題列按鈕、時間軸右鍵、時間軸按鈕三個入口,結果相同([0:37](https://www.youtube.com/watch?v=LtN0pAsmgjc&t=27s))。
+2. **樣式**:雙擊字幕層改字型;可搜尋關鍵字並批次替換([1:24](https://www.youtube.com/watch?v=LtN0pAsmgjc&t=74s));改完要按「全部套用」,否則只改當前一句([2:35](https://www.youtube.com/watch?v=LtN0pAsmgjc&t=145s))。
+3. **動態字幕**:三種顏色分別是預設、正在唸的字、要強調的字,反白內容可自行增減([3:16](https://www.youtube.com/watch?v=LtN0pAsmgjc&t=186s))。
+4. **智慧文字校正**:刪掉原字幕,開動態字幕時一併勾選,重新產生([4:28](https://www.youtube.com/watch?v=LtN0pAsmgjc&t=258s))。示範是專有名詞 Claude Code 由誤寫變正確(依說明欄;截圖下載失敗,畫面未核對)。
+5. **兩種字幕分工**:動態字幕燒進畫面、只有一種語言;AI 翻譯匯出 SRT 上傳 YouTube,觀眾自選語言([5:16](https://www.youtube.com/watch?v=LtN0pAsmgjc&t=306s) 至 [5:35](https://www.youtube.com/watch?v=LtN0pAsmgjc&t=325s))。
+
+**限制**:只有一個示範詞,沒有錯誤率比較;影片說長片準確率「大幅提升」沒有數據。功能名稱與行為本次未能從官方頁面核實(官方 auto-caption 教學僅描述字幕流程)。校正後仍要人工看過專有名詞與數字。
+
+**應用案例**:剪 30 分鐘技術教學前,先列一張 10 到 20 個詞的清單(Claude Code、MCP、公司名)。產生字幕後用搜尋與批次替換逐一核對,再匯出 SRT 給 YouTube。清單可重複用在下一支。
+
 ## 相關筆記
 
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 本地跑 AI 影片生成的實測
@@ -289,6 +306,7 @@ repo 版本是 9 鏡頭、40 秒,每段只放一個鏡頭、剪接自己做,並�
 
 - YAHA学堂〈別再手動整理5T素材!實測用Filmora 16 AI媒體分析直接搜畫面〉2026-10-08:https://www.youtube.com/watch?v=51z1s4rrkdg
 - YAHA学堂〈Filmora 16 调色根本不用动脑?…〉2026-10-23:https://www.youtube.com/watch?v=5gHSazZA2OU
+- YAHA学堂〈剪影片最花時間的不是剪接!實測 Filmora 16 智慧校對〉2026-11-06(疑似推廣):https://www.youtube.com/watch?v=LtN0pAsmgjc
 - YAHA学堂〈我让AI Agent做视频,它居然拒绝直接生成?实测Topview拆解3镜头电商广告〉2026-09-17(含聯盟連結):https://www.youtube.com/watch?v=CV7HX6qFglc
 - YAHA学堂〈AI视频角色一致性总是崩?Flova+Seedance 2.5…〉2026-08-26(贊助):https://www.youtube.com/watch?v=ahb8kfsZmIk
 - YAHA学堂〈MAGI-2 實測:一張照片做出商業大片級 AI 產品廣告〉2026-11-27(贊助):https://www.youtube.com/watch?v=bGK_iIFtqEE

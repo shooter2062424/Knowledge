@@ -255,6 +255,7 @@ flowchart LR
 - [[issue-128]] — 同主題:第 128 期:圖片生成 Three.js 3D 模型、Omarchy、Mac
 - [[blender-threejs-three-ways-glb-mcp-code-only-oceanads]] — Blender MCP 與 Three.js 的三種 3D 做法
 - [[unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm]] — UE5 渲染底層(Nanite、Lumen、VSM)研究入口
+- [[take-two-gta-3a-gamble-recurring-revenue-xiaolin]] — 3A 遊戲成本越墊越高背後的商業模式
 
 ## 來源
 

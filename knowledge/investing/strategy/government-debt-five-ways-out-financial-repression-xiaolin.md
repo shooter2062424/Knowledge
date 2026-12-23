@@ -6,10 +6,13 @@
 >
 > ⚠️ **業配**:[7:50](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=460s) 至 [8:44](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=514s) 為 moomoo / 富途的付費推廣,說明欄另附開戶優惠與聯盟連結。本筆記不收錄其利率與贈股內容。
 >
+> 第七節增補前一集〈[全球怎么同时陷入国债危机了？](https://www.youtube.com/watch?v=p5bC9gIP3hQ)〉(2026-12-04,片長 22:08,YouTube `zh` 字幕,部分段落破碎),2026-12-23 整理;該片字幕中未見業配段落。
+>
 > ⚠️ **非投資建議。** 本文整理公開影片並查證主要數字,不含任何買賣建議。
 
 ## 重點整理
 
+- **起因(第七節)**:政府債累積、支出減不下來,長債的穩定買家退場、換成對價格敏感的基金;央行從買債變成升息縮表。
 - **背景**:美、法、英的長天期公債殖利率在 2026 年 10 月到了 2002 至 2007 年以來的高點,日本 10 年期更是 1996 年以來最高。美國 10 年期 10 月 5 日為 5.31%、30 年期 10 月 7 日為 5.67%,12 月 11 日回落到 4.88% 與 5.26%。
 - **政府有五條路**:緊縮、靠增長、違約、通膨、引導資金買公債。後兩條合起來,學界稱為**金融抑制**(financial repression)。
 - **緊縮的代價**:希臘實質 GDP 2008 至 2013 年縮了約 27%,債務占 GDP 反而從 2009 年的 128.5% 升到 180.4%。IMF 首席經濟學家 Blanchard 與 Leigh 2013 年的工作論文發現,當時的預測普遍低估了緊縮對成長的拖累(該文聲明不代表 IMF 立場)。
@@ -89,7 +92,7 @@ flowchart TD
 
 **日本的空窗期**([6:56](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=406s)、[10:10](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=600s)):2022 年通膨抬頭時,政策利率仍為負,殖利率曲線控制(YCC)也還在;日本銀行 2024 年 3 月 19 日才結束負利率與 YCC(中間已逐步放寬上下限)。日圓持有人承擔了這段期間的購買力損失(匯率面見 [[yen-40-year-low-takaichi-trade-and-us-japan-intervention|日圓 40 年新低]])。
 
-影片認為這招現在比較難用:不太在意收益的大型官方買家減少,換成對價格敏感的對沖基金([10:43](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=633s))。這段是上一集的回顧,本次未核實。
+影片認為這招現在比較難用:不太在意收益的大型官方買家減少,換成對價格敏感的對沖基金([10:43](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=633s))。這段是上一集的回顧,細節與查證見第七節。
 
 ### 向央行施壓
 
@@ -107,6 +110,77 @@ flowchart TD
 通膨、壓利率、引導買盤合起來就是**金融抑制**([13:26](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=796s))。Reinhart 與 Sbrancia 的定義包含:對政府的定向放貸、利率上限、跨境資本管制、政府與銀行的緊密連結。他們估計 1945 至 1980 年先進經濟體約有一半時間實質利率為負,美、英靠此每年平均清掉相當於 GDP 2% 至 3% 的債務。
 
 影片結尾:債券市場沒有選票,但每天都在投票([14:17](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=847s))。
+
+## 七、前一集:全球公債為什麼同時被拋售
+
+### 通膨只解釋了一半
+
+最直接的說法是能源衝擊推高通膨、市場預期升息([1:59](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=109s))。影片指出兩個對不上的地方([2:20](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=130s)、[2:45](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=155s)):2022 年美國通膨超過 9% 時,10 年期殖利率最高約 4.25%;2026 年通膨不到 4%,殖利率卻超過 5%,而且市場的 10 年通膨預期變化不大。利率是一條曲線,央行管短端,長端由公債市場決定([3:38](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=208s)),所以要看誰在賣、誰不買了。
+
+### 四條因果鏈
+
+```mermaid
+flowchart LR
+    A["債多、支出砍不下來"] --> E["市場懷疑還款與財政紀律"]
+    B["央行停止買債、改升息縮表"] --> F["長債穩定買家減少"]
+    C["官方持有者減持<br/>基金接手"] --> F
+    D["AI 企業大量發債<br/>爭奪長期資金"] --> F
+    E --> G["拋售長債、殖利率上升"]
+    F --> G
+    G --> H["利息支出增加"]
+    H --> E
+```
+
+- **法國**([4:06](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=236s)):政府支出占 GDP 57%,債務接近 120%。2024 年解散國會後三分天下,改革與節支案難以通過,市場要求的利率高過義大利。
+- **日本**([5:52](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=342s)):高市政府的擴張財政與食品減稅,碰上日本銀行 2024 年起縮減購債。
+- **美國**([6:47](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=397s)):債務占比低於日本,但利息負擔重得多。外國官方持有者減持、聯準會縮表,接手的是各類基金,其中對沖基金增加最快([7:32](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=442s) 起)。影片稱開曼群島才是最大「外國債主」,因為大量對沖基金註冊在那裡([8:42](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=512s))。
+- **英國**([19:22](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=1152s)):債務占比不到 100%,長債利率卻是發達市場最高。作者的解釋是英鎊需求下滑,加上確定給付制退休金(長債大戶)萎縮。
+- **中國是反例**([11:48](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=698s)):內需弱、央行寬鬆,居民儲蓄經銀行流向公債,利率反而下行。這段是作者的解讀,本次未核實。
+
+### 「怕什麼來什麼」
+
+作者把債務自我實現叫做「怕什麼來什麼定理」([9:33](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=563s)):擔心違約 → 賣債 → 借錢變貴 → 財政惡化 → 更多人賣。持有人越在意價格(尤其是槓桿基金),這個迴路轉得越快。
+
+### 十幾年低利率養成的慣性
+
+2008 年後需求不足、通膨低,央行降息再大量買公債,債務占比上升但利息占比反而下降([13:22](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=792s) 至 [15:13](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=903s))。聯準會資產從約 0.9 兆美元增到 2014 年底約 4.5 兆。疫情後是供給收縮加上需求刺激,通膨起來,央行轉為升息與縮表([16:43](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=993s)),「央行不站在政府這邊」([20:56](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=1246s))。貨幣政策可以很快轉向,財政支出很難砍:英國 2022 年大減稅與 2025 年財相落淚兩件事,都讓債市立即反應。片尾拋出的問題就是本篇前六節的「五條路」。
+
+### 應用案例 4:公債殖利率急升時的四格檢查
+
+假設某天看到「某國 30 年期殖利率創 20 年新高」(情境示意),依序查四件事,再決定是哪一類問題:
+
+| 檢查 | 看什麼 | 指向 |
+|---|---|---|
+| 通膨預期 | 抗通膨債的損益兩平通膨率有沒有跟著升 | 沒升就不只是通膨 |
+| 短端與長端 | 2 年期與 30 年期誰升得多 | 長端升得多,偏向財政與供需 |
+| 買家結構 | 央行是否縮表、外資官方部位是否下降 | 穩定買盤流失 |
+| 政治事件 | 預算案、倒閣、減稅是否剛發生 | 財政紀律疑慮 |
+
+### 前一集的查證紀錄
+
+| 主張 | 影片時間 | 一手或可讀來源 | 結果 |
+|---|---|---|---|
+| 法國抗議逮捕超過 6500 人 | [0:15](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=5s) | Al Jazeera 10/2 報導約 2,000 人;較晚的 6,100 人僅見搜尋摘要 | ❓未能核實 |
+| 美國公債總額超過 40 兆美元 | [0:37](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=27s) | Treasury Fiscal Data:2026-12-21 為 40.87 兆 | ✅已核實 |
+| 10 年期突破 5% | [0:51](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=41s) | FRED DGS10:10/5 為 5.31% | ✅已核實 |
+| 2022 年 10 年期最高 4.25% | [2:34](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=144s) | FRED DGS10:2022-10-24 為 4.25% | ✅已核實 |
+| 2026 年通膨不到 4% | [2:37](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=147s) | FRED CPIAUCSL:11 月年增 3.7% | ✅已核實 |
+| 法國政府支出 57%、債務近 120% | [4:28](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=258s) | Eurostat:2024 支出 57.0%,2025 債務 115.7% | ✅已核實 |
+| 法國利率比義大利高 30 基點 | [5:29](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=319s) | FRED/OECD 月均:10 月法 4.90、義 4.68 | ⚠️方向正確,月均差約 22 基點,單日值未查 |
+| 美國收入 5.4 兆、利息至少 1.14 兆 | [7:13](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=423s) | Treasury MTS 2026 財年:收入 5.40 兆、淨利息 1.05 兆 | ⚠️需修正:淨利息占收入約 19.5%;1.14 兆的口徑未查到 |
+| 法國與歐洲付息占收入不到 10% | [7:10](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=420s) | Eurostat 2025:法 4.2%、義 8.0%、德 2.3% | ✅已核實(日本 11% 未查) |
+| 中國 8 月美債不到 6000 億 | [8:07](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=477s) | TIC Table 5:8 月 5907 億,10 月 5587 億 | ✅已核實(2008 年以來最低一點未查) |
+| 日本 2 至 7 月減持逾 1000 億 | [8:22](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=492s) | TIC:2 月底 12393 億到 7 月底 11039 億 | ✅已核實 |
+| 聯準會持債減少 1.5 兆 | [8:25](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=495s) | FRED TREAST:2022 年中 5.77 兆,2025-12 低點 4.19 兆 | ✅已核實 |
+| 開曼是最大外國債主,超過中日 | [8:49](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=519s) | 聯準會 FEDS Note(2025-10-15):2024 年底估 1.85 兆,明顯高於中、日、英各自 | ✅大致成立;TIC 表面數字低很多,「超過中日加總」該文未直接這樣寫 |
+| 聯準會資產 9000 億到 4.5 兆 | [14:21](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=851s) | FRED WALCL | ✅已核實 |
+| 負利率債 17 兆、占投資級三成 | [15:05](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=895s) | 僅見搜尋摘要 | ❓未能核實 |
+| 英國 30 年期四天 3.6% 到 5.1% | [18:29](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=1099s) | 僅見搜尋摘要(升幅約 1.2 至 1.5 個百分點) | ❓未能核實 |
+| 財相落淚當天 10 年期盤中升 22 基點 | [19:11](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=1141s) | RTÉ(Reuters) | ✅已核實 |
+| 英國 30 年期一度超過 6% | [19:16](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=1146s) | 查到的 2026 年高點約 5.9%,未涵蓋 10 月 | ❓未能核實 |
+| AI 相關發債 5000 億美元等 | [10:54](https://www.youtube.com/watch?v=p5bC9gIP3hQ&t=644s) | 各家估計不一,僅見搜尋摘要 | ❓未能核實 |
+
+**字幕還原**:「I'm旦 the house now」(推定)為 Bessent 的英文原話「I am the house now」;「財政大臣里夫斯」即 Rachel Reeves。[0:57] 至 [1:07] 摩根大通執行長的引言字幕破碎,本文不引用。
 
 ## 應用案例
 
@@ -160,7 +234,7 @@ flowchart TD
 | 凱因斯的通膨引文 | [7:10](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=420s) | Project Gutenberg 原書 | ✅已核實 |
 | 戰時聯準會壓低長短期利率 | [9:54](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=584s) | Federal Reserve History | ✅已核實 |
 | 日本 2022 年利率為負,2024 年才放手 | [10:15](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=605s) | 日本銀行 2024-03-19 公告 | ✅已核實 |
-| 大型央行減持、對沖基金進場 | [10:43](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=633s) | 本次未查 | ❓未能核實 |
+| 大型央行減持、對沖基金進場 | [10:43](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=633s) | 見第七節查證紀錄(TIC、FEDS Note) | ✅已於 2026-12-23 補查 |
 | 監管要求機構持有公債 | [12:15](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=725s) | 巴塞爾 LCR 標準 LCR30 | ✅已核實(是合格流動資產,並非指定必須買公債) |
 | 疫情與關稅戰後各國緩慢去美元化 | [12:45](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=755s) | 本次未查 | ❓未能核實 |
 | 穩定幣帶動部分長債需求 | [13:02](https://www.youtube.com/watch?v=6YIsxfqqMiU&t=772s) | GENIUS Act(Public Law 119-27) | ⚠️需修正:準備金公債限 93 天以內,長債效果只能是間接的 |
@@ -187,6 +261,13 @@ flowchart TD
 ## 來源
 
 - [小Lin说:全球陷入国债危机，各国政府怎么救？](https://www.youtube.com/watch?v=6YIsxfqqMiU)
+- [小Lin说:全球怎么同时陷入国债危机了？](https://www.youtube.com/watch?v=p5bC9gIP3hQ)
+- [Treasury Fiscal Data:Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/) 與 [Monthly Treasury Statement](https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/)
+- [TIC Table 5:主要外國持有者](https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt)
+- [FEDS Note:The Cross-Border Trail of the Treasury Basis Trade](https://www.federalreserve.gov/econres/notes/feds-notes/the-cross-border-trail-of-the-treasury-basis-trade-20251015.html)
+- [FRED:CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL)、[WALCL](https://fred.stlouisfed.org/series/WALCL)、[TREAST](https://fred.stlouisfed.org/series/TREAST)
+- [Al Jazeera:法國學生抗議](https://www.aljazeera.com/news/2026/10/2/protests-shutter-hundreds-of-french-schools-as-violence-flares)
+- [RTÉ:英國公債拋售](https://www.rte.ie/news/business/2025/0703/1521608-uk-bond-rout-draws-truss-comparisons)
 - [FRED:DGS10](https://fred.stlouisfed.org/series/DGS10)、[DGS30](https://fred.stlouisfed.org/series/DGS30)、[FYPUGDA188S](https://fred.stlouisfed.org/series/FYPUGDA188S)、[FYFSGDA188S](https://fred.stlouisfed.org/series/FYFSGDA188S)、[OPHNFB](https://fred.stlouisfed.org/series/OPHNFB)
 - [Eurostat:政府赤字與債務](https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table)
 - [IMF WEO 資料庫](https://data.imf.org/en/datasets/IMF.RES:WEO)
