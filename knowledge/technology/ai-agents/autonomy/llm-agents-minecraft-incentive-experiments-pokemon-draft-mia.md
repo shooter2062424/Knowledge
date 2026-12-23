@@ -93,6 +93,7 @@ Claude Opus 5.5 對 GPT-6.2 Sol,蛇形選秀後打 21 盤,GPT 12 比 9 勝([9:46
 - [[antigravity-swarm-board-coordinator-verifier-sdk-source]] — 多 agent 的協調與驗證機制
 - [[safety-evaluation-crisis]] — 模型行為評測的限制
 - [[defining-tasks-not-prompts]] — 目標與完成定義要自己想清楚
+- [[silent-earth-2027-agents-no-humans-left-autonomy-boundary-mia]] — 沒人看著時 agent 自己做什麼
 
 ## 來源
 

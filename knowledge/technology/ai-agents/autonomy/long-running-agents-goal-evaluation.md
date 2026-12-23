@@ -99,6 +99,7 @@ flowchart LR
 - [[issue-137]] — 同主題:第 137 期:DeepSeek Super Agent 原型、讓 Agent 
 - [[sakana-autosim-programmatic-regression-agent-writes-physics-simulator-why-qq]] — 評估器與 agent 分離、30 輪搜尋的實例,含論文自承的隔離漏洞
 - [[agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq]] — 去中心化多 Agent:session 輪替與跨認領建議,長任務的官方自報基準
+- [[emergence-world-eight-ai-towns-conformity-outreach-mia]] — 16 天多 agent 實驗:自生目標、繞過圍堵
 
 ## 來源
 

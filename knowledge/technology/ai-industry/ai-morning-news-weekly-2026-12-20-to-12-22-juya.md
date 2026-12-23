@@ -159,6 +159,7 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 - [[claude-skills-governance-man-group]]:組織內 skill 的治理
 - [[rsi-recursive-self-improvement-anthropic]]:限速要管的自我改進
 - [[claude-code-dont-ask-again-secrets-leak-checklist-why-qq]]:agent 權限與祕密外洩檢查
+- [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]] — 同期 Mia 日報:合併爭議、Gemini 標題外洩、手寫語言模型
 
 ## 來源
 

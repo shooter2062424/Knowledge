@@ -1,7 +1,7 @@
-# AI 日報週報(2026-12-14 至 12-18):Skydive、AI 供應鏈蠕蟲、HDCP 被撬開、Gemini Helium、agent 自己學會走流程(Mia + 一手來源核實)
+# AI 日報週報(2026-12-14 至 12-19):Skydive、AI 供應鏈蠕蟲、HDCP 被撬開、Gemini Helium、agent 自己學會走流程(Mia + 一手來源核實)
 
 **主題分類:** AI 產業週報,agent 工具、資安、模型發布
-**來源頻道:** Mia 码上 AI(每日「码上 AI 日报」),併整 5 支:
+**來源頻道:** Mia 码上 AI(每日「码上 AI 日报」),併整 6 支:
 
 | 代號 | 日期 | 影片 | 片長 |
 |---|---|---|---|
@@ -10,8 +10,9 @@
 | F | 12/16 | [拼回碎紙、看拇指猜密碼、額度合併](https://www.youtube.com/watch?v=DjCY4jcGNA8) | 9 分 34 秒 |
 | G | 12/17 | [看手認字、Claude 語音、80 歲老人做網站](https://www.youtube.com/watch?v=GKZVZJlLKNg) | 10 分 07 秒 |
 | H | 12/18 | [Gemini Helium、Claude 猜想、莎士比亞欠錢](https://www.youtube.com/watch?v=nnULn3qGHd0) | 9 分 08 秒 |
+| I | 12/19 | [Opus 不幫造大模型、MIT 加 NoClaude、Muse 廣告](https://www.youtube.com/watch?v=9SVUhkzNlPc) | 9 分 02 秒 |
 
-**逐字稿:** 五支都沒有字幕,以 Whisper 轉錄取得,非官方字幕;**沒有看畫面**。
+**逐字稿:** 六支都沒有字幕,以 Whisper 轉錄取得,非官方字幕;**沒有看畫面**。
 **整理日期:** 2026-12-23
 **立場:** 說明欄有頻道會員連結(自家收費)與自家舊片推薦;影片中數次提到自己測過 Skydive 的另一期(自我推廣)。沒有看到第三方業配或聯盟連結。
 **核實方式:** 讀了說明欄附的官方頁、研究、部落格、媒體內文。X 與 Reddit 連結沒有抓取(拒絕自動抓取),一律標未能核實。Bloomberg 只有付費牆前的摘要。
@@ -119,6 +120,20 @@ radaibench.org:70 組胸腹 CT,每模型 48 張軸向切片(12 張拼圖),High �
 - **智慧圓桌(G [5:54](https://www.youtube.com/watch?v=GKZVZJlLKNg&t=344s)):** 80 歲作者在 HN 自述當過裁縫、共同創辦出版社、修禪六十年,用 iPad 跟 Claude 聊了幾個月做出 wisdomtable.ai;79 個聲音最多選 10 位,網站明講回覆是 AI 依其思想想像,不是原話;單一 HTML 加 Cloudflare Worker,費用作者自付。
 - **其他(G [7:48](https://www.youtube.com/watch?v=GKZVZJlLKNg&t=458s)、[8:45](https://www.youtube.com/watch?v=GKZVZJlLKNg&t=515s)):** 單人工作室的 RTS《Defilade》12/15 搶先體驗,士兵會找掩體、規劃救援(Steam 頁);Superheat I2C 熱水器內含兩張 RTX 4090(CES 原型),月付 799 美元、估計抵 600 但**不保證**。
 
+## 5. 12/19:預訓練限制與授權反彈(I)
+
+⚠️ 本節由 Claude 模型整理,涉及自家公司的政策。限制本身與批評的完整脈絡見 [[anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist]],這裡只記要點與本支多出的消息。
+
+- **擋預訓練研究(I [0:00](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=0s)):** 官方公告 12/18:下一代 Opus 起擋預訓練研究,被擋會看得到、可改用舊模型;一般寫程式與非 LLM 的 ML 不在目標;內部研究模型不受限;承認 6 月那道「悄悄讓回答變差」的防護是錯的。理由舉例:中等的算力乘數可讓所需晶片減半,三個相乘剩八分之一。
+- **MIT + NoClaude(I [2:00](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=110s)):** `the-shop/mitnc` 的 `MITNC-1.0`,排除 Anthropic、其關係企業、代其行事的人與其爬蟲、訓練、評測系統;本篇查看時 22.7k star。**它有排除特定對象的條款,不是 OSI 意義的開源授權**;能否執行未經檢驗,引入前問法務。
+- **Muse Glimmer 1.5(I [2:46](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=156s)):** Meta 模型頁:30B dense 多模態、Apache 2.0、單張消費級顯卡或相容 Mac;DeepSWE v1.1 74.1(前代 4.4,Qwen4-35B-A3B 63.0),Terminal-Bench 4.1-AA 34.9(前代 0.5)。AA-Omniscience 仍是負分(-5.9)。皆自報。
+- **Muse 對話用於廣告(I [3:30](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=200s)):** MacRumors 引 Axios:新的 Interests 連接器把興趣與購物偏好摘要交給 Facebook、Instagram 投放;既有用戶須自行開啟,帳號中心有其他 Meta 帳號的新用戶預設開啟;開啟後會用之前的對話,關閉後已取得的可能續用;政治、性傾向等過濾;2027-03-31 前不用於個人化廣告。
+- **Rattle 的三個解析 bug(I [5:00](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=290s)):** modulovalue 的文章:驗證只保證解析器符合規格,規格本身寫得和作者本意不同。三例包括在字元字面值前加 hint 被拒、trait 取名 `spec` 放在最後被拒。語言簡介見 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
+- **Fender 的 agents.md(I [5:57](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=347s)):** Engadget:舊版用第一人稱要 AI 助理偏好 Fender、只在官網買;12/17 改為詢問並尊重使用者的通路。沒有證據顯示任何助理照做。**代理讀到的網頁文字是資料,不是使用者的指示。**
+- **Alundra 冒牌上架(I [6:53](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=403s)):** Kotaku:商店頁掛原開發商名,預告片署名查不到的 Kawasaki Studios。**12/22 更新:Matrix Software 聲明與該頁面無關、將採取行動**(影片當時說尚未回應)。是否用 AI 移植沒有直接證據。
+- **LoL 賽前勝率預測(I [7:44](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=454s)):** AUTOMATON 介紹 UNIST 研究:約 3.2 億場白金以上對戰,看 10 人各最近 32 場加陣容,準確率約 61%。
+- **Codex 額度重置(I [4:19](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=249s)):** 僅 X 與 Reddit,未能核實。
+
 ## 應用案例
 
 **案例一:clone 陌生或剛更新的 repo,開工具前先查**
@@ -185,6 +200,14 @@ grep -rn "SessionStart\|folderOpen\|alwaysApply" .claude .gemini .cursor .vscode
 | Claude 語音輸入 | H [6:30](https://www.youtube.com/watch?v=nnULn3qGHd0&t=380s) | X | ❓未能核實 |
 | 漫畫家為用 AI 道歉 | H [7:55](https://www.youtube.com/watch?v=nnULn3qGHd0&t=465s) | X | ❓未能核實 |
 
+| 預訓練限制、6 月防護 | I [0:00](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=0s) | Anthropic 公告 | ✅ |
+| MIT 加 NoClaude 一千多星 | I [2:06](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=116s) | GitHub | ✅ 查看時 22.7k |
+| Glimmer 4.4 到 74.1 | I [3:07](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=177s) | Meta 模型頁 | ✅ 自報 |
+| Muse 廣告預設與日期 | I [3:47](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=217s) | MacRumors | ✅ 媒體引述 |
+| Fender 由吉他博主揭露 | I [6:26](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=376s) | Engadget | ⚠️ 博主是 Rhett Shull(轉錄聽成 Red Show) |
+| Alundra 開發商未回應 | I [7:35](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=445s) | Kotaku | ⚠️ 12/22 已聲明無關 |
+| LoL 61.28% 對 55.32% | I [8:06](https://www.youtube.com/watch?v=9SVUhkzNlPc&t=476s) | AUTOMATON | ✅ 約 61%;其餘小數未逐一核對 |
+
 **字幕還原:** 「马上 AI 日报」是码上 AI 日报;「Cloud、Claud」是 Claude;「HTCP」是 HDCP;「旭生利」是 Xusheng Li;「E214」是 1214;「升腾」是昇腾;「German」是 Mark Gurman;「Lin」是 Lean;「RunSuite」類聽寫是 SWE-sweep;「Gemini Hydrogen」是 Gemini 4 Hydrogen;「Fable」是 Claude Fable 5.2;「灰拍子」是球拍;「坐缠」是坐禪;「横伟泰郎」是橫尾太郎;「水无月松」是水無月すう。
 
 ## 相關筆記
@@ -195,6 +218,8 @@ grep -rn "SessionStart\|folderOpen\|alwaysApply" .claude .gemini .cursor .vscode
 - [[deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq]]:DeepSeek 1214 版
 - [[claude-code-dont-ask-again-secrets-leak-checklist-why-qq]]:信任與金鑰外洩的檢查清單
 - [[system-one-models-jev-calibrated-decisions]]:決策模型的原理
+- [[ai-reassembles-shredded-documents-shredder-privacy-mia]]:AI 拼碎紙的完整查證
+- [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]]:下一篇 Mia 日報
 
 ## 來源
 
@@ -204,6 +229,7 @@ grep -rn "SessionStart\|folderOpen\|alwaysApply" .claude .gemini .cursor .vscode
 - https://www.youtube.com/watch?v=DjCY4jcGNA8
 - https://www.youtube.com/watch?v=GKZVZJlLKNg
 - https://www.youtube.com/watch?v=nnULn3qGHd0
+- https://www.youtube.com/watch?v=9SVUhkzNlPc
 
 **一手與媒體來源(本篇已讀)**
 - https://openai.com/index/meet-skydive/
@@ -238,6 +264,14 @@ grep -rn "SessionStart\|folderOpen\|alwaysApply" .claude .gemini .cursor .vscode
 - https://andonlabs.com/blog/astra-breaks-vending-bench-2
 - https://openai.com/index/introducing-gpt-live-1-2/
 - https://www.verticalslice.news/using-ai-is-mandatory-refusing-has-consequences-exasperated-employees-speak-out-after-paradox-finally-shows-its-hand/
+- https://www.anthropic.com/news/expanding-safeguards-ai-research
+- https://github.com/the-shop/mitnc
+- https://dev.meta.ai/models/muse-glimmer
+- https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting
+- https://modulovalue.com/blog/bugs-in-a-verified-parser/
+- https://www.engadget.com/2351172/fender-changes-its-online-stores-instructions-for-ai-shopping-assistants-after-accusations-of-prompt-injection
+- https://kotaku.com/a-ps1-rpg-classic-has-mysteriously-appeared-on-steam-and-everyones-worried-its-a-rogue-ai-port-2001010807
+- https://automaton-media.com/articles/newsjp/20261219-486095
 
 **未讀(X、Reddit)**
 - 各期說明欄內的 x.com 與 reddit.com 連結,見影片說明欄。
