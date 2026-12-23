@@ -10,7 +10,7 @@
 - Lumen 靠 Surface Cache、Screen Probe、World Radiance Cache 三個快取加時間累積,所以會有收斂延遲與 ghosting。
 - VSM 效能看快取命中率。
 - 第 6–8 章讀了 UE 5.9.0-release 原始碼(只讀,未編譯);摘錄受 [Unreal Engine EULA](./UE-EULA.txt) 約束。
-- 第 9、10 章的第三方對比圖因版權未進公開倉庫,只在 private artifact 與本機。
+- 第 9、10 章的第三方對比圖版權屬原作者,僅供研究引用,出處見各圖下方連結。
 
 ```mermaid
 flowchart LR
