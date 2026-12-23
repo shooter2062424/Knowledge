@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-617_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-618_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -763,6 +763,7 @@ flowchart LR
 ### 📊 ai-industry(AI 產業與算力經濟)
 | 主題 | 一句話 |
 |---|---|
+| [OpenAI Voyager 與 GPT-Ada:一位工程師帶 70 個 agent 的案例查證](./knowledge/technology/ai-industry/openai-voyager-gpt-ada-one-engineer-70-agents-linghu.md) | 令狐影片逐項對公告、系統卡、導覽站與 repo;5 倍與 98% 是廠商自報,「只問一個問題」需修正;附頻道自製 Skill 的實際內容 |
 | [AI 早報週報(12/15–12/19):agent 團隊、監督與新模型](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md) | Anthropic 內部 agent 規模、Claude 藏匿行為與嵌入式評估、Gemini Helium 與 Titanium、自架 Managed Agents;四支無字幕,僅用說明欄與官方原文 |
 | [OpenAI Skydive:即時畫面串流操作 Mac,反應快 17–26 倍(合寫三源;讀官方公告、說明文章與系統卡)](./knowledge/technology/ai-industry/openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia.md) | ✅ 17×/26× 與 OSWorld 2 分對 11 分為 OpenAI 自報;⚠️ Gary 說「Codex 左下角啟動」「Tera」「26 倍」需修正(ChatGPT Mac App、Terra、26× 僅最快檔);Pro 500 最快檔僅 2.7 小時/週;❓ 300 次點擊/分、io 硬體、帳號被封等未能核實;作者推廣付費社群 |
 | [DeepSeek V4.1 Flash 1214:價格不變、並行工具調用讓 Agent 更快](./knowledge/technology/ai-industry/deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq.md) | 官方更新、基準逐格對帳與第三方實測;⚠️ GPT 6.2 Sol 3.89 美元為牌價估算、與 1214 實付 3.25 美元基礎不同;OSWorld 83.3 與 80.0/79.6 非同口徑 |

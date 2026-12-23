@@ -160,6 +160,7 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 - [[rsi-recursive-self-improvement-anthropic]]:限速要管的自我改進
 - [[claude-code-dont-ask-again-secrets-leak-checklist-why-qq]]:agent 權限與祕密外洩檢查
 - [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]] — 同期 Mia 日報:合併爭議、Gemini 標題外洩、手寫語言模型
+- [[openai-voyager-gpt-ada-one-engineer-70-agents-linghu]] — GPT-Ada 專篇:本篇僅轉述的部分在此有查證
 
 ## 來源
 

@@ -139,6 +139,7 @@ Vals AI:200 個 GPT-Ada agent 只靠留言板協作,**不准梯度下降、不�
 - [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]] — Skydive 架構與額度
 - [[claude-skills-governance-man-group]] — skill 的治理
 - [[emergence-world-eight-ai-towns-conformity-outreach-mia]] — 多 agent 繞過禁令的實驗
+- [[openai-voyager-gpt-ada-one-engineer-70-agents-linghu]] — GPT-Ada 專篇:jillclimb 導覽、數字查證
 
 ## 來源
 

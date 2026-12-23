@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**830 個 YouTube video id**、**319 個 arXiv 編號**,涵蓋 **561 篇**筆記。
+> 統計:**831 個 YouTube video id**、**319 個 arXiv 編號**,涵蓋 **562 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(830 部,依 video id 排序)
+## YouTube(831 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -173,6 +173,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `A2i8D66J83U` | 用 shadcn registry 做一個「假的 Claude Code」:brainless 把終端機介面變成可改的 React 元件 | [knowledge/technology/applied-ai/design/brainless-shadcn-registry-fake-claude-code-ui.md](./knowledge/technology/applied-ai/design/brainless-shadcn-registry-fake-claude-code-ui.md) |
 | `a36Qg9nw8tE` | OpenAI 稱矩陣乘法指數恰為 9/4(2.25):上界、下界、Lean 範圍,與對訓練、推理、晶片的真實影響(Why QQ + 一手來源核實) | [knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md](./knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md) |
 | `a4IoNavG8jI` | Skill 實戰:從製作到維護一份「agent 會自動觸發、產出穩定、人類維護得了」的 skill | [knowledge/technology/ai-agents/applications/building-claude-skills.md](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
+| `a6QvNcFAdpw` | OpenAI Voyager 與 GPT-Ada:一個工程師帶 70 個 agent 的案例,以及哪些數字站得住(令狐AI複利實驗室) | [knowledge/technology/ai-industry/openai-voyager-gpt-ada-one-engineer-70-agents-linghu.md](./knowledge/technology/ai-industry/openai-voyager-gpt-ada-one-engineer-70-agents-linghu.md) |
 | `AabK-NTWK5s` | 把目標說到不合理,再準備好量尺:Tobi Lütke 的「10 倍」prompt 與 Theo 的 14 個 PR(Agent 煉金術士) | [knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md](./knowledge/technology/ai-productivity/ambitious-prompt-then-measuring-ruler-tobi-lutke-10x-agent-alchemist.md) |
 | `aCvEYczBVSY` | 用 AI 寫程式為什麼要懂 CI/CD:Lint、Typecheck、Test、Build 四道關卡與「CI 全綠只是底線」 | [knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md](./knowledge/technology/ai-productivity/ci-cd-for-ai-coding-gary.md) |
 | `acvK103404s` | Skill 實戰:從製作到維護一份「agent 會自動觸發、產出穩定、人類維護得了」的 skill | [knowledge/technology/ai-agents/applications/building-claude-skills.md](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
