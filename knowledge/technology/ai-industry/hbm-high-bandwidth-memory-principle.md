@@ -239,6 +239,7 @@ flowchart TD
 
 - [[magnetic-switch-keyboard-hall-effect-principle]] — 同主題:磁軸鍵盤原理:霍爾感測、Rapid Trigger,與飛智 FS68 的雙霍爾與
 - [[ssd-nand-flash-floating-gate-engineering]] — 同主題:SSD 怎麼存資料:從量子穿隧到 3D NAND 陣列
+- [[cpu-cache-sram-6t-amd-3d-vcache]] — CPU 晶片內的 SRAM 快取與 3D V-Cache 堆疊
 
 ## 來源
 

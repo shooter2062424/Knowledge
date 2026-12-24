@@ -218,6 +218,7 @@ flowchart LR
 - [[xring-o100-tsv-hybrid-bonding-3d-stack]] — 同主題:玄戒 O100 的三層堆疊:TSV 打孔、晶圓級鍵合與混合鍵合怎麼做
 - [[quantum-computing-explained]] — 同主題:量子計算:量子效應如何突破計算的邊界
 - [[os-boot-process-firmware-bootloader-kernel-first-process-ep05]] — 「斷電也記得住」的硬碟 vs 斷電失憶的記憶體,如何逼出開機接力
+- [[cpu-cache-sram-6t-amd-3d-vcache]] — 同頻道:斷電就忘的 SRAM 快取怎麼讀寫
 
 ## 來源
 

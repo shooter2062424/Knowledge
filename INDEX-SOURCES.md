@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**844 個 YouTube video id**、**321 個 arXiv 編號**,涵蓋 **569 篇**筆記。
+> 統計:**848 個 YouTube video id**、**321 個 arXiv 編號**,涵蓋 **571 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(844 部,依 video id 排序)
+## YouTube(848 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -116,6 +116,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `68sqg_knJqk` | Bill Gates〈AI 動盪時代〉長文導讀：工作、機器人稅、雙面刃、陪伴與「Human Reserved」 | [knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md](./knowledge/technology/ai-industry/bill-gates-turbulent-ai-era-human-reserved.md) |
 | `6bvEcpm72W0` | 給非技術人員的部署:為什麼 localhost 傳給朋友打不開,以及三個問題選平台 | [knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md](./knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md) |
 | `6d9s_hmXQX0` | llmfit:下載前先算——你的電腦跑得動哪個本地大模型、跑多快 | [knowledge/technology/llm-internals/inference/llmfit-local-model-hardware-fit.md](./knowledge/technology/llm-internals/inference/llmfit-local-model-hardware-fit.md) |
+| `6GbTk753Muk` | CPU 快取怎麼存資料:6T SRAM 的讀寫,以及 AMD X3D 為什麼吃香 | [knowledge/technology/hardware/cpu-cache-sram-6t-amd-3d-vcache.md](./knowledge/technology/hardware/cpu-cache-sram-6t-amd-3d-vcache.md) |
 | `6jJMbqg4jbI` | 壞膽固醇 160 降到 55:心肌梗塞的警訊、LDL 目標值,與斑塊為什麼能縮小 | [knowledge/health/cardiovascular/ldl-cholesterol-targets-plaque-regression.md](./knowledge/health/cardiovascular/ldl-cholesterol-targets-plaque-regression.md) |
 | `6LiHFqguqcQ` | 投資能賺錢還做博主?美投君談財經博主的行業內幕,以及怎麼篩選好博主 | [knowledge/investing/strategy/meitoujun-why-blog-and-how-to-pick-finance-bloggers.md](./knowledge/investing/strategy/meitoujun-why-blog-and-how-to-pick-finance-bloggers.md) |
 | `6LLVoqhNfHc` | 大模型怎麼「看懂」圖片:ViT(Vision Transformer)切塊、編碼器與多模態接法(程序员老王) | [knowledge/technology/llm-internals/architecture/vit-vision-transformer-how-llm-sees-images.md](./knowledge/technology/llm-internals/architecture/vit-vision-transformer-how-llm-sees-images.md) |
@@ -442,6 +443,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `jiG3V1WuhM8` | 碼上 AI 日報 2026-12-09:Claude 禁止研究破解加密、5 小時找到矮行星候選、高德納被 AI 勘誤淹沒、NemesIIS 漏洞(Mia + 一手來源核實) | [knowledge/technology/ai-industry/mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis.md](./knowledge/technology/ai-industry/mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis.md) |
 | `jJ5WAKs0eGE` | Make 與 n8n 還值得學嗎:當維護的人從你換成 Agent,視覺化就從資產變成阻礙 | [knowledge/technology/ai-productivity/lowcode-automation-vs-agent-first.md](./knowledge/technology/ai-productivity/lowcode-automation-vs-agent-first.md) |
 | `jLeYfSBXG_E` | DeepSeek「Super Agent」是什麼:從 ReAct 單會話,到 Router / Walker 的五個模組 | [knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md](./knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md) |
+| `jlnmWvjviBM` | 手把扳機原理:霍爾感測、馬達阻尼閉迴路,與 PC 上缺席的標準 | [knowledge/technology/hardware/gamepad-haptic-trigger-hall-motor-xinput.md](./knowledge/technology/hardware/gamepad-haptic-trigger-hall-motor-xinput.md) |
 | `jlzn0KLOFik` | MFlashKV:把 KV cache 放到 SSD 上,推理速度還能接近全放顯存(MiniMax,模型與儲存協同設計) | [knowledge/technology/llm-internals/inference/mflashkv-kv-cache-on-ssd-sparse-attention-xuanyuan.md](./knowledge/technology/llm-internals/inference/mflashkv-kv-cache-on-ssd-sparse-attention-xuanyuan.md) |
 | `jmJz4viiTHU` | 12/16 盤中破底、尾盤大漲:黃培碩的「B 波假跌破、C 波啟動」解盤(2026-12-16) | [knowledge/investing/technical-analysis/taiex-wave-b-false-breakdown-c-wave-start-huang-20261216.md](./knowledge/investing/technical-analysis/taiex-wave-b-false-breakdown-c-wave-start-huang-20261216.md) |
 | `jNOQ4yQRn3M` | 進化波浪理論:一套可照做的波浪分析方式(黃培碩「進化波浪實戰教學」全 8 集整理) | [knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
@@ -449,6 +451,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `JPGo_5fczaA` | 模型越強,Superpowers 和 Matt Skills 該刪掉誰?兩套 AI 編程工作流的選擇框架 | [knowledge/technology/ai-agents/applications/superpowers-vs-matt-skills-strong-model.md](./knowledge/technology/ai-agents/applications/superpowers-vs-matt-skills-strong-model.md) |
 | `jyCPA0zR68Q` | Anthropic 上市:9,009 億美元算力帳單,成長跑得贏嗎(Agent 煉金術士 + 招股書 424B4 核實) | [knowledge/technology/ai-industry/anthropic-ipo-compute-bill-vs-growth-424b4-agent-alchemist.md](./knowledge/technology/ai-industry/anthropic-ipo-compute-bill-vs-growth-424b4-agent-alchemist.md) |
 | `JZcIzxi3zwk` | 第 140 期:MAGI-2 Preview、Claude-BugHunter、ffmpeg-skill、Ghost Downloader 3 與 PaperOrchestra | [knowledge/technology/github-weekly/issue-140.md](./knowledge/technology/github-weekly/issue-140.md) |
+| `k-2ziov7GIE` | CPU 快取怎麼存資料:6T SRAM 的讀寫,以及 AMD X3D 為什麼吃香 | [knowledge/technology/hardware/cpu-cache-sram-6t-amd-3d-vcache.md](./knowledge/technology/hardware/cpu-cache-sram-6t-amd-3d-vcache.md) |
 | `K9kk0e5xgCI` | REA:讓 Claude Code 帶著證據做逆向工程——分工、三類成品、四個案例與五個新手坑(YAHA學堂 + 原始碼) | [knowledge/technology/software-engineering/rea-ai-reverse-engineering-claude-code.md](./knowledge/technology/software-engineering/rea-ai-reverse-engineering-claude-code.md) |
 | `K_2Lu41SEuw` | 第 134 期:WebGPU 特效元件庫(Shaders)、PS5 遊戲移植到電腦(AnyPS5)、讓 Agent 逆向一切(REA)、提升 AI 前端設計的 Skill(Impeccable)與自架健身紀錄(openGym) | [knowledge/technology/github-weekly/issue-134.md](./knowledge/technology/github-weekly/issue-134.md) |
 | `KaOfvz3tlcg` | 在家用 PPO 練跑跑卡丁車 AI:19 小時、Claude 當教練(Agent 煉金術士) | [knowledge/technology/machine-learning/kartsim-ppo-racing-ai-claude-coach-home-5090-19-hours-agent-alchemist.md](./knowledge/technology/machine-learning/kartsim-ppo-racing-ai-claude-coach-home-5090-19-hours-agent-alchemist.md) |
@@ -552,6 +555,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `OcKl98ZQbMQ` | AI 資本圈的派系與捆綁:同級競爭、不同級綁在一起,以及「融了 1,100 億卻立刻欠出 1 兆」 | [knowledge/investing/equity-research/ai-capital-web-factions-and-mutual-binding.md](./knowledge/investing/equity-research/ai-capital-web-factions-and-mutual-binding.md) |
 | `oH0j8HYeMAM` | 「Claude 2.0」是什麼:一個對話管所有對話——巢狀對話、Projects、側聊與三個省額度的指令(Andy Lin 林玉堂整理 RoboNuggets × Ben AI) | [knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md](./knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md) |
 | `Oi55T8LtTSI` | AI 早報週報(2026-11-05 至 11-10):Gemini Omni 1.2 Flash、GPT-6 Cyber、METR 的 2 倍加速、Claude Dreams、OpenAI Control Room、TPU 8tx(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
+| `onZ-Rhr86xA` | AR 眼鏡鏡片怎麼造:繞射光波導、奈米壓印 vs DUV 光刻 | [knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md](./knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md) |
 | `ooGKNwJWdb8` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `OPAdcgNb4ts` | 所有程式碼都是垃圾,除了我的:Lauren Tan 把每次糾正變成確定性檢查(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
 | `OrNE5vMFD2k` | DeepSeek「Super Agent」是什麼:從 ReAct 單會話,到 Router / Walker 的五個模組 | [knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md](./knowledge/technology/ai-agents/autonomy/deepseek-super-agent-router-walker-xuanyuan.md) |
