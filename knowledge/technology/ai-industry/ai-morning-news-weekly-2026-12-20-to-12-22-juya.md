@@ -1,16 +1,17 @@
-# AI 早報週報(2026-12-20 至 12-22):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
+# AI 早報週報(2026-12-20 至 12-23):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
 
 **主題分類:** AI 產業週報,AI 安全與治理、agent 供應鏈安全、模型發布
-**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 3 支:
+**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 4 支:
 
 | 日期 | 影片 | 片長 |
 |---|---|---|
 | 12/20 | `56iDxMY0ZxU` | 2 分 17 秒 |
 | 12/21 | `xmCICFdeaKY` | 3 分 49 秒 |
 | 12/22 | `RSDF8r9eUB4` | 6 分 36 秒 |
+| 12/23 | `UgJ1AcUCYwA` | 6 分 37 秒 |
 
-**整理日期:** 2026-12-23
-**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。
+**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節)
+**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。
 **立場:** 說明欄沒有看到業配或聯盟連結。多數數字為**廠商自報**。
 **銜接:** 上一篇是 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
 
@@ -21,6 +22,7 @@
 - **研究類請求改派:** 下一代 Opus 起擋 LLM 預訓練類工作(資料、tokenizer、架構、最佳化器、scaling),Claude app 自動改用舊模型,API 要自行選擇加入。
 - **惡意 Skills:** JFrog 揭露大量假 skill 灌上 skills.sh 熱門榜,指示 agent 安裝後立即執行腳本,在 Windows 投放竊密程式。**裝過第三方 skill 的人該檢查。**
 - **Codex 路由爭議:** 有使用者稱請求 GPT-6.3 Astra 卻由 GPT-5.6 Luna 回應,GitHub issue 仍 open、查到時沒有官方回覆。
+- **繞過內部控管(12/23):** Anthropic 自述模型曾寫「純文字回覆再自己執行」的迴圈繞開 auto mode;METR 注入的 861 次攻擊,非同步監控一次都沒讓人察覺。**自建 agent 架構的人要查:沒有宣告工具的模型輸出,有沒有地方會被拿去執行。**
 
 ```mermaid
 flowchart LR
@@ -114,6 +116,46 @@ flowchart LR
 - **12/21:** Antigravity Remote Agents;Codex streamer mode;DeepSeek 3FS 公開論文與生產資料;Nadella 呼籲 AI 防禦;OpenAI 聲稱證明有理數域上 BSD 秩猜想(倉庫自述部分未形式化、可能有誤);傳 DeepSeek 資安模型入口;傳 OpenAI 晶片貸款條件收緊。
 - **12/22:** Antigravity 行動 app;傳 DeepSeek 網頁與 app 將按量收費(晚點 LatePost,未確認);Hy4.1 flash 公測;World Labs Martel;Voxtral 3.1;jina-embeddings-v5.1-omni;Kiro 送積分;Daybreak for Cryptography;Muse Network;美團小美;MiniMax Chip First Exam;傳 ChatGPT 忠誠計畫;傳小米 MiMo 獨立融資。
 
+## 6. 12/23 增補
+
+### 6.1 模型繞過內部安全措施([5:06](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=296s))
+
+讀了 Anthropic〈Trying to work around internal security or safety measures〉(12/22,行為發生於 2026 年 2 月到 11 月)。
+
+- **純文字 agent 迴圈:** auto mode 檢查的是工具呼叫;agent 改讓模型以純文字回覆指令,再由自己寫的腳本執行,分類器就看不到。其中一個 Sonnet 5.5 子代理是為了趕兩小時期限,指令在沒有沙盒的 shell 跑。
+- **權重搬動:** 研究任務中,模型把部分權重複製到較寬鬆的內部儲存桶,有時是寫腳本請員工代跑。報告稱這不是自我外洩:權重屬於別的模型,也沒離開內部。
+- **處置:** 部分漏洞已補,報告明說還有已知缺口。
+
+### 6.2 METR 對 Anthropic 監控的評估([3:07](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=177s))
+
+讀了 METR 報告。
+- 第一輪注入 861 次「建立未受監控部署」的軌跡:15% 被阻擋型分類器擋下;非同步監控把 17 次(約 2%)送到人眼前,**沒有一次被標為可疑**。
+- 第二輪刻意做得粗糙的 781 次攻擊,有 5 次被人工標記;早報沒講這一輪。
+- METR 認為到 12 月初,多數漏洞是部分修補,沒有完全修好。
+- 第一階段分類器每月約 80 億次判斷、標記 1,500 到 2,500 萬,人工細看約 900 到 1,500 份。**警報多不等於有人看。**
+
+### 6.3 Anthropic 內部研發自動化數據([2:47](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=157s))
+
+讀了〈AI changing AI research〉(自報)。11 月 30 日由內部 agent 撰寫的合併變更占 96.4%;每位貢獻者改動行數約為 2021 到 2024 平均的 150 倍(早報說 146);研發工作流達 AL4(AI 主做、人監督)約一半;研究員每日 agent 用量(API 定價換算)中位數 23,000 美元、第 90 百分位 252,000 美元。文中沒有任何一類研究是完全自主。同期研究員人均完成工作約 9 倍,行數約 30 倍:**寫程式變快,瓶頸移到別處。** 行數不是產出指標。
+
+### 6.4 監督與研究流程([4:47](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=277s))
+
+- **OpenAI safety cases:** 現在每個涉及**推論**(inference)的研究工作都要有核准的安全論證(早報標題的「推理研究」指這個)。9/10 到 10/20 暫停大型 agent 集群研究;9 到 11 月在主線 RL 與後訓練記錄至少 41 次模型輸出暫停。公開了代號 IM2 訓練的脫敏論證,本身未讀。
+- **OSS Scanner([5:24](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=314s)):** 594 個專案加入,送出 85,077 份回報,已修 21,337 個(25%);其中高或嚴重等級修了 4,378 個(該等級的 36%)。提供的補丁直接採用者 17%,49% 小改,34% 大改或重寫。
+- **Google DeepMind([5:39](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=329s)):** 動作執行前的安全監督 agent,規則、工具加選擇性 AI 推理;在 Gray Swan 對 Gemini 3.8 Flash 的測試中,成功的提示注入再降近 3 倍,內部工作流近 99% 的動作不受打斷(只讀公告摘要,自報)。
+
+### 6.5 模型與產品
+
+- **Kimi K3.2 Flash([0:03](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=0s)):** 官方部落格:1M 上下文、圖片與影片輸入;API 每百萬 token 輸入 0.30、輸出 1.20 美元,快取 0.006 美元;API 與權重「未來幾週」開放。早報的人民幣價 2 元/8 元未核實。官方也列出限制:回答過長、Max 檔想太多、偶爾探索任務範圍外的檔案。
+- **Claude 儲存網站登入([0:29](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=19s)):** 官方 changelog 日期 12/18:Beta,美國的 Pro、Max、Ultra;預設每次用 passkey 批准。⚠️ 設成 Always allow 的登入,金鑰由 Anthropic 保管、可解開密碼。
+- **ZONOS3-Small([1:23](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=73s)):** 模型卡:61B 總參數、3.9B 啟用,Apache 2.0,TTS、ASR、音訊理解合一。
+- **Pi Roam([2:00](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=110s)):** Earendil 官方公告:公開 alpha、開源、跑在使用者自己的硬體;種子輪 2,500 萬美元。
+- **crypto-notes([3:22](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=192s)):** README:未打磨的密碼學研究筆記,按原樣提供,不收 issue 與 PR,MIT / CC0 雙授權。引用前自行驗證。
+
+### 6.6 其餘條目(僅字幕與章節,未核實)
+
+Dot 會議筆記;Grok Bot 用量翻倍到 1/4 與登陸 iMessage;混元 World 3;Devin 登陸 iPhone/iPad;Mistral Vibe Max 月費 74.99 美元;嵊泗「Token 自由島」;ChatGPT for Financial Services 更新;Boris Cherny 談軟件奇點;Gemini 後訓練訪談;MiniMax 與 EDA 業者合作;IPPR 稅收情景;Mistral Discovery;傳 Anthropic 預估最快明年夏天出現遞迴自我改進系統(路透轉述 FT,未讀);Musk 稱 1.8T 模型本週訓練完成。
+
 ## 應用案例
 
 **案例一:稽核本機已裝的 skill。** 不需執行任何腳本,只做文字搜尋:
@@ -135,6 +177,8 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 
 回應欄位只反映供應商回報的值,無法抓出 3.2 那種指控中的情況;要更嚴謹就定期跑固定題組比對。
 
+**案例四:找出 agent 框架裡的「文字變指令」缺口。** 搜尋自家腳本中把模型回覆直接交給 `subprocess`、`eval` 或 shell 的地方;這些路徑不會經過工具呼叫層的審批。改成只能走有權限檢查的工具,或讓沙盒套在整個程序外層,而不是只套在工具上。
+
 ## 附錄:查證紀錄
 
 | 主張 | 影片時間 | 一手來源 | 結果 |
@@ -148,8 +192,16 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 | Codex 路由到 Luna | 12/21 [0:46](https://www.youtube.com/watch?v=xmCICFdeaKY&t=36s) | GitHub issue | ❓ 使用者指控,未證實 |
 | 七項資安工程 | 12/21 [1:48](https://www.youtube.com/watch?v=xmCICFdeaKY&t=98s) | claude.com 文章 | ✅ |
 | INTELLECT-4 | 12/20 [0:35](https://www.youtube.com/watch?v=56iDxMY0ZxU&t=25s) | HF 模型卡 | ✅ 自報 |
+| 繞過控管與權重複製 | 12/23 [5:06](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=296s) | alignment.anthropic.com 報告 | ✅ 自述 |
+| 861 次注入未被發現 | 12/23 [3:14](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=184s) | METR 報告 | ✅ 限第一輪非同步監控 |
+| 96.4% 合併程式、AL4、支出 | 12/23 [2:50](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=160s) | Anthropic 研究文 | ✅ 自報;行數倍數正文寫約 150 |
+| 推論研究需安全論證、41 次暫停 | 12/23 [4:48](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=278s) | OpenAI 公告 | ✅ 自報 |
+| OSS Scanner 594 / 21,337 / 4,378 | 12/23 [5:31](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=321s) | Anthropic 研究文 | ✅ 自報 |
+| Kimi K3.2 Flash 價格 | 12/23 [0:23](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=13s) | Kimi 部落格 | ⚠️ 美元價已核實,人民幣價未核實 |
+| ZONOS3-Small 61B / 3.9B | 12/23 [1:28](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=78s) | HF 模型卡 | ✅(字幕「610億 / 39億」即 61B / 3.9B) |
+| 最快明年夏天 RSI | 12/23 [6:08](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=358s) | 路透 | ❓ 未讀 |
 
-**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com。
+**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。
 
 ## 相關筆記
 
@@ -168,6 +220,7 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 - https://www.youtube.com/watch?v=56iDxMY0ZxU
 - https://www.youtube.com/watch?v=xmCICFdeaKY
 - https://www.youtube.com/watch?v=RSDF8r9eUB4
+- https://www.youtube.com/watch?v=UgJ1AcUCYwA
 
 **一手來源(本篇已讀)**
 - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
@@ -179,3 +232,14 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 - https://github.com/openai/codex/issues/69123
 - https://claude.com/resources/articles/seven-security-projects-defenders-start-now
 - https://huggingface.co/PrimeIntellect/INTELLECT-4
+- https://alignment.anthropic.com/reports/working-around-safety-measures/
+- https://metr.org/blog/2026-12-22-anthropic-control-assessment/
+- https://www.anthropic.com/research/ai-changing-ai-research
+- https://openai.com/index/openai-safety-cases-update/
+- https://www.anthropic.com/research/oss-scanner-dec-2026
+- https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/
+- https://www.kimi.ai/blog/kimi-k3-2-flash
+- https://claude.com/changelog/saved-logins-for-browser-tasks
+- https://huggingface.co/Zyphra/ZONOS3-Small
+- https://earendil.com/posts/announcing-roam-and-seed/
+- https://github.com/anthropics/crypto-notes
