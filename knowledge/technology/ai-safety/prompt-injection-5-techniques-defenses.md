@@ -150,6 +150,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[solo-ai-shop-print-on-demand-trademark-check-mia]] — 注入句被印成商品的例子,另含商標檢查
 - [[claude-code-dont-ask-again-secrets-leak-checklist-why-qq]] — 同主題:Claude Code「不要再問」把密碼寫進設定檔:Apiiro 報告的口徑、官
 - [[issue-107]] — 同主題:GitHub Weekly 第 107 期:被 OpenAI 收購的 AI 安全
 - [[os-ai-agents-screen-reading-signal-responsibility-framing-mia]] — OS 層 AI 代理讀螢幕的隱私面

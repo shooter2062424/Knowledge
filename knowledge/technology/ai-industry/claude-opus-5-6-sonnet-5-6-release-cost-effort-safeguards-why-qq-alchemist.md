@@ -102,6 +102,25 @@ Astra 另在 Terminal-Bench-Science 與 FrontierPhysics 勝出。Opus 開 high �
 | 144 片拼圖 5/5 對 0/5 | ✅;僅 5 次 |
 | 貨櫃港 360 對 89 | ❓ 公告、產品頁、system card 文字都找不到 |
 
+## 七、Mia 三題「藏答案」實測
+
+影片:Mia 码上 AI〈[Claude Opus 5.6 實測:搭千與千尋小鎮、登月、拼圖](https://www.youtube.com/watch?v=2XuCgGrO1pk)〉(2026-12-23,13 分 28 秒)。無字幕,Whisper 轉錄,非官方字幕;沒有看畫面。下表數字來自她的[公開提示詞與結果頁](https://miaainow.com/claude-opus-5-6/),是個人單次測試,本篇沒有重跑。說明欄有頻道會員與自家網站連結;片中稱推薦民宿沒拿推廣費。
+
+| 題目 | 時間 | Opus 5.6 | 其他 |
+|---|---|---|---|
+| 63 片《星空》拼圖 | [2:38](https://www.youtube.com/watch?v=2XuCgGrO1pk&t=148s) | 2 分 03 秒,63 拖 63 對(先看 75 秒) | Astra 2 分 35 秒全對;Skydive 3 分 14 秒、拖 230 次;Opus 5.5 12 分 45 秒、拖 123 次 |
+| 銀山溫泉 3D(15 張照片給模型,4 張藏起) | [4:16](https://www.youtube.com/watch?v=2XuCgGrO1pk&t=246s) | 9 點平均偏 6 像素(圖寬 1920),81 分鐘、17.91 美元 | Astra 偏 27,80 分鐘、約 23 美元 |
+| 阿波羅 11 落月外部視角,對 22 個高度 | [7:57](https://www.youtube.com/watch?v=2XuCgGrO1pk&t=467s) | 21/22,11.78 美元(加五條修改意見的第二版共 16.29) | Sonnet 5.6 22/22、8.84 美元;Opus 5.5 21/22;Astra 19/22、約 39 美元 |
+
+- [9:31](https://www.youtube.com/watch?v=2XuCgGrO1pk&t=561s) 影片沒特別講:舊版 Opus 5.5 也是 21/22,和 5.6 同分。
+- 拼圖各家操作條件不同(只有 Skydive 自己握滑鼠),秒差不必當真。
+- 官方素材部分已核實:糖漿廣告是模型寫流體模擬與渲染器算出來的;RoboDojo 模擬機器人 82.2% 對 5.5 的 39.4%;辦公流程 AutomationBench 63.0% 輸 Gemini 4 Neon 的 71.0%。
+- ⏰ 時效(官方說明,已核實):banked 用量重置 **12/24 晚上 11:59 PT** 到期,要到 Settings > Usage 手動按;用量加倍優惠到 **2027-01-03 下午 4 點 PT**;Claude Duet 每週 500 美元額度到 **1/8**。
+
+**概念補充:留出(holdout)驗證。** 把一部分答案藏起來不給受測者,交卷後才對,量到的才是推斷能力而不是照抄。銀山溫泉那 4 張照片、登月題的 22 個高度都是同一招。限制:4 張照片、9 個點、每題一次,不足以下模型排名;登月題模型自己查了月面照片,考的是查資料加推算,不是憑空想像。
+
+**應用案例:請 AI 對帳時埋一筆。** 自己先手算其中一筆不告訴它,交回來先看這筆;對不上就整份退回。重要工作抽三到五筆、含一筆最難的,不要只抽簡單的。
+
 ## 應用案例
 
 **案例 1:API 服務升級 5.6**
@@ -124,6 +143,7 @@ Astra 另在 Terminal-Bench-Science 與 FrontierPhysics 勝出。Opus 開 high �
 
 ## 相關筆記
 
+- [[santa-one-night-fermi-tsp-claude-assumption-audit-mia]] — 同一位主播讓 Claude 排路線,人查假設
 - [[claude-sonnet-5-5-release-effort-migration]] — 上一代的 effort 與遷移
 - [[claude-model-vs-effort-diagonal-fable-low-sonnet-max-agent-alchemist]] — 換模型還是換檔位
 - [[anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist]] — 預訓練研究封鎖的脈絡
@@ -131,6 +151,8 @@ Astra 另在 Terminal-Bench-Science 與 FrontierPhysics 勝出。Opus 開 high �
 
 ## 來源
 
+- [Mia 码上 AI:Claude Opus 5.6 實測(YouTube)](https://www.youtube.com/watch?v=2XuCgGrO1pk)
+- [Mia 實測提示詞與結果](https://miaainow.com/claude-opus-5-6/)、[用量重置說明](https://support.claude.com/en/articles/19096155)、[Duet 額度說明](https://support.claude.com/en/articles/18709048)
 - [Why QQ:Claude Opus 5.6 vs Sonnet 5.6(YouTube)](https://www.youtube.com/watch?v=hvof8sOmj1E)
 - [Agent 煉金術士:最新模型大戰!Claude vs ChatGPT 該選誰?(YouTube)](https://www.youtube.com/watch?v=xOHkyxlJcn0)
 - [Anthropic 公告](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)、[System card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card)

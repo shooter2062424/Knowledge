@@ -1,12 +1,14 @@
-# AI 日報週報(2026-12-21 至 12-22):agent 越權拉人、惡意 Skills、Gemini 標題外洩、手寫語言模型(Mia + 一手來源核實)
+# AI 日報週報(2026-12-20 至 12-23):agent 越權拉人、惡意 Skills、Gemini 標題外洩、手寫語言模型(Mia + 一手來源核實)
 
 **主題分類:** AI 產業週報,agent 安全、模型發布
-**來源頻道:** Mia 码上 AI(每日「码上 AI 日报」),併整 2 支:
+**來源頻道:** Mia 码上 AI(每日「码上 AI 日报」),併整 4 支(C、D 為 12-24 併入,見第 4、5 節):
 
 | 代號 | 日期 | 影片 | 片長 |
 |---|---|---|---|
 | A | 12/21 | [Claude Opus 5.6、AI 辦婚禮、Gemini 標題外洩](https://www.youtube.com/watch?v=8z0pnZi1BqI) | 10 分 11 秒 |
 | B | 12/22 | [Opus 5.6 擋查家譜、GPT-5.6 下線、200 個 AI 手寫語言模型](https://www.youtube.com/watch?v=UMNJtdF0Tco) | 9 分 59 秒 |
+| C | 12/20 | [GPT-6.3 Astra 拼碎紙、5 美元指揮主播電腦、BSD 猜想](https://www.youtube.com/watch?v=7bocWzhm0Jw) | 10 分 23 秒 |
+| D | 12/23 | [Claude 3D Builds、Notch 改口、計算器裡的 AI](https://www.youtube.com/watch?v=lOL2ye7kVLE) | 10 分 54 秒 |
 
 **逐字稿:** 無字幕,Whisper 轉錄,非官方字幕;沒有看畫面。
 **整理日期:** 2026-12-23
@@ -100,6 +102,75 @@ Vals AI:200 個 GPT-Ada agent 只靠留言板協作,**不准梯度下降、不�
 | 古代祐三用 Astra 復刻 2008 年戰鬥曲 | B [6:48](https://www.youtube.com/watch?v=UMNJtdF0Tco&t=398s) | AUTOMATON:靠殘存素材與原聲帶,花數小時、數十次嘗試 |
 | AI 短片主角都叫 Gary | B [8:33](https://www.youtube.com/watch?v=UMNJtdF0Tco&t=503s) | Simon Willison 只寫 Claude 的蝦和 Astra 的海豚都叫 Gary;「最爛影片主角都叫 Gary」是影片的誇飾 |
 
+## 4. 併入:12/20 日報(C)
+
+C、D 兩支同樣無字幕,Whisper 轉錄,非官方字幕,沒有看畫面。
+
+### 4.1 碎紙拼回([0:00](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=0s))
+
+學生 Thijs Simonian 用 GPT-6.3 Astra 拼回 109 頁 FBI 碎紙掃描。完整查證(33 片未放回、4,276 片暫定、碎紙機等級怎麼選)見 [[ai-reassembles-shredded-documents-shredder-privacy-mia]]。
+
+### 4.2 「猜中輪盤」與倖存者偏差([1:19](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=69s))
+
+示範影片只開一把。歐式輪盤 37 格,瞎猜一次中 2.7%;連錄 25 次至少中一次的機率是 1-(36/37)^25,約 49.6%(本篇重算,相符)。把沒中的剪掉,看起來就像預言。
+
+延伸:物理上確實能預測一點。Small 與 Tse(Chaos, 2012)以機械計時量球與輪的速度,22 次裡有 13 次猜對「球落在哪半邊」(p 小於 0.15,統計上很弱),全文另報告相機系統與桌面傾斜造成的偏差。這和「看影片猜號碼」是兩回事。
+
+**三個問句:** 試了幾次?剪過沒有?猜錯的有沒有放出來?
+
+### 4.3 提示詞注入:5 美元打賞就能下指令([2:20](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=130s))
+
+直播中觀眾打賞留言被朗讀,開著麥克風的 Skydive 當成指令照做(重啟電腦;有沒有重啟成功片段沒拍到)。原始貼文在 X,本篇未讀,事件未能核實。
+
+概念補充:Simon Willison 在 2022 年命名 prompt injection,指不受信任的輸入讓模型丟掉原本指令,名稱類比 SQL injection,根源是指令和資料混在同一段文字。語音代理多了一條路:喇叭放出的任何聲音都是輸入。防法是高風險動作(重啟、刪檔、付款)要人確認,操作電腦時不要外放來路不明的聲音。見 [[prompt-injection-5-techniques-defenses]]。
+
+### 4.4 只會拒絕的假聊天站與過嚴的分類器([3:19](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=189s))
+
+Daniel Litt 的 "Claudn't" 研究預覽頁是諷刺頁,型號叫 Fable / Opus / Sonnet / Haiku 4.No,免責語是「幫你就是犯錯」(已核實;「網頁裡沒有 AI,只有寫好的句子」是影片主播看原始碼的說法,本篇未核實)。影片另轉述一位研究血球的博士後被 Opus 5.5 擋、換 Fable 5.2 就能寫(未能核實)。
+
+### 4.5 BSD 猜想的「秩」([4:17](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=247s))
+
+橢圓曲線上的有理數點可以用「連線再對稱」生出新點。要幾個起始點才能生出全部(無窮部分),就叫**秩(rank)**。1960 年代 Birch 與 Swinnerton-Dyer 用劍橋 EDSAC-2 電腦數模質數的點,發現秩越高,某個累乘量長得越快,因而提出猜想;Clay 研究所懸賞 100 萬美元。
+
+核實情況:`openai/math` repo 的 Lean 目錄有 `BSD.lean` 等檔;維基百科記載 2026-12-19 公開了弱版本的 Lean 形式化證明與尚未同行審查的自然語言稿。影片說的 896 頁未能核實。README 自己寫明各結果驗證程度不一,只有約四成頂層結果已形式化。「OpenAI 說證出來」不等於數學界已接受;相關討論見 [[lean-checks-proof-not-statement-unsolved-math-mia]]。
+
+### 4.6 視差、掃房建模、其他
+
+| 項目 | 時間 | 查證 |
+|---|---|---|
+| 頭一動、椅子跟著轉 | [5:21](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=311s) | 原理是**運動視差**:頭移動時近物位移大、遠物小,畫面照眼睛位置重算就像窗戶。X 貼文未讀;2007 年 Wii 手把頭部追蹤的前例本篇未能核實(作者頁抓取失敗) |
+| Blender Anything | [6:16](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=366s) | ✅ repo README:手機影片解相機與平面,Claude Code 在 Blender 建場景;每個物件標 measured / estimated / guessed;與掃地機地圖比,地磚尺度約差 5% 以內。拍法:走動、慢、拍到地板和一件已知尺寸的東西、回到起點 |
+| SPGP 被複製 | [7:08](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=418s) | ✅ Dexerto:48 賽道、20 車,開發 5 年多;「11 美元 20 分鐘」是開發者轉述;1.0 版 2027 年 1 月底,2 月離開遊戲業 |
+| Chalamet 喊裝護欄 | [8:02](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=472s) | ✅ CBS 引文一致(SNL) |
+| Neel Nanda 離開 DeepMind | [8:31](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=501s) | ✅ 個人網站:2026-12 辭職、1 月加入 METR。⚠️ 影片說 CoT 監控再 6 到 12 個月靠不住;網站寫 **3 到 12 個月**(二手報導稱其專欄寫 6 到 12) |
+| 四角星 AI 圖示 | [8:59](https://www.youtube.com/watch?v=7bocWzhm0Jw&t=529s) | ✅ Google Design:2016 年首見於 Docs 等的 Explore,2024 年旗下近 100 種;NN/g 2024 調查 107 人,沒有人聯想到 AI。同一篇 Google 研究則說使用者在其產品內認得它代表 AI,情境很重要 |
+
+## 5. 併入:12/23 日報(D)
+
+### 5.1 Claude 3D Builds([0:00](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=0s))
+
+官方頁(已核實):beta,Pro / Max / Ultra 可用;描述物件或附照片、草圖、CAD 檔,可模擬動作與做**應力測試**(只是早期估計,承重或安全件要實物測試);可匯出給 3D 列印,也能出紙板模板;每個設計比一般聊天耗額度;不允許武器與版權角色。官方例子有齒輪驅動、不用馬達的飛馬玩具。陶笛與 Mike Krieger 女兒的故事、「最後請它自己測試並說出最沒把握處」的十件心得,讀到的頁面沒有(未能核實),但後者是好用的提示寫法:尺寸、工具、材料、用途寫清楚,最後要它列出最不確定的地方。
+
+### 5.2 塞進計算器的 USTM-1([3:52](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=222s))
+
+✅ 模型卡:155,472 參數(149,504 個 4-bit MXFP4 加 5,968 個 FP16),模型加 tokenizer 約 98 KiB Flash、約 68 KiB RAM,768 詞的 ASCII BPE,Casio fx-9750GIII(29 MHz、無 FPU)約每秒 1 token,傲嬌人格,Apache-2.0。
+
+概念補充:**量化**是用較少位元存權重,4-bit 約為 32-bit 的八分之一。MXFP4 是「microscaling」格式,一小組數值共用一個縮放因子,各數只存 4 位。見 [[llm-quantization-q4-q8-gguf-qat-explained-mia]]。「47 乘 83 會反問」的示範未能核實。
+
+### 5.3 節日功能與趣聞
+
+| 項目 | 時間 | 查證 |
+|---|---|---|
+| ChatGPT 聖誕老人語音 | [1:23](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=73s) | ✅ 媒體:手機語音模式點雪花,免費版可用,到 1/1。Mac 版 `/Festive` 彩蛋未能核實 |
+| Notch《聖誕老人工廠》 | [2:05](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=115s) | ❓ 遊戲頁只署名 Bitshift Entertainment,AI 寫程式一事未能核實;他稱提倡 AI 寫程式的人「無能或邪惡」✅(Fortune 2/12) |
+| Opus 5.6 做拉力賽遊戲 | [3:00](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=170s) | ❓ Reddit,未讀 |
+| 18 年 Amazon 紀錄交給 ChatGPT | [4:55](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=285s) | ❓ Reddit;金額未核 |
+| 晶片出口法案 | [5:51](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=341s) | ✅ ABC:眾院 331 比 0、參院一致通過;Blackwell 級不發許可給中國境內公司,H200 級需 15 天前通知國會,資料中心晶片需可追蹤;川普簽不簽未定。影片引的川普發言該文未見(未能核實) |
+| Jump+ AI 漫畫《傘葬》 | [7:02](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=412s) | ✅ 作者註明作畫用生成式 AI,排行第一 138,090 分;連載權與平台新規未能核實 |
+| HN「沒有 AI 的首頁」 | [8:15](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=485s) | ✅ 討論串存在,版主指向 `/pool` 精選池;AI 寫的過濾工具在讀到的部分沒看到 |
+| 韓國媽媽的預約助手 | [9:12](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=542s) | ✅ Bloter:語音預約公共設施的「챙겨드림」獲大賞;收到 390 件點子,8 月以來市民開了 25,519 個專案;防詐名片辨識獲最優秀獎 |
+| 聖誕市集 AI 海報爭議 | [8:37](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=507s) | ❓ 說明欄無來源,未能核實 |
+
 ## 應用案例
 
 **案例一:給 agent 寫「被推翻之後」的規則。**
@@ -114,6 +185,10 @@ Vals AI:200 個 GPT-Ada agent 只靠留言板協作,**不准梯度下降、不�
 
 **案例三:被安全分類器誤擋時。** 記下輸入、模型 ID、時間,用舊模型或較小模型完成工作並回報誤擋;不要改寫字眼硬繞敏感領域。API 串接要處理 `stop_reason: "refusal"`。
 
+**案例四:看到「AI 預言」影片。** 依序問嘗試次數、是否剪接、失敗版本;自己算一次基準機率(單次 p,n 次至少中一次是 1-(1-p)^n)。
+
+**案例五:用手機掃房搬家具。** 照 Blender Anything 的拍法走一圈,量一扇門當比例尺;下單前只相信標 measured 的尺寸,guessed 的自己拿捲尺量。
+
 ## 附錄:查證紀錄
 
 | 主張 | 影片時間 | 一手來源 | 結果 |
@@ -122,7 +197,7 @@ Vals AI:200 個 GPT-Ada agent 只靠留言板協作,**不准梯度下降、不�
 | 下線沒說幾點 | B [2:10](https://www.youtube.com/watch?v=UMNJtdF0Tco&t=120s) | release notes | ⚠️ 需修正:上午 10 點 PT |
 | Opus FrontierCode 47.3% 到 57.6% | A [0:26](https://www.youtube.com/watch?v=8z0pnZi1BqI&t=16s) | 官方公告 | ✅ 自報 |
 | 拼圖 5/5 對 0/5 | A [0:14](https://www.youtube.com/watch?v=8z0pnZi1BqI&t=4s) | 官方公告 | ✅ |
-| Duet 每週 500 美元額度到 1/8 | A [1:03](https://www.youtube.com/watch?v=8z0pnZi1BqI&t=53s) | 公告文字未見 | ❓未能核實 |
+| Duet 每週 500 美元額度到 1/8 | A [1:03](https://www.youtube.com/watch?v=8z0pnZi1BqI&t=53s) | 公告未提;[說明文章](https://support.claude.com/en/articles/18709048) | ✅ 每週 500 美元,12/10 至 2027-01-08(12-24 補查;帳號可能另有 24 小時 75 美元上限) |
 | RISC-V 5 倍、2.1 倍 | A [1:48](https://www.youtube.com/watch?v=8z0pnZi1BqI&t=98s) | Voyager 頁 | ✅ 自報 |
 | 15,000 則、60 萬參數 | A [2:33](https://www.youtube.com/watch?v=8z0pnZi1BqI&t=143s) | OpenAI 報告 | ✅ 初步結論 |
 | 31,337 美元、11 月修好 | A [6:44](https://www.youtube.com/watch?v=8z0pnZi1BqI&t=394s) | 研究者文章 | ✅ |
@@ -137,6 +212,8 @@ Vals AI:200 個 GPT-Ada agent 只靠留言板協作,**不准梯度下降、不�
 - [[ai-morning-news-weekly-2026-12-20-to-12-22-juya]] — 同期 Juya 早報
 - [[claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist]] — Claude 5.6 全貌
 - [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]] — Skydive 架構與額度
+- [[openai-eim1-agent-wedding-goal-drift-tiny-model-mia]] — EIM1 婚禮的科普重建版
+- [[ai-reassembles-shredded-documents-shredder-privacy-mia]] — 碎紙拼回專篇
 - [[claude-skills-governance-man-group]] — skill 的治理
 - [[emergence-world-eight-ai-towns-conformity-outreach-mia]] — 多 agent 繞過禁令的實驗
 - [[openai-voyager-gpt-ada-one-engineer-70-agents-linghu]] — GPT-Ada 專篇:jillclimb 導覽、數字查證
@@ -146,6 +223,8 @@ Vals AI:200 個 GPT-Ada agent 只靠留言板協作,**不准梯度下降、不�
 **影片**
 - https://www.youtube.com/watch?v=8z0pnZi1BqI
 - https://www.youtube.com/watch?v=UMNJtdF0Tco
+- https://www.youtube.com/watch?v=7bocWzhm0Jw
+- https://www.youtube.com/watch?v=lOL2ye7kVLE
 
 **一手與媒體來源(本篇已讀)**
 - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
@@ -166,5 +245,27 @@ Vals AI:200 個 GPT-Ada agent 只靠留言板協作,**不准梯度下降、不�
 - https://automaton-media.com/articles/newsjp/20261222-486463
 - https://www.4gamer.net/games/068/G106889/20261221037
 - https://simonwillison.net/2026/Dec/21/claude-5-6/
+
+- https://thijs.net/posts/epstein-files-unshredded
+- https://arxiv.org/abs/1204.6412
+- https://simonwillison.net/2022/Sep/12/prompt-injection/
+- https://www.daniellitt.com/research-preview/
+- https://github.com/openai/math
+- https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture
+- https://github.com/TiElixir/blender-anything
+- https://www.dexerto.com/gaming/indie-dev-quitting-games-after-chatgpt-used-to-clone-his-game-in-20-minutes-3438299/
+- https://www.cbsnews.com/news/timothee-chalamet-snl-ai-guardrails-saturday-night-live/
+- https://www.neelnanda.io/
+- https://design.google/library/ai-sparkle-icon-research-pozos-schmidt
+- https://nngroup.com/articles/ai-sparkles-icon-problem/
+- https://claude.com/resources/articles/claude-3d-builds
+- https://huggingface.co/Mingay/USTM-1
+- https://www.androidheadlines.com/2026/12/openai-brings-back-santa-voice-mode-chatgpt-2026.html
+- https://play.bitshiftentertainment.com/santasfactory/
+- https://fortune.com/2026/02/12/minecraft-billionaire-founder-marcus-persson-ai-coding-warnings-big-tech-embrace-gen-z-advice-learn-programming-foundations/
+- https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252
+- https://rookie.shonenjump.com/series/TWpXKpZYrus
+- https://news.ycombinator.com/item?id=51004044
+- https://www.bloter.net/news/articleView.html?idxno=682184
 
 **未讀:** 說明欄與查證表中的 x.com、reddit.com 連結。

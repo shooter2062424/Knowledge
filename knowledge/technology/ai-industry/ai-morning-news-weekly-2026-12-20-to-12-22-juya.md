@@ -205,6 +205,7 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 
 ## 相關筆記
 
+- [[openai-eim1-agent-wedding-goal-drift-tiny-model-mia]] — EIM1 事件的科普重建與多 agent 停止條件
 - [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]:上一篇,藏匿行為與監督
 - [[anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist]]:研究限制的全貌
 - [[claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist]]:本週的主要模型發布
