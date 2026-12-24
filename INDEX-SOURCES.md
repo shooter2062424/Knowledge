@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**837 個 YouTube video id**、**319 個 arXiv 編號**,涵蓋 **565 篇**筆記。
+> 統計:**838 個 YouTube video id**、**319 個 arXiv 編號**,涵蓋 **566 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(837 部,依 video id 排序)
+## YouTube(838 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -690,6 +690,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `tUI3ITjo2Bw` | AI 是威脅還是機遇?軟體股多點開花的選股邏輯 | [knowledge/investing/equity-research/ai-software-stocks-usage-based.md](./knowledge/investing/equity-research/ai-software-stocks-usage-based.md) |
 | `TUlOR1KxQ-k` | 聯準會不再「等一等」:12 月升息後的策略轉向與美股研判(美投君 12/13) | [knowledge/investing/strategy/fed-proactive-tightening-no-look-through-meitoujun-20261213.md](./knowledge/investing/strategy/fed-proactive-tightening-no-look-through-meitoujun-20261213.md) |
 | `TWQ6m6lnH64` | Freehand:微軟把 Agent 框架砍到只剩 200 字加一個 Bash,為何反而更好更省?(Why QQ × 論文與程式碼核實) | [knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md](./knowledge/technology/ai-agents/foundations/freehand-microsoft-minimal-bash-harness-bitter-lesson-why-qq.md) |
+| `TxWErg5JBpk` | 上市之後,CEO 要向華爾街低頭嗎:Duolingo 執行長 Luis von Ahn 專訪(小Lin说) | [knowledge/investing/equity-research/duolingo-luis-von-ahn-growth-over-monetization-xiaolin.md](./knowledge/investing/equity-research/duolingo-luis-von-ahn-growth-over-monetization-xiaolin.md) |
 | `TY4JQhwEm1s` | 第 127 期:DeepSeek Harness、出版級圖表 Skill、自我進化的 RLM Agent、團隊工作台與可稽核語義圖譜 | [knowledge/technology/github-weekly/issue-127.md](./knowledge/technology/github-weekly/issue-127.md) |
 | `U05l0SFTgWw` | AI 到底賺不賺錢:企業 Agent 變現的現況、兩道阻力與「像雲端」的類比(美投君,核實版) | [knowledge/investing/strategy/ai-monetization-reality-enterprise-agents-cloud-analogy-meitoujun-20261220.md](./knowledge/investing/strategy/ai-monetization-reality-enterprise-agents-cloud-analogy-meitoujun-20261220.md) |
 | `U6DV0MzMBJs` | 個人 Agent 大戰:Meta Muse 為何爆紅、三大困難,以及誰最可能贏 | [knowledge/investing/equity-research/personal-agent-muse-meta-google-race.md](./knowledge/investing/equity-research/personal-agent-muse-meta-google-race.md) |

@@ -108,6 +108,7 @@ flowchart TD
 - [[pamela-reif-creator-to-entrepreneur-business-model]] — 把一次性內容變成經常性收入的小尺度例子
 - [[unreal-engine-mcp-claude-game-dev-reality-check]] — 遊戲開發成本與 AI 工具的現實
 - [[netflix-ackman-turnaround-engagement-nick]] — 訂閱型內容公司怎麼看留存
+- [[duolingo-luis-von-ahn-growth-over-monetization-xiaolin]] — 同頻道:CEO 為了長期用戶成長承受股價下跌
 
 ## 來源
 

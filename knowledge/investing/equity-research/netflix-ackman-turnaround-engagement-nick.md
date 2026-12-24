@@ -54,6 +54,7 @@ flowchart TD
 - [[pltr-earnings-growth-ceiling-and-valuation-digestion]]:成長股估值消化
 - [[social-arbitrage-chris-camillo]]:從使用者行為找訊號
 - [[when-to-add-reason-not-percent-fico-nick]]:下跌理由分類
+- [[duolingo-luis-von-ahn-growth-over-monetization-xiaolin]]:管理層主動讓利換用戶成長的股價案例
 
 ## 來源
 

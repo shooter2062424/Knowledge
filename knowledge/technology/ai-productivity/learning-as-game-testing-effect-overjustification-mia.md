@@ -61,6 +61,7 @@ flowchart LR
 - [[defining-tasks-not-prompts]] — 先想清楚要什麼
 - [[three-valuable-ai-skills]] — 值得投資的 AI 能力
 - [[llmentalist-effect-cold-reading-and-verifiers]] — 信心感不等於正確
+- [[duolingo-luis-von-ahn-growth-over-monetization-xiaolin]] — 遊戲化學習的公司執行長怎麼談動機
 
 ## 來源
 
