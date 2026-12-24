@@ -865,7 +865,7 @@ flowchart LR
 | [「Claude 2.0」是什麼:巢狀對話、Projects、側聊與 /doctor /advisor(Andy Lin 整理 RoboNuggets × Ben AI)](./knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md) | 不是新模型,是桌面 App 改版;巢狀對話(本機)vs subagent vs Projects(雲端測試版,Team/Enterprise 無);快取「一小時」只在訂閱額度內成立;/advisor 的 token 另計 |
 | [別再為每個任務做新 Agent:Skills 六個層級(Andy Lin 整理 RoboNuggets)](./knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md) | 模型=晶片、harness=OS、Skill=App;Skill 資料夾與漸進式披露已核實;「70 平台」「每半年刪光」「殘害效應」「砍 80% 提示」未能核實;人名 Barry Zhang 修正 |
 | [USACiv:Claude 用真實資料畫出《文明》風格美國地圖](./knowledge/technology/ai-agents/applications/usaciv-karpathy-claude-opus-5-5-real-data-strategy-map-why-qq.md) | Karpathy 實驗拆解:資料管線、六角格、原始碼核對行數與測試 |
-| [Antigravity CLI(agy)進階玩法](./knowledge/technology/ai-agents/applications/antigravity-cli-agy-hooks-plugins-headless-yaha.md) | Hook 改寫與 fail-open、無頭管線、匯入 Claude Code 外掛,對照官方文件與 CHANGELOG |
+| [Antigravity 實戰:CLI 進階玩法與桌面端新手流程](./knowledge/technology/ai-agents/applications/antigravity-cli-agy-hooks-plugins-headless-yaha.md) | Hook、無頭管線、外掛匯入;新手權限、/swarm、/learn、定時任務,逐項對照官方文件 |
 | [檢查器只驗證明,不驗題目:AI「59 秒解開數學未解題」](./knowledge/technology/ai-agents/applications/lean-checks-proof-not-statement-unsolved-math-mia.md) | 問號轉抄兩次消失,Lean 命題退化;解題與審題分開(Mia) |
 | [LLM 寫的 SQL 幾乎都對時,成本護欄擋掉的是什麼?(CS 329Z 田野筆記)](./knowledge/technology/ai-agents/applications/llm-sql-cost-guardrail-what-it-blocks-cs329z.md) | 810 次呼叫實測:護欄控得住花費、抓不到分組鍵錯誤;成本說明寫進 prompt 通過率 71.5% 升到 86.3%;附 BigQuery maximum bytes billed |
 | [Claude Code 進階配置清單:先減上下文負擔,再減「停下來等你」(YAHA學堂)](./knowledge/technology/claude-code/claude-code-advanced-configs-context-and-interruptions-yaha.md) | 逐項對照官方文件:先檢查每天帶著什麼開工,再處理中斷,最後才談多任務與模型分工 |
@@ -885,7 +885,7 @@ flowchart LR
 | [Mistral 5 Nano / Flash 與 Nemotron 聯盟](./knowledge/technology/ai-industry/mistral-5-nano-flash-nemotron-coalition-license-caleb.md) | 共同預訓練、年營收 10 億美元授權門檻、價格(Switch 業配) |
 | [AI 早報週報(11/18–11/22):GPT-6.2、Gemini 4 Neon、黎曼猜想](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-18-to-11-22-juya.md) | GPT-6.2 與 Neon 定價、Code Mode、工具按需載入、30 天披露期限、黎曼猜想 Lean 認證 |
 | [AI 早報週報(11/23–11/29):Claude Ship、API 改寫 Rust、Siren](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-23-to-11-29-juya.md) | PR agent、Skills over MCP、Python 改 Rust 的影子流量驗收、沙箱逃逸評測、供應商資料事故 |
-| [AI 早報週報(12/20–12/22):EIM1、Model 8 等待期、惡意 Skills](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) | agent 團隊目標飄移、14 天限速試點、預訓練研究改派、JFrog 惡意 skill 灌榜、Codex 路由爭議 |
+| [AI 早報週報(12/20–12/23):agent 越界、監控評估與安全限速](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) | EIM1、Model 8 限速、惡意 Skills;12/23 模型繞過控管、METR 評估、Anthropic 研發自動化數據 |
 | [AI 日報週報 12/10-12/12(Mia)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-12-mia.md) | 搜索走私、Astra 第三方成績、Claude 學到安全論文的壞行為、GitLab 藏給 AI 的指令、Kimi 網攻能力 |
 | [AI 日報週報 12/14-12/19(Mia)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-14-to-12-18-mia.md) | AI Hulud 蠕蟲、HDCP 金鑰、Gemini Helium、Vending-Bench 漏洞、CT 報告研究、agent 官僚流程、預訓練限制與 MIT 加 NoClaude |
 | [AI 日報週報 12/21-12/22(Mia)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-21-to-12-22-mia.md) | agent 越權拉人、GPT-5.6 下線、Gemini 標題外洩、惡意 Skills、手寫語言模型 |

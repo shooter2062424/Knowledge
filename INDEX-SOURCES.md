@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**835 個 YouTube video id**、**319 個 arXiv 編號**,涵蓋 **565 篇**筆記。
+> 統計:**837 個 YouTube video id**、**319 個 arXiv 編號**,涵蓋 **565 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(835 部,依 video id 排序)
+## YouTube(837 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -102,7 +102,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `4Ylr5S60YJ4` | Agent 為什麼會長成 Runtime:DeepSeek Harness 的插件樹與事件日誌,以及底下那篇 Cordis 論文 | [knowledge/technology/ai-agents/foundations/agent-runtime-deepseek-harness-cordis.md](./knowledge/technology/ai-agents/foundations/agent-runtime-deepseek-harness-cordis.md) |
 | `4zfis_hK6VA` | 讓 Claude 當老闆 7 天做 AI 廣告代理:49 封信、4 家點頭、利潤 658 美元(Mark Tilbury 實驗,Agent 煉金術士) | [knowledge/career/creator-business/mark-tilbury-claude-boss-7-days-ai-ad-agency-agent-alchemist.md](./knowledge/career/creator-business/mark-tilbury-claude-boss-7-days-ai-ad-agency-agent-alchemist.md) |
 | `51z1s4rrkdg` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
-| `56iDxMY0ZxU` | AI 早報週報(2026-12-20 至 12-22):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) |
+| `56iDxMY0ZxU` | AI 早報週報(2026-12-20 至 12-23):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) |
 | `5bs405BZ7J4` | RepoClean:AI 會寫程式卻不會刪程式,最強 Agent 只解決 23%(Why QQ) | [knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md](./knowledge/technology/software-engineering/repoclean-coding-agents-obsolete-code-cleanup-23-percent-why-qq.md) |
 | `5gHSazZA2OU` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `5O6Uc9eZrPE` | AI 早報週報(2026-11-23 至 11-29):Claude Ship、Skills over MCP、API 改寫 Rust、沙箱逃逸評測、供應商資料事故(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-23-to-11-29-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-23-to-11-29-juya.md) |
@@ -171,7 +171,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `_xM8scs4_x4` | 推論引擎為什麼有這麼多?llama.cpp、vLLM、SGLang、TensorRT-LLM 各自在解哪個問題 | [knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md](./knowledge/technology/llm-internals/inference/inference-engines-llamacpp-vllm-sglang-tensorrt.md) |
 | `_yFen1B8hdU` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `a-mt_WCZwZ4` | AI 早報週報(2026-12-15 至 12-19):agent 團隊的規模化數據、模型藏匿行為、自架 Managed Agents、Gemini Helium 與 Titanium(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-15-to-12-19-juya.md) |
-| `a2AqVK4X9dc` | Antigravity CLI(agy)進階玩法:Hook 改寫指令、無頭管線、匯入 Claude Code 外掛,逐項對照官方文件 | [knowledge/technology/ai-agents/applications/antigravity-cli-agy-hooks-plugins-headless-yaha.md](./knowledge/technology/ai-agents/applications/antigravity-cli-agy-hooks-plugins-headless-yaha.md) |
+| `a2AqVK4X9dc` | Antigravity 實戰:CLI 進階玩法(Hook、無頭管線、匯入外掛)與桌面端新手流程,逐項對照官方文件 | [knowledge/technology/ai-agents/applications/antigravity-cli-agy-hooks-plugins-headless-yaha.md](./knowledge/technology/ai-agents/applications/antigravity-cli-agy-hooks-plugins-headless-yaha.md) |
 | `A2i8D66J83U` | 用 shadcn registry 做一個「假的 Claude Code」:brainless 把終端機介面變成可改的 React 元件 | [knowledge/technology/applied-ai/design/brainless-shadcn-registry-fake-claude-code-ui.md](./knowledge/technology/applied-ai/design/brainless-shadcn-registry-fake-claude-code-ui.md) |
 | `a36Qg9nw8tE` | OpenAI 稱矩陣乘法指數恰為 9/4(2.25):上界、下界、Lean 範圍,與對訓練、推理、晶片的真實影響(Why QQ + 一手來源核實) | [knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md](./knowledge/technology/ai-industry/openai-matrix-multiplication-exponent-nine-fourths-lower-bound-why-qq.md) |
 | `a4IoNavG8jI` | Skill 實戰:從製作到維護一份「agent 會自動觸發、產出穩定、人類維護得了」的 skill | [knowledge/technology/ai-agents/applications/building-claude-skills.md](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
@@ -257,6 +257,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `cVf25CieHsM` | GPT-6.3 Astra 24 小時用 Blender 重建圓明園:「請子 agent 當評審」到底怎麼評(三少科技解讀 × 卡茲克原文) | [knowledge/technology/ai-agents/applications/gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao.md](./knowledge/technology/ai-agents/applications/gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao.md) |
 | `Cx-pVoBR7C0` | 在家跑 27B 比雲端便宜 8 倍?Qwen3.8 27B 的本地經濟學,與八月「三天四個模型」的 checkpoint 浪潮 | [knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md](./knowledge/technology/ai-industry/qwen38-27b-local-economics-and-august-checkpoint-wave.md) |
 | `CYu_FxAv1eo` | 別再為每個任務做新 Agent:模型是晶片、Agent 是作業系統、Skill 是 App,以及 Skills 的六個層級(Andy Lin 林玉堂整理 RoboNuggets) | [knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md](./knowledge/technology/ai-agents/applications/anthropic-skills-over-agents-six-levels-andy-lin.md) |
+| `D-7EKmATKDk` | Antigravity 實戰:CLI 進階玩法(Hook、無頭管線、匯入外掛)與桌面端新手流程,逐項對照官方文件 | [knowledge/technology/ai-agents/applications/antigravity-cli-agy-hooks-plugins-headless-yaha.md](./knowledge/technology/ai-agents/applications/antigravity-cli-agy-hooks-plugins-headless-yaha.md) |
 | `D0JL8tR1xhA` | AI 早報週報(2026-12-01 至 12-08):放慢前沿之爭、Amazon Ergo、MiniMax M4、SubQ 400 萬上下文、不變子空間反例、Claude Code 400K 自動壓縮(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-01-to-12-08-juya.md) |
 | `d3EvaR3FKnY` | 「一切都沒有意義了」:一則 HN 熱帖與 175 則回覆裡的程式設計師價值重排 | [knowledge/career/mindset/programmer-meaning-crisis-hn-thread.md](./knowledge/career/mindset/programmer-meaning-crisis-hn-thread.md) |
 | `d4329xvSDK4` | AI 額度老是不夠用?三招省 Token:丟掉、縮減、打折 | [knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md](./knowledge/technology/ai-productivity/token-saving-three-moves-context-control.md) |
@@ -630,7 +631,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `rPGJhrunbxo` | 每一種尺寸的硬體能跑什麼本地 AI:從 32 KB 的 Arduino 到 8 張 H100 | [knowledge/technology/llm-internals/inference/local-ai-every-hardware-size.md](./knowledge/technology/llm-internals/inference/local-ai-every-hardware-size.md) |
 | `rq4EHbqaaAk` | diagram-design:Claude Code 畫圖 Skill 為什麼沒有「AI 味」——答案在規則,不在模型 | [knowledge/technology/applied-ai/design/diagram-design-skill-rules-not-model-yaha.md](./knowledge/technology/applied-ai/design/diagram-design-skill-rules-not-model-yaha.md) |
 | `rQR_0WZzjV4` | SSD 怎麼存資料:從量子穿隧到 3D NAND 陣列 | [knowledge/technology/hardware/ssd-nand-flash-floating-gate-engineering.md](./knowledge/technology/hardware/ssd-nand-flash-floating-gate-engineering.md) |
-| `RSDF8r9eUB4` | AI 早報週報(2026-12-20 至 12-22):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) |
+| `RSDF8r9eUB4` | AI 早報週報(2026-12-20 至 12-23):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) |
 | `Ru_YVdveirY` | 30 歲以上程式設計師怎麼轉型:五條出路與四個 AI 方向(白白說大模型 2 支影片合併) | [knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md](./knowledge/career/ai-transition/over-30-developer-ai-career-switch-directions.md) |
 | `rUmQxcWlpBk` | AI 開始破解加密了嗎?Anthropic 格密碼論文與 Anthropic×OpenAI 聯合聲明是兩件事(Why QQ、橘鴉) | [knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md](./knowledge/technology/ai-safety/ai-cryptography-lattice-papers-vs-joint-statement-why-qq.md) |
 | `rv9aZRdtxsU` | MCP 無狀態化怎麼遷移:十分鐘自查、三個真正危險的點,與「狀態在哪裡,責任就在哪裡」 | [knowledge/technology/ai-agents/foundations/mcp-stateless-migration-guide.md](./knowledge/technology/ai-agents/foundations/mcp-stateless-migration-guide.md) |
@@ -699,6 +700,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `uflbrOB9ujQ` | AI 時代最被低估的技能:語音輸入,以及「把世界看成一場 context 轉換遊戲」 | [knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md](./knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md) |
 | `UfQixSbdmPc` | AI 早報週報(2026-11-23 至 11-29):Claude Ship、Skills over MCP、API 改寫 Rust、沙箱逃逸評測、供應商資料事故(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-23-to-11-29-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-23-to-11-29-juya.md) |
 | `UG_IiOPAWng` | Sell Put 不必放到到期:提前買回、把資金換到下一張合約(Nick 美股咖啡館) | [knowledge/investing/derivatives/sell-put-early-close-roll-delta-nick.md](./knowledge/investing/derivatives/sell-put-early-close-roll-delta-nick.md) |
+| `UgJ1AcUCYwA` | AI 早報週報(2026-12-20 至 12-23):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) |
 | `Uj8nORSksP8` | 讓 Claude 和 GPT 做 PPT:差的是那幾句話——從「一句話」到能上台的四步提示法 | [knowledge/technology/ai-productivity/ai-ppt-claude-vs-gpt-four-prompt-steps-mia.md](./knowledge/technology/ai-productivity/ai-ppt-claude-vs-gpt-four-prompt-steps-mia.md) |
 | `UMNJtdF0Tco` | AI 日報週報(2026-12-21 至 12-22):agent 越權拉人、惡意 Skills、Gemini 標題外洩、手寫語言模型(Mia + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-21-to-12-22-mia.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-21-to-12-22-mia.md) |
 | `undgVBOeTrQ` | 8 種多 Agent 編排模式,與 Orca 上的 4 種實作 | [knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md](./knowledge/technology/ai-agents/foundations/eight-multi-agent-orchestration-patterns-orca-flow-stage.md) |
@@ -773,7 +775,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `XJ9NxOdfwJ0` | 「股價高低點不是猜的」:波段回踩支撐公式 (B−A)÷3＋A 拆解,等於 2/3 回檔位,還沒被驗證 | [knowledge/investing/technical-analysis/swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi.md](./knowledge/investing/technical-analysis/swing-pullback-support-formula-b-minus-a-over-3-plus-a-gu-chi-lao-yi.md) |
 | `XjGJHa7URPQ` | GPT-6.3 Astra 發布:原生音視訊、持久模式(最長 24 小時)與「分數小贏、成本大降」(Gary Chen × Why QQ × Mia) | [knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md](./knowledge/technology/ai-industry/gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia.md) |
 | `XJUpuOBpT-4` | DeepSeek V4 的瘋狂工程:用「不夠的資源」做出頂尖模型 | [knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md](./knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md) |
-| `xmCICFdeaKY` | AI 早報週報(2026-12-20 至 12-22):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) |
+| `xmCICFdeaKY` | AI 早報週報(2026-12-20 至 12-23):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) |
 | `xmRKlzMYS_w` | 第 142 期:Freefall、Decepticon、Ponytail、Context Mode 與 Horizon | [knowledge/technology/github-weekly/issue-142.md](./knowledge/technology/github-weekly/issue-142.md) |
 | `xOHkyxlJcn0` | Claude Opus 5.6 與 Sonnet 5.6:單價不變、帳單會變,遷移有坑,部分研究會改派舊模型 | [knowledge/technology/ai-industry/claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist.md](./knowledge/technology/ai-industry/claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist.md) |
 | `XOpYP4ZTbQA` | Codex 平台化:OpenAI 把 harness 開源、模型留著 —— 以及一個「同模型換 harness 就 13.3% → 38.3%」的數字 | [knowledge/technology/ai-agents/applications/codex-as-a-platform-open-agent-harness.md](./knowledge/technology/ai-agents/applications/codex-as-a-platform-open-agent-harness.md) |
