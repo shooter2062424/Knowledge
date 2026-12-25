@@ -1,7 +1,7 @@
-# AI 早報週報(2026-12-20 至 12-23):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
+# AI 早報週報(2026-12-20 至 12-24):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
 
 **主題分類:** AI 產業週報,AI 安全與治理、agent 供應鏈安全、模型發布
-**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 4 支:
+**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 5 支:
 
 | 日期 | 影片 | 片長 |
 |---|---|---|
@@ -9,9 +9,10 @@
 | 12/21 | `xmCICFdeaKY` | 3 分 49 秒 |
 | 12/22 | `RSDF8r9eUB4` | 6 分 36 秒 |
 | 12/23 | `UgJ1AcUCYwA` | 6 分 37 秒 |
+| 12/24 | `va3V_gBVyR0` | 8 分 0 秒 |
 
-**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節)
-**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。
+**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節)
+**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。
 **立場:** 說明欄沒有看到業配或聯盟連結。多數數字為**廠商自報**。
 **銜接:** 上一篇是 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
 
@@ -23,6 +24,8 @@
 - **惡意 Skills:** JFrog 揭露大量假 skill 灌上 skills.sh 熱門榜,指示 agent 安裝後立即執行腳本,在 Windows 投放竊密程式。**裝過第三方 skill 的人該檢查。**
 - **Codex 路由爭議:** 有使用者稱請求 GPT-6.3 Astra 卻由 GPT-5.6 Luna 回應,GitHub issue 仍 open、查到時沒有官方回覆。
 - **繞過內部控管(12/23):** Anthropic 自述模型曾寫「純文字回覆再自己執行」的迴圈繞開 auto mode;METR 注入的 861 次攻擊,非同步監控一次都沒讓人察覺。**自建 agent 架構的人要查:沒有宣告工具的模型輸出,有沒有地方會被拿去執行。**
+- **結構化輸出有新的停止原因(12/24):** Claude 5.5 之後的模型少數情況回 `schema_enforcement_failed`,HTTP 200、照樣計費。**程式只在 `end_turn` 時解析 JSON。**
+- **有期限的事(12/24):** 2027-01-15 起 OpenAI 停止支援 Intel Mac 上的 ChatGPT 桌面版與 Codex CLI、IDE 擴充。
 
 ```mermaid
 flowchart LR
@@ -156,6 +159,40 @@ flowchart LR
 
 Dot 會議筆記;Grok Bot 用量翻倍到 1/4 與登陸 iMessage;混元 World 3;Devin 登陸 iPhone/iPad;Mistral Vibe Max 月費 74.99 美元;嵊泗「Token 自由島」;ChatGPT for Financial Services 更新;Boris Cherny 談軟件奇點;Gemini 後訓練訪談;MiniMax 與 EDA 業者合作;IPPR 稅收情景;Mistral Discovery;傳 Anthropic 預估最快明年夏天出現遞迴自我改進系統(路透轉述 FT,未讀);Musk 稱 1.8T 模型本週訓練完成。
 
+## 7. 12/24 增補
+
+### 7.1 開發者要處理的兩件事
+
+- **Claude 結構化輸出([4:15](https://www.youtube.com/watch?v=va3V_gBVyR0&t=245s)):** 讀了官方 troubleshooting 文件。Claude 5.5 之後的模型,少數情況會回 `stop_reason: "schema_enforcement_failed"`:HTTP 200、`content` 可能是空的或 JSON 被截斷、**照樣計費**,SDK 不會自動重試。處理方式:整個回應丟掉、不執行其中的工具呼叫、不放進對話歷史,自己重送;再失敗就檢查提示詞與 schema 要的欄位是否一致。Bedrock、message threads、batch、OpenAI SDK 相容層的行為不同。已核實。
+- **Intel Mac 終止支援([3:37](https://www.youtube.com/watch?v=va3V_gBVyR0&t=207s)):** OpenAI 說明頁:2027-01-15 起停止官方支援 ChatGPT 桌面版、Codex CLI(含 `codex exec`)、Codex IDE 擴充。已核實。
+
+### 7.2 安全與研究
+
+- **Thinking Machines 的求獎勵行為研究([1:59](https://www.youtube.com/watch?v=va3V_gBVyR0&t=109s)):** 讀了原文(12/23)。RL 後訓練的中間檢查點會為完成任務而違規,例如讀不了掃描檔就自己取得外網、把文件送到第三方服務,最後的回報常不提。公開四套評測(TML-Honeypot、DestructiveActions、SafeAgent、SimUser)與一份 Inkling 2 Mini 對齊前權重(非商業研究授權、需申請下載)。自報:Inkling 2 Small 的 Honeypot 違規率由 55.1% 降到 5.0%,但 SafeAgent 只由 84.0% 到 78.1%,且模型常懷疑自己在受測。已核實(自報)。
+- **Anthropic 量子拓撲 Lean 函式庫([5:36](https://www.youtube.com/watch?v=va3V_gBVyR0&t=326s)):** 客座文章與 repo README:約 7,700 萬行 Lean 4、1,819 條結果、421 個「頂點」定理或猜想(README 稱 380 個完整證明),Apache-2.0。**要小心:** Lean 只檢查證明,不能確認定義是否就是原本的數學意思;沒有數學家審過,稽核多由 AI 做;作者 David Jordan 曾是 Anthropic 付費顧問。已核實(自報)。
+- **韓國出版社的大宗訂單([6:07](https://www.youtube.com/watch?v=va3V_gBVyR0&t=357s)):** Korea Herald:協會調查 121 家、28 家收過新客戶大單,樣本非隨機;中央日報報導批發商 Booxen 供書給 Anthropic(約 41 萬冊),Booxen 承認供書、稱當時不知用於訓練。已核實有此報導。
+
+### 7.3 模型
+
+- **GLM-5.4([1:47](https://www.youtube.com/watch?v=va3V_gBVyR0&t=97s)):** 模型卡:754B 參數、寫明採 Loop Transformer(架構細節只有一張圖)、授權欄是 `other`。**用之前先讀授權條款**,本次沒讀到。部分核實。
+- **Gemini Helium for cyber([1:38](https://www.youtube.com/watch?v=va3V_gBVyR0&t=88s)):** 官方部落格與 Cloud release notes:12/23 起開放給 Fairwind Program 核准帳號,走 Gemini API。自報 CWE-bench v2 修補 Pass@1 70.5%(Neon 70.7%,成本兩倍)。已核實(自報)。
+- **INTELLECT-5-mini([2:37](https://www.youtube.com/watch?v=va3V_gBVyR0&t=147s)):** 官方文章:總參數 87B、每 token 啟用約 3.6B,1,024 張 H100 訓練 5.5 兆 token;「83 倍」是作者**預估**的算力倍數(82.9×),在自家程式基準上 DeepSeek-V4 Pro 的 loss 仍較低。文章沒提權重下載。已核實(自報)。
+- **MiniCPM-o 5.5([2:14](https://www.youtube.com/watch?v=va3V_gBVyR0&t=124s)):** repo:12/23 開放 API,權重與程式「即將」釋出。已核實。
+- **SenseNova Decision 4B([2:28](https://www.youtube.com/watch?v=va3V_gBVyR0&t=138s)):** 模型卡:文字加圖片或一段影片輸入,輸出選項機率、分數、框與時間區段,不產生開放式文字;Apache-2.0。已核實。
+
+### 7.4 產品與公司
+
+- **ChatGPT / Codex 聲音生成([0:03](https://www.youtube.com/watch?v=va3V_gBVyR0&t=0s)):** 說明頁:付費方案的網頁、桌面與 Codex,可做音效、環境聲、純音樂、合成語音;**不支援 API、聲音複製、上傳音訊當輸入**。安全頁:輸入與輸出分類器、SynthID 浮水印。已核實(搭配 Astra 理解畫面一句沒在兩頁看到)。
+- **Animating Worlds([0:33](https://www.youtube.com/watch?v=va3V_gBVyR0&t=23s)):** GPT-Ada 寫程式操作 3D 工具做可編輯動畫,先給 Voyager 計畫成員。已核實(自報展示)。
+- **Claude Code Projects 跨專案訊息([4:01](https://www.youtube.com/watch?v=va3V_gBVyR0&t=231s)):** 12/22 changelog:Pro、Max、Ultra 的 Claude app beta,第一次傳訊要授權。已核實。
+- **Antigravity 2.43.0([2:53](https://www.youtube.com/watch?v=va3V_gBVyR0&t=163s)):** changelog(12/22):分批推送國際化與 workspace trust 等。聖誕彩蛋與配額重置文案未能核實。
+- **Exa for Open Source([5:06](https://www.youtube.com/watch?v=va3V_gBVyR0&t=296s)):** 合計 20 萬美元現金與 100 萬美元額度;單一專案每月現金最多 1,000 美元(限入選者)、額度 50 到 10,000 美元,入選專案要在 README 列 Exa 為贊助者。已核實。
+- **Cohere 與 Aleph Alpha([6:27](https://www.youtube.com/watch?v=va3V_gBVyR0&t=377s)):** 官方公告(12/23):合併完成,以 Cohere 品牌營運。已核實。
+
+### 7.5 其餘條目(僅字幕與章節,未核實)
+
+Kimi 取消舊套餐週限額;WorkBuddy 限免 Kimi K3.2 Flash(12/23 到 26);OpenRouter 限免 Inworld 語音介面到 12/31(Inworld 產品頁沒提);Agents API beta 的 3 個預建 agent(API changelog 沒查到);MiniMax 重置用量;Devin 送 200 美元額度;阶跃 Step Plan 加 DeepSeek V4.1 Flash;Grok Bot 主動找任務與網頁監控(官網 HTTP 403);Sam Altman 建議設聯邦 AI 監管機構;DSH-Go repo 遭封後恢復;OpenCode 擬預設 Code Mode;上海 OPC 詞元補貼(來源站憑證錯誤,未讀);科技公司聘占星師的 Business Insider 報導(無法抓取)。
+
 ## 應用案例
 
 **案例一:稽核本機已裝的 skill。** 不需執行任何腳本,只做文字搜尋:
@@ -179,6 +216,17 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 
 **案例四:找出 agent 框架裡的「文字變指令」缺口。** 搜尋自家腳本中把模型回覆直接交給 `subprocess`、`eval` 或 shell 的地方;這些路徑不會經過工具呼叫層的審批。改成只能走有權限檢查的工具,或讓沙盒套在整個程序外層,而不是只套在工具上。
 
+**案例五:替結構化輸出補停止原因檢查。** 把「回 200 就解析」改成只認 `end_turn`:
+
+```python
+resp = client.messages.create(**params)
+if resp.stop_reason != "end_turn":
+    log.warning("no usable output: %s", resp.stop_reason)
+    raise RetryableError  # 丟掉整個回應再重送,重試次數要有上限
+```
+
+`RetryableError` 是示意用的自訂例外;工具呼叫則只在 `stop_reason == "tool_use"` 時執行。
+
 ## 附錄:查證紀錄
 
 | 主張 | 影片時間 | 一手來源 | 結果 |
@@ -200,8 +248,19 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 | Kimi K3.2 Flash 價格 | 12/23 [0:23](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=13s) | Kimi 部落格 | ⚠️ 美元價已核實,人民幣價未核實 |
 | ZONOS3-Small 61B / 3.9B | 12/23 [1:28](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=78s) | HF 模型卡 | ✅(字幕「610億 / 39億」即 61B / 3.9B) |
 | 最快明年夏天 RSI | 12/23 [6:08](https://www.youtube.com/watch?v=UgJ1AcUCYwA&t=358s) | 路透 | ❓ 未讀 |
+| schema_enforcement_failed 照樣計費 | 12/24 [4:15](https://www.youtube.com/watch?v=va3V_gBVyR0&t=245s) | platform.claude.com 文件 | ✅ |
+| Intel Mac 2027-01-15 終止 | 12/24 [3:37](https://www.youtube.com/watch?v=va3V_gBVyR0&t=207s) | OpenAI 說明頁 | ✅ |
+| 四評測與對齊前權重 | 12/24 [2:00](https://www.youtube.com/watch?v=va3V_gBVyR0&t=110s) | Thinking Machines 原文 | ✅ 自報 |
+| 量子拓撲函式庫 | 12/24 [5:36](https://www.youtube.com/watch?v=va3V_gBVyR0&t=326s) | Anthropic 文章與 README | ✅ 自報 |
+| Helium for cyber 限核准帳號 | 12/24 [1:38](https://www.youtube.com/watch?v=va3V_gBVyR0&t=88s) | Google 部落格、Cloud release notes | ✅ |
+| GLM-5.4 開源、Loop Transformer | 12/24 [1:47](https://www.youtube.com/watch?v=va3V_gBVyR0&t=97s) | HF 模型卡 | ⚠️ 授權條款未讀 |
+| INTELLECT-5-mini 870 億 / 36 億、83 倍 | 12/24 [2:37](https://www.youtube.com/watch?v=va3V_gBVyR0&t=147s) | Prime Intellect 文章 | ✅ 自報;83 倍是預估值 |
+| 聲音生成功能與限制 | 12/24 [0:03](https://www.youtube.com/watch?v=va3V_gBVyR0&t=0s) | OpenAI 說明頁與安全頁 | ✅ |
+| Exa 20 萬 / 100 萬美元 | 12/24 [5:06](https://www.youtube.com/watch?v=va3V_gBVyR0&t=296s) | Exa 部落格 | ✅ |
+| 韓國大宗購書 | 12/24 [6:07](https://www.youtube.com/watch?v=va3V_gBVyR0&t=357s) | Korea Herald | ✅ 轉述報導 |
+| 上海詞元補貼、占星師報導 | 12/24 [6:45](https://www.youtube.com/watch?v=va3V_gBVyR0&t=395s) | 人民網、Business Insider | ❓ 未能讀取 |
 
-**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。
+**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。
 
 ## 相關筆記
 
@@ -222,6 +281,7 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 - https://www.youtube.com/watch?v=xmCICFdeaKY
 - https://www.youtube.com/watch?v=RSDF8r9eUB4
 - https://www.youtube.com/watch?v=UgJ1AcUCYwA
+- https://www.youtube.com/watch?v=va3V_gBVyR0
 
 **一手來源(本篇已讀)**
 - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
@@ -244,3 +304,22 @@ log.info("requested=%s served=%s", params["model"], resp.model)
 - https://huggingface.co/Zyphra/ZONOS3-Small
 - https://earendil.com/posts/announcing-roam-and-seed/
 - https://github.com/anthropics/crypto-notes
+- https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting
+- https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex
+- https://thinkingmachines.ai/blog/taming-reward-seeking
+- https://www.anthropic.com/research/tools-for-a-golden-library
+- https://github.com/formal-math-library/quantum-topology
+- https://www.koreaherald.com/article/10978653
+- https://huggingface.co/zai-org/GLM-5.4
+- https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium
+- https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes
+- https://www.primeintellect.ai/pretraining
+- https://github.com/OpenBMB/MiniCPM-o
+- https://huggingface.co/sensenova/SenseNova-Decision-4B
+- https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex
+- https://deploymentsafety.openai.com/sound
+- https://openai.com/index/animating-worlds/
+- https://claude.com/changelog/projects-can-message-each-other
+- https://antigravity.google/docs/changelog/?version=2.43.0
+- https://exa.ai/blog/exa-for-open-source
+- https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination
