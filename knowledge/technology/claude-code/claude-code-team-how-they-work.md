@@ -430,11 +430,100 @@ flowchart LR
 
 ---
 
+## 11. 增補:Boris Cherny 現在的 12 個用法(2026-12-26,來源:AI懶人報)
+
+> **來源影片:** AI懶人報〈[重磅!!Boris Cherny 公開 12 個最新 Claude Code 用法](https://www.youtube.com/watch?v=VT-JghnxMCI)〉,8:51,2026-12-24。依 YouTube 中文字幕整理;兩段原聲訪談與畫面範例另以截圖讀取。說明欄有頻道自己的贊助連結,未見業配。
+>
+> ⚠️ 原始出處是 Boris 2026-12-23 的 12 則貼文,[X 連結](https://x.com/bcherny/status/2135821781680509089)抓取回 402,**我沒讀到原文**。下面凡是「Boris 說他怎麼做」都是影片轉述;功能行為另以官方文件核對(§11.5)。
+
+### 11.1 四組 12 個用法
+
+```mermaid
+flowchart LR
+    A["放手讓它跑<br/>Projects / 雲端<br/>auto mode / 定期任務"] --> B["讓它自己驗收<br/>verify skill<br/>code review / 給目標"]
+    B --> C["看到一樣的東西<br/>接工具 / 寫原則<br/>請它解說"]
+    C --> D["交更大的任務<br/>講目標 / 丟難題"]
+```
+
+| # | 用法 | 今天怎麼開始 | 影片時間 |
+|---|---|---|---|
+| 1 | 用 Projects 派工:跟一個 Claude 講,它拆給多個 thread;影片稱 Boris 95% 工作在這裡 | 桌面版 Code 分頁或 claude.ai/code 側欄的 Projects | [0:36](https://www.youtube.com/watch?v=VT-JghnxMCI&t=26s) |
+| 2 | 搬到雲端跑,筆電可以闔上 | 輸入框旁 Local 改 Cloud,或 `claude --cloud "任務"` | [1:12](https://www.youtube.com/watch?v=VT-JghnxMCI&t=62s) |
+| 3 | 開 auto mode,由分類器模型判斷能不能執行 | 終端機按 `Shift+Tab` 切換 | [1:47](https://www.youtube.com/watch?v=VT-JghnxMCI&t=97s) |
+| 4 | 雜事排成定期任務(清死碼、更新文件、修 flaky test) | `/schedule 每週一早上檢查文件與程式是否一致,有落差就開 PR` | [2:27](https://www.youtube.com/watch?v=VT-JghnxMCI&t=137s) |
+| 5 | 寫 `verify` skill | 打 `/verify` | [3:28](https://www.youtube.com/watch?v=VT-JghnxMCI&t=198s) |
+| 6 | 讓 Claude 做 code review | `/code-review medium`(要便宜就 `low`) | [4:18](https://www.youtube.com/watch?v=VT-JghnxMCI&t=248s) |
+| 7 | 給可量的目標,一直優化 | 「按下藍色按鈕,頁面 500 毫秒內打開,一直改一直測到做到」 | [4:43](https://www.youtube.com/watch?v=VT-JghnxMCI&t=273s) |
+| 8 | 接上工作用的工具(MCP) | 先接你最常複製貼上的那一個 | [5:22](https://www.youtube.com/watch?v=VT-JghnxMCI&t=312s) |
+| 9 | 團隊原則寫進 repo 的 `docs/` | `PRODUCT.md`、`DESIGN.md`、`SECURITY.md`(threat model) | [5:39](https://www.youtube.com/watch?v=VT-JghnxMCI&t=329s) |
+| 10 | 請它做解說(影片、可點網頁) | 「做一個 artifact,帶我看懂這個 PR 改了什麼」 | [6:04](https://www.youtube.com/watch?v=VT-JghnxMCI&t=354s) |
+| 11 | 講目標不講步驟 | 見 §11.3 | [6:39](https://www.youtube.com/watch?v=VT-JghnxMCI&t=389s) |
+| 12 | 丟你覺得太難的 | 做不到就過一兩個月再試 | [7:17](https://www.youtube.com/watch?v=VT-JghnxMCI&t=427s) |
+
+影片建議只試一個的話,打 `/verify`([8:22](https://www.youtube.com/watch?v=VT-JghnxMCI&t=492s))。
+
+### 11.2 verify skill 長什麼樣
+
+畫面秀出的 `.claude/skills/verify/SKILL.md`(標為 Boris 貼文附圖,[3:28](https://www.youtube.com/watch?v=VT-JghnxMCI&t=198s)),原文照抄:
+
+```text
+Run everything from apps/cli.
+
+1. Build: bun run build
+
+2. Use a workflow to find edge cases.
+   Run the CLI and try to break your
+   changes: odd or huge input, Escape
+   halfway, the same thing twice,
+   `--resume`, `-p`, the flag off
+
+3. Say what you ran and what it showed. If
+   it didn't build or start, give the error.
+```
+
+三步是:先 build、**想辦法弄壞它**、講清楚跑了什麼看到什麼。改寫成自己的版本時,第 2 步換成你平常會手動試的邊界:網站就開瀏覽器點,後端就真的打 API。
+
+### 11.3 兩段原聲(Y Combinator 訪談)
+
+畫面燒錄的英文字幕,中譯為我整理:
+
+- 驗收([3:02](https://www.youtube.com/watch?v=VT-JghnxMCI&t=172s) 之後的片段):「現在的技能比較不是 prompt engineering,而是怎麼把一件看起來有點太難的事交給 Claude,以及怎麼讓它邊做邊驗收。」原句最後:"Verification is probably the single most important thing that people do not get right."
+- 別管太細(接在 [6:39](https://www.youtube.com/watch?v=VT-JghnxMCI&t=389s) 之後的片段):常見錯誤是指令給得過細;該做的是 "describe the task. You want to describe the guardrails. And then just let the model cook and come back in a little bit."
+
+### 11.4 應用案例
+
+- **步驟式改目標式**(畫面對照範例)。舊寫法:把 `tests/unit/` 每個測試跑 5 次,結果寫 `results.txt`,再開新 agent 檢查,列清單給我確認。新寫法:「把所有 flaky test 的根本原因修好,用 CI 資料去找,找徹底一點,每週做一次。」後者給了結果、資料位置、程度、頻率。
+- **網購站的 `docs/`**(畫面示意):`PRODUCT.md` 寫結帳不超過三步、不強迫註冊;`DESIGN.md` 寫一頁一個主按鈕、字不小於 16px;`SECURITY.md` 寫要防盜刷、不用防自己同事、最怕卡號外洩。不寫威脅模型,Claude 容易什麼都防。
+- **和 §4、§6 的差別**:九月那支影片講「驗證、code review、回饋」三個 primitive;這次 Boris 版本多了兩件可直接抄的東西,一份 verify skill 全文,一組原則文件分法。
+
+### 11.5 查證紀錄(2026-12-26 讀官方文件)
+
+| 說法 | 判定 | 說明 |
+|---|---|---|
+| Projects 公開測試、個人方案逐步開放 | ✅ 已核實 | [Projects 文件](https://code.claude.com/docs/en/claude-projects):Pro、Max、Ultra、Team、Enterprise 公開 beta,個人方案分批 |
+| 雲端跑、闔上筆電照跑、出發前先 push | ✅ 已核實,補一點 | [雲端文件](https://code.claude.com/docs/en/claude-code-on-the-web):指令是 `claude --cloud`。從 GitHub clone 時要先 push;某些情況(無 remote 等)CLI 會改為打包上傳本機 repo |
+| auto mode 由分類器判斷、不保證安全 | ✅ 已核實 | [權限模式文件](https://code.claude.com/docs/en/permission-modes) |
+| `/schedule` 建定期任務 | ✅ 已核實,補限制 | [文件](https://code.claude.com/docs/en/routines):雲端排程仍是 research preview,頻率最密每小時一次 |
+| `/verify` 跑起專案並把步驟存成 skill | ✅ 已核實 | [skills 文件](https://code.claude.com/docs/en/skills):無現成配方時寫到 `.claude/skills/verify/SKILL.md` |
+| `/code-review medium`、`low` | ✅ 已核實,補限制 | [文件](https://code.claude.com/docs/en/code-review-local):`low` 只報最有把握的;Fable 與 Opus 5.5 以後、低於 `max` 時預設不顯示 nit 與改動前就有的 bug |
+| Anthropic 多數 code review 由 Claude 做、高風險仍有人看 | ✅ 已核實 | [官方部落格](https://claude.dev/blog/solving-code-review-at-anthropic/),細節見 [[claude-code-team-code-review-seven-layers]] |
+| Claude Tag 只有 Team、Enterprise | ✅ 已核實 | [Claude Tag 文件](https://claude.com/docs/claude-tag) |
+| Boris 95% 工作在 Projects、半年前全搬雲端、全開 auto mode | ❓ 未能核實 | 只有 X 貼文,未讀到 |
+| verify skill 全文、500 毫秒範例、`docs/` 三檔做法 | ❓ 未能核實 | 同上;畫面部分標「示意」者是頻道自製範例 |
+
+### 11.6 本節來源
+
+- YouTube:[重磅!!Boris Cherny 公開 12 個最新 Claude Code 用法](https://www.youtube.com/watch?v=VT-JghnxMCI)(AI懶人報,2026-12-24,中文字幕 + 畫面截圖)
+- 官方文件:[Projects](https://code.claude.com/docs/en/claude-projects)、[Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web)、[Permission modes](https://code.claude.com/docs/en/permission-modes)、[Scheduled tasks](https://code.claude.com/docs/en/routines)、[Skills](https://code.claude.com/docs/en/skills)、[/code-review](https://code.claude.com/docs/en/code-review-local)、[Claude Tag](https://claude.com/docs/claude-tag)、[Solving code review at Anthropic](https://claude.dev/blog/solving-code-review-at-anthropic/)
+
+---
+
 ## 相關筆記
 
 - [[claude-code-team-code-review-seven-layers]] — 「做」變快之後,審查端怎麼分層
 - [[addy-osmani-critical-thinking-when-agents-do-the-work]] — agent 做事時,人的判斷力放在哪
 - [[defining-tasks-not-prompts]] — 把任務講清楚,對應 §10 的 4 格卡
+- [[xqc-rage-prompting-voice-fewer-rules-swarm-mia]] — 同樣主張少教怎麼做,對照 §11 的「講目標不講步驟」
 - [[thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane]] — 同主題:Thariq 的 /human 資料夾:讓 AI 寫的程式人看得懂、改得動,與遊戲平衡、個人軟體
 
 ---

@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**858 個 YouTube video id**、**326 個 arXiv 編號**,涵蓋 **573 篇**筆記。
+> 統計:**859 個 YouTube video id**、**326 個 arXiv 編號**,涵蓋 **573 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(858 部,依 video id 排序)
+## YouTube(859 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -751,6 +751,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `vkpS7WztTMc` | 蘇姿丰 MIT 2026 畢業演講:如何創造自己的運氣,以及 AI 時代人類無可取代的價值 | [knowledge/career/mindset/lisa-su-mit-commencement.md](./knowledge/career/mindset/lisa-su-mit-commencement.md) |
 | `vlfCjWuv4es` | 重新思考 Claude Code 最佳實踐:人是爛審核員、「收得回來嗎」、門禁卡與檢查點(Lydia Hallie 演講導讀,ADAM LIL) | [knowledge/technology/claude-code/claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil.md](./knowledge/technology/claude-code/claude-code-rethinking-best-practices-reversible-checkpoints-lydia-hallie-adam-lil.md) |
 | `vLTHW_MHWFM` | Modern Web Guidance 1.0:Chrome 為 AI 編程工具做的「現代前端知識庫」,官方評測通過率 56% → 88%(Why QQ) | [knowledge/technology/applied-ai/design/modern-web-guidance-chrome-agent-skill-why-qq.md](./knowledge/technology/applied-ai/design/modern-web-guidance-chrome-agent-skill-why-qq.md) |
+| `VT-JghnxMCI` | Claude Code 團隊自己怎麼用 Claude Code:從盯 tool call 到只給目標 | [knowledge/technology/claude-code/claude-code-team-how-they-work.md](./knowledge/technology/claude-code/claude-code-team-how-they-work.md) |
 | `vZHaSwnJmSk` | 打造「0 人 AI 公司」:用 Hermes Agent + Paperclip 讓 AI 互相協作 | [knowledge/technology/ai-agents/applications/zero-person-ai-company.md](./knowledge/technology/ai-agents/applications/zero-person-ai-company.md) |
 | `VzO6PZeEkT8` | 在 Mac mini 上免費跑 MiniMax H3 影片生成:vpipe 實測、授權陷阱與買機建議(AI 策略室) | [knowledge/technology/applied-ai/design/minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room.md](./knowledge/technology/applied-ai/design/minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room.md) |
 | `W-gdYr3Vj8s` | Agent / RAG 生產級面試題庫:字節 8 題 + 落地十連問 + 履歷五大雷區 | [knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md](./knowledge/technology/ai-agents/applications/agent-rag-production-interview-playbook-baibai.md) |

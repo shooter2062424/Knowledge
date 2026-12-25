@@ -264,6 +264,7 @@ Reddit 截圖未讀,未能核實。可帶走的是:同一問題先說身分,答�
 
 ## 相關筆記
 
+- [[claude-code-team-how-they-work]] — §11 整理 Boris Cherny 的 12 個用法(依他台影片轉述,功能面已對官方文件)
 - [[ai-morning-news-weekly-2026-12-14-to-12-18-mia]] — 上一週的 Mia 日報
 - [[ai-morning-news-weekly-2026-12-20-to-12-22-juya]] — 同期 Juya 早報
 - [[claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist]] — Claude 5.6 全貌
