@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**859 個 YouTube video id**、**326 個 arXiv 編號**,涵蓋 **573 篇**筆記。
+> 統計:**860 個 YouTube video id**、**326 個 arXiv 編號**,涵蓋 **573 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(859 部,依 video id 排序)
+## YouTube(860 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -640,6 +640,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `R549oFP9uN8` | Pre-norm vs Post-norm:為什麼現在的大模型全都把 LayerNorm 搬到前面 | [knowledge/technology/llm-internals/architecture/pre-norm-vs-post-norm-transformer.md](./knowledge/technology/llm-internals/architecture/pre-norm-vs-post-norm-transformer.md) |
 | `r9lFf4d6JJY` | AI 早報週報(2026-11-05 至 11-10):Gemini Omni 1.2 Flash、GPT-6 Cyber、METR 的 2 倍加速、Claude Dreams、OpenAI Control Room、TPU 8tx(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-05-to-11-10-juya.md) |
 | `RAFQc6zHdXE` | Codex Multi-agent V2 與 Graph Engineering:主 agent 調度、多模型混用、動態派生 subagent | [knowledge/technology/ai-agents/applications/codex-multi-agent-v2-graph-engineering.md](./knowledge/technology/ai-agents/applications/codex-multi-agent-v2-graph-engineering.md) |
+| `ReQZ8PqCQM0` | vLLM 在做什麼:PagedAttention、chunked prefill、連續批處理、多卡切分與前綴快取(對回論文與原始碼) | [knowledge/technology/llm-internals/inference/vllm-explained-pagedattention-chunked-prefill-parallelism-caleb.md](./knowledge/technology/llm-internals/inference/vllm-explained-pagedattention-chunked-prefill-parallelism-caleb.md) |
 | `Rfd6CzX7HLQ` | ub-mode:Bob 大叔給 coding agent 的「工程質量門禁」技能(CRAP、dryer、mutator、UML) | [knowledge/technology/ai-agents/applications/ub-mode-uncle-bob-quality-gate-skill-crapper-dryer-mutator.md](./knowledge/technology/ai-agents/applications/ub-mode-uncle-bob-quality-gate-skill-crapper-dryer-mutator.md) |
 | `RhmzLKU9xvY` | Harness Learning:訓練一個「專門改 harness 的模型」,4B 學生贏過 35B 老師 | [knowledge/technology/ai-agents/foundations/harness-learning-proposer-rl.md](./knowledge/technology/ai-agents/foundations/harness-learning-proposer-rl.md) |
 | `RKT93ir62FA` | Always-on Agent 怎麼運作:Lee Robinson 在史丹佛 CS146S 拆解 Grok Bot | [knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md](./knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md) |

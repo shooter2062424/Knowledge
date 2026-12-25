@@ -94,6 +94,30 @@ vLLM 官方 `docs/features/disagg_prefill.md` 確實有這個(**標示實驗性*
 - Anthropic 官方 prompt caching 文件:預設 5 分鐘 TTL(寫入 1.25 倍),可選 1 小時(寫入 2 倍);讀取倍率依模型為 0.1 倍或更低(Opus 5.5、Sonnet 5.5 為 0.05 倍)。那是**計費與保留時間的產品設計**,vLLM 沒有等價的 TTL 與計價層。
 - 命中規則的細節:APC 只重用「從 prompt 開頭起最長的、完整且已快取的 block 連續段」;因為每個 block 的 hash 含前面所有 token,中間改一個 token,後面全部重算。
 
+## 7. 增補:60 秒版,給沒聽過 vLLM 的人(2026-12-26,來源:xajeel Short)
+
+> **來源影片:** xajeel〈[How vLLM actually works (in 60 seconds)](https://www.youtube.com/shorts/ReQZ8PqCQM0)〉,1:08,2026-12-22。該片沒有抓到字幕,逐字稿用 faster-whisper large-v3-turbo 轉錄,非官方字幕。作者說明是四支系列的第一支;未見業配。
+
+**一句話版本**([1:00](https://www.youtube.com/watch?v=ReQZ8PqCQM0&t=50s)):模型是大腦,GPU 是肌肉,vLLM 是交通指揮。
+
+影片講的順序:
+
+1. 每個輸出 token 都要經過推論引擎;模型權重放在 GPU 的高頻寬記憶體(HBM)。
+2. vLLM 的排程部分跑在 CPU,像作業系統一樣決定 token 怎麼生成、送回給誰([0:16](https://www.youtube.com/watch?v=ReQZ8PqCQM0&t=6s))。
+3. 一個人聊天很簡單;數百個使用者與 coding agent 同打一張 GPU 時,卡在吞吐與併發([0:35](https://www.youtube.com/watch?v=ReQZ8PqCQM0&t=25s))。
+4. 解法三件:作業系統式的 GPU 記憶體管理(PagedAttention)、動態批次、跨多卡切分。
+
+和本文其他段落對照後要補的:
+
+| 影片或畫面說法 | 判定 | 說明 |
+|---|---|---|
+| 畫面寫 PagedAttention 區塊「zero waste」 | ⚠️ 需修正 | [vLLM 2023 部落格](https://vllm.ai/blog/2023-06-20-vllm):浪費只出現在序列最後一個 block,實務上低於 4%,不是零;舊系統浪費 60%–80% |
+| 說明欄「吞吐最高 24 倍」 | ✅ 已核實,要帶條件 | 同一部落格:相對 HuggingFace Transformers 最高 24 倍(LLaMA-7B/A10G 與 LLaMA-13B/A100,ShareGPT 長度分佈);相對 TGI 最高 3.5 倍。是 2023 年的比較,不能套到今天的其他引擎 |
+| vLLM 跑在 CPU 上調度 | ✅ 已核實,補一點 | [V1 架構文件](https://github.com/vllm-project/vllm/blob/main/docs/design/arch_overview.md):API server 與 engine core(排程、KV cache)是 CPU 行程,每張 GPU 另有一個 worker 行程執行模型。「vLLM 在 CPU、模型在 GPU」是簡化 |
+| 「vLLM 源自 UC Berkeley」 | ✅ 已核實 | 部落格 |
+
+**應用案例:** 要向非工程同事解釋「為什麼自架模型不能只買 GPU」,用這支 68 秒短片加上一個數字就夠:同一張卡,記憶體管理不同,能同時服務的人數差很多。要調參數時再看 [[vllm-pagedattention-engine-parameters-xiaobai-debug]]。
+
 ## 應用案例
 
 1. **客服機器人固定 2,000 token 的系統提示詞**:每次請求前綴相同,APC 讓這段 KV block 直接重用,首 token 時間下降。注意 block 對齊:只有「完整 block」會被重用,所以把易變內容(使用者名稱、時間戳)放到 prompt 後面,別放前面,否則整段前綴 hash 都不同。
@@ -153,3 +177,6 @@ vLLM 官方 `docs/features/disagg_prefill.md` 確實有這個(**標示實驗性*
 - 文件:[Automatic Prefix Caching 設計文件](https://github.com/vllm-project/vllm/blob/main/docs/design/prefix_caching.md)、[Optimization and Tuning](https://github.com/vllm-project/vllm/blob/main/docs/configuration/optimization.md)、[Parallelism and Scaling](https://github.com/vllm-project/vllm/blob/main/docs/serving/parallelism_scaling.md)、[Disaggregated Prefilling](https://github.com/vllm-project/vllm/blob/main/docs/features/disagg_prefill.md)
 - 部落格:[vLLM V1 Alpha Release(2025-01-27)](https://vllm.ai/blog/2025-01-27-v1-alpha-release)
 - Anthropic:[Prompt caching 官方文件](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- 短片:[How vLLM actually works (in 60 seconds)](https://www.youtube.com/shorts/ReQZ8PqCQM0)(xajeel,2026-12-22;faster-whisper 轉錄,非官方字幕)
+- 部落格:[vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention(2023-06-20)](https://vllm.ai/blog/2023-06-20-vllm)
+- 文件:[vLLM V1 架構總覽](https://github.com/vllm-project/vllm/blob/main/docs/design/arch_overview.md)
