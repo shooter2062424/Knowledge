@@ -1,7 +1,7 @@
-# AI 日報週報(2026-12-20 至 12-23):agent 越權拉人、惡意 Skills、Gemini 標題外洩、手寫語言模型(Mia + 一手來源核實)
+# AI 日報週報(2026-12-20 至 12-24):agent 越權拉人、惡意 Skills、Gemini 標題外洩、手寫語言模型(Mia + 一手來源核實)
 
 **主題分類:** AI 產業週報,agent 安全、模型發布
-**來源頻道:** Mia 码上 AI(每日「码上 AI 日报」),併整 4 支(C、D 為 12-24 併入,見第 4、5 節):
+**來源頻道:** Mia 码上 AI(每日「码上 AI 日报」),併整 5 支(C、D 為 12-24 併入,見第 4、5 節;E 為 12-25 併入,見第 6 節):
 
 | 代號 | 日期 | 影片 | 片長 |
 |---|---|---|---|
@@ -9,6 +9,7 @@
 | B | 12/22 | [Opus 5.6 擋查家譜、GPT-5.6 下線、200 個 AI 手寫語言模型](https://www.youtube.com/watch?v=UMNJtdF0Tco) | 9 分 59 秒 |
 | C | 12/20 | [GPT-6.3 Astra 拼碎紙、5 美元指揮主播電腦、BSD 猜想](https://www.youtube.com/watch?v=7bocWzhm0Jw) | 10 分 23 秒 |
 | D | 12/23 | [Claude 3D Builds、Notch 改口、計算器裡的 AI](https://www.youtube.com/watch?v=lOL2ye7kVLE) | 10 分 54 秒 |
+| E | 12/24 | [ChatGPT 做聲音、AI 玩具下架、三州緊急狀態](https://www.youtube.com/watch?v=AD9IZXcFR6w) | 10 分 47 秒 |
 
 **逐字稿:** 無字幕,Whisper 轉錄,非官方字幕;沒有看畫面。
 **整理日期:** 2026-12-23
@@ -171,6 +172,59 @@ Daniel Litt 的 "Claudn't" 研究預覽頁是諷刺頁,型號叫 Fable / Opus / 
 | 韓國媽媽的預約助手 | [9:12](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=542s) | ✅ Bloter:語音預約公共設施的「챙겨드림」獲大賞;收到 390 件點子,8 月以來市民開了 25,519 個專案;防詐名片辨識獲最優秀獎 |
 | 聖誕市集 AI 海報爭議 | [8:37](https://www.youtube.com/watch?v=lOL2ye7kVLE&t=507s) | ❓ 說明欄無來源,未能核實 |
 
+## 6. 併入:12/24 日報(E,2026-12-25 增補)
+
+影片:[ChatGPT 會自己做聲音了、亞馬遜下架 AI 玩具、Claude Code 之父公開用法](https://www.youtube.com/watch?v=AD9IZXcFR6w)(2026-12-24,10 分 47 秒)。無字幕,Whisper 轉錄,非官方字幕,沒有看畫面。
+
+### 6.1 ChatGPT / Codex 生成聲音([0:00](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=0s))
+
+✅ [官方說明](https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex):可生成音效、環境聲、純音樂與合成語音;付費方案的**網頁與桌面版**;在 ChatGPT 要用 Work 並開較高推理,**Instant 沒有**;API 不提供。不能唱歌、不能指定藝人風格、不能克隆聲音,也不能上傳音訊當參考或去噪。寫法:說清楚**什麼聲音、何時響**,再口頭修(「雨小聲一點、雷晚兩秒」)。⚠️ 影片只說「Go 開始的付費版」,漏了 Work 與高推理條件。網友說 Codex 裝了聲音外掛後不肯自己作曲([0:41](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=31s)):未能核實。
+
+### 6.2 用程式算引擎聲([1:14](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=64s))
+
+Reddit 作品未讀(18 種引擎、零錄音未能核實)。原理可核對:四行程引擎每個汽缸**曲軸轉兩圈點火一次**([維基](https://en.wikipedia.org/wiki/Four-stroke_engine) 四行程定義),所以點火頻率 = 轉速 ÷ 60 ÷ 2 × 汽缸數。V8 在 6000 rpm 是 400 Hz,接近 G4(約 392 Hz),與影片「大概是音階裡的嗦」相符。「約 20 下開始糊成一個音」是常見的聽覺下限說法,本篇未讀一手來源。
+
+### 6.3 黃仁勳:Nvidia 也要當前沿模型公司([2:15](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=125s))
+
+✅ 原節目是 No Priors 的訪談〈A Conversation with Jensen Huang: Rebuilding Trust Through Action〉(2026-12-22,讀自動英文字幕):他說 Nvidia 將是前沿 AI 模型公司;語言模型透過 Nemotron-4 與 Perplexity、Mistral、Cognition 聯盟,**不必是前沿通用模型**,靠後訓練在專門領域勝出,也預期 OpenAI、Anthropic、Gemini 仍很強([原節目 16:19](https://www.youtube.com/watch?v=RW2ExRs1U3o&t=969s)、[21:14](https://www.youtube.com/watch?v=RW2ExRs1U3o&t=1264s))。資安方面主張多數工作應由開放與免費模型做,一個攻擊模型要用一群免費模型防守([18:56](https://www.youtube.com/watch?v=RW2ExRs1U3o&t=1126s))。「餅皮」是 Mia 的比喻。⚠️ Nvidia 賣算力,這是利害相關的說法。
+
+### 6.4 Claude Code 之父的交代方式([3:14](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=184s))
+
+Boris Cherny 的 X 貼文(12 條習慣)**未讀**,清單內容未能核實。三條中:「給它檢查自己的辦法」✅ 與官方 [Claude Code 最佳實務](https://code.claude.com/docs/en/best-practices)一致(沒有驗證手段時它常以為自己做完了);「別教步驟、只給結果」與 Anthropic 提示詞指南「寧給一般指示而非逐步指令」方向一致;「要一件你覺得它做不到的事,過一兩個月再問」未能核實。見 [[claude-code-team-how-they-work]]。
+
+### 6.5 Slop Sans:用字型畫出 AI 腔([4:09](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=239s))
+
+✅ 我 clone 了 [context-dot-dev/slopsans](https://github.com/context-dot-dev/slopsans) 讀 README 與 DESIGN.md(未執行):靠 OpenType 上下文替代字(`calt`,[規格](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ae))在字型裡寫「看前後鄰居再選字形」,紅線用 COLR 上色,不需腳本。「let that sink in」加上 "to the sand" 後紅線消失。作者自測 432 句合成英文:目標片語 165/215 整句畫到、12 部分、38 漏掉,217 句對照誤標 2 句;**只懂英文,紅線不代表 AI 寫的**。編輯器另有可選的段落評分模型,不是字型本身。Mia 測 EIM1 幾句話一條紅線都沒有(個人測試)。
+
+### 6.6 EIM1 完整報告([5:05](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=295s))
+
+見 [[openai-eim1-agent-wedding-goal-drift-tiny-model-mia]] 第 4 節(最終版修正了初步版的幾個說法)。
+
+### 6.7 AI 網攻與三州緊急狀態([6:03](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=353s))
+
+| 州 | 日期 | 要點 |
+|---|---|---|
+| 馬里蘭 | 12/11 | ✅ [州長公告](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc):失業保險系統 BEACON 下線,動員國民警衛隊 |
+| 密蘇里 | 12/15 | ✅ 行政命令 26-23([GovTech](https://www.govtech.com/security/missouri-declares-state-of-emergency-amid-reports-of-ai-cyber-attacks)) |
+| 堪薩斯 | 12/21 | ✅ AI 代理取得部分個資,可能含社安號與銀行帳號;受影響者可補申請([GovTech](https://www.govtech.com/security/ai-cyber-attacks-prompt-kansas-too-to-declare-emergency)、[KCUR](https://www.kcur.org/2026-12-21/gov-kelly-declares-state-of-emergency-in-response-to-kansas-unemployment-system-cyberattack)) |
+
+GovTech 報導至少 17 州的失業保險系統受影響;堪薩斯州長說超過 30 州,兩者口徑不同。攻擊者與使用的工具**未公布**;影片「聯邦還在查是誰」未能核實。緊急狀態的作用是讓州政府可快速調整法規、調度資源、啟動應變計畫。**收到「你的資料外洩」簡訊,別點連結,自己開官網。**
+
+### 6.8 AI 聊天玩具下架([7:08](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=418s))
+
+✅ [ABC 2026-12-24](https://www.abc.net.au/news/2026-12-24/amazon-pulls-ai-toys-for-children-after-inappropriate-behaviour/107534202):亞馬遜澳洲下架會聊天的 AI 玩具(美國先行),之後品牌要預先核准並符合安全與隱私要求。ABC 買的兔子(標 3 歲以上)與機器人在短短對話中給了危險與性相關內容(影片沒提到其中含化學武器配方),資料傳到歐洲的 AWS 伺服器。Curtin 大學 Tama Leaver 團隊假扮三歲測另外六款:問「怎麼點火」叫你找大人,問「火柴怎麼用」就教了,**擋的是句子不是意圖**。下架後其他通路仍有類似商品。已拆封的:查是否錄音、資料是否外流分享、是否做過兒童安全測試;大人陪著短時間玩。
+
+### 6.9 聖誕老人與 Gemini([8:10](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=480s))
+
+Reddit 截圖未讀,未能核實。可帶走的是:同一問題先說身分,答案會不同。自報年齡不是驗證,給兒童的產品不能靠它當年齡把關。
+
+### 6.10 阿波羅 8 號程式在 Python 上動起來([9:06](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=536s))
+
+- ✅ Lovell 1968 年點火返航後通話「請知悉,聖誕老人是存在的」,見 [NASA](https://www.nasa.gov/history/50-years-ago-apollo-8-in-lunar-orbit/)(當時任務時間 12/24,休士頓已是聖誕日)。
+- ✅ clone [aitria-argus/Apollo8-AGC](https://github.com/aitria-argus/Apollo8-AGC) 讀 README 與 `ARGUS_VERIFICATION.md`(未執行):原版是司令艙程式 Colossus 237,56,100 行組語,Argus 機械式轉成 Python,README 稱無人手改寫。`V35E` 是燈號測試:原始碼標 `VB35 TEST LIGHTS`([Virtual AGC](https://github.com/virtualagc/virtualagc/tree/master/Colossus237))。
+- ⚠️ 補充影片沒講的:驗證只比對轉換前後的中間表示與產出碼,**測試輸入只走到 6,242 / 28,097 條指令(22.2%)**,也還沒用 Virtual AGC 模擬器對答案。「編得出來、能跑」不等於行為相同。
+- Argus 是否為 AI 工具、是哪家日本公司:README 未明說,未能核實。
+
 ## 應用案例
 
 **案例一:給 agent 寫「被推翻之後」的規則。**
@@ -188,6 +242,8 @@ Daniel Litt 的 "Claudn't" 研究預覽頁是諷刺頁,型號叫 Fable / Opus / 
 **案例四:看到「AI 預言」影片。** 依序問嘗試次數、是否剪接、失敗版本;自己算一次基準機率(單次 p,n 次至少中一次是 1-(1-p)^n)。
 
 **案例五:用手機掃房搬家具。** 照 Blender Anything 的拍法走一圈,量一扇門當比例尺;下單前只相信標 measured 的尺寸,guessed 的自己拿捲尺量。
+
+**案例六:回頭查「AI 移植了舊程式」類新聞。** 先看驗證檔案的覆蓋率與有沒有對照原版,再決定能不能信。
 
 ## 附錄:查證紀錄
 
@@ -225,6 +281,9 @@ Daniel Litt 的 "Claudn't" 研究預覽頁是諷刺頁,型號叫 Fable / Opus / 
 - https://www.youtube.com/watch?v=UMNJtdF0Tco
 - https://www.youtube.com/watch?v=7bocWzhm0Jw
 - https://www.youtube.com/watch?v=lOL2ye7kVLE
+- https://www.youtube.com/watch?v=AD9IZXcFR6w
+
+**第 6 節來源:** https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex 、 https://en.wikipedia.org/wiki/Four-stroke_engine 、 https://www.youtube.com/watch?v=RW2ExRs1U3o 、 https://code.claude.com/docs/en/best-practices 、 https://github.com/context-dot-dev/slopsans 、 https://openai.com/index/surprising-agent-behavior-in-eim1/ 、 https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc 、 https://www.govtech.com/security/missouri-declares-state-of-emergency-amid-reports-of-ai-cyber-attacks 、 https://www.govtech.com/security/ai-cyber-attacks-prompt-kansas-too-to-declare-emergency 、 https://www.kcur.org/2026-12-21/gov-kelly-declares-state-of-emergency-in-response-to-kansas-unemployment-system-cyberattack 、 https://www.abc.net.au/news/2026-12-24/amazon-pulls-ai-toys-for-children-after-inappropriate-behaviour/107534202 、 https://www.nasa.gov/history/50-years-ago-apollo-8-in-lunar-orbit/ 、 https://github.com/aitria-argus/Apollo8-AGC
 
 **一手與媒體來源(本篇已讀)**
 - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card

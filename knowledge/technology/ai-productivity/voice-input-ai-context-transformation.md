@@ -475,6 +475,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[xqc-rage-prompting-voice-fewer-rules-swarm-mia]]:零基礎主播用嘴指揮 AI 的實例,以及蟲群的代價。
 - [[defining-tasks-not-prompts]]:語音傳遞的是意圖,該篇講如何把任務定義清楚。
 - [[codex-beginner-guide-four-basics]]:本篇語音工作流所用 Codex 的基本操作。
 - [[loop-engineering-when-and-how-gary-chen]]:任務講清楚後,如何設計成可反覆執行的迴圈。

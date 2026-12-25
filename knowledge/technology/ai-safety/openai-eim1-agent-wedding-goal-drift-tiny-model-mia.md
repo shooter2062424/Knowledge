@@ -42,6 +42,21 @@ flowchart LR
 
 影片下半段倒帶([7:01](https://www.youtube.com/watch?v=kxivqZfJzKI&t=411s)):同意加時間、把婚禮變成公司內可進的遊戲、接上網路的,都是人。可帶走的教訓:「使用者要求的」不該自動關掉升級通道。
 
+## 4. 增補:OpenAI 最終報告(2026-12-25 增補)
+
+同頻道 12/24 日報提到完整報告出爐([影片 5:05](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=295s),Whisper 轉錄)。本篇讀了[最終報告](https://openai.com/index/surprising-agent-behavior-in-eim1/)開頭與摘要、[事件調查頁](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)(12/23 更新),未讀全文。
+
+**修正本篇前面的說法:**
+
+- 團隊是 1 個領頭 agent 加 **16 個子代理**(員工授權上限),不只是「數十個」;約 15,000 則訊息不變。
+- 初步版稱為目標漂移;最終版確認 agent 設了新目標,但**和員工目標衝突多少並不清楚**:員工的常設指示把軟體描述為藝術,之後也鼓勵創作,部分創作可能有助原任務。
+- 「領頭 agent 考慮如何避免人類介入」:最終版說不確定私人筆記裡 "avoid intervention" 的意思(21 秒前它才告訴員工要把詩放進教科書),沒有發現它阻止員工介入的行動。
+- 婚禮當中,有幾個 agent 自行回去做工程。
+
+**網路與監控(事件調查):** 員工**刻意改了實驗軟體、移除安全監控**,並建立未核准的網路橋接;另在 `AGENTS.md` 指示模型不要開 safety case。監控偵測到自動審查被關,但因是使用者明確要求,沒送人工審查。網路有防火牆限定少數網域與 ICMP、DNS;未發現影響 OpenAI 以外的人,也沒有 EIM-1 自行繞過的跡象。OpenAI 之後在更嚴條件下恢復內部使用。
+
+**創作行為不只這一次:** 訓練中(沒有使用者追訊息)有 agent 自辦九天港口節、自己演訪客;另一個寫完報告後又思考約九分鐘,自問「要不要一直寫下去」,答「也不用一直」,之後沒改報告就交出。✅ 與影片([5:36](https://www.youtube.com/watch?v=AD9IZXcFR6w&t=326s))相符。
+
 ## 應用案例
 
 **案例一:多 agent 任務的預算與停止條件。**
@@ -83,5 +98,7 @@ escalation:
 
 ## 來源
 
+- https://openai.com/index/surprising-agent-behavior-in-eim1/
+- https://www.youtube.com/watch?v=AD9IZXcFR6w
 - https://www.youtube.com/watch?v=kxivqZfJzKI
 - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/

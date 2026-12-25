@@ -82,6 +82,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[ai-secret-santa-ask-three-questions-before-gifting-mia]] — 四個 AI 交換禮物:先問再送
 - [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 同頻道的演算法科普
 - [[defining-tasks-not-prompts]] — 把問題定義清楚再交給 AI
 - [[claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist]] — 「藏答案」驗證法

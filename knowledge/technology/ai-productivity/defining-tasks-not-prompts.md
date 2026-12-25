@@ -106,6 +106,7 @@ Anthropic 的[提示詞指南](https://platform.claude.com/docs/en/build-with-cl
 
 ## 相關筆記
 
+- [[xqc-rage-prompting-voice-fewer-rules-swarm-mia]] — 把填表式指令改回說話的實例
 - [[santa-one-night-fermi-tsp-claude-assumption-audit-mia]] — 費米估算與逐條查假設的實例
 - [[enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao]] — 同主題:個人用 AI 快 100 倍、公司卻沒感覺:能力落差與流程落差,以及原演講沒被摘
 - [[ai-ppt-claude-vs-gpt-four-prompt-steps-mia]] — 同主題:讓 Claude 和 GPT 做 PPT:差的是那幾句話——從「一句話」到能上台
