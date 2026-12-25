@@ -160,6 +160,7 @@ clone 到的 repo 不含 vendor 的 `.rs` 非空白行約 58 萬,比導覽的 37
 
 ## 相關筆記
 
+- [[nvidia-moat-memory-bandwidth-cuda-software]] — §10:用 InferenceX 資料重算 AMD 與輝達換上 GPT-Ada 軟體後的每美元產出
 - [[gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia]] — 影片拿來對照的現行模型與持久模式
 - [[claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist]] — 同日的另一批模型發布
 - [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]] — GPT-Ada 的早報摘要,另有 200 個 agent 手寫語言模型的案例

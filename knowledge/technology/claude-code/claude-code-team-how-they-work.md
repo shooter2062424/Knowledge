@@ -335,8 +335,106 @@ Robert 的收尾很好:
 
 ---
 
+## 10. 增補:做得比規劃快之後,Boris Cherny 的「軟體奇點」(2026-12-25,來源:Agent 煉金術士)
+
+> **來源影片:** Agent 煉金術士〈[Claude Code 之父:軟體奇點來了,你的工作會變怎樣?](https://www.youtube.com/watch?v=G9Tf4iZX4MQ)〉,10:22,2026-12-24。依官方 zh-TW 字幕整理。片中只有本頻道的訂閱與按讚宣傳,未見業配。
+>
+> ⚠️ 主要論點來自 Anthropic 員工談自家產品,產出倍數是他的估計,不是量測。
+
+### 10.1 重點
+
+- Boris 在 [2026-12-21 長文](https://borischerny.com/ai/2026/12/21/software-singularity.html)定義「軟體奇點」:**做軟體比規劃軟體還快**。它比傳統奇點窄,不需要機器比人聰明([0:56](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=46s))。
+- 長文估計 Anthropic 一位產品工程師的產出等於幾年前的 10 到 100 位([1:05](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=55s))。
+- Claude Code 團隊的第一份半年路線圖花 4 到 6 個月做完,下一份 2 到 3 個月,再來 1 個月,之後放棄長期路線圖([1:17](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=67s))。
+- 瓶頸移到做之前(講清楚要什麼)與做之後(確認對不對)([6:29](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=379s))。
+
+```mermaid
+flowchart LR
+    A["前一步<br/>決定要做什麼"] --> B["做<br/>AI 大幅加速"]
+    B --> C["後一步<br/>驗證、審查、簽核"]
+    C -->|"發現漏掉的規則"| A
+```
+
+### 10.2 半年計畫換成什麼
+
+- Anthropic 的 [Fiona Fung 分享整理](https://claude.com/resources/articles/running-an-ai-native-engineering-org)(2026-06-03):剛加入時寫了半年路線圖,到第三個月就過期,改為即時規劃(做原型、給內部使用者、依回饋行動)。
+- 影片另說現在是一張每月小試算表、每週快速對一次、每半年見面([2:00](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=110s));我讀的那一頁沒有寫到。
+
+### 10.3 用字元數看「摩擦」
+
+![Boris 長文中的圖:同樣的程式用不同年代語言表達所需的字元數(對數座標),提示詞遠低於各程式語言](assets/claude-code-team-how-they-work/boris-characters-per-program.jpg)
+
+*圖:Boris Cherny 長文。大點是各語言的代表值,小點是個別程式。*
+
+- 讀法:縱軸是對數。機器碼的代表值在數千字元,多數高階語言在數百到一千多,提示詞約一百多。
+- 影片挑薪資表舉例:機器碼 9,108 字元、提示詞 463 字元([3:14](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=184s)、[3:28](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=198s))。長文內文沒有這組數字,我也沒找到原始資料。
+- 影片說用了 28 種語言;圖上我數到具名語言 26 種,另加 Prompting。
+- 提醒:字元少不代表規格少。影片自己指出加班 1.5 倍這類規則仍要寫([3:36](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=206s))。
+
+### 10.4 兩個對「檢查」的提醒
+
+**一個人加 AI 做瀏覽器。** Senko Rašić 的 [swb](https://github.com/senko/swb):AI 設計、寫、維護全部程式碼,人只定目標和驗收。他在 [2026-11-20 文章](https://blog.senko.net/ai-is-building-me-a-web-browser)寫自己從不看程式碼、每天用它讀網站,但複雜的 JavaScript 應用還不行。repo 提交紀錄顯示,第一個提交到「senko.net done」剛好 2 小時(2026-10-02 20:23 到 22:23,我只讀 git log,未執行程式)。
+
+**三月的健忘 bug。** [Anthropic 事後檢討](https://www.anthropic.com/engineering/april-23-postmortem):3 月 26 日上線「閒置超過 1 小時清一次舊思考」,程式卻在之後每一輪都清;4 月 10 日修好。這個改動通過了人工與自動程式碼審查、單元與端到端測試和內部試用;兩個不相關的實驗讓它難以重現,花超過一週找到原因([4:48](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=278s))。回頭測試時,Opus 4.7 抓得到,4.6 抓不到。
+
+**企業資料也看到同樣的塞車。** [Chen 與 Stratton 的工作論文](https://fion.ac/jellyfish.pdf)(2026-12-16 版,655 家公司、720,542 人):導入 coding agent 後
+
+| 指標 | 變化 |
+|---|---|
+| 開出的 PR | 增加 35.7% |
+| 合併的 PR | 增加 26.0% |
+| PR 從送審到合併 | 多 1.99 天(增加 56.1%) |
+| 解決的 Jira issue | 增加 13.7%,僅邊緣顯著 |
+| 就業人數 | 沒有可偵測的變化 |
+
+論文結論是審查變成瓶頸([5:42](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=332s))。這是尚未經同儕審查的工作論文。審查端怎麼處理,見 [[claude-code-team-code-review-seven-layers|七層 code review]]。
+
+### 10.5 應用案例:4 格卡與一題故意出難的考卷
+
+影片的卡片([8:08](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=478s)),可直接抄:
+
+```text
+1 要解決什麼問題:
+2 給誰用:
+3 做出來長什麼樣子(格式、規則、數字):
+4 怎麼確認它是對的(先出一題難的,自己算好答案):
+```
+
+飲料店排班的填法:7 位店員;早班 2 人、平日晚班 2 人、週末晚班 3 人;每人每週最多 5 班、每天最多 1 班;晚班隔天不排早班;小婷只上早班、阿凱只上晚班;小安週三請假、佳佳週末請假。
+
+**考卷:** 週六再多 3 人請假。剩 3 人,週六需要 2 + 3 = 5 人次,每人一天最多 1 班,**少 2 人**([9:13](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=543s))。AI 應該直接說缺人;排滿就代表它違反了規則。提示詞要加一句「規則不清楚先問我,人不夠不要硬排」。
+
+補一條影片沒做的:人工抽查時連「跨日規則」(晚班接早班)一起看,因為單看某一天的格子看不出來。
+
+### 10.6 查證紀錄
+
+| 說法 | 判定 | 說明 |
+|---|---|---|
+| 軟體奇點定義、10 到 100 倍、路線圖 4–6 / 2–3 / 1 個月、協調是慢的主因 | ✅ 已核實(作者自述) | 讀長文全文 |
+| Boris 用兩根手指打字 | ✅ 已核實 | [Lex Fridman #507 逐字稿](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript) |
+| 「好玩的是想清楚要做什麼、跟使用者聊」([7:25](https://www.youtube.com/watch?v=G9Tf4iZX4MQ&t=435s)) | 🔶 部分核實 | #507 有「開發新功能與想點子最好玩」的相近說法;影片這段原話出自哪場訪談未能確認 |
+| 半年路線圖第三個月過期 | ✅ 已核實 | Anthropic 頁面 |
+| 每月小試算表、每週對、半年見面 | ❓ 未能核實 | 只在搜尋摘要看到類似描述 |
+| 9,108 與 463 字元、COBOL 約一半、Python 約八分之一、1950 年普查打卡 | ❓ 未能核實 | 沒有找到原始資料 |
+| swb 2 小時能顯示作者網頁 | ✅ 已核實 | git log |
+| 3 月錯誤的時間線與原因 | ✅ 已核實 | 事後檢討 |
+| 655 家公司、35.7%、約 2 天、審查瓶頸、任務量增加不確定 | ✅ 已核實 | 讀工作論文摘要與相關段落 |
+
+### 10.7 本節來源
+
+- YouTube:[Claude Code 之父:軟體奇點來了,你的工作會變怎樣?](https://www.youtube.com/watch?v=G9Tf4iZX4MQ)(Agent 煉金術士,2026-12-24,官方 zh-TW 字幕)
+- [Boris Cherny:We are entering the software singularity](https://borischerny.com/ai/2026/12/21/software-singularity.html)、[開場原片 Lex Fridman #507](https://www.youtube.com/watch?v=Ghu6Od2nCuA)
+- [Running an AI-native engineering org](https://claude.com/resources/articles/running-an-ai-native-engineering-org)、[April 23 postmortem](https://www.anthropic.com/engineering/april-23-postmortem)
+- [Chen & Stratton:Artificial Intelligence in the Firm](https://fion.ac/jellyfish.pdf)
+- [senko/swb](https://github.com/senko/swb)、[AI is building me a web browser](https://blog.senko.net/ai-is-building-me-a-web-browser)
+
+---
+
 ## 相關筆記
 
+- [[claude-code-team-code-review-seven-layers]] — 「做」變快之後,審查端怎麼分層
+- [[addy-osmani-critical-thinking-when-agents-do-the-work]] — agent 做事時,人的判斷力放在哪
+- [[defining-tasks-not-prompts]] — 把任務講清楚,對應 §10 的 4 格卡
 - [[thariq-human-folder-readable-code-game-balance-personal-software-ai-wind-vane]] — 同主題:Thariq 的 /human 資料夾:讓 AI 寫的程式人看得懂、改得動,與遊戲平衡、個人軟體
 
 ---

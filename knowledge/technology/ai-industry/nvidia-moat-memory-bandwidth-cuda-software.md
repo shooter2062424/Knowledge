@@ -271,8 +271,112 @@ Stephen Jones 的話(逐字稿節錄大意):CUDA 的祕密在於**別人在上�
 
 ---
 
+## 10. 增補:AI 自己寫 kernel,AMD 追上了,輝達也往前跑(2026-12-25,來源:Agent 煉金術士)
+
+> **來源影片:** Agent 煉金術士〈[AI 幫 AMD 追上輝達,為什麼輝達也變更強?](https://www.youtube.com/watch?v=A_M0NEiH0pc)〉,11:35,2026-12-24。依官方 zh-TW 字幕整理。片中只有本頻道的訂閱與按讚宣傳,未見業配。
+>
+> ⚠️ **非投資建議。** 文中的效能倍數、毛利率與採購承諾只是產業分析材料。
+>
+> ⚠️ **利益關係:** GPT-Ada 的效能數字是 OpenAI 公布、SemiAnalysis 協同驗證的,OpenAI 是輝達的大客戶,也和 AMD 有大型採購合作。數字不是獨立第三方重現。
+
+### 10.1 重點
+
+- 前面 §5 說護城河是軟體生態。OpenAI 2026-12-21 的 [Voyager 公告](https://openai.com/index/voyager/)給了反例:GPT-Ada 帶一組 agent,替 Kimi K3.1-Pro 改寫 MI355X 與 GB300 NVL72 的 kernel(細節見 [[openai-voyager-gpt-ada-one-engineer-70-agents-linghu|Voyager 與 GPT-Ada]])。
+- 「AMD 每 1 美元產出最高是輝達的 2.09 倍」([1:47](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=97s))比的是 **AMD 用 GPT-Ada 軟體**對上**輝達公開軟體**,而且是 571 tok/s/user 這個很快的回答速度。
+- 兩邊都換上 GPT-Ada 後,輝達仍大幅領先([2:18](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=128s))。
+- 影片的判斷:護城河分兩層,軟體那層變薄,硬體、供貨、安裝數量那層還在([8:01](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=471s))。這是作者觀點。
+
+### 10.2 四根長條:我用 InferenceX 公開資料重算
+
+影片的四根長條([2:32](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=142s) 到 [2:59](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=169s))沒唸出回答速度。我查 InferenceX 的公開 API(Kimi K3.1-Pro、AgentX、資料日 2026-12-21、超大規模業者自有機房的成本口徑),在 **150 tok/s/user** 可以大致重現:
+
+| 組合 | 影片(百萬 token / 美元) | 本文重算(線性內插) |
+|---|---|---|
+| MI355X,公開軟體 | 約 25 | 約 25(最佳公開為 TokenSpeed,約 25.2) |
+| MI355X,GPT-Ada | 50 | 50.0 |
+| GB300 NVL72,公開軟體 | 50 | 約 55(llm-d,原始點內插) |
+| GB300 NVL72,GPT-Ada | 約 131 | 約 130 |
+
+第三根有約 10% 落差,可能來自內插方式(InferenceX 畫的是平滑曲線)。結論方向不變:同樣換上 GPT-Ada,輝達從約 AMD 的 2 倍拉開到約 2.6 倍([3:14](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=184s))。
+
+「兩根一樣高」只在這個速度附近成立。同一份資料換其他速度(本文內插,GB300 與 MI355X 都用 GPT-Ada):
+
+| 回答速度(tok/s/user) | 100 | 150 | 200 | 300 | 500 | 571 |
+|---|---|---|---|---|---|---|
+| 輝達 ÷ AMD | 約 2.2 | 約 2.6 | 約 2.7 | 約 3.4 | 約 2.7 | 約 2.5 |
+
+### 10.3 為什麼領先的人進步更多
+
+```mermaid
+flowchart LR
+    A["同一個 AI 寫 kernel 的 agent"] --> B["AMD:單台 8 顆 GPU<br/>可調的排法較少"]
+    A --> C["輝達:整櫃 72 顆<br/>分工方式多很多"]
+    B --> D["每美元產出約 2 倍"]
+    C --> E["每美元產出約 2.6 倍"]
+```
+
+- InferenceX 資料中,150 tok/s/user 附近 GB300 加 GPT-Ada 的設定用 56 到 64 顆 GPU,MI355X 用 8 顆,和影片 [6:52](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=402s) 相符。
+- 「整櫃讓 AI 可調的東西更多,所以進步更大」是影片自己的推論([7:21](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=431s)),沒有對照實驗。AMD 的整櫃 Helios(MI455X)在這份資料裡還沒有 GPT-Ada 成績;OpenAI 說下一代模型正在學寫 MI455X 與 Vera Rubin 的 kernel。
+- SemiAnalysis 說 OpenAI 繞過了輝達大部分的「軟體護城河」,同時也寫「對 AMD 可惜的是,GPT-Ada 也會改輝達的 GPU」(經 [Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/openai-bypassed-most-nvidia-software-144811098.html) 引述)。
+
+### 10.4 「AI 真的寫得動 kernel 嗎」的旁證
+
+| 影片舉證 | 我讀到的原文 |
+|---|---|
+| Anthropic 的 Tom Brown:一位工程師接上 Claude 放一個週末([4:53](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=283s)) | [AMD 大會逐字稿](https://stockanalysis.com/stocks/amd/transcripts/657654-amd-advancing-ai-2026-keynote/)(第三方整理)相符 |
+| OpenAI 的 Philippe Tillet:agent 正在接手 kernel 工程師的工作 | 同上,相符 |
+| AMD:有些 AI 寫的 kernel 比手調的好 | 同上,原話限定在「有時候」,沒有獨立跑分 |
+| Cursor 與輝達:235 個 kernel 三週,平均快 38%([6:03](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=353s)) | [Cursor 部落格](https://cursor.com/blog/multi-agent-kernels)(2026-04-14)。基準是**單一 agent 改過的 PyTorch 程式**,149 題(63%)勝過基準,不是贏過頂尖手寫 CUDA |
+| Google 用 AI 改 Gemini 的 kernel | [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)(2025):矩陣乘法 kernel 快 23%,整體訓練時間省 1% |
+| Amazon 推出讓 agent 寫自家晶片軟體的工具 | [Neuron Agentic Development](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/tools/neuron-agentic-development/index.html),寫 Trainium 的 NKI kernel |
+
+### 10.5 護城河剩下的部分與價格壓力
+
+- **供貨:** 輝達 [FY2027 第三季](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm)營收年增 103%;[CFO 說明](https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27cfocommentary.htm)寫供應承諾由 2,790 億增到 3,900 億美元,主因是多年期記憶體採購。
+- **毛利:** 第三季 GAAP 74.8%,下季指引 71% 到 72%;[法說逐字稿](https://stockanalysis.com/stocks/nvda/transcripts/739383-q3-2027/)稱第四季是低點,FY2028 回到 72% 到 73%,CFO 解釋低點來自先履行舊價訂單([9:53](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=583s),影片只說供應成本)。
+- **安裝數量:** 黃仁勳在 [Dwarkesh 訪談](https://www.dwarkesh.com/p/jensen-huang)說最想要的是安裝量,並說自家用大量 AI 寫 kernel。主持人問大客戶自己做得起時毛利守不守得住,黃仁勳舉 ASIC 毛利也有 65% 來回應。
+- **客戶議價:** 客戶能自己寫 kernel,換晶片的成本就下降([8:41](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=511s))。這是影片的推論。
+- **對一般人:** 影片引 OpenAI「服務成本少 20%」([10:12](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=602s))。出處是 2026-07-29 的 [GPT-5.6 Sol 文章](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/),**不是這次的 GPT-Ada**,見 [[gpt-5-6-sol-kernel-self-optimization-luna-pricing|GPT-5.6 Sol 核心自我最佳化]]。
+- **三個追蹤指標**([10:23](https://www.youtube.com/watch?v=A_M0NEiH0pc&t=613s)):下一代整櫃都換上 AI 軟體後的每美元產出倍數、輝達 FY2028 毛利是否回到 72% 到 73%、同級模型的每百萬 token 價格。
+
+### 10.6 應用案例
+
+**案例:看到「某晶片贏 2 倍」的標題。** 依序問四件事:
+
+1. 兩邊用的是同一級軟體嗎?(這次一邊是 GPT-Ada,一邊是公開版)
+2. 在哪個回答速度量的?換一個速度排名還在嗎?
+3. 分母是什麼?每 GPU、每美元(誰的成本口徑)、還是每瓦?
+4. 這個軟體你拿得到嗎?GPT-Ada 只開放給受邀企業,自己採購時要用公開軟體那一欄。
+
+### 10.7 查證紀錄
+
+| 說法 | 判定 | 說明 |
+|---|---|---|
+| 每家晶片一位工程師、一段簡單提示詞,同時守住品質 | ✅ 已核實(廠商自報) | OpenAI 公告寫簡單提示詞;「每平台一位」見 SemiAnalysis 貼文轉錄頁 |
+| 1 億美元硬體帳單最低降到 2,800 萬 | ✅ 出處已核實 | 估算值,視目標速度而定 |
+| 2.09 倍與比較對象 | ✅ 已核實 | [InferenceX 單日頁](https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-mi355x-gpt-ada):571 tok/s/user,對最佳公開 GB300。抓到的頁面含一段「非官方部署」聲明文字,網域是官方網域 |
+| 四根長條 25、50、50、131 | ✅ 大致重現 | 見 10.2;GB300 公開軟體一欄有約 10% 落差 |
+| CUDA 20 年、超過 1,100 萬開發者 | ✅ 已核實(廠商自報) | [NVIDIA 部落格](https://blogs.nvidia.com/blog/20-years-cuda/) |
+| 黃仁勳的 F1 比喻、「用大量 AI 做 kernel」 | ✅ 已核實 | Dwarkesh 逐字稿;日期(4 月)未另行核對 |
+| Helios 已出貨 | 🔶 僅搜尋摘要 | 讀到的 [SemiAnalysis 7 月文章](https://newsletter.semianalysis.com/p/can-amd-break-the-cuda-moat-amd-advancing)寫機櫃爬坡緩慢;出貨報導頁拒絕自動抓取 |
+| 營收年增 103%、採購承諾 3,900 億、毛利 74.8% 與指引 | ✅ 已核實 | 8-K 兩份附件與法說逐字稿(第三方) |
+| 台積電說需求遠高於供應 | 🔶 二手轉述 | [CRN Asia](https://www.crnasia.com/news/2026/components-and-peripherals/tsmc-third-quarter-revenue-tops-guidance-as-ceo-says-ai-dema) 轉述魏哲家,非原話 |
+| 12-21 的「輝達會慢慢消亡」文章與黃仁勳按讚 | ❓ 未能核實 | 搜尋找不到原文,說明欄也沒附連結 |
+| 市場 1,000 億到 3,000 億、市占 80% 到 40% | ❓ 出處未能核實 | 算術本身正確(800 億到 1,200 億) |
+
+### 10.8 本節來源
+
+- YouTube:[AI 幫 AMD 追上輝達,為什麼輝達也變更強?](https://www.youtube.com/watch?v=A_M0NEiH0pc)(Agent 煉金術士,2026-12-24,官方 zh-TW 字幕)
+- OpenAI:[Introducing OpenAI Voyager](https://openai.com/index/voyager/)
+- [SemiAnalysis InferenceX](https://inferencex.semianalysis.com/) 與其 [公開 API 說明](https://inferencex.semianalysis.com/api)、[貼文轉錄頁](https://threadreaderapp.com/thread/2135047112945459497.html)
+- 其他連結見上文各表
+
+---
+
 ## 相關筆記
 
+- [[openai-voyager-gpt-ada-one-engineer-70-agents-linghu]] — GPT-Ada 與 Voyager 的完整查證(本文 §10 的模型端)
+- [[gpt-5-6-sol-kernel-self-optimization-luna-pricing]] — 模型改寫自己的推論核心,以及 20% 成本下降的出處
 - [[lithography-euv-light-source-and-asml-light-control]] — 同主題:光刻機原理系列:從光的衍射、X 光的死路到 13.5nm EUV,再到 ASML
 - [[xring-o100-tsv-hybrid-bonding-3d-stack]] — 同主題:玄戒 O100 的三層堆疊:TSV 打孔、晶圓級鍵合與混合鍵合怎麼做
 - [[gpu-unlock-ada-tensor-half-rate-override]] — 同主題:4090 算力翻倍?gpu-unlock-ada 解開 Tensor「半速鎖」:
