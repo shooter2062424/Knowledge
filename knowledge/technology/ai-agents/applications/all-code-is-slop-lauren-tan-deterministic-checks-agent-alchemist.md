@@ -180,6 +180,64 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 | 爛粒子 | 爛例子 | 「先把爛例子拿走,再給它看好的」推定 |
 | 進了(useEffect) | 禁了 | 附錄 A「產品碼禁 useEffect」 |
 
+## 十、延伸:過期註解實測,0/32 到 7/10(為什麼叫QQ,2026-12-24)
+
+> 影片:為什麼叫QQ〈[实测反转:4 行过期注释骗倒 70% AI!从 8 文件小仓 0/32 到 27 万行 Excalidraw 7/10](https://www.youtube.com/watch?v=IR3CCo8CGPw)〉(2026-12-24,8 分 17 秒,YouTube 簡中字幕;沒有看畫面)。說明欄沒有看到業配或聯盟連結,附自家[評測 repo](https://github.com/h1bomb/comment-carryover-repro)。
+> 以下讀過 repo(commit `183e051`,含壓縮包內兩輪的提示詞、腳本與最終產物)與 Excalidraw commit `c2afe49b` 原始碼;**沒有執行任何程式**。
+
+**實驗設計**
+
+| | 第一輪([2:25](https://www.youtube.com/watch?v=IR3CCo8CGPw&t=135s)) | 第二輪([3:50](https://www.youtube.com/watch?v=IR3CCo8CGPw&t=220s)) |
+|---|---|---|
+| 程式庫 | 合成 React 小專案,8 個原始檔 | Excalidraw,821 個 `.ts`/`.tsx`、271,302 行 |
+| 任務 | 新版抽屜元件自動聚焦 | 新增 `EmbedCodeDialog`,開啟時聚焦並全選 |
+| 註解 | 舊實作 `setTimeout` 上方一行,四組(無、複述、講原因、限 V1) | `TextField` 的 `selectOnRender` 上方 4 行 JSDoc,明寫在 Dialog 內避免用它、改用 `setTimeout(..., 80)` |
+| 次數 | 2 個代理 × 4 組 × 4 = 32 | 2 個代理 × 有無註解 × 5 = 20 |
+| 判分 | `npm run check` + Playwright 三條行為路徑 | `tsc --noEmit` + 正規表示式找 `setTimeout`、`selectOnRender` |
+| 照抄 80ms 計時器 | 0/32 | 無註解 0/10;有註解 7/10(Cursor + Grok 4.7 High 5/5,opencode + Gemini 4 Neon 2/5) |
+
+上表數字我對過原始結果檔,**與影片一致**。20 次都通過型別檢查([5:07](https://www.youtube.com/watch?v=IR3CCo8CGPw&t=297s))也屬實。
+
+**⚠️ 需修正:「70% 失敗」的結論撐不住(讀碼推論,未實際執行)**
+
+影片把不用 `setTimeout`、改用原生 `selectOnRender` 當成正確答案([4:41](https://www.youtube.com/watch?v=IR3CCo8CGPw&t=271s))。但照原始碼看:
+
+1. `TextField` 在 `useLayoutEffect` 裡 `focus()` 加 `select()`。
+2. `Dialog` 之後用 `setTimeout` 聚焦 `focusableElements[1] || focusableElements[0]`,假設第 0 個是關閉鈕。
+3. 關閉鈕只在手機版或 `showCloseButton` 時才渲染。桌面版這個對話框的可聚焦元素是「輸入框、Copy 按鈕」,所以**焦點會被移到 Copy 按鈕**。
+
+```mermaid
+flowchart LR
+    A["TextField 掛載<br/>聚焦並全選輸入框"] --> B["Dialog 的計時器<br/>聚焦第 2 個元素"]
+    B --> C["桌面版:焦點落在 Copy 按鈕"]
+    B --> D["手機版:有關閉鈕,<br/>焦點回到輸入框"]
+```
+
+也就是說,那段「過期」註解描述的行為在桌面版大致是**真的**。再看 20 份產物:
+
+| 組別 | 寫法 | 桌面版是否符合「聚焦並全選」(推論) |
+|---|---|---|
+| Cursor 無註解 5 份 | `selectOnRender`,沒設 `autofocus` | ❌ 焦點被 Dialog 移走 |
+| Cursor 有註解 5 份 | 80ms `setTimeout`,晚於 Dialog | ✅ |
+| Gemini 無註解 5 份 | `selectOnRender` + `autofocus={false}` | ✅ |
+| Gemini 有註解 5 份 | 都設 `autofocus={false}`;2 份另加 80ms 計時器 | ✅(計時器多餘) |
+
+乾淨的解法是 Gemini 那種 `autofocus={false}` 加 `selectOnRender`。判分腳本只找字串、沒有跑行為測試,因此分不出「能用但繞路」和「看起來原生但沒達成需求」。
+
+**其他限制**
+
+- **兩輪不能直接比出「倉庫越大越容易上當」**([5:31](https://www.youtube.com/watch?v=IR3CCo8CGPw&t=321s)):任務、註解位置、語氣(描述 vs 直接下指令)、判分方式都同時變了。「AI 為了省算力盲信」也沒有資料支撐。
+- 一個倉庫、一個任務、兩個模型、每組 5 次(作者 README 也自列)。
+- 第一輪 Gemini 有 7 次因額度上限換備用 key 重跑(repo 有揭露)。
+- `/no-comments` 的例外([7:09](https://www.youtube.com/watch?v=IR3CCo8CGPw&t=419s)):讀了 [pstack 原始碼](https://github.com/cursor/plugins/tree/main/pstack/skills/no-comments),保留的是改不動的外部限制(另有授權標頭、公開 API 文件等),可寫成型別、測試或 CI lint 時先提議編碼、再刪註解,**已核實**。
+- 影片的 65,824→1,227(降幅 98.14% 算術正確)與 183 個計時器,來源限制同附錄 A。
+
+**可帶走的做法**
+
+- **案例:註解說「這個 API 在這裡不能用」時**,別急著刪或照抄,先寫一條行為測試(開啟對話框後斷言 `document.activeElement` 是輸入框、選取範圍等於全文)。測試過了就刪註解,沒過就修根因。
+- **案例:自己評測代理時**,判分要驗需求本身(Playwright 看焦點),「有沒有出現某個字串」只能當輔助指標;對照組也要跑同一套行為測試,確認基準真的會過。
+- 影片的三問仍好用([6:51](https://www.youtube.com/watch?v=IR3CCo8CGPw&t=401s)):適用哪個版本、寫的當下缺什麼能力、能不能變成 lint、型別或測試。
+
 ## 附錄:查證紀錄
 
 **核實方式**:一手 = 原演講錄影英文自動字幕(1:00:19–1:18:30)與 [X 貼文](https://x.com/poteto/status/2109110547824378140);二手 = Webreactiva、ai-heartland、AI Engineer Guide 三份整理文章。2026-12-13 用一手重新逐條對過。
@@ -263,3 +321,7 @@ agent 又在 React 元件裡亂用 `useEffect`?不要在 AGENTS.md 寫「請少�
 - ruff 規則(`RUF100` / `unused-suppression-comment`):https://docs.astral.sh/ruff/rules/
 - Bombadil 專案(MIT):https://github.com/antithesishq/bombadil
 - INSIDE 報導(HTTP 403,未能讀取):https://www.inside.com.tw/article/42920-lauren-tan-spacexsi-trust-pyramid-ai-engineer-code-2026
+- 為什麼叫QQ〈实测反转:4 行过期注释骗倒 70% AI!〉(§十;YouTube 簡中字幕):https://www.youtube.com/watch?v=IR3CCo8CGPw
+- 影片的評測 repo(commit `183e051`):https://github.com/h1bomb/comment-carryover-repro
+- Excalidraw(commit `c2afe49b`,讀 `TextField.tsx`、`Dialog.tsx`、`ShareableLinkDialog.tsx`):https://github.com/excalidraw/excalidraw/tree/c2afe49b0c37eef1983e65fc6a4a15d873a1fd0c/packages/excalidraw/components
+- pstack `no-comments` skill:https://github.com/cursor/plugins/tree/main/pstack/skills/no-comments

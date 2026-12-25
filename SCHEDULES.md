@@ -649,6 +649,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 
 | 日期 | 事件 |
 |---|---|
+| 2026-12-25(排程 A、B 巡檢) | A:處理 7 支(Why QQ 1、橘鴉 1、Agent 煉金術士 2、Mia 3),新篇 2(皆 Mia),其餘增補,存量 0;略過:Gary `Sq1i5HPW3VQ` `4LUtbEsNA3Y`、轩辕 `onOT4mmJ17M` `0PmaZM2d1Qg` `36p9xfanAB8` `KooNvc6HjP4` `jGCv-sPjVUU`(會員限定)、Why QQ `L39IZQ99KxE`(遊戲預告)、白白 `5hneifDv_z0`(無新內容)、Redknot `oQC6U8v00EE`(開箱)、Mia `joyqqbQC45Y`(先前已列略過)。B:收件匣無新素材 |
 | 2026-12-24(排程 A、B 巡檢) | A:處理 17 支(Why QQ 1、Agent 煉金術士 2、YAHA 1、橘鴉 1、小Lin 1、Mia 6、Redknot 5),存量 0;略過:Gary `Sq1i5HPW3VQ` `4LUtbEsNA3Y`、轩辕 `onOT4mmJ17M` `0PmaZM2d1Qg` `36p9xfanAB8` `KooNvc6HjP4` `jGCv-sPjVUU`(會員限定)、Why QQ `L39IZQ99KxE`(遊戲預告)、白白 `5hneifDv_z0`(無新內容)、Redknot `oQC6U8v00EE`(開箱)。B:收件匣無新素材 |
 | 2026-12-23(存量清完) | 133 支順延存量全部處理完畢(最後一批白白说大模型 15 支:新篇 2、增補 11),目前存量 0;略過清單見第 5 節 |
 | 2026-12-23(改規則) | 使用者要求取消篇數與 Whisper 上限、清空順延存量;排程 A 重建(舊 `a8038a64` 刪除,新 `bc9ec354`);133 支存量開始分批處理 |
