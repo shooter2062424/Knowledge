@@ -171,6 +171,7 @@ flowchart LR
 - [[agent-skill-three-layer-run-do-verify]]:技能的跑、做、驗三層。
 - [[loop-engineering-when-and-how-gary-chen]]:可驗證目標與 hard stop。
 - [[cross-model-review-claude-codex-harness]]:另一種外部裁判(跨模型互審)。
+- [[ecc-everything-claude-code-hooks-instincts-santa-ai-labs]]:ECC 的 hook、instinct 與雙盲審查
 
 ---
 - [[cloudflare-security-audit-skill-pipeline]] — 同為把審計做成流程關卡的 Skill

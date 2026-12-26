@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**869 個 YouTube video id**、**331 個 arXiv 編號**,涵蓋 **576 篇**筆記。
+> 統計:**870 個 YouTube video id**、**331 個 arXiv 編號**,涵蓋 **577 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(869 部,依 video id 排序)
+## YouTube(870 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -585,6 +585,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `OzFszgfi5eI` | 第 131 期:讓 Agent 少說廢話的 Skill、飛書官方 CLI、消費級硬體跑兆級 MoE、CAD Agent 技能庫與原生 macOS 啟動器 | [knowledge/technology/github-weekly/issue-131.md](./knowledge/technology/github-weekly/issue-131.md) |
 | `p5bC9gIP3hQ` | 政府欠債怎麼辦:緊縮、增長、違約、通膨、圈買家,五條出路與「金融抑制」 | [knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md](./knowledge/investing/strategy/government-debt-five-ways-out-financial-repression-xiaolin.md) |
 | `P6UWIA_bvt8` | 大模型 API「中轉站」起底:0.5 折的 GPT/Claude 到底摻了多少水? | [knowledge/technology/ai-industry/llm-api-relay-stations.md](./knowledge/technology/ai-industry/llm-api-relay-stations.md) |
+| `PBkk_NYlM38` | ECC(Everything Claude Code):用 hooks 強制流程、用 instincts 學你的習慣、用雙盲審查把關(AI LABS) | [knowledge/technology/ai-agents/applications/ecc-everything-claude-code-hooks-instincts-santa-ai-labs.md](./knowledge/technology/ai-agents/applications/ecc-everything-claude-code-hooks-instincts-santa-ai-labs.md) |
 | `PD7CSTQSFI0` | Mistral 5 Nano / Flash:Nemotron 聯盟的第一批模型、授權收緊與「每參數比較」的侷限(Caleb Writes Code) | [knowledge/technology/ai-industry/mistral-5-nano-flash-nemotron-coalition-license-caleb.md](./knowledge/technology/ai-industry/mistral-5-nano-flash-nemotron-coalition-license-caleb.md) |
 | `pEMIF2Cu1mA` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `PEUs59xg-uo` | 個人用 AI 快 100 倍、公司卻沒感覺:能力落差與流程落差,以及原演講沒被摘要的後半(AI懶人報 × Basis Mitch) | [knowledge/technology/ai-agents/applications/enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao.md](./knowledge/technology/ai-agents/applications/enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao.md) |

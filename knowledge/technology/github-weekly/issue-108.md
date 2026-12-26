@@ -111,6 +111,7 @@
 - [[local-ai-every-hardware-size]] — 離線與本地模型的硬體門檻
 - [[ai-harness-explained]] — Harness 概念,對應從零手搓
 - [[claude-md-12-rules]] — 規則檔案設計,對應配置合集
+- [[ecc-everything-claude-code-hooks-instincts-santa-ai-labs]]:ECC 的 hook、instinct 與雙盲審查
 
 ## 來源
 

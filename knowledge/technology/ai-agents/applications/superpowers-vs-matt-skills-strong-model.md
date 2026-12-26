@@ -140,6 +140,7 @@ flowchart TD
 
 - [[issue-100]] — 同主題:GitHub Weekly 第 100 期:開源程式 Agent、AI 技能框架
 - [[issue-113]] — 同主題:GitHub Weekly 第 113 期:AI 終端機開源、駭客工具箱、Ski
+- [[ecc-everything-claude-code-hooks-instincts-santa-ai-labs]]:ECC 的 hook、instinct 與雙盲審查
 
 ## 來源
 
