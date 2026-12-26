@@ -215,6 +215,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[issue-143]]:GitHub 週報第 143 期介紹 Rattle repo 的三個部分
 - [[p-vs-np-turing-machine-reduction-np-complete-caleb]] — 同系列:另一個千禧年難題 P vs NP
 - [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]] — Claude 用 Lean 當驗收器做費馬大定理形式化
 - [[openai-navier-stokes-agent-swarm-and-attribution]] — 九月 Navier–Stokes 風波與 Alpöge、Buckmaster 的貢獻歸屬爭議

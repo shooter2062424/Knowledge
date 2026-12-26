@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-631_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-632_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -1005,6 +1005,7 @@ flowchart LR
 | 期數 | 主題 |
 |---|---|
 | [辰星說Github 新星週報(11-06 至 11-13):Graphify、Hallmark、Anthropic skills、Matt Pocock skills、T3 Code](./knowledge/technology/github-weekly/chenxing-github-top5-2026-11-14-graphify-hallmark-anthropic-skills-pocock-t3code.md) | ⭐⭐ 五個專案都對 clone 的原始碼核實:Graphify 三個輸出檔、EXTRACTED/INFERRED 標籤、`graphifyy` 雙 y 套件名、Hallmark 50 主題與 755 張照片、anthropics/skills 19 個技能、T3 Code MIT 與不轉賣 token ✅;⚠️ **需修正:Graphify 影片/音訊其實是 faster-whisper 本機轉錄,不是送助理模型**;各專案「本週新增星數」未能核實;⚠️ 影片自述沒有實際安裝執行這五個專案、旁白是 AI 語音 |
+| [第 143 期:GNM、Rattle、Cinetic、Anarlog、Argus](./knowledge/technology/github-weekly/issue-143.md) | 參數化 3D 人體模型、Anthropic 可驗證語言、程式做動畫 skill、本機會議筆記、Rust 任務管理器 |
 | [第 142 期:Freefall、Decepticon、Ponytail、Context Mode、Horizon](./knowledge/technology/github-weekly/issue-142.md) | Skydive 開源替代、紅隊多 agent、少寫程式的 skill、工具輸出本機索引、Rust 重寫 Minecraft;⚠️ Context Mode 為 ELv2 非 OSI 開源且 sandbox 非安全隔離;影片「每月 5 小時」應為每週;❓ Horizon 招牌數字無 benchmark |
 | [第 141 期:Freehand、AutoClip、Orca Bots、CrossDesk、OpenUI](./knowledge/technology/github-weekly/issue-141.md) | 微軟極簡 harness 讀 `agent.py` 對到三機制(單一 bash、模型自改 transcript、每輪用量列);⚠️ 影片「OpenCode 花 43.09 美元」論文為 13.09;AutoClip 五種剪輯工程匯出;Orca Bots;CrossDesk 9 位數 ID 遠端;OpenUI Lang 自測最多省 67% token |
 | [第 140 期:MAGI-2 Preview、Claude-BugHunter、ffmpeg-skill、Ghost Downloader 3、PaperOrchestra](./knowledge/technology/github-weekly/issue-140.md) | 視頻模型「DeepSeek 時刻」:repo 只有 114B 預覽版(8 張 Hopper)、480B/定價/榜單未能核實;BugHunter 85 技能與 681 模式已核實但階段數不符;ffmpeg-skill 工具數 41 或 42;Ghost Downloader 為 GPL 且有贊助廣告;Whisper 把期數聽成 147 |

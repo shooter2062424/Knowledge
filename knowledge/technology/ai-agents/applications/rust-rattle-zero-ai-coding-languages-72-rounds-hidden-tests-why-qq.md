@@ -114,6 +114,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[issue-143]]:GitHub 週報第 143 期介紹 Rattle repo 的三個部分
 - [[gemini-4-neon-harness-swe-sweep-12-8-vs-39-why-qq]]
 - [[deepseek-v4-1-flash-1214-parallel-tool-calls-benchmarks-third-party-why-qq]]
 - [[agent-verification-before-scale-lauren-tan-reaction]]

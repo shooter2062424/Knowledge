@@ -261,6 +261,7 @@ claude plugin install context-mode@context-mode
 ## 相關筆記
 
 - [[issue-141]]:上一期
+- [[issue-143]]:下一期
 - [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]]:Freefall 要替代的原版 Skydive,含額度與隱私細節
 - [[token-saving-three-moves-context-control]]:省 token 的一般手法,Context Mode 是其中控制 context 的工具化版本
 - [[rtk-rust-token-killer-report]]:另一個壓縮指令輸出的工具

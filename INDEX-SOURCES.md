@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**867 個 YouTube video id**、**330 個 arXiv 編號**,涵蓋 **575 篇**筆記。
+> 統計:**868 個 YouTube video id**、**331 個 arXiv 編號**,涵蓋 **576 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(867 部,依 video id 排序)
+## YouTube(868 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -668,6 +668,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `S5Id5q2dz8k` | Windows 11 會記錄你用過哪些 AI 編程工具:MissionControlAggregator 逆向分析(Why QQ) | [knowledge/technology/ai-safety/windows-11-coding-agent-usage-telemetry-why-qq.md](./knowledge/technology/ai-safety/windows-11-coding-agent-usage-telemetry-why-qq.md) |
 | `s87lkkWk9rQ` | Claude Sonnet 5.5:價格不變、效率拉高,以及「檔位開最高反而更差」與五個會報 400 的遷移變更 | [knowledge/technology/ai-industry/claude-sonnet-5-5-release-effort-migration.md](./knowledge/technology/ai-industry/claude-sonnet-5-5-release-effort-migration.md) |
 | `SbP97CbptRY` | 「Claude 2.0」是什麼:一個對話管所有對話——巢狀對話、Projects、側聊與三個省額度的指令(Andy Lin 林玉堂整理 RoboNuggets × Ben AI) | [knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md](./knowledge/technology/claude-code/claude-app-redesign-nested-sessions-projects-side-chat.md) |
+| `sc-jtlUkm-8` | 第 143 期:GNM、Rattle、Cinetic、Anarlog 與 Argus | [knowledge/technology/github-weekly/issue-143.md](./knowledge/technology/github-weekly/issue-143.md) |
 | `SDJAmOW2f_c` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `sdPCdzkPy9Q` | AI 早報週報(2026-12-10 至 12-14):Astra 之後的長跑工程、循環層進產品、Anthropic 安全研究四連發、前沿能力誰能用(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-14-juya.md) |
 | `se-dLUtIrIo` | 什麼是先進封裝?從有機基板到矽中介層、TSV、矽橋、玻璃基板一次看懂 | [knowledge/technology/ai-industry/advanced-packaging-explained.md](./knowledge/technology/ai-industry/advanced-packaging-explained.md) |
@@ -898,7 +899,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(330 篇,依編號排序)
+## arXiv(331 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -1169,6 +1170,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2607.01232` | 一層就夠了?RL 後訓練的收益高度集中在單一「中間層」transformer | [knowledge/technology/llm-internals/architecture/rl-gains-concentrate-single-middle-layer.md](./knowledge/technology/llm-internals/architecture/rl-gains-concentrate-single-middle-layer.md) |
 | `2607.07663` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `2607.07946` | Agensh 1.5:16 個 Agent 並行為什麼可能比 1 個更快更省錢——自組織生命週期與跨認領建議 | [knowledge/technology/ai-agents/foundations/agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq.md](./knowledge/technology/ai-agents/foundations/agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq.md) |
+| `2607.23687` | 第 143 期:GNM、Rattle、Cinetic、Anarlog 與 Argus | [knowledge/technology/github-weekly/issue-143.md](./knowledge/technology/github-weekly/issue-143.md) |
 | `2607.24223` | Grep、Vector、Hybrid:Agent 檢索半年後的證據總整理(2026-05 至 2026-12) | [knowledge/technology/ai-agents/memory-retrieval/agentic-retrieval-grep-vector-hybrid-2026-deep-report.md](./knowledge/technology/ai-agents/memory-retrieval/agentic-retrieval-grep-vector-hybrid-2026-deep-report.md) |
 | `2607.26056` | 「已徹底解決 JEPA」?INTACT、SADL 兩篇前置論文讀原文對帳,加非官方復現與 360°-JEPA(Why QQ) | [knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md](./knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md) |
 | `2607.26497` | Grep、Vector、Hybrid:Agent 檢索半年後的證據總整理(2026-05 至 2026-12) | [knowledge/technology/ai-agents/memory-retrieval/agentic-retrieval-grep-vector-hybrid-2026-deep-report.md](./knowledge/technology/ai-agents/memory-retrieval/agentic-retrieval-grep-vector-hybrid-2026-deep-report.md) |
