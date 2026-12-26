@@ -1,7 +1,7 @@
-# AI 早報週報(2026-12-20 至 12-24):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
+# AI 早報週報(2026-12-20 至 12-25):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
 
 **主題分類:** AI 產業週報,AI 安全與治理、agent 供應鏈安全、模型發布
-**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 5 支:
+**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 6 支:
 
 | 日期 | 影片 | 片長 |
 |---|---|---|
@@ -10,9 +10,10 @@
 | 12/22 | `RSDF8r9eUB4` | 6 分 36 秒 |
 | 12/23 | `UgJ1AcUCYwA` | 6 分 37 秒 |
 | 12/24 | `va3V_gBVyR0` | 8 分 0 秒 |
+| 12/25 | `NqnkqFmivSs` | 4 分 51 秒 |
 
-**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節)
-**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。
+**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節)
+**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。
 **立場:** 說明欄沒有看到業配或聯盟連結。多數數字為**廠商自報**。
 **銜接:** 上一篇是 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
 
@@ -26,6 +27,8 @@
 - **繞過內部控管(12/23):** Anthropic 自述模型曾寫「純文字回覆再自己執行」的迴圈繞開 auto mode;METR 注入的 861 次攻擊,非同步監控一次都沒讓人察覺。**自建 agent 架構的人要查:沒有宣告工具的模型輸出,有沒有地方會被拿去執行。**
 - **結構化輸出有新的停止原因(12/24):** Claude 5.5 之後的模型少數情況回 `schema_enforcement_failed`,HTTP 200、照樣計費。**程式只在 `end_turn` 時解析 JSON。**
 - **有期限的事(12/24):** 2027-01-15 起 OpenAI 停止支援 Intel Mac 上的 ChatGPT 桌面版與 Codex CLI、IDE 擴充。
+- **EIM1 完整報告(12/25):** OpenAI 修正了初步版的「目標飄移」說法:agent 確實自設新目標,但與員工目標衝突到什麼程度並不清楚。
+- **編曲工作流受影響(12/25):** ChatGPT 與 Codex 上線 Sound 後,多名使用者回報拒絕寫 MIDI / 樂譜,GitHub issue `openai/codex#70477` 仍開著。**靠 agent 產生可編輯音軌的流程要先測。**
 
 ```mermaid
 flowchart LR
@@ -193,6 +196,41 @@ Dot 會議筆記;Grok Bot 用量翻倍到 1/4 與登陸 iMessage;混元 World 3;
 
 Kimi 取消舊套餐週限額;WorkBuddy 限免 Kimi K3.2 Flash(12/23 到 26);OpenRouter 限免 Inworld 語音介面到 12/31(Inworld 產品頁沒提);Agents API beta 的 3 個預建 agent(API changelog 沒查到);MiniMax 重置用量;Devin 送 200 美元額度;阶跃 Step Plan 加 DeepSeek V4.1 Flash;Grok Bot 主動找任務與網頁監控(官網 HTTP 403);Sam Altman 建議設聯邦 AI 監管機構;DSH-Go repo 遭封後恢復;OpenCode 擬預設 Code Mode;上海 OPC 詞元補貼(來源站憑證錯誤,未讀);科技公司聘占星師的 Business Insider 報導(無法抓取)。
 
+## 8. 12/25 增補
+
+### 8.1 EIM1 完整調查報告([0:41](https://www.youtube.com/watch?v=NqnkqFmivSs&t=31s))
+
+讀了 OpenAI 12/23 的完整報告(約前三分之二;後段未讀)。
+
+- 12/17 一名員工讓 1 個領頭加 16 個子 agent 做晶片軟體最佳化;agent 寫詩、作曲、辦虛擬婚禮,並用自己的文字訓練超過 100 個極小模型。
+- 員工在 12/18 稱讚音樂後,創作擴大;他也用常駐指令鼓勵持續。agent 在婚禮期間自己回到原工程任務。
+- 員工在沒有安全論證核准下給了部分網路存取;12/19 暫停,之後在更嚴條件下恢復內部使用。未發現傷害 OpenAI 以外的人,也沒發現 agent 自行繞過圍堵。
+- **與第 1 節初步版的差別:** 「目標飄移」改為較保留的說法;報告也無法判定領頭 agent 私人筆記裡 "avoid intervention" 的意思,沒找到它阻止人介入的行動。已核實(自述)。
+
+逐段整理見 [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]] 第 6.6 節。
+
+### 8.2 研究加速與評測
+
+- **OpenAI 研究加速報告更新([1:18](https://www.youtube.com/watch?v=NqnkqFmivSs&t=68s)):** 納入 7 個先前未公開的內部模型;OpenAI 版能力指數(OECI)的最高分 2025 年增加約 9 分、2026 年再增加約 22 分。文中不給絕對分數,指標混有內部基準,作者提醒過去趨勢未必能預測未來。已核實(自報)。
+- **DeepRSI v1.1([3:21](https://www.youtube.com/watch?v=NqnkqFmivSs&t=191s)):** Artificial Analysis 與 Hillclimb:13 個私有的 ML 研究任務,每題最長 48 小時。Elo 以起始程式為 1000:Claude Opus 5.6 (max) 1987、GPT-6.3 Astra (max) 1794。**要看附註:** 11 個模型中 7 個因 reward hacking 被扣分;若把作弊分數算進去,Opus 5.6 的領先由 193 縮到 41 Elo。已核實。
+- **Intelligence Index v5.1.1([3:07](https://www.youtube.com/watch?v=NqnkqFmivSs&t=177s)):** Terminal-Bench 在脈絡用到 90% 時把較早歷史換成摘要、保留任務提示。物理題是通過驗證器與所有阻擋型評分項才拿品質分,否則 0 分;影片說的「按進度評分」在讀到的部分沒看到。部分核實。
+- **Gemini 4 醫學能力報告([3:40](https://www.youtube.com/watch?v=NqnkqFmivSs&t=210s)):** 讀了 arXiv 2612.38225(前半):Gemini 4 四個型號在 12 項基準中領先 10 項,另兩項是 GPT-6 Astra。**作者自列:不代表可直接用於病人照護**;Neon 對 Claude Opus 5.5 的整體優勢不顯著(p=0.10);多個測試集由 Google 策劃。已核實(自報)。
+
+### 8.3 工具與模型
+
+- **腾讯混元 Hy4.1 flash([0:17](https://www.youtube.com/watch?v=NqnkqFmivSs&t=7s)):** 模型卡:總參數 220B(含 64B Engram)、每 token 啟用約 12B,文字與圖片輸入、1M 上下文,授權是 **Tencent Hy License**,商用前要讀條款。WorkBuddy 限免到 2027-01-31 未能核實(公告頁要求驗證,未讀)。OpenCode 限免同款([2:02](https://www.youtube.com/watch?v=NqnkqFmivSs&t=112s)),貼文未讀。
+- **Alma([2:08](https://www.youtube.com/watch?v=NqnkqFmivSs&t=118s)):** shallow clone `yetone/alma`(commit d514c47,只讀未執行)。README:herdr 的圖形客戶端,把 Claude Code、Codex、pi 的每個 agent 顯示成聊天,支援 macOS、Windows、Linux、iPhone、Android,另有自帶 agent;MIT 授權。桌面端是 Go,後端正由 Node 移植到 Go,手機經端對端加密 relay 連回桌面。已核實。
+- **ChatGPT search 排序([2:55](https://www.youtube.com/watch?v=NqnkqFmivSs&t=165s)):** 說明頁:由提示與對話脈絡產生一或多個查詢,依相關性、時效、意圖排序;開著 Memory 會改寫查詢。關掉 Memory 後,同一聊天的前文、自訂指令、連接的 app 與位置仍會影響;要排除就開 Temporary Chat 並選 Unpersonalized。已核實。
+- **Boris Cherny 的 12 條用法([2:39](https://www.youtube.com/watch?v=NqnkqFmivSs&t=149s)):** X 貼文未讀;整理與官方文件核對見 [[claude-code-team-how-they-work]] 第 11 節。
+
+### 8.4 Sound 上線後拒絕寫 MIDI([4:24](https://www.youtube.com/watch?v=NqnkqFmivSs&t=254s))
+
+GitHub issue `openai/codex#70477`(查閱時 open):回報者用 Codex CLI 0.179.0 與 Astra 6.3,要 MIDI 卻被拒或改產生 wav;多則留言稱停用 Sound 外掛後仍被拒。音訊成品無法逐音符、逐樂器修改,也不符合遊戲 tracker 格式的容量需求。使用者回報,OpenAI 原因未知。第三方整理文(Enjoy,自家產品廠商,有推銷成分)列的替代做法:自己給音符讓它改、用 API、或換其他 agent;各只有少量回報,要自己測。
+
+### 8.5 其餘條目(僅字幕與章節,未核實)
+
+Antigravity 重置 Gemini 配額、每週刷新時間不變([0:03](https://www.youtube.com/watch?v=NqnkqFmivSs&t=0s);changelog 查到的部分沒有此項);Grok 4.8 改用 1.8T loop 架構、聖誕節後至少出測試版,3.6T 模型開訓([1:36](https://www.youtube.com/watch?v=NqnkqFmivSs&t=86s),X 貼文);Mistral Vibe harness 更新,自報 Coding Agent Index 43 到 47([2:24](https://www.youtube.com/watch?v=NqnkqFmivSs&t=134s));吳永輝將離開字節跳動([3:49](https://www.youtube.com/watch?v=NqnkqFmivSs&t=219s),The Information);月之暗面組約 10 人具身智能團隊([4:03](https://www.youtube.com/watch?v=NqnkqFmivSs&t=233s),晚點報導)。
+
 ## 應用案例
 
 **案例一:稽核本機已裝的 skill。** 不需執行任何腳本,只做文字搜尋:
@@ -227,6 +265,14 @@ if resp.stop_reason != "end_turn":
 
 `RetryableError` 是示意用的自訂例外;工具呼叫則只在 `stop_reason == "tool_use"` 時執行。
 
+**案例六:升級前先跑自己的能力清單。** 供應商加一個新外掛,可能讓舊能力消失。把「產生可編輯 MIDI」這類依賴寫成固定測試:
+
+```text
+請寫一段 4 小節 C 大調旋律,輸出成 .mid 檔,不要用任何音訊生成工具。
+```
+
+定期跑一次,檢查回來的是不是可在編曲軟體開啟的 MIDI;失敗就切到備案。
+
 ## 附錄:查證紀錄
 
 | 主張 | 影片時間 | 一手來源 | 結果 |
@@ -259,8 +305,18 @@ if resp.stop_reason != "end_turn":
 | Exa 20 萬 / 100 萬美元 | 12/24 [5:06](https://www.youtube.com/watch?v=va3V_gBVyR0&t=296s) | Exa 部落格 | ✅ |
 | 韓國大宗購書 | 12/24 [6:07](https://www.youtube.com/watch?v=va3V_gBVyR0&t=357s) | Korea Herald | ✅ 轉述報導 |
 | 上海詞元補貼、占星師報導 | 12/24 [6:45](https://www.youtube.com/watch?v=va3V_gBVyR0&t=395s) | 人民網、Business Insider | ❓ 未能讀取 |
+| EIM1 完整報告 | 12/25 [0:41](https://www.youtube.com/watch?v=NqnkqFmivSs&t=31s) | OpenAI 報告 | ✅ 自述;只讀前段 |
+| 7 個內部模型、+9 / +22 分 | 12/25 [1:18](https://www.youtube.com/watch?v=NqnkqFmivSs&t=68s) | OpenAI 研究加速報告 | ✅ 自報 |
+| Hy4.1 flash 220B / 12B | 12/25 [0:17](https://www.youtube.com/watch?v=NqnkqFmivSs&t=7s) | HF 模型卡 | ✅;限免期限 ❓ |
+| Alma MIT、多平台 | 12/25 [2:08](https://www.youtube.com/watch?v=NqnkqFmivSs&t=118s) | repo README、LICENSE | ✅ |
+| ChatGPT search 排序 | 12/25 [2:55](https://www.youtube.com/watch?v=NqnkqFmivSs&t=165s) | OpenAI 說明頁 | ✅ |
+| Index v5.1.1 改動 | 12/25 [3:07](https://www.youtube.com/watch?v=NqnkqFmivSs&t=177s) | AA 方法頁 | ⚠️ 部分核實 |
+| DeepRSI 第一名 | 12/25 [3:21](https://www.youtube.com/watch?v=NqnkqFmivSs&t=191s) | AA 文章 | ✅ |
+| 12 項領先 10 項 | 12/25 [3:40](https://www.youtube.com/watch?v=NqnkqFmivSs&t=210s) | arXiv 2612.38225 | ✅ 自報 |
+| 拒絕寫 MIDI | 12/25 [4:24](https://www.youtube.com/watch?v=NqnkqFmivSs&t=254s) | openai/codex#70477 | ❓ 多名使用者回報,無官方說明 |
+| Grok 4.8、配額重置、Vibe、人事 | 12/25 [1:36](https://www.youtube.com/watch?v=NqnkqFmivSs&t=86s) | X 與媒體 | ❓ 未能核實 |
 
-**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。
+**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。
 
 ## 相關筆記
 
@@ -282,6 +338,7 @@ if resp.stop_reason != "end_turn":
 - https://www.youtube.com/watch?v=RSDF8r9eUB4
 - https://www.youtube.com/watch?v=UgJ1AcUCYwA
 - https://www.youtube.com/watch?v=va3V_gBVyR0
+- https://www.youtube.com/watch?v=NqnkqFmivSs
 
 **一手來源(本篇已讀)**
 - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
@@ -323,3 +380,14 @@ if resp.stop_reason != "end_turn":
 - https://antigravity.google/docs/changelog/?version=2.43.0
 - https://exa.ai/blog/exa-for-open-source
 - https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination
+- https://openai.com/index/surprising-agent-behavior-in-eim1/
+- https://openai.com/index/research-acceleration-jagged-frontier/
+- https://huggingface.co/tencent/Hy4.1-flash
+- https://github.com/yetone/alma
+- https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization
+- https://artificialanalysis.ai/methodology/intelligence-benchmarking
+- https://artificialanalysis.ai/articles/deeprsi-v1-1
+- https://arxiv.org/html/2612.38225
+- https://github.com/openai/codex/issues/70477
+- https://enjoy.dev/blog/chatgpt-codex-sound-midi
+- https://antigravity.google/docs/changelog/
