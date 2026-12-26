@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**868 個 YouTube video id**、**331 個 arXiv 編號**,涵蓋 **576 篇**筆記。
+> 統計:**869 個 YouTube video id**、**331 個 arXiv 編號**,涵蓋 **576 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(868 部,依 video id 排序)
+## YouTube(869 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -346,6 +346,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `fP9G3nnn97U` | 精靈堆疊(Sprite Stacking):用一疊 2D 像素切片轉出 3D 感(Why QQ) | [knowledge/technology/game-dev/rendering/sprite-stacking-pseudo-3d-pixel-art-why-qq.md](./knowledge/technology/game-dev/rendering/sprite-stacking-pseudo-3d-pixel-art-why-qq.md) |
 | `FQ81w5UO9u8` | 你可能用錯 AI 了:Processing vs Thinking 與三層 token 效率陷阱 | [knowledge/technology/ai-productivity/context-engineering-processing-vs-thinking.md](./knowledge/technology/ai-productivity/context-engineering-processing-vs-thinking.md) |
 | `FrAAxWbxSyE` | Claude 5 時代的 Context Engineering 新規則:Claude Code 刪掉 80% 系統提示詞,評測卻沒掉 | [knowledge/technology/ai-agents/foundations/context-engineering-claude-5-unhobbling.md](./knowledge/technology/ai-agents/foundations/context-engineering-claude-5-unhobbling.md) |
+| `FRj0sKsF8QQ` | Blender + Three.js 三種玩法:GLB 管線、AI + Blender MCP、AI 直接寫 Three.js(愛文芒果 / oceanads_dev) | [knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md](./knowledge/technology/ai-agents/applications/blender-threejs-three-ways-glb-mcp-code-only-oceanads.md) |
 | `fuppI9SkKrs` | Anatomy:一行字造出能上手玩的機器——「物體就是解釋」的 Claude Code 技能(Why QQ + 原始碼) | [knowledge/technology/applied-ai/design/anatomy-skill-object-is-the-explanation.md](./knowledge/technology/applied-ai/design/anatomy-skill-object-is-the-explanation.md) |
 | `FvWfAgNyEWc` | 硬碟陣列 RAID 一次看懂:RAID 0/1/5/6 原理,以及 RAID 5 為什麼「不安全」的真相 | [knowledge/technology/system-design/raid-explained-why-raid5-unsafe.md](./knowledge/technology/system-design/raid-explained-why-raid5-unsafe.md) |
 | `fWykUEfzZso` | Netflix 腰斬:Ackman 二度進場的邏輯、觀看時數疑慮與廣告方案(Nick 美股咖啡館) | [knowledge/investing/equity-research/netflix-ackman-turnaround-engagement-nick.md](./knowledge/investing/equity-research/netflix-ackman-turnaround-engagement-nick.md) |

@@ -1,6 +1,6 @@
 # Blender + Three.js 三種玩法:GLB 管線、AI + Blender MCP、AI 直接寫 Three.js(愛文芒果 / oceanads_dev)
 
-> 影片:[最近爆火的 Blender + Three.js 是什麼?互動網站、3D 遊戲、3D 影片全都能做!三大玩法一次講透](https://youtu.be/LTSHPjxuwlw)|頻道:oceanads_dev(主持人「愛文芒果」)|2026-11-27|6:28(官方字幕,帶時間)。**2026-12-07 補入三少科技同主題影片,見〈補充〉一節**
+> 影片:[最近爆火的 Blender + Three.js 是什麼?互動網站、3D 遊戲、3D 影片全都能做!三大玩法一次講透](https://youtu.be/LTSHPjxuwlw)|頻道:oceanads_dev(主持人「愛文芒果」)|2026-11-27|6:28(官方字幕,帶時間)。**2026-12-07 補入三少科技同主題影片,見〈補充〉一節;2026-12-26 補入亚里的 3D 技術分類與對比,見〈補充三〉**
 >
 > ⚠️ **自我推廣**:影片後段以作者自己的 3D 網頁麻將《這局不對勁R》作實戰案例(免費試玩,說明欄附網址)。我沒有開啟試玩頁,案例內容皆為作者自述。
 >
@@ -186,8 +186,84 @@ flowchart TD
 
 **Whisper 校正**:「Facebook 5.2 / Fibo 5.2」→ Fable 5.2;「OPS 5.5」→ Opus 5.5;「Astrung」→ Astra、「Sore」→ Sol(**推定**);「Cdance」→ Seedance;「3.js / 碎点GS」→ Three.js;「薛元」→ 軒轅;「A镜头」→ agent。
 
+## 補充三:亚里 — 3D 技術七大類、AI 為什麼偏愛 Three.js 與 Blender、同一只玻璃杯兩邊各做一遍(2026-12-20)
+
+> 影片:[刷屏的 AI 3D 画面是怎么做的?three.js 和 Blender 一次讲清](https://youtu.be/FRj0sKsF8QQ)|頻道:亚里-科技 AI 分享|2026-12-20|10:52。無字幕,**Whisper(`large-v3-turbo`)轉錄,非官方字幕**;表格與專有名詞以畫面截圖核對。未見業配;片中稱調研報告與兩張表放在部落格與簡介,但抓到的 YouTube 說明欄沒有連結。
+> 作者稱拆了 37 個 GPT-6.3 生成的 3D 作品、讀各自的製作說明([0:32](https://youtu.be/FRj0sKsF8QQ?t=22));**清單未公開,我沒有逐一核對**。
+
+### 七大類:存什麼、怎麼畫、交出什麼([2:07](https://youtu.be/FRj0sKsF8QQ?t=117)–[3:23](https://youtu.be/FRj0sKsF8QQ?t=193))
+
+下表照片中畫面轉寫([4:36](https://youtu.be/FRj0sKsF8QQ?t=266)):
+
+| 類別(代表) | 存什麼 | 怎麼畫 | 交出什麼 |
+|---|---|---|---|
+| 網頁即時 3D(Three.js) | 網格 | 即時 | 網頁連結 |
+| 3D 創作軟體(Blender、Maya、C4D) | 網格 | 即時+慢慢算 | 圖片、影片、模型 |
+| 遊戲引擎(UE5、Unity、Godot) | 網格 | 即時 | 能安裝的程式 |
+| 工程 CAD(SolidWorks、Creo、Fusion) | 實體 | 求準不求美 | 工廠圖紙 |
+| 自寫渲染器(C++) | 程式現算 | 看寫法 | 程式或影片 |
+| AI 生成模型(Tripo、混元 3D) | 網格+貼圖 | — | 模型檔 |
+| 掃描、高斯潑濺 | 點 | 即時 | 場景檔 |
+
+Seedance、Veo 這類 AI 生影片**不在表內**:它們產出的是一張張畫面,背後沒有三維場景,不能換機位重拍([3:14](https://youtu.be/FRj0sKsF8QQ?t=184))。
+
+⚠️ **需修正**:影片以「CAD 存實體」解釋改壁厚整只杯子跟著變、網格做不到([3:45](https://youtu.be/FRj0sKsF8QQ?t=215))。整體自動更新來自**參數化建模與特徵歷史**,不只是實體表示法;Blender 的修改器(影片後面也提到,[7:03](https://youtu.be/FRj0sKsF8QQ?t=413))同樣能做參數化壁厚。這是我依通用 3D 知識的判斷,沒有另查文件。
+
+### 一條路適不適合交給 AI:四個條件([4:43](https://youtu.be/FRj0sKsF8QQ?t=273)–[5:34](https://youtu.be/FRj0sKsF8QQ?t=324))
+
+1. **能不能全部用程式控制**:Three.js 本身就是程式;Blender 的操作多半對應 Python。
+2. **能不能不開介面自己跑、自己看結果再改**:Three.js 開網頁截圖;Blender 一條指令在背景算圖。
+3. **公開資料多不多**:兩者免費開源、用的人多(「AI 寫得最準」是作者推論,沒有數據)。
+4. **檔案能不能互通**:兩者都支援 glTF(Khronos 自稱「3D 界的 JPEG」)。
+
+作者說四項全中的只有這兩個。畫面上的對照表其實把遊戲引擎、CAD 等標為「部分」,代表是程度差,不是完全不能。
+
+圓明園作者的分級算圖做法([5:13](https://youtu.be/FRj0sKsF8QQ?t=303),畫面引卡茲克工作流文章):Workbench 960×540 只看形狀 → EEVEE 或低取樣 Cycles 試光 → 1080p 試片 → 4K 定稿。原案例見 [[gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao]]。
+
+### 同一只玻璃杯,兩邊各做一遍([7:36](https://youtu.be/FRj0sKsF8QQ?t=446)–[8:00](https://youtu.be/FRj0sKsF8QQ?t=470))
+
+![左:Three.js 即時畫面;右:Blender Cycles 算圖(單張 24 秒)](assets/blender-threejs-three-ways-glb-mcp-code-only-oceanads/yali-glass-threejs-vs-cycles.jpg)
+
+- 右邊(Cycles)折射是逐條光線算出來的、影子邊緣較軟、桌面映出杯子顏色;左邊(Three.js)是近似。
+- 公平起見:Blender 有即時引擎 EEVEE;Three.js 也在用 WebGPU 追畫質([7:50](https://youtu.be/FRj0sKsF8QQ?t=460))。
+- 這是作者自己做的示範,沒有公開程式與算圖參數,差距大小依設定而定。
+
+### 選型表([8:52](https://youtu.be/FRj0sKsF8QQ?t=522)起)
+
+| 比較 | Three.js | Blender |
+|---|---|---|
+| 是什麼 | JavaScript 函式庫 | 完整 3D 軟體 |
+| 在哪跑 | 瀏覽器,手機也行 | 安裝在電腦 |
+| 畫質 | 即時,影子與玻璃靠近似 | EEVEE 即時+Cycles 照片級 |
+| 互動 | 可拖曳 | 只能看算好的片 |
+| 建模 | 不擅長,多半從外部載入 | 強 |
+| 動畫、物理 | 寫程式 | 有關鍵影格與物理模擬 |
+| 硬體 | 有瀏覽器即可 | 照片級需要好顯示卡 |
+| AI 改一輪 | 幾十秒 | 幾分鐘 |
+
+- 要互動、放網頁 → Three.js;要電影感、要 3D 列印 → Blender;兩者都要 → Blender 建模匯出 GLB、Three.js 上網頁;造零件 → CAD;完整大型遊戲 → 遊戲引擎([9:03](https://youtu.be/FRj0sKsF8QQ?t=533))。
+- 新手建議先從 Three.js 開始;給 AI 下指令要講清**用哪個、什麼版本、做完自己截圖檢查**([9:29](https://youtu.be/FRj0sKsF8QQ?t=559))。
+- **GLB 帶不過去的東西**([8:45](https://youtu.be/FRj0sKsF8QQ?t=515)):面光源、整個環境光、複雜節點材質,要先烘焙成貼圖。
+- **算圖時間帳**([8:31](https://youtu.be/FRj0sKsF8QQ?t=501)):4 分鐘×24 fps=5,760 幀,每幀 1 分鐘要 96 小時。這是**假設算法**;卡茲克實際交付的圓明園片是 92.5 秒、2,220 幀。
+
+### 查證
+
+| 影片說法 | 結果 | 依據 |
+|---|---|---|
+| Three.js 約 12 萬星、版本 r187 | ✅ 已核實 | 本篇第一節查過 GitHub |
+| Blender 目前 5.3 版 | ✅ 已核實 | 2026-11-10 釋出([發行說明](https://developer.blender.org/docs/release_notes/5.3/core/),經搜尋摘要) |
+| 《Flow(貓貓的奇幻漂流)》奧斯卡最佳動畫長片,用 Blender EEVEE 製作 | ✅ 已核實 | 第 97 屆奧斯卡;[80.lv 報導](https://80.lv/articles/blender-made-movie-flow-wins-an-oscar-at-the-97th-academy-awards-ceremony) |
+| 4 月 Claude 上線 Blender 官方連接器 | ✅ 已核實 | 見本篇〈補充〉節 |
+| 11 月 OpenAI 給 Codex 出 3D 外掛(畫面寫 SVG & 3D Design,11-24) | ⚠️ 部分核實 | 多篇第三方報導([StartupHub](https://www.startuphub.ai/ai-news/artificial-intelligence/2026/openai-puts-blender-and-svg-inside-codex));我沒找到 OpenAI 原始公告,日期未核實 |
+| glTF 匯出帶不走面光源 | ✅ 已核實 | [Blender 手冊](https://docs.blender.org/manual/en/5.3/addons/scene_gltf2.html)只列點光、聚光、平行光(經搜尋摘要);環境光帶不走**未能核實** |
+| 圓明園 24 小時、30 億 token | ⚠️ 作者自述 | 見相關筆記 |
+| 視頻號近 1,000 萬播放、愛丁堡 821 萬面、雨巷 2,700 多萬面、死星影片 220 萬次、各作品耗時 | ❓ 未能核實 | 影片轉述社群作品,我沒開原貼文 |
+
+**Whisper 校正(依畫面)**:「3JF / 3GS」→ Three.js;「CCD」→ C4D;「Triple」→ Tripo;「Crayol」→ Creo;「死心」→ 死星;「高斯波剑」→ 高斯潑濺;「那条羽像」→ 那條雨巷;「最象征」→ 最像真的。
+
 ## 應用案例
 
+- **給 AI 的 3D 指令範本**:「用 Three.js r187(或 Blender 5.3)做一只可旋轉的玻璃杯;完成後自己截圖檢查影子、反光與穿模,再回報。」先講工具、版本、驗收方式。
 - **產品展示頁**:Blender 建產品、烘焙光影、Meshopt 壓縮成 GLB,Three.js 做可旋轉頁面;先量手機載入時間再上線。
 - **3D 動畫短片**:用 Blender MCP 讓 AI 擺鏡頭與燈光並算圖,鏡頭完全可控,和 AI 生影片不同,可改參數重算。
 - **互動說明頁**:讓 AI 用純 Three.js 寫「爆炸圖」示意零件,無模型檔,首次載入小。
@@ -211,6 +287,7 @@ flowchart TD
 - Three.js:https://github.com/mrdoob/three.js 、官方範例 https://threejs.org/examples/
 - 說明欄另列(未讀):Codrops〈Blender to Three.js and Back: 10 Tips〉https://tympanus.net/codrops/2026/08/24/blender-to-three-js-and-back-10-tips-for-a-better-workflow ;X 貼文清單 @DDJCXX、@0xKense1、@DVLPLONDON、@scottstts 等
 - 無業配聲明;作者推廣自家免費遊戲。
+- 補充三影片:[https://youtu.be/FRj0sKsF8QQ](https://youtu.be/FRj0sKsF8QQ)(亚里-科技 AI 分享,2026-12-20,Whisper `large-v3-turbo` 轉錄+畫面截圖)
 - 補充二影片:[这居然是Fable5.2用代码做出来的视频？怎么实现的？](https://www.youtube.com/watch?v=ATwBqOV5CyY)(轩辕的编程宇宙,2026-11-19,Whisper 轉錄;含遠端桌面軟體置入)
 - 補充段影片:[https://youtu.be/EDYSEqb5YeE](https://youtu.be/EDYSEqb5YeE)(三少科技,2026-12-06,Whisper `large-v3-turbo` 轉錄+畫面截圖;說明欄有置入廣告連結)
 - Anthropic:[Claude for Creative Work](https://www.anthropic.com/news/claude-for-creative-work)、[Claude 更新日誌 2026-04-28](https://claude.com/changelog/creative-tool-connectors)、[官方教學:Using the Blender Connector in Claude](https://claude.com/resources/tutorials/using-the-blender-connector-in-claude)(Blender 4.2 或更新)
