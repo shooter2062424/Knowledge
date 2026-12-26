@@ -123,6 +123,35 @@ clone 到的 repo 不含 vendor 的 `.rs` 非空白行約 58 萬,比導覽的 37
 - 「試驗田」資料夾是約定,不是沙箱。
 - 它沒有 GPT-Ada 的能力,也沒有附任何效果評測。影片示範的體檢(主講者自己的工作拆成 18 項:6 有考卷、9 半、3 要簽字)是單一自述案例。
 
+## 七、Mia 實玩 Bite Size Town:看不到的地方有沒有偷工(2026-12-26 增補)
+
+> **來源:** Mia 码上 AI〈[GPT-Ada 做的游戏偷工减料吗?我把整座城咬开查](https://www.youtube.com/watch?v=cYilKPn4jZU)〉,10:12,2026-12-25。無字幕,Whisper 轉錄,非官方字幕;沒有看畫面。說明欄有頻道會員連結與自家網站 `miaainow.com`(自我推廣),未見第三方業配。
+
+這支補上了第四節缺的東西:一段有時間點的實玩評價。以下是主播個人一次試玩,不是系統測試。
+
+| 觀察 | 時間 |
+|---|---|
+| 樹籬咬開有年輪,每個碎塊的木紋接得上 | [2:12](https://www.youtube.com/watch?v=cYilKPn4jZU&t=122s) |
+| 南瓜、紅磚煙囱、軍用卡車裡面全是木頭;鎮上房子是空的 | [5:06](https://www.youtube.com/watch?v=cYilKPn4jZU&t=296s) |
+| 指南針只指方向、不管樓層;石獅子越咬越不變身;飢餓模式 25 秒就死 | [6:05](https://www.youtube.com/watch?v=cYilKPn4jZU&t=355s) |
+| 結局揭曉:整座城本來就是木頭玩具,空屋是積木、第一棟是娃娃屋 | [7:47](https://www.youtube.com/watch?v=cYilKPn4jZU&t=457s) |
+
+主播的結論([8:25](https://www.youtube.com/watch?v=cYilKPn4jZU&t=495s)):材質細節 AI 做得很足,**漏的是要實際玩過才會發現的互動邏輯**。她原本推測「後面趕工偷懶」,被結局推翻,這點本身也值得記:看到不合理之處,先想一下是不是設定。
+
+### 概念:為什麼「咬得開」很貴
+
+一般遊戲物件只是一層貼圖的外殼(網格表面),裡面沒有東西。可破壞物件要多做三件事:
+
+1. **把物件當實心體切塊。** 常見做法是**預先破碎(pre-fracture)**:製作時切好,執行時把整件換成碎塊。[Müller 等人(NVIDIA)的即時破壞論文](https://matthias-research.github.io/pages/publications/fractureSG2013.pdf)指出這種做法執行便宜,缺點是裂痕不跟著撞擊點走、破碎層級固定、美術製作時間長,改一次模型就要重切。
+2. **替新露出的切面做材質。** 要讓相鄰碎塊的木紋接得上,切面紋理必須依三維位置算出來或一起製作,不能各畫各的(這句是本篇的原理說明)。
+3. **交給物理引擎。** [OpenAI 文章](https://openai.com/index/next-generation-game-development/)寫木鴨是 16 大塊加 37 小塊、用 Chaos Physics 的巢狀 Geometry Collection(大塊裡還能再碎),同等細節套到約 600 個物件。
+
+影片的換算(600 件 × 一週,約 11 年半,[4:20](https://www.youtube.com/watch?v=cYilKPn4jZU&t=250s))是把官方「美術最多一週」的上限當每件工時,屬於上限估計。
+
+### 用現有模型做一隻咬得開的鴨子([3:34](https://www.youtube.com/watch?v=cYilKPn4jZU&t=204s))
+
+主播的[提示詞頁](https://miaainow.com/openai-ada-games/)自述:GPT-6.3 Astra、Codex、xhigh、一次提示約 23 分鐘,Three.js 打包進單一 `index.html`。提示詞重點:整隻由一塊實心木頭刻成、切面要有年輪且相鄰碎塊對得上、**要 AI 自己打開、自己咬幾口**;她第一版發現木屑堆起來擋住鴨子,AI 再改成舊碎塊淡出。最值得抄的是驗收句與「工具要能開瀏覽器截圖」這個前提。網頁裡一隻鴨子,不等於遊戲裡幾百件物件一起做物理模擬([4:05](https://www.youtube.com/watch?v=cYilKPn4jZU&t=235s))。
+
 ## 應用案例
 
 **案例一:派一隊 agent 前先寫驗收。** 要把舊的報表腳本改寫成新語言:
@@ -170,6 +199,7 @@ clone 到的 repo 不含 vendor 的 `.rs` 非空白行約 58 萬,比導覽的 37
 
 ## 來源
 
+- Mia 码上 AI(§七):https://www.youtube.com/watch?v=cYilKPn4jZU ;[提示詞頁](https://miaainow.com/openai-ada-games/);[Müller 等:即時破壞論文](https://matthias-research.github.io/pages/publications/fractureSG2013.pdf)
 - 令狐AI複利實驗室:[影片](https://www.youtube.com/watch?v=a6QvNcFAdpw)(Whisper 逐字稿,非官方字幕;畫面截圖核對 repo 網址與示範)
 - OpenAI:[Introducing OpenAI Voyager](https://openai.com/index/voyager/)、[GPT-Ada 系統卡](https://deploymentsafety.openai.com/gpt-ada)(讀到約前 20 萬字元,經抓取工具摘錄)、[遊戲開發](https://openai.com/index/next-generation-game-development/)、[物理](https://openai.com/index/gpt-ada-physics/)、[社群公告](https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596)
 - [JavaScript 引擎導覽站](https://voyager-javascript.openai.chatgpt.site)、[openai/jillclimb](https://github.com/openai/jillclimb)

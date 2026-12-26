@@ -90,6 +90,7 @@ escalation:
 
 ## 相關筆記
 
+- [[ai-insiders-doomsday-prep-blackout-coordination-mia]] — 業內人士的風險準備,哪些值得抄
 - [[ai-morning-news-weekly-2026-12-20-to-12-22-juya]] — 同一事件的早報版本
 - [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]] — 同週日報
 - [[silent-earth-2027-agents-no-humans-left-autonomy-boundary-mia]] — 另一個 agent 自主邊界實驗

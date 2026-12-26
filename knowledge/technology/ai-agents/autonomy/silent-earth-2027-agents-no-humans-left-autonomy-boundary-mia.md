@@ -83,6 +83,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[ai-insiders-doomsday-prep-blackout-coordination-mia]] — 反過來看:人類這邊替 AI 風險準備了什麼
 - [[emergence-world-eight-ai-towns-conformity-outreach-mia]] — 多 agent 自己長出新目標
 - [[long-running-agents-goal-evaluation]] — 目標、停止條件與驗收
 - [[llm-agents-minecraft-incentive-experiments-pokemon-draft-mia]] — 同頻道的行為實驗
