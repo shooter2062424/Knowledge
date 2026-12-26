@@ -132,6 +132,7 @@ flowchart TD
 - [[pixelfx-code-pixel-effects-agent-render-feedback-loop]] — 同為 Agent 看自己輸出的視覺回饋
 - [[ai-native-sdlc-landing-checklist]] — 驗證與評審是 AI 寫碼的真正瓶頸
 - [[llm-evals-how-to-know-ai-works]] — 如何判斷 AI 產出真的變好
+- [[vercel-racing-club-offline-agent-code-wasm-driver-why-qq]] — Agent 離線寫 WASM 駕駛程式,上線前做確定性驗收
 
 ## 來源
 

@@ -120,6 +120,7 @@ flowchart TD
 - [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]]
 - [[skill-evaluation-four-layer-checklist-google-qq]]
 - [[vibe-coding-security-threat-modeling]]
+- [[vercel-racing-club-offline-agent-code-wasm-driver-why-qq]] — Agent 離線寫 WASM 駕駛程式,上線前做確定性驗收
 
 ## 來源
 
