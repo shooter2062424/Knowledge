@@ -26,7 +26,7 @@
 ```mermaid
 flowchart TD
     A["我有一批相關任務要同時推進"] --> B{"需要闔上電腦也繼續跑嗎"}
-    B -->|"是"| C["Projects<br/>雲端對話 只拿到你放進專案的檔案與 CLAUDE.md"]
+    B -->|"是"| C["Projects<br/>雲端對話 拿不到本機設定 只帶專案與帳號層的內容"]
     B -->|"否"| D{"需要用到本機的 Skill 檔案 工具嗎"}
     D -->|"是"| E["巢狀對話 本機 電腦睡著就停<br/>可點進子對話直接聊"]
     D -->|"否 只要單向派一個工作"| F["subagent<br/>一次性指令 回一個結果"]
@@ -44,7 +44,7 @@ flowchart TD
 |---|---|---|---|
 | 互動 | 「單向命令」:主對話給提示,你拿回一個結果;可以看進度但不能像聊天一樣插話 | 每個都是側欄裡**真正的對話**,點進去看全部、直接對話,做完回報主對話 | 主對話替你開許多雲端對話並追蹤 |
 | 跑在哪 | 在目前對話裡 | **你的電腦**:電腦睡著就停,但能用本機所有 Skill、檔案與工具 | **雲端**:闔上電腦也繼續 |
-| 本機設定 | — | 全部可用 | 雲端對話**不會**自動拿到你本機的 Claude Code 設定,要加進專案;官方文件寫只帶 repository 的 `CLAUDE.md`,不帶 repository 的 skills、`.claude/settings.json`、`.mcp.json`(影片說法「需要先加進去」方向一致) |
+| 本機設定 | — | 全部可用 | 雲端對話**不會**自動拿到你本機的 Claude Code 設定,要加進專案;不帶 `.claude/settings.json`、`.mcp.json`;repo 的 `CLAUDE.md` 與 skills 會帶,見文末 2026-12-26 增補(影片說法「需要先加進去」方向一致) |
 | 資料 | 本機 | 本機 | 上傳到雲端專案的檔案進入 Anthropic 管理的基礎設施(影片 [3:00] 前後特別提醒) |
 
 影片的行銷活動範例:一個主對話開子對話寫銷售頁、另一個寫 email、另一個做廣告。
@@ -140,15 +140,71 @@ flowchart TD
 
 **應用案例**:原本靠本機 hook 擋 `git push --force` 的人,開 Project 前先在雲端環境或 repo 保護分支設定等效限制,不要假設 hook 會跟上去。
 
+## 增補:YAHA學堂 Claude Code Projects 實測與避坑(2026-12-26)
+
+> 影片:[Claude Code Projects 2.0 全攻略](https://www.youtube.com/watch?v=UXdHr8Rw5Oc)(YAHA學堂,2026-12-25,15 分 42 秒;無字幕,faster-whisper large-v3-turbo 轉錄;說明欄與片中未見業配或聯盟連結,片尾請觀眾訂閱與按 Hype)。講者以 Pro 帳號、Opus 5.6 在網頁版實機示範;「2.0」是社群叫法,官方就叫 Projects。下列規則於 2026-12-26 對照[官方文件](https://code.claude.com/docs/en/claude-projects)。
+
+**先更正本篇較早的敘述**:現行文件寫雲端執行緒**會**載入每個 repo 的 `CLAUDE.md`、`.claude/rules/`,以及 `.claude/` 下的 skills、agents、commands;claude.ai 帳號啟用的 skills、plugins、connectors 也能用。**不會**載入的是 `.mcp.json` 伺服器,以及 `.claude/settings.json` 的 hooks、權限規則、`env`。第 1 節表格與上一段增補寫的「不帶 repo skills」「只讀 `CLAUDE.md`」已過時。
+
+### 上手順序(影片示範)
+
+```mermaid
+flowchart LR
+    A["建專案<br/>一條持續的工作線"] --> B["寫 Project instructions"]
+    B --> C["先派一條小任務<br/>點進去檢查"]
+    C --> D["確認可靠<br/>再成批派工"]
+    D --> E["糾正過的事<br/>叫 Claude 記進專案記憶"]
+```
+
+- **一次派三件事**([4:06](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=236s) 起):開頭寫「直接開始、不用向我確認」,否則可能先列建議執行緒。三件事變三條執行緒,成果各自放進 **Context** 分頁。執行緒按 Ready for review、Waiting on you、Working、Landing、Idle、Resolved 分組。
+- **協調者看不到過程**([5:28](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=318s)):它只收執行緒的回報;看似卡住時先點進那條執行緒。
+- **用白話調整行為**([5:44](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=334s)):「最多同時兩條」「先提議再跑」會存成偏好,但文件明講這是指令,**不是硬上限**。
+- **Project instructions**([6:03](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=353s)):建議寫專案目的、在哪做事、怎麼自檢、缺東西時停下說明、哪些動作要先問。修改只影響**之後新開**的執行緒。
+- **字數上限兩個數字**([7:14](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=424s)):文件寫 16,000 字元;影片畫面([7:18](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=428s))計數器是 `114 / 32,768`(截圖已核對)。以自己畫面為準。
+- **模型**([9:41](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=571s)):畫面為 Coordinator Opus 5.6、Threads Opus 5.6 Medium,可分開設定。
+- **Repo 只掛常用的一兩個**([9:08](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=538s)):掛上的每個 repo 每條雲端執行緒都會 clone;其他寫在指令裡,需要時執行緒自己加(只對那條有效)。
+- **GitHub 條件**([9:52](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=582s) 起):只支援 github.com;帳號要有 push 權限;repo 要裝 Claude GitHub App;組織強制 SSO 要另外授權。
+
+### 影片整理的五個坑
+
+| 坑 | 狀況 | 對策 |
+|---|---|---|
+| 審批卡住([12:39](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=749s)) | 確認框只在該執行緒內,在主對話喊「繼續」沒用 | 從 Waiting on you 點進去按 |
+| 額度燒得快([13:06](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=776s)) | 每條是完整 session,協調者讀回報也花 token;PR 開出後預設開 auto-fix,CI 失敗或有審查意見會喚醒閒置執行緒 | 看 Settings 的 Usage;降模型或 effort、少並發、叫它停止盯 PR |
+| 一批全猜錯([13:45](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=815s)) | 多半是專案設定同一個缺口 | 叫協調者列出每條的任務、假設、卡點;補指令,先跑一條 |
+| 丟改動([14:06](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=836s)) | 雲端沙箱無法恢復時改用全新 clone | 長任務邊做邊 commit、push |
+| 暫停不等於全停([14:21](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=851s)) | 暫停或封存停不掉跑在自己電腦上的執行緒 | 點筆電圖示按 Disconnect |
+
+**在自己電腦上跑**([11:41](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=691s)):走 Remote Control,需 Claude Code v2.1.302 以上、電腦醒著;可用本機工具、MCP 與 hooks。同一資料夾兩條並行會互蓋,git repo 可開 worktree。文件另寫、影片沒提:這種執行緒**會帶專案指令,但不載入專案記憶檔**。
+
+**跨專案**([12:16](https://www.youtube.com/watch?v=UXdHr8Rw5Oc&t=726s)):Pro、Max、Ultra 可讓專案互傳訊息,首次會要你選 Allow once、Always allow、Deny;「互傳訊息」開關預設開啟。影片沒提另一個開關:讓其他專案**讀取並管理**本專案的執行緒,預設關閉,開啟後你的所有其他專案都能讀。
+
+**限制**:專案只屬於一個人;執行緒不能搬到別的專案;刪除專案會一併清掉執行緒、記憶、檔案與排程,已推到 GitHub 的分支與 PR 保留。啟用 HIPAA、Zero Data Retention 或客戶自管金鑰的組織不能用。
+
+### 核實
+
+| 項目 | 狀態 |
+|---|---|
+| 公開測試;Pro、Max、Ultra 分批開放,有候補名單;網頁、桌面 App、手機可用,終端機與 IDE 外掛不行 | 已核實 |
+| 雲端執行緒不跑 hooks、不讀 `.mcp.json` 與權限規則 | 已核實 |
+| 指令字數上限 | 文件 16,000;畫面 32,768,兩者不一致 |
+| 第一次建專案會自動跑一輪並計入用量 | 已核實(前提是你沒有先送訊息) |
+| 有文章說執行緒預設 high effort | 未能核實(講者自己也請觀眾核對) |
+| 講者引用的 Cirrius 播客內容 | 未能核實(未收聽) |
+
+**應用案例**:你靠本機 hook 擋危險指令,又想讓 Project 半夜修 CI。上雲端前先做三件事:在 GitHub 開保護分支;指令寫明「不得 merge、force push、改 CI 設定,缺權限就停下回報」;第一晚只派一條,早上看 Usage 與 PR 再決定放大。必須靠 hook 才安全的任務,改用本機執行緒。
+
 ## 相關筆記
 
 - [[claude-app-nine-hidden-settings-memory-skills-dispatch]]:同一 App 的其他設定與派工功能。
 - [[claude-code-mods-explained]]:Claude Code 介面與行為的客製化方式。
 - [[claude-code-2026-feature-timeline]]:把這次改版放回功能演進脈絡。
 - [[claude-cowork-vs-chat-four-questions]]:App 內 Cowork 與 Chat 的選用判斷。
+- [[claude-code-hooks-complete-guide]]:本機 hook 護欄的寫法;雲端執行緒不會跑它。
 
 ## 來源
 
+- YAHA學堂〈Claude Code Projects 2.0 全攻略〉:https://www.youtube.com/watch?v=UXdHr8Rw5Oc(無字幕,Whisper 轉錄)
 - YAHA學堂〈Claude 2.0 更新整理〉:https://www.youtube.com/watch?v=SbP97CbptRY
 - 影片:https://www.youtube.com/watch?v=oH0j8HYeMAM(逐字稿為 faster-whisper large-v3-turbo 轉錄、非官方字幕;錯字依畫面校正)
 - 原素材:https://youtu.be/yMnFHFf43Qg 、https://youtu.be/J5EbL1UaqG8(本篇未逐支重看,只依 Andy Lin 的整理與其畫面)
