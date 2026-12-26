@@ -183,13 +183,53 @@ sequenceDiagram
 
 ---
 
+## 八、增補:零基礎第一課「機率接龍」的四個步驟與邊界(2026-12-26)
+
+> 影片:[【2026十二月最全最细的AI大模型零基础教程】](https://www.youtube.com/watch?v=wf1vaKmdPDA)(2026-12-25,20 分 12 秒;無字幕,Whisper 轉錄)。
+> ⚠️ **引流揭露**:標題誇大(「七天從小白到大神」「學完即就業」),開場稱系列共 580 分鐘,並以「留 666 打包領取」或到主頁簡介領配套資料招募。本篇未領取任何資料。實際內容是入門原理,與本篇框架 1、2 大量重疊,所以只補差異。
+
+**四步**([1:36](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=86s)):文字接龍、逐詞生成、「詞語地圖」、出錯原因。新增的實用內容有兩項:
+
+**幻覺的四種來源**([13:11](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=781s) 起)與對應做法(對策欄是本篇整理):
+
+| 影片列的原因 | 例子 | 對策 |
+|---|---|---|
+| 訓練資料本身錯([13:13](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=783s)) | 網路上反覆流傳的謠言 | 給可信原文,要求依原文回答 |
+| 抽樣抽偏([13:59](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=829s)) | 某一步選到低機率詞,後面一路偏 | 降低隨機性、重跑比對、人工查 |
+| 問題太冷門或跨域太大([14:26](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=856s)) | 用相對論解釋修腳踏車 | 拆成兩題分別查證 |
+| 知識有截止日([14:59](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=889s)) | 問訓練之後的新聞 | 接搜尋工具,並看來源 |
+
+原因不只這四種。評測獎勵猜測、不獎勵「不知道」也是一因,見 [[why-llms-hallucinate-benchmarks-reward-guessing]]。
+
+**交辦判準**([15:46](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=936s) 起):翻譯、改寫、摘要、常見問答、規則明確的程式與表格,樣本多、較可靠;全新推理、訓練範圍外的知識、真正的創新,影片認為做不好。
+
+### 需要修正的說法
+
+| 影片說法 | 判定 |
+|---|---|
+| 回答時把全部網路語料翻一遍、數出現次數([5:18](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=308s)) | **需修正**。推論時不查語料,是用訓練好的權重計算下一個 token 的機率;影片後段也說大模型本身是斷網運行 |
+| 參數是詞與詞之間的「路網」([10:45](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=635s)) | **簡化過頭**。注意力會看整段上下文,不是只沿兩詞之間的固定道路走,見 [[llm-explained-3blue1brown]] |
+| 溫度調低,問一百次答案都相同([9:15](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=545s)) | **需修正**。實際服務即使 temperature=0 仍可能不同,見 [[defeating-nondeterminism-batch-invariance]];低溫也不保證正確 |
+| 沒有人類解過的問題,AI 絕對給不出答案([17:02](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=1012s)) | **需修正**。AlphaEvolve 論文([arXiv 2506.13131](https://arxiv.org/abs/2506.13131),本次讀到摘要層級)報告了優於既有最佳結果的新演算法;它是 LLM 加上自動評分器反覆演化,不是單次問答 |
+| 早期 GPT-4 大約看了網路公開文本的 4%([10:27](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=617s),影片用「據說」) | **未能核實** |
+| AI「一秒鐘都沒有真正思考過」([0:52](https://www.youtube.com/watch?v=wf1vaKmdPDA&t=42s)) | 立場性說法,取決於「思考」的定義,本篇不採為事實 |
+
+**應用案例**:請 AI 整理公司請假規定。這屬「改寫、摘要」,適合交辦;但先貼上現行條文,要求每一點附條次,查不到就回「文件沒寫」。若改問「新制上路後某個特例怎麼算」,屬冷門加時效問題,直接問人資。
+
+---
+
 ## 相關筆記
 
+- [[why-llms-hallucinate-benchmarks-reward-guessing]] — 幻覺的評測面原因
+- [[llm-explained-3blue1brown]] — 下一詞預測與注意力的原理
+- [[defeating-nondeterminism-batch-invariance]] — 低溫為何仍不可重現
 - [[ai-agent-beginner-course-five-elements-knowledge-base]] — 同主題:AI Agent 入門課:五大核心要素、知識庫(RAG)與 Cherry Stu
 - [[ai-essential-13-concepts-beginner-map]] — 同主題:AI 入門 13 個必懂概念:LLM、Token、神經網路、幻覺、LoRA、Mo
 
 ## 來源
 
+- 〈【2026十二月最全最细的AI大模型零基础教程】〉— 白白说大模型,2026-12-25:<https://www.youtube.com/watch?v=wf1vaKmdPDA>
+- AlphaEvolve 論文摘要:<https://arxiv.org/abs/2506.13131>
 - 〈讲透8大AI核心概念:看清大模型从“会说话”到“能办事”的演进脉络〉— 白白说大模型,2026-08-18:<https://www.youtube.com/watch?v=wiQgPk8BnhM>
 - 〈从Token到Agent:大模型底层技术全拆解〉— 白白说大模型,2026-09-18:<https://www.youtube.com/watch?v=JNVK-fd2pH4>
 - 〈职场人专属选型指南:看懂AI的四层底层逻辑〉— 白白说大模型,2026-09-11:<https://www.youtube.com/watch?v=Zez7CMkSZsI>
