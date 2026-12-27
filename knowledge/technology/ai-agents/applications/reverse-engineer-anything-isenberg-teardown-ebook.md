@@ -1,6 +1,6 @@
 # 用 AI Agent 逆向拆解任何東西:Greg Isenberg 免費電子書(2027 版)與 REA 工具
 
-> 來源:@gregisenberg 原帖整理的免費電子書《如何用 AI Agent 逆向拆解任何東西》(2027 版,共 10 頁)。使用者提供的是**第 1–7、9、10 頁**,**第 8 頁沒有收到**,本筆記未涵蓋第 8 頁內容。
+> 來源:@gregisenberg 原帖整理的免費電子書《如何用 AI Agent 逆向拆解任何東西》(2027 版,共 10 頁)。使用者提供**全部 10 頁**(第 8 頁於 2026-12-28 補上)。
 > 書中提到的工具 REA 已用網路查證(見附錄)。
 
 ## 重點整理
@@ -26,6 +26,7 @@
 | 5 | 工具箱 | MCP、skill、公開資料庫,按深度分類 |
 | 6 | 拆解一個功能 | 五步驟:挑功能 → 收集 → 貼標籤 → 寫規格 → 按規格建造 |
 | 7 | 拆解內容 | 找出爆款的結構,不照抄文字與畫面 |
+| 8 | 拆解轉化漏斗 | 七個公開地方;每週檢查;Pawbook 怎麼找出對手沒有的郵件 |
 | 9 | 五個可直接複製的提示詞 | 每個提示詞只做一件事 |
 | 10 | 什麼看得見,什麼看不見 | 線上 / 線下對照表與快速測試 |
 
@@ -90,6 +91,19 @@ flowchart LR
 
 注意:書中的示範是虛構的寵物美容品牌 Pawbook,並非真實案例。
 
+## 拆解轉化漏斗
+
+![第 8 頁:拆解轉化漏斗與七個公開地方](assets/reverse-engineer-anything-isenberg-teardown-ebook/p08.jpg)
+
+*第 8 頁。書中列出七個公開地方:廣告庫、今昔定價頁(Wayback Machine 可查舊版)、註冊流程、一星與五星評價、招聘信息、幫助文檔與更新日誌,以及用 AI 詢問競品的描述。*
+
+書中的做法:
+- 用**真實姓名**註冊最直接的競品,只做真實顧客,不用假帳號、不冒充他人。
+- 每週檢查這七個地方,只把**有變化**的內容發給你;沒有變化就保持安靜。
+- 把 30 天內的郵件與界面逐一截圖存檔。
+
+書中的虛構示範 Pawbook 註冊了 GroomDesk,發現對手的郵件節奏是第 3 天上手通話、第 7 天折扣、第 14 天之後停發;於是 Pawbook 加上第 21 天的郵件,附上每家沙龍的爽約報告。書中的重點是:**對手可以複製郵件,但複製不了郵件裡的數據**。
+
 ## 五個提示詞
 
 ![第 9 頁:五個可直接複製的提示詞](assets/reverse-engineer-anything-isenberg-teardown-ebook/p09.jpg)
@@ -119,6 +133,7 @@ flowchart LR
 | REA 不能保證覆蓋所有格式 | ⚠️ 補充 | 有評論指出不應把名稱理解為「萬能」;也有評論指出它無法解 CAPTCHA |
 | 仿製品來自 Codeatic 與 BriefFlash | ❓ 未核實 | 書中引述,未逐一查證 |
 | Pawbook 的數字(400 家沙龍、49 美元) | ❓ 虛構示範 | 書中自述為虛構品牌 |
+| 第 8 頁的 Pawbook 郵件時程(第 3、7、14、21 天) | ❓ 虛構示範 | 書中自述為虛構品牌,不能當真實數據 |
 | Nick Saraev 的 REA 重建實驗 | ❓ 未核實 | 書中轉述 Lucija Tomsic 的整理,未找到原影片 |
 | 「乾淨室」是書中提到的方法 | ✅ 符合一般用法 | clean room 是軟體工程常見的隔離實作方法 |
 
@@ -133,7 +148,7 @@ flowchart LR
 
 ## 來源
 
-- Greg Isenberg(@gregisenberg)原帖整理之電子書《如何用 AI Agent 逆向拆解任何東西》(2027 版)。使用者提供第 1–7、9、10 頁圖片,圖片保留於 `knowledge/technology/ai-agents/applications/assets/reverse-engineer-anything-isenberg-teardown-ebook/`。
+- Greg Isenberg(@gregisenberg)原帖整理之電子書《如何用 AI Agent 逆向拆解任何東西》(2027 版)。使用者提供全部 10 頁圖片,圖片保留於 `knowledge/technology/ai-agents/applications/assets/reverse-engineer-anything-isenberg-teardown-ebook/`。
 - [morluto/rea](https://github.com/morluto/rea)
 - [rea.tools](https://rea.tools)
 - [InfoQ:Reverse Engineer Anything(2026 年 10 月)](https://infoq.com/news/2026/10/reverse-engineer-anything)

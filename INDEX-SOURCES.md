@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**886 個 YouTube video id**、**334 個 arXiv 編號**,涵蓋 **584 篇**筆記。
+> 統計:**887 個 YouTube video id**、**334 個 arXiv 編號**,涵蓋 **585 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(886 部,依 video id 排序)
+## YouTube(887 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -233,6 +233,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `BkoCVZJcRHY` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
 | `blIeGYtV8JQ` | AR 眼鏡鏡片怎麼造:繞射光波導、奈米壓印 vs DUV 光刻 | [knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md](./knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md) |
 | `bLWJmz_uAco` | Anthropic 用 949 個 agent session 找到新酶系統 ART:科研 harness 怎麼分工,以及「模型會 ≠ Agent 會」 | [knowledge/technology/ai-agents/applications/anthropic-art-enzyme-discovery-research-harness.md](./knowledge/technology/ai-agents/applications/anthropic-art-enzyme-discovery-research-harness.md) |
+| `BmfmY_4v2PI` | 曖昧聊天為什麼會越聊越遠?維思維的五個心理學觀點 | [knowledge/life/communication/flirty-chat-ambiguity-weisway-speed-dating-humor-laughter.md](./knowledge/life/communication/flirty-chat-ambiguity-weisway-speed-dating-humor-laughter.md) |
 | `bniFQlzWVbc` | Claude Task Budgets:給模型「整輪工作」的軟性 token 倒數,不是帳單上限 | [knowledge/technology/ai-agents/foundations/claude-task-budgets-advisory-token-countdown.md](./knowledge/technology/ai-agents/foundations/claude-task-budgets-advisory-token-countdown.md) |
 | `bNMBbrplILM` | Fable 5.1:榜單全線第一,官方卻叫你先用 Opus 5 —— 旗艦模型開始為「可用性」讓路 | [knowledge/technology/ai-industry/fable-5-1-usability-over-capability.md](./knowledge/technology/ai-industry/fable-5-1-usability-over-capability.md) |
 | `bp5VQw9FAGw` | 把課程做成遊戲:即時回饋、提取練習,和不要亂發獎勵(Mia 码上 AI) | [knowledge/technology/ai-productivity/learning-as-game-testing-effect-overjustification-mia.md](./knowledge/technology/ai-productivity/learning-as-game-testing-effect-overjustification-mia.md) |
