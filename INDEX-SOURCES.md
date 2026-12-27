@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**885 個 YouTube video id**、**334 個 arXiv 編號**,涵蓋 **583 篇**筆記。
+> 統計:**886 個 YouTube video id**、**334 個 arXiv 編號**,涵蓋 **584 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(885 部,依 video id 排序)
+## YouTube(886 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -388,6 +388,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `h7RA7yyMBYY` | 量子計算:量子效應如何突破計算的邊界 | [knowledge/technology/quantum-computing/quantum-computing-explained.md](./knowledge/technology/quantum-computing/quantum-computing-explained.md) |
 | `H86iSlPPW34` | AI 的安全對齊可能是個幻覺:AutoControl Arena 用「壓力 + 誘惑」測出的三個發現(程序员老王) | [knowledge/technology/ai-safety/alignment-illusion-safety-shallow.md](./knowledge/technology/ai-safety/alignment-illusion-safety-shallow.md) |
 | `h9fLB0aS2AM` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
+| `hA2-0_DzYPk` | Rust 1.100:never type 穩定、依賴冷卻期、DropGuard,以及升級前要檢查什麼 | [knowledge/technology/code-dev/rust/rust-1-100-never-type-dependency-cooldown-dropguard-moremushroom.md](./knowledge/technology/code-dev/rust/rust-1-100-never-type-dependency-cooldown-dropguard-moremushroom.md) |
 | `hC-rt4_F3mQ` | 債市比股市聰明?美債殖利率創高、美股創高的「背離」:估值已先跌,真正要看盈利(美投君) | [knowledge/investing/strategy/us-bond-stock-divergence-valuation-vs-earnings-1994.md](./knowledge/investing/strategy/us-bond-stock-divergence-valuation-vs-earnings-1994.md) |
 | `HcbjFO1mRIw` | Project Cairn:把「做過的事」沉澱成可複用知識的開源 Skill(高體感 × 低阻力) | [knowledge/technology/ai-agents/memory-retrieval/project-cairn-experience-to-knowledge-skill.md](./knowledge/technology/ai-agents/memory-retrieval/project-cairn-experience-to-knowledge-skill.md) |
 | `hDn8-fK3XaU` | T3 Code 多機工作流:把 agent 丟給 Mac mini 與雲端,手機只負責批准(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist.md](./knowledge/technology/ai-agents/applications/t3-code-multi-machine-load-balancing-delegation-mobile-agent-alchemist.md) |

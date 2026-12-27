@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-640_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-641_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -185,6 +185,7 @@ flowchart LR
 | **Redknot-乔红** — 動畫講硬核硬體/半導體原理 | 12 | [CPU 快取怎麼存資料:6T SRAM 與 AMD X3D](./knowledge/technology/hardware/cpu-cache-sram-6t-amd-3d-vcache.md) · [手把扳機原理:霍爾感測與馬達阻尼](./knowledge/technology/hardware/gamepad-haptic-trigger-hall-motor-xinput.md) · [OLED 怎麼造:FMM、ViP 光刻與 Tandem](./knowledge/technology/hardware/oled-manufacturing-fmm-vip-photolithography-tandem.md) · [AR 光波導:奈米壓印 vs DUV 光刻](./knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md) · [HBM 原理](./knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md) · [先進封裝](./knowledge/technology/ai-industry/advanced-packaging-explained.md) · [RAID 陣列/RAID 5 安全性](./knowledge/technology/system-design/raid-explained-why-raid5-unsafe.md) · [玻璃基板與 TGV(併入先進封裝第八節)](./knowledge/technology/ai-industry/advanced-packaging-explained.md) · [光刻機原理系列(EUV 與 ASML)](./knowledge/technology/ai-industry/lithography-euv-light-source-and-asml-light-control.md) · [玄戒 O100 的 TSV 與混合鍵合](./knowledge/technology/ai-industry/xring-o100-tsv-hybrid-bonding-3d-stack.md) · [磁軸鍵盤原理](./knowledge/technology/hardware/magnetic-switch-keyboard-hall-effect-principle.md) · [SSD 怎麼存資料](./knowledge/technology/hardware/ssd-nand-flash-floating-gate-engineering.md) |
 | **Rayz調查中** — 科技事件敘事影片 | 1 | [腦機介面兩年多的實況:電極線回縮、PRIMA 與植入物壽命(Rayz)](./knowledge/technology/hardware/neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz.md) |
 | **Repo Radar** — 開源專案快報 | 1 | [Expo Exact:給 coding agent 用的 Rust App 框架(Repo Radar + 原始碼)](./knowledge/technology/dev-tools/expo-exact-agent-native-rust-app-framework-repo-radar.md) |
+| **多加蘑菇** — 技術新聞 | 1 | [Rust 1.100:never type、依賴冷卻期、DropGuard(多加蘑菇)](./knowledge/technology/code-dev/rust/rust-1-100-never-type-dependency-cooldown-dropguard-moremushroom.md) |
 | **硅谷101(陳茜)** — 矽谷深度科技/商業訪談 | 2 | [SpaceX 崛起史](./knowledge/investing/equity-research/spacex-rise-history.md) · [田淵棟 RSI 與 AI 自進化](./knowledge/technology/ai-industry/tian-yuandong-rsi-recursive-self-improvement.md) |
 | **Debug Tuboshu** — AI 寫網站/前端 | 2 | [零程式碼做網站](./knowledge/technology/applied-ai/design/ai-website-building-claude-code.md) · [手搖飲看網站架構擴展](./knowledge/technology/system-design/scaling-web-architecture-bubble-tea.md) |
 | **邦妮區塊鏈 Bonnie Blockchain** — 加密與金融人物訪談 | 1 | [John D'Agostino:退休數學與散戶打不贏機構](./knowledge/investing/strategy/retirement-risk-math-john-dagostino-coinbase.md) |
@@ -1003,6 +1004,7 @@ flowchart LR
 | [多層規格並存的程式演進:3GPP 公定 spec + 內部 spec + 既有 code(5G → 6G 保留舊版)](./knowledge/technology/code-dev/spec-code-flow/multi-spec-layered-evolution-modem-5g-to-6g.md) | 規格三層+Release/產品雙版本軸;3GPP ASN.1 擴充機制本身累加向下相容;Release 能力表取代散落 #ifdef(Linux 變異性 bug 實證);delta spec+追溯矩陣+舊版回歸;⚠️ 架構建議為推論 |
 | [5G NR Modem 到 6G Modem:3GPP 規格如何變成程式碼](./knowledge/technology/code-dev/spec-code-flow/5g-nr-to-6g-modem-spec-to-code-flow.md) | Rel-21 首個 6G 規範(Stage-3 2028-12、ASN.1 2029-03);ASN.1→codec 成熟、TTCN-3 人工;CellularLint 157 項、SpecLens 185/197 與 60 項實作分歧;⚠️ modem 韌體實務皆推論 |
 | [穩定開發大型 C/C++ 的工具箱](./knowledge/technology/code-dev/c-cpp/cpp-large-codebase-stability-toolbox.md) | C++26 Contracts 留下(114/12/3)、Profiles 延 C++29;CBMC 有界證明;libFuzzer 維護模式;clang-tidy diff 模式限制;CI 三層分工;OSS-Fuzz-gen 30 vs 26 差異未解 |
+| [Rust 1.100:never type、依賴冷卻期、DropGuard(多加蘑菇)](./knowledge/technology/code-dev/rust/rust-1-100-never-type-dependency-cooldown-dropguard-moremushroom.md) | `!` 穩定、舊 edition fallback 改變;冷卻期預設關且不管 `cargo install`;1.101 已發布 |
 
 ### 🎮 game-dev(遊戲開發與即時渲染)
 

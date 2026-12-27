@@ -107,6 +107,7 @@ README 寫明 `send` **不會再問你就送出**。不想送:在專案執行 `e
 - [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]] — 讓編譯器與檢查擋 agent 的錯
 - [[shopify-helix-checkpoints-and-gates]] — agent 流程裡的關卡設計
 - [[vhs-terminal-recording-tape-script]] — 同樣把畫面操作寫成可重跑的腳本
+- [[rust-1-100-never-type-dependency-cooldown-dropguard-moremushroom]] — Rust 1.100 新功能與升級檢查
 
 ## 來源
 

@@ -122,6 +122,7 @@ flowchart TD
 - [[skill-evaluation-four-layer-checklist-google-qq]]
 - [[vibe-coding-security-threat-modeling]]
 - [[vercel-racing-club-offline-agent-code-wasm-driver-why-qq]] — Agent 離線寫 WASM 駕駛程式,上線前做確定性驗收
+- [[rust-1-100-never-type-dependency-cooldown-dropguard-moremushroom]] — Rust 1.100 新功能與升級檢查
 
 ## 來源
 
