@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-642_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-645_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -754,6 +754,9 @@ flowchart LR
 | [diagram-design:Claude Code 畫圖 Skill 為什麼沒有 AI 味(YAHA學堂)](./knowledge/technology/applied-ai/design/diagram-design-skill-rules-not-model-yaha.md) | 答案在規則不在模型:靠一組寫死的設計規則約束輸出 |
 | [YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) | 三個影音 AI 工具的可複用方法論,附推廣揭露 |
 | [用 Agent 五分鐘上手 Blender:把 3D 預覽當成 AI 影片的「參考影片」](./knowledge/technology/applied-ai/design/blender-previz-mcp-ai-video.md) | ⭐⭐ **把「昂貴的隨機重試」換成「免費的確定性迭代」** —— 本機 Blender 無限次排鏡頭,滿意了再餵給影片生成模型;不必學 Blender 的 UI,由 Agent 走 MCP 操作;⭐ **提示詞做不出攝影機角度急劇變化的鏡頭;要精準維持構圖與透視就必須靠 3D 預覽**;⚠️ **正文說「100% 免費」但說明欄自己補正:免費的只有本機那段,Agent 與影片生成另計費**;⚠️ 該片為產品推廣、連結帶推薦參數 |
+| [Scenario for Blender 外掛:AI 生成、OAuth 與金鑰、本機 MCP 無認證的風險](./knowledge/technology/applied-ai/design/blender-plugin-scenario-labs-ai-generation-mcp-security.md) | GPL-3.0 外掛;API key 明文存偏好設定;MCP 無認證,開啟 Python 執行後 agent 可跑任意 bpy 程式 |
+| [conceptual-smooth-rigging:蒙皮形變量測與修正的 agent 技能包](./knowledge/technology/applied-ai/design/conceptual-smooth-rigging-skin-stretch-scan-blender-agent-skill.md) | 面內主拉伸量測 scan_skin.py;附掛 add-on 為 GPL-3.0,主技能無授權;會執行 zip 內程式碼 |
+| [gait-motion:純標準函式庫生成走路與小跑的 BVH 與膝角 CSV](./knowledge/technology/applied-ai/design/gait-motion-bvh-walk-run-generator-python.md) | 27 關節架空骨架、逆向運動學教學;README 明言不可用於醫療步態分析 |
 | [Impeccable 深度解析:AI 味從哪來,skill 怎麼把設計師流程教給 AI(Gary Chen)](./knowledge/technology/applied-ai/design/impeccable-frontend-design-skill-ai-slop.md) | ⭐⭐ **AI 味清單每年換,回到四原則**:符合預期/主次分明/克制/量身打造;⭐ **「遮住產品名」測試**;✅ 原始碼核實:產品訪談**明文禁止問顏色字體**、「擲骰子」是 `concept-seed` 腳本(**跑之前寫 code 算違約**)、兩層審查=獨立 finish-reviewer 子代理+detector hook;⚠️ 影片「67 條」vs README「61 條確定性規則+LLM 檢查」;⚠️ 同需求 2 分鐘 vs 一小時多,門面才值得跑 |
 | [Modern Web Guidance 1.0:Chrome 為 AI 編程工具做的現代前端知識庫(Why QQ)](./knowledge/technology/applied-ai/design/modern-web-guidance-chrome-agent-skill-why-qq.md) | 讀兩個官方 repo:250 項特性、本地 BM25 加語意檢索加 RRF、`legacy-scan` 只涵蓋約 20%、官方評測 Claude 57→88%、Codex 54→82%、Antigravity 58→94%(自報,非第三方);4.5 萬倉庫校準未能核實 ;➕ **2026-11-19 增補 YAHA學堂 13 次實測**:常見特性差距小、冷門特性 63%→全過、成本約 2.3 倍(自測小樣本);核實 Node 22+、遙測會收搜尋字串、上下文 repo 寫 205 token vs 影片 700 |
 | [Claude 做網頁該裝哪個 Skill?10 位選手兩輪實測(P & H)](./knowledge/technology/applied-ai/design/claude-web-design-skills-benchmark-pnh.md) | 免費版不裝 Skill 也能用;要裝就裝 UI UX Pro Max(第一輪獨自晉級、第二輪 20 分與 Claude Design 並列第一,Taste 9、Impeccable 6);核實官方文件:Skill 說明每輪佔額度、description 上限 1,536 字元、`/name` 須在訊息開頭;⚠️ 單題主觀評分、保送不對等、Claude Design 定價未核實 |

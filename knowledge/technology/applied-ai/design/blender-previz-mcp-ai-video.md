@@ -224,6 +224,8 @@ flowchart LR
 - [[issue-135]] — 同主題:第 135 期:藝術家的 AI IDE(ArtCraft)、互動式技術圖解 Sk
 - [[unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm]] — UE5 渲染底層(Nanite、Lumen、VSM)研究入口
 - [[kling-4-5-fan-animation-first-frame-prompt-agent-alchemist]] — 只靠首幀與提示詞控制演出的做法
+- [[blender-plugin-scenario-labs-ai-generation-mcp-security]] — Blender 外掛的 AI 生成與本機 MCP 風險
+- [[conceptual-smooth-rigging-skin-stretch-scan-blender-agent-skill]] — 蒙皮形變量測的 agent 技能包
 
 ## 來源
 
