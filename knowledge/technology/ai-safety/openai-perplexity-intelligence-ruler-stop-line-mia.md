@@ -281,6 +281,7 @@ Kaplan 文中:GPT-4o 與 o1 的 loss 都約 0.904,o3 只略低到 0.902;但 Epoc
 - [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 同頻道:OpenAI 數學結果的另一篇深度整理
 - [[riemann-hypothesis-alpoge-claude-lean-proof-agent-alchemist-why-qq]] — AI 數學突破主線
 - [[ai-cryptography-lattice-papers-vs-joint-statement-why-qq]] — 第 7 節加密例子的 12/5 聯合聲明與格密碼論文細節
+- [[neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz]]:腦機介面實況與植入物壽命
 
 ## 來源
 

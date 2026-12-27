@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**884 個 YouTube video id**、**334 個 arXiv 編號**,涵蓋 **582 篇**筆記。
+> 統計:**885 個 YouTube video id**、**334 個 arXiv 編號**,涵蓋 **583 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(884 部,依 video id 排序)
+## YouTube(885 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -301,6 +301,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `E13hO2u29wA` | Always-on Agent 怎麼運作:Lee Robinson 在史丹佛 CS146S 拆解 Grok Bot | [knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md](./knowledge/technology/ai-agents/foundations/always-on-agent-grok-bot-lee-robinson.md) |
 | `E7qG6LvyEnc` | 英偉達的護城河究竟是什麼?從「CPU 為什麼跑不動大模型」一路算到 CUDA 軟體生態 | [knowledge/technology/ai-industry/nvidia-moat-memory-bandwidth-cuda-software.md](./knowledge/technology/ai-industry/nvidia-moat-memory-bandwidth-cuda-software.md) |
 | `e7TY56-yIvM` | Skill 實戰:從製作到維護一份「agent 會自動觸發、產出穩定、人類維護得了」的 skill | [knowledge/technology/ai-agents/applications/building-claude-skills.md](./knowledge/technology/ai-agents/applications/building-claude-skills.md) |
+| `e7ZW-HYEEOw` | 腦機介面兩年多的實況:Neuralink 首位受試者電極線回縮、PRIMA 視網膜晶片,以及「植入物能用多久」(Rayz) | [knowledge/technology/hardware/neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz.md](./knowledge/technology/hardware/neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz.md) |
 | `E8Bx9OlpmdM` | Claude 不是變笨,是講話方式跟你對不上:用 output style 治好 AI 的囉嗦 | [knowledge/technology/claude-code/output-style-communication-not-intelligence.md](./knowledge/technology/claude-code/output-style-communication-not-intelligence.md) |
 | `E8Mju53VB00` | 一張餐巾紙算完 LLM 訓練成本:Stanford CS336 前六講的三個判斷 | [knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md](./knowledge/technology/llm-internals/training/cs336-training-cost-napkin-math.md) |
 | `Ea1XvVD7GTY` | DeepSeek V4 的瘋狂工程:用「不夠的資源」做出頂尖模型 | [knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md](./knowledge/technology/llm-internals/architecture/deepseek-v4-engineering.md) |

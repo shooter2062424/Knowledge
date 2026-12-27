@@ -140,6 +140,7 @@ flowchart TD
 - [[anthropic-threat-intelligence-2026-09]] — AI 被用於網攻與詐騙的實際案例
 - [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]] — 同週日報,含各州因網攻宣布緊急狀態
 - [[canada-cash-ai-cyberattack-household-checklist-mia]] — 政府版清單:加拿大的數位中斷準備與威脅評估
+- [[neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz]]:腦機介面實況與植入物壽命
 
 ## 來源
 
