@@ -119,6 +119,7 @@ def check(step, state):
 - [[agent-verification-before-scale-lauren-tan-reaction]] — 先有驗證再放大規模
 - [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]] — 用確定性檢查管住模型產出
 - [[vercel-ui-sdk-behaviors-agent-bridge-why-qq]] — 同一頻道拆解另一個 Vercel 專案
+- [[multivac-rsi-layered-self-improvement-racing-replication-why-qq]] — 同一頻道:用賽車沙盒測多層自我改進
 
 ## 來源
 
