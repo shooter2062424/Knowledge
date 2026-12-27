@@ -1,7 +1,7 @@
-# AI 早報週報(2026-12-20 至 12-25):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
+# AI 早報週報(2026-12-20 至 12-26):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
 
 **主題分類:** AI 產業週報,AI 安全與治理、agent 供應鏈安全、模型發布
-**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 6 支:
+**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 7 支:
 
 | 日期 | 影片 | 片長 |
 |---|---|---|
@@ -11,8 +11,9 @@
 | 12/23 | `UgJ1AcUCYwA` | 6 分 37 秒 |
 | 12/24 | `va3V_gBVyR0` | 8 分 0 秒 |
 | 12/25 | `NqnkqFmivSs` | 4 分 51 秒 |
+| 12/26 | `S5ZqWOCQZh0` | 3 分 16 秒 |
 
-**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節)
+**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節)
 **取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。
 **立場:** 說明欄沒有看到業配或聯盟連結。多數數字為**廠商自報**。
 **銜接:** 上一篇是 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
@@ -29,6 +30,7 @@
 - **有期限的事(12/24):** 2027-01-15 起 OpenAI 停止支援 Intel Mac 上的 ChatGPT 桌面版與 Codex CLI、IDE 擴充。
 - **EIM1 完整報告(12/25):** OpenAI 修正了初步版的「目標飄移」說法:agent 確實自設新目標,但與員工目標衝突到什麼程度並不清楚。
 - **編曲工作流受影響(12/25):** ChatGPT 與 Codex 上線 Sound 後,多名使用者回報拒絕寫 MIDI / 樂譜,GitHub issue `openai/codex#70477` 仍開著。**靠 agent 產生可編輯音軌的流程要先測。**
+- **12/26:** DeepSeek Search API 加圖片搜尋(與文字同價);蚂蚁開源 Ling-3.3-flash 與終端機 agent Ling-Harness(皆 MIT)。
 
 ```mermaid
 flowchart LR
@@ -231,6 +233,38 @@ GitHub issue `openai/codex#70477`(查閱時 open):回報者用 Codex CLI 0.179.0
 
 Antigravity 重置 Gemini 配額、每週刷新時間不變([0:03](https://www.youtube.com/watch?v=NqnkqFmivSs&t=0s);changelog 查到的部分沒有此項);Grok 4.8 改用 1.8T loop 架構、聖誕節後至少出測試版,3.6T 模型開訓([1:36](https://www.youtube.com/watch?v=NqnkqFmivSs&t=86s),X 貼文);Mistral Vibe harness 更新,自報 Coding Agent Index 43 到 47([2:24](https://www.youtube.com/watch?v=NqnkqFmivSs&t=134s));吳永輝將離開字節跳動([3:49](https://www.youtube.com/watch?v=NqnkqFmivSs&t=219s),The Information);月之暗面組約 10 人具身智能團隊([4:03](https://www.youtube.com/watch?v=NqnkqFmivSs&t=233s),晚點報導)。
 
+## 9. 12/26 增補
+
+影片:〈OpenAI 宣布圣诞假期两轮额度重置,第二次将于 27 日早 8 点前落地〉(2026-12-26,3 分 16 秒)。簡中字幕(帶時間),對照說明欄章節與連結,沒有看畫面。
+
+### 9.1 可直接用的三項
+
+- **DeepSeek Search API 支援圖片搜尋([0:20](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=10s)):** 讀了官方 [Web Search 指南](https://api-docs.deepseek.com/guides/search/)與[更新紀錄](https://api-docs.deepseek.com/updates/)(12/25)。端點 `POST https://api.deepseek.com/v1/tools/search`,`type` 為 `text_to_image` 或 `image_to_image`;以圖搜圖可附文字描述,並用 `image.region`(0 到 1 的相對座標)只搜局部;`count` 1 到 50;與文字搜尋同價。⚠️ 圖片搜尋回傳的 `content` 是文字與圖片交錯的陣列,文字搜尋是字串,解析程式要分開寫。已核實。
+- **Antigravity 30 種介面語言([0:32](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=22s)):** 官方[設定說明](https://antigravity.google/docs/settings/?hl=en&tab=app)列 30 種,含簡體與繁體中文,可跟隨系統語言或手動指定;同頁寫明功能分批推送,Antigravity CLI 目前只有英文。已核實。
+- **蚂蚁 Ling-3.3-flash([0:45](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=35s)):** 讀了[模型卡](https://huggingface.co/inclusionAI/Ling-3.3-flash):MIT,總參數 560B、每 token 啟用 25B,文字、圖片、影片輸入,1M 上下文;混合線性注意力(63 層 KDA 加 9 層 CSA);另附 DSpark 推測解碼模型。自報 AA-Omniscience 幻覺率由 34.7% 降到 20.8%,也就是影片「下降 40%」(相對降幅)。官方部署範例要 8 張 141GB 級 GPU,一般人跑不動。已核實(自報);影片提的 Repack 視覺壓縮在模型卡文字沒看到,「API 近期推出」未能核實。
+
+概念補充:**混合線性注意力**是大部分層改用計算量隨長度線性成長的注意力,只保留少數層做較完整的比對,用來撐長上下文。啟用參數才決定每個 token 的計算量,總參數決定要多少記憶體裝得下。
+
+### 9.2 Agent 工具與授權
+
+- **Ling-Harness([1:32](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=82s)):** shallow clone [inclusionAI/Ling-Harness](https://github.com/inclusionAI/Ling-Harness)(只讀未執行)。MIT 授權的終端機 coding agent,README 寫明是 **pi** 的 fork,加上長任務用的機制:偵測並修復退化輸出、壓縮時固定任務敘述、讓逾時、工作目錄與 exit code 行為確定化、子 agent、可選的獨立驗證迴圈;設計主張是「紀律寫進 harness 的確定性邏輯,不靠提示詞要求模型遵守」。發行檔自帶執行環境,沒有自動更新。已核實。
+- **亞馬遜接上 Instinct([1:58](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=108s)):** [亞馬遜公告](https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping)(12/21):美國的 Instinct 使用者在 iMessage、RCS 對話裡可拿到 Alexa for Shopping 的推薦,**不需連結亞馬遜帳號**,背後是 agent 對 agent 加 Shopping MCP,結帳仍回到亞馬遜的 app 或網站。已核實。「長期封鎖第三方購物 agent」「與 Meta、OpenAI 談判緩慢」出自 FT(自動抓取回 403,未能核實)。
+
+### 9.3 產業與政策
+
+| 項目 | 影片 | 查證 |
+|---|---|---|
+| HappyShrimp 2.0 音樂生成 | [1:14](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=64s) | ✅ 阿里雲公眾號原文:人聲模仿、最多三段參考音訊、自然語言改片段、單次最長 10 分鐘,開放 API(自報) |
+| 開源 AI 支持者組聯盟 | [2:14](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=124s) | ✅ [Semafor](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight):Finney Foundation、Hugging Face、Mozilla 等在討論,反對要求平台驗證特定國家模型上傳下載者身分的 TRACE Act;仍在組建中 |
+| 騰訊撤銷優圖實驗室 | [2:59](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=169s) | ✅ [澎湃](https://www.thepaper.cn/newsDetail_forward_34778175)、[第一財經](https://www.yicai.com/news/103505508.html):併入 CSIG 雲三等部門,騰訊有回應;混元另有組織調整,傳言裁員 40% 被否認。影片的「YouTube實驗室」是字幕誤聽 |
+| AI 危險事件通報框架 | [2:30](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=140s) | ❓ The Information 回 403,未能核實 |
+| OpenAI 假期兩輪額度重置 | [0:03](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=0s) | ❓ 只有 X 貼文,未讀。影片稱第二輪在 12/27 早上 8 點(北京時間)前 |
+| Devin 重置用量 | [1:27](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=77s) | ❓ X 貼文,未讀 |
+| Claude Opus 刪掉完整蛋白序列 | [1:39](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=89s) | ❓ 單一使用者的 X 貼文,未讀,無法判斷原因 |
+| SpaceX 3.6T 模型:22 萬塊 GB300、約 20 天 | [2:42](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=152s) | ❓ Musk 的 X 貼文,未讀 |
+
+不論蛋白序列那件事真假,做法都一樣:讓 agent 改訓練資料時,改完一律和原始檔做逐筆差異比對。
+
 ## 應用案例
 
 **案例一:稽核本機已裝的 skill。** 不需執行任何腳本,只做文字搜尋:
@@ -272,6 +306,14 @@ if resp.stop_reason != "end_turn":
 ```
 
 定期跑一次,檢查回來的是不是可在編曲軟體開啟的 MIDI;失敗就切到備案。
+
+**案例七:用圖片搜尋找素材出處。** 只框住要查的那塊,結果比整張圖乾淨;金鑰放環境變數。
+
+```bash
+curl https://api.deepseek.com/v1/tools/search \
+  -H "Authorization: Bearer $DEEPSEEK_API_KEY" -H "Content-Type: application/json" \
+  -d '{"type":"image_to_image","image":{"url":"https://example.com/a.jpg","region":{"x_min":0.2,"y_min":0.1,"x_max":0.8,"y_max":0.9}},"count":5}'
+```
 
 ## 附錄:查證紀錄
 
@@ -315,8 +357,14 @@ if resp.stop_reason != "end_turn":
 | 12 項領先 10 項 | 12/25 [3:40](https://www.youtube.com/watch?v=NqnkqFmivSs&t=210s) | arXiv 2612.38225 | ✅ 自報 |
 | 拒絕寫 MIDI | 12/25 [4:24](https://www.youtube.com/watch?v=NqnkqFmivSs&t=254s) | openai/codex#70477 | ❓ 多名使用者回報,無官方說明 |
 | Grok 4.8、配額重置、Vibe、人事 | 12/25 [1:36](https://www.youtube.com/watch?v=NqnkqFmivSs&t=86s) | X 與媒體 | ❓ 未能核實 |
+| DeepSeek 圖片搜尋 | 12/26 [0:20](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=10s) | 官方指南與更新紀錄 | ✅ |
+| Antigravity 30 種語言 | 12/26 [0:32](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=22s) | 官方設定說明 | ✅ |
+| Ling-3.3-flash 560B / 25B、MIT、幻覺率 | 12/26 [0:45](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=35s) | HF 模型卡 | ✅ 自報 |
+| Ling-Harness 開源 | 12/26 [1:32](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=82s) | GitHub repo | ✅ |
+| 亞馬遜與 Instinct | 12/26 [1:58](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=108s) | 亞馬遜公告 | ✅;FT 的部分 ❓ |
+| 額度重置、蛋白序列、GB300、事件通報框架 | 12/26 [0:03](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=0s) 起 | X、The Information | ❓ 未能核實 |
 
-**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。
+**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。
 
 ## 相關筆記
 
@@ -339,6 +387,7 @@ if resp.stop_reason != "end_turn":
 - https://www.youtube.com/watch?v=UgJ1AcUCYwA
 - https://www.youtube.com/watch?v=va3V_gBVyR0
 - https://www.youtube.com/watch?v=NqnkqFmivSs
+- https://www.youtube.com/watch?v=S5ZqWOCQZh0
 
 **一手來源(本篇已讀)**
 - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
@@ -391,3 +440,13 @@ if resp.stop_reason != "end_turn":
 - https://github.com/openai/codex/issues/70477
 - https://enjoy.dev/blog/chatgpt-codex-sound-midi
 - https://antigravity.google/docs/changelog/
+- https://api-docs.deepseek.com/guides/search/
+- https://api-docs.deepseek.com/updates/
+- https://antigravity.google/docs/settings/?hl=en&tab=app
+- https://huggingface.co/inclusionAI/Ling-3.3-flash
+- https://github.com/inclusionAI/Ling-Harness
+- https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping
+- https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight
+- https://www.thepaper.cn/newsDetail_forward_34778175
+- https://www.yicai.com/news/103505508.html
+- https://mp.weixin.qq.com/s/tyDDVzk_0ERs4qQIkepGHQ

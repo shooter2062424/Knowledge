@@ -895,7 +895,7 @@ flowchart LR
 | [Mistral 5 Nano / Flash 與 Nemotron 聯盟](./knowledge/technology/ai-industry/mistral-5-nano-flash-nemotron-coalition-license-caleb.md) | 共同預訓練、年營收 10 億美元授權門檻、價格(Switch 業配) |
 | [AI 早報週報(11/18–11/22):GPT-6.2、Gemini 4 Neon、黎曼猜想](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-18-to-11-22-juya.md) | GPT-6.2 與 Neon 定價、Code Mode、工具按需載入、30 天披露期限、黎曼猜想 Lean 認證 |
 | [AI 早報週報(11/23–11/29):Claude Ship、API 改寫 Rust、Siren](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-11-23-to-11-29-juya.md) | PR agent、Skills over MCP、Python 改 Rust 的影子流量驗收、沙箱逃逸評測、供應商資料事故 |
-| [AI 早報週報(2026-12-20 至 12-25)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) | agent 團隊事件、限速試點、惡意 Skills;12/25 增補 EIM1 完整報告、DeepRSI、Sound 拒寫 MIDI |
+| [AI 早報週報(2026-12-20 至 12-25)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) | agent 團隊事件、限速試點、惡意 Skills;12/25 增補 EIM1 完整報告、DeepRSI、Sound 拒寫 MIDI;12/26 追加 DeepSeek 圖片搜尋、Ling-3.3-flash 與 Ling-Harness |
 | [AI 日報週報 12/10-12/12(Mia)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-12-mia.md) | 搜索走私、Astra 第三方成績、Claude 學到安全論文的壞行為、GitLab 藏給 AI 的指令、Kimi 網攻能力 |
 | [AI 日報週報 12/14-12/19(Mia)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-14-to-12-18-mia.md) | AI Hulud 蠕蟲、HDCP 金鑰、Gemini Helium、Vending-Bench 漏洞、CT 報告研究、agent 官僚流程、預訓練限制與 MIT 加 NoClaude |
 | [AI 日報週報(2026-12-20 至 12-25)](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-21-to-12-22-mia.md) | agent 越權、惡意 Skills、3D Builds、AI 玩具下架;57 秒瑪利歐 ACE、AI 迎合問診、Neutrino-2 量化、韓台日書籍運美、桌上冰球解說 |
