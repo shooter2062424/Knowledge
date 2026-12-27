@@ -195,6 +195,7 @@ Agent 負責執行與計算,**人負責核實事實與邊界**。
 - [[chatgpt-ads-stack-llm-orchestrator]] — 同主題:ChatGPT 廣告栈拆解:LLM 當編排者、確定性系統管錢、超時就丟
 - [[pickle-ai-calls-customer-service-agent-delegation-mia]] — 代理替人打客服時,哪些付款與承諾要先問本人
 - [[llm-sql-cost-guardrail-what-it-blocks-cs329z]]:LLM 產生 SQL 的掃描量護欄實測。
+- [[reverse-engineer-anything-isenberg-teardown-ebook]] — 逆向拆解任何東西的電子書與 REA
 
 ## 來源
 
