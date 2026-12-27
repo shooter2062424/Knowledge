@@ -43,6 +43,7 @@ flowchart LR
 - [[memory-cycle-history-1995-2018-vs-ai]]:記憶體週期史對照 AI
 - [[semiconductor-2000-bubble-vs-2026-ai]]:半導體在 2000 年的估值教訓
 - [[nick-nvidia-holder-ceo-crisis-barrons-rental-model]]:同作者同期的 Nvidia 決策
+- [[cybersecurity-ai-agent-identity-platformization]] — 同作者的 Fortinet:估值到十年上緣時改用 covered call 出場
 
 ## 來源
 
