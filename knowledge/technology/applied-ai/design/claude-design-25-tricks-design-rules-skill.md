@@ -212,6 +212,7 @@ description: Shiftly 排班工具的設計規則。做任何 Shiftly 頁面、�
 - [[claude-design-review]]:Claude Design 本身的評測,以及設計師的核心競爭力往哪移動。
 - [[impeccable-frontend-design-skill-ai-slop]]:本片提到的設計檢查 skill。
 - [[ai-website-building-claude-code]]:用 Claude Code 做網站的完整流程。
+- [[hyperframes-antigravity-style-clone-video-as-code-yaha]] — HyperFrames 實作:量測參考片、寫風格規格、一景一檔並行
 
 ---
 - [[pixelfx-code-pixel-effects-agent-render-feedback-loop]] — 同主題:PixelFX:244 個純程式碼像素特效,與「讓 Agent 看自己的輸出」的
