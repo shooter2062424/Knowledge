@@ -51,6 +51,7 @@ flowchart LR
 - [[unreal-engine-mcp-claude-game-dev-reality-check]] — 用 AI agent 操作 Unreal 的實測
 - [[blender-previz-mcp-ai-video]] — 3D 場景與鏡頭的 agent 工作流
 - [[code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq]] — 程式生成畫面與影像模型的取捨
+- [[gta-v-frame-rendering-graphics-study-deferred-gbuffer-devidxu]] — GTA V 延遲渲染流程拆解
 
 ## 來源
 

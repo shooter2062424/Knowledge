@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-641_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-642_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -186,6 +186,7 @@ flowchart LR
 | **Rayz調查中** — 科技事件敘事影片 | 1 | [腦機介面兩年多的實況:電極線回縮、PRIMA 與植入物壽命(Rayz)](./knowledge/technology/hardware/neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz.md) |
 | **Repo Radar** — 開源專案快報 | 1 | [Expo Exact:給 coding agent 用的 Rust App 框架(Repo Radar + 原始碼)](./knowledge/technology/dev-tools/expo-exact-agent-native-rust-app-framework-repo-radar.md) |
 | **多加蘑菇** — 技術新聞 | 1 | [Rust 1.100:never type、依賴冷卻期、DropGuard(多加蘑菇)](./knowledge/technology/code-dev/rust/rust-1-100-never-type-dependency-cooldown-dropguard-moremushroom.md) |
+| **DevidXu**(知乎) — 圖形學 | 1 | [GTA V 一幀畫面怎麼渲染(DevidXu + Courrèges 原分析)](./knowledge/technology/game-dev/rendering/gta-v-frame-rendering-graphics-study-deferred-gbuffer-devidxu.md) |
 | **硅谷101(陳茜)** — 矽谷深度科技/商業訪談 | 2 | [SpaceX 崛起史](./knowledge/investing/equity-research/spacex-rise-history.md) · [田淵棟 RSI 與 AI 自進化](./knowledge/technology/ai-industry/tian-yuandong-rsi-recursive-self-improvement.md) |
 | **Debug Tuboshu** — AI 寫網站/前端 | 2 | [零程式碼做網站](./knowledge/technology/applied-ai/design/ai-website-building-claude-code.md) · [手搖飲看網站架構擴展](./knowledge/technology/system-design/scaling-web-architecture-bubble-tea.md) |
 | **邦妮區塊鏈 Bonnie Blockchain** — 加密與金融人物訪談 | 1 | [John D'Agostino:退休數學與散戶打不贏機構](./knowledge/investing/strategy/retirement-risk-math-john-dagostino-coinbase.md) |
@@ -1012,6 +1013,7 @@ flowchart LR
 |---|---|
 | [UE4 到 UE5 渲染深度研究:Nanite、Lumen、VSM 與優化](./knowledge/technology/game-dev/unreal-engine/unreal-engine-4-vs-5-rendering-deep-dive-nanite-lumen-vsm.md) | 多頁 HTML 報告:UE5 把幾何、間接光、陰影搬到執行期;Nanite、Lumen、VSM 底層與優化,含 5.9 原始碼分析、開關前後對比與開案前評估 |
 | [精靈堆疊:2D 像素切片轉出 3D 感](./knowledge/technology/game-dev/rendering/sprite-stacking-pseudo-3d-pixel-art-why-qq.md) | 原理、四視圖切片、引擎實作與 AI 出素材限制 |
+| [GTA V 一幀畫面怎麼渲染(DevidXu + Courrèges 原分析)](./knowledge/technology/game-dev/rendering/gta-v-frame-rendering-graphics-study-deferred-gbuffer-devidxu.md) | 環境貼圖、G-Buffer、級聯陰影、SSAO;修正 cubemap draw call 與反轉 Z |
 
 ### 🗞️ github-weekly(GitHub 週報)
 | 期數 | 主題 |
