@@ -973,7 +973,7 @@ flowchart LR
 |---|---|
 | [磁軸鍵盤原理:霍爾感測、Rapid Trigger 與飛智 FS68 雙霍爾設計(Redknot-乔红)](./knowledge/technology/hardware/magnetic-switch-keyboard-hall-effect-principle.md) | 機械軸只有兩態,磁軸用霍爾感測量連續位移,支援 Rapid Trigger 與可調觸發行程 |
 | [SSD 怎麼存資料:從量子穿隧到 3D NAND 陣列(Redknot-乔红)](./knowledge/technology/hardware/ssd-nand-flash-floating-gate-engineering.md) | 浮柵電荷儲存、量子穿隧寫入,到 3D NAND 堆疊的工程取捨 |
-| [OLED 怎麼造:FMM、ViP 光刻與 Tandem](./knowledge/technology/hardware/oled-manufacturing-fmm-vip-photolithography-tandem.md) | 蒸鍍與金屬遮罩瓶頸、維信諾 ViP 光刻流程、雙層 OLED(推定業配) |
+| [OLED 怎麼造:FMM、ViP 光刻與 Tandem](./knowledge/technology/hardware/oled-manufacturing-fmm-vip-photolithography-tandem.md) | 蒸鍍與金屬遮罩瓶頸、維信諾 ViP 光刻流程、雙層 OLED(推定業配);12/26 追加維信諾 8.6 代全 ViP 產線參訪 |
 | [AR 光波導:奈米壓印 vs DUV 光刻](./knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md) | 繞射光柵原理、二氧化鈦與減反膜、雷鳥 iO+ 規格判讀(推定業配) |
 | [CPU 快取怎麼存資料:6T SRAM 與 AMD X3D](./knowledge/technology/hardware/cpu-cache-sram-6t-amd-3d-vcache.md) | 反相器到 6T SRAM 的讀寫、字線位線、3D V-Cache 堆疊與 27% 宣稱查證 |
 | [手把扳機原理:霍爾感測與馬達阻尼](./knowledge/technology/hardware/gamepad-haptic-trigger-hall-motor-xinput.md) | 霍爾量行程、馬達加電位器閉迴路造阻力,XInput 缺扳機阻力介面與兩種繞法 |

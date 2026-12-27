@@ -79,6 +79,25 @@ FMM 做雙層:CGL、HIL、HTL 整面蒸鍍,RGB 發光層兩層各對位 3 次,�
 
 ---
 
+## 5. 追加:參訪維信諾第 8.6 代全 ViP 新產線(2026-12-26)
+
+影片:[【探厂Vlog】去了一趟维信诺,看看中国OLED新工厂长什么样?](https://www.youtube.com/watch?v=d65hUNNm7s8)(Redknot-乔红,2026-12-26,3:32;官方字幕)。
+> ⚠️ 作者自述**受維信諾邀請**參加點亮儀式([0:02](https://www.youtube.com/watch?v=d65hUNNm7s8&t=0s));是否付費合作,說明欄與影片都沒有說明。
+
+- **「點亮儀式」的意思**:工廠做出首批樣品並點亮,代表製程串通、從建設期轉入生產期;之後還要爬良率才能交付([0:13](https://www.youtube.com/watch?v=d65hUNNm7s8&t=3s)–[0:38](https://www.youtube.com/watch?v=d65hUNNm7s8&t=28s))。點亮不等於量產。
+- 舊廠是 ViP 與金屬網製程並存,新廠**全部是 ViP 光刻**([1:46](https://www.youtube.com/watch?v=d65hUNNm7s8&t=96s));預計 2027 年量產出貨,機械革命表示 2027 年推出搭載 ViP 屏的筆電([3:04](https://www.youtube.com/watch?v=d65hUNNm7s8&t=174s))。
+- **展廳裡兩種「模板」長相不同**([2:04](https://www.youtube.com/watch?v=d65hUNNm7s8&t=114s)–[2:48](https://www.youtube.com/watch?v=d65hUNNm7s8&t=158s)):FMM 金屬網霧面,網眼小到肉眼看不清;ViP 的光刻掩膜板光滑如鏡,但燈光下有明顯彩色衍射紋,代表表面有肉眼分辨不出的週期微結構(週期結構像光柵,把白光分成彩色)。
+
+![展廳中的 FMM 精細金屬遮罩](assets/oled-manufacturing-fmm-vip-photolithography-tandem/visionox-fmm-metal-mask.jpg)
+
+![ViP 光刻掩膜板在射燈下的衍射光斑](assets/oled-manufacturing-fmm-vip-photolithography-tandem/visionox-vip-photomask-diffraction.jpg)
+
+**補充查證(媒體轉述的公司資訊,非公告原文)**:點亮日期 2026-12-20,合肥新站高新區,總投資 550 億元,設計月產能 3.2 萬片 2290 × 2620 mm 玻璃基板,2027 年量產;公司宣稱開口率可由 29% 提升到 69%、理論像素密度 1700 ppi 以上、配合 Tandem 可達 6 倍壽命或 4 倍亮度(中國科學報,經北京國際科創中心網站轉載)。**產能是設計值,性能是廠商自述,良率與成本仍沒有公開數據。**
+
+**應用**:看到「某新面板廠點亮」的新聞,把時間線拆成四段:點亮、良率爬坡、客戶交付、終端上市。本案只到第一段,2027 年的筆電能否如期上市要看後三段。
+
+---
+
 ## 應用案例
 
 1. **看懂手機/手錶規格表**:「峰值 5500 尼特」是局部值,戶外整屏顯示看的是全局亮度(這款為 4500)。比較不同品牌時要比同一種定義。
@@ -99,6 +118,8 @@ FMM 做雙層:CGL、HIL、HTL 整面蒸鍍,RGB 發光層兩層各對位 3 次,�
 | 「無機 LED 很難用於螢幕」([2:47](https://youtu.be/IBC2sW6FP9I?t=157)) | **需修正**:說法過強。Micro-LED 就是無機 LED 做的顯示器,只是大面積巨量轉移困難;同頻道下一支影片的 AR 光引擎即用 Micro-LED |
 | ViP 不論幾層都只要對位 3 次 | 邏輯上成立;三層以上的量產結果**未能核實** |
 | 無機保護膜與兩段蝕刻的細節 | **未能核實**(論文未詳述) |
+| 新廠全 ViP、2027 年量產、550 億元、月產能 3.2 萬片 | **已核實媒體轉述**(中國科學報、證券日報);未讀公司公告 |
+| 開口率 29% 到 69%、1700 ppi、6 倍壽命或 4 倍亮度 | **未能核實**(廠商宣稱,無第三方實測) |
 
 ## 相關筆記
 
@@ -111,6 +132,9 @@ FMM 做雙層:CGL、HIL、HTL 整面蒸鍍,RGB 發光層兩層各對位 3 次,�
 ## 來源
 
 - 影片:<https://www.youtube.com/watch?v=IBC2sW6FP9I>
+- 影片(參訪新廠):<https://www.youtube.com/watch?v=d65hUNNm7s8>
+- [北京國際科創中心:全球首條無 FMM(ViP)第 8.6 代 AMOLED 產線點亮(中國科學報)](https://www.ncsti.gov.cn/kjdt/kjrd/202612/t20261221_270418.html)
+- [同花順轉載證券日報:維信諾第 8.6 代 AMOLED 生產線在合肥點亮](https://news.10jqka.com.cn/20261220/c683068547.shtml)
 - [C.C. Lee 等,Technical and Industrialization Progress on ViP OLED Display Technology,SID 2025 Digest 27-3](https://sid.org/Portals/sid/Files/SID-Digest/docs/27-3.pdf)
 - [Tandem 白光 OLED 綜述(PMC6337303,讀了前段)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6337303)
 - [LEDinside:首發 ViP+Tandem,維信諾供屏榮耀智能手錶 6 Pro](https://m.ledinside.cn/news/20260929-62700.html)
