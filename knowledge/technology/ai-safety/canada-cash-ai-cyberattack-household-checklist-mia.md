@@ -41,6 +41,10 @@ flowchart TD
 
 主播稱這套防災建議已有十多年([4:00](https://www.youtube.com/watch?v=oSbMNPbNR70&t=230s))是引總理卡尼的說法,未能核實。
 
+![畫面:加拿大政府兩頁的數位中斷清單](assets/canada-cash-ai-cyberattack-household-checklist-mia/checklist.jpg)
+
+*畫面:加拿大政府兩頁的數位中斷清單(1:09)。*
+
 ## 2. 小鈔為什麼沒了([2:06](https://www.youtube.com/watch?v=oSbMNPbNR70&t=116s))
 
 ✅ [Global News](https://globalnews.ca/news/12205141/canada-bank-withdrawal-advice/):部分分行領光或限制提領,特別是 5 元與 10 元;消息人士稱銀行事前只得到有限的通知。✅ [BNN Bloomberg(CP24)](https://www.cp24.com/news/money/2026/12/23/warnings-of-cyber-disruptions-spur-demand-for-small-bills-at-canadian-atms/):央行稱庫存足以應付;流通鈔券到 12/16 比 11 月初增 1.5%,聖誕節前本來也會增加。
@@ -65,6 +69,10 @@ flowchart TD
 - ✅ 評估的圖表:CVE 2025 年 36,580 個,2026 年 92,450 個。
 - ✅ 網路安全中心主管的序言寫明:為了防 AI 利用而急著修補,本身可能造成停機或重要服務中斷;同時強調防釣魚的 MFA、及時修補、安全設定、測試過的備份與日誌仍然有效。
 - ✅ 加拿大至今沒有發生高衝擊的工控(ICS/OT)事件,但威脅上升。
+
+![畫面:評估報告裡的漏洞統計圖](assets/canada-cash-ai-cyberattack-household-checklist-mia/vuln-chart.jpg)
+
+*畫面:評估報告裡的漏洞統計圖(5:45)。*
 
 ## 4. 沒有駭客的大斷網:Rogers 2022([6:46](https://www.youtube.com/watch?v=oSbMNPbNR70&t=396s))
 
@@ -96,6 +104,10 @@ flowchart TD
 暗號的道理:聲音可以仿,**只在面對面約過的詞**仿不到。約法:當面說、不發群組、不寫下來、不用生日或寵物名、越無厘頭越好([13:19](https://www.youtube.com/watch?v=oSbMNPbNR70&t=789s))。平常先掛掉、用自己存的號碼回撥;斷網時回撥不通,暗號才是備援。
 
 主播的整體解讀是「AI 不必打進來,只要大家急了就會自己把東西弄壞」。這是評論,不是評估報告的結論;報告同時記載了實際的 AI 攻擊。
+
+![畫面:家庭暗號不要用群組裡講過的詞、生日、寵物名](assets/canada-cash-ai-cyberattack-household-checklist-mia/code-word.jpg)
+
+*畫面:家庭暗號不要用群組裡講過的詞、生日、寵物名(14:13)。*
 
 ## 應用案例
 

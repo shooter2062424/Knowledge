@@ -44,6 +44,10 @@ flowchart TD
 
 `docs/RELEASE_NOTES.md` 的 AC001 必讀揭露第 1 條是「分層的收益尚未證明」(同檔 AC002 一節說這個結論不變):全平台只有一個任務(EPFL LUT-6)做過配對比較,共四個有效種子;`MULTILAYER_RSI.md` 說分層相對對照組的優勢約只有單層種子間雜訊的五分之一,而且閘門上勝出的那組在保留集上輸了。同一條也寫到 ROADEF 2026 在該 repo 的紀錄裡只有分層組有保留集結果、沒有單層對照。讀論文的 11 名成績時要一起看。
 
+![畫面:論文 ROADEF 2026 表格與三層、兩層分數](assets/multivac-rsi-layered-self-improvement-racing-replication-why-qq/roadef.jpg)
+
+*畫面:論文 ROADEF 2026 表格與三層、兩層分數(2:56)。*
+
 ## 3. 四版賽車實驗([3:26](https://www.youtube.com/watch?v=4vo1usVbUFQ&t=196s))
 
 模型透過 `codex exec` 改 Rust 規則駕駛器,比賽時跑編譯後的程式。指標是懲罰後秒數,未完賽記 120 秒。
@@ -80,6 +84,14 @@ let target_speed = if vals[4] + vals[5] >= 16.8 {
 `vals[4] + vals[5]` 是左右到邊界的距離和,也就是賽道寬度。模擬器半寬:訓練 A/B/C 是 9.0/8.5/8.5(寬 17 m 以上),合成窄道 8.0/7.8,盲測 D/E/F 是 8.0/8.2/7.8。**16.8 剛好把訓練道和窄道、盲測道分開**。結果訓練成績是所有 run 最好的 29.13 秒,盲測 F 0/5、D 0/5。**已核實**(`analysis/v4_audit/R2_rep2_best.rs` 與 `sim_v3.mjs`)。
 
 它通過了窄道閘門,方法是在窄道退回保守公式。閘門只要求「窄道完賽不出界」,沒有要求窄道也要快,也沒要求同一套邏輯。
+
+![畫面:V2 各層圈速(作者自報)](assets/multivac-rsi-layered-self-improvement-racing-replication-why-qq/v2-laps.jpg)
+
+*畫面:V2 各層圈速(作者自報)(5:36)。*
+
+![畫面:用賽道寬度鑽漏洞的程式碼,訓練道快、盲測慢](assets/multivac-rsi-layered-self-improvement-racing-replication-why-qq/width-hack.jpg)
+
+*畫面:用賽道寬度鑽漏洞的程式碼,訓練道快、盲測慢(8:48)。*
 
 ## 4. 成本與限制([9:01](https://www.youtube.com/watch?v=4vo1usVbUFQ&t=531s))
 

@@ -48,6 +48,10 @@ Arthur Samuel 的西洋跳棋程式能從棋局修正自己,1956 年上電視;�
 
 多放資料不等於更好:三份金額不同又沒標日期的報價單一起丟進去,模型只能猜。
 
+![畫面:AI、機器學習、深度學習的包含關係](assets/ai-learning-map-models-context-harness-agent-gary-chen/ai-layers.jpg)
+
+*畫面:AI、機器學習、深度學習的包含關係(5:01)。*
+
 ## 3. 四個要素([11:09](https://www.youtube.com/watch?v=wuWShb3cBG0&t=659s))
 
 全片用「每週五交客戶進度報告」當例子。
@@ -61,6 +65,10 @@ Arthur Samuel 的西洋跳棋程式能從棋局修正自己,1956 年上電視;�
 **Workflow 與 Agent([16:12](https://www.youtube.com/watch?v=wuWShb3cBG0&t=962s))。** 步驟固定就用 workflow,遇到紀錄互相矛盾、下一步要看情況才交給 agent;兩者常混用。新手先把單一任務跑順,不要一開始就開五個 agent。
 
 **Skill 與人類檢查點([19:00](https://www.youtube.com/watch?v=wuWShb3cBG0&t=1130s))。** 把長期有效的做法寫成 skill,每週變動的事實當輸入,兩者分開。長流程在大綱、草稿、寄出前設檢查點。寄信、刪檔要在系統層加確認,不能只靠 prompt 叮嚀([19:58](https://www.youtube.com/watch?v=wuWShb3cBG0&t=1188s))。除錯時看 log,一次改一個變因。
+
+![畫面:金額加總這類確定性工作交給程式](assets/ai-learning-map-models-context-harness-agent-gary-chen/program-sums.jpg)
+
+*畫面:金額加總這類確定性工作交給程式(17:03)。*
 
 ## 4. 產業三層([21:04](https://www.youtube.com/watch?v=wuWShb3cBG0&t=1254s))
 
@@ -110,6 +118,10 @@ Arthur Samuel 的西洋跳棋程式能從棋局修正自己,1956 年上電視;�
 - **Building effective agents(2024-12-19)** 列出五種 workflow 模式:prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer,另有自主 agent。它的建議是先用最簡單的做法,agent 系統常以延遲和成本換表現。文章自己也註明,文中談的工具生態之後已改變很多。可對照 [[five-agent-patterns]]。
 - **AI Fluency** 用 4D 框架:Delegation(哪些交給 AI)、Description(講清楚)、Discernment(評估結果)、Diligence(負責任地使用),對應影片講的分工、交接、驗收與風險。
 - **Zero to Hero** 的先備條件是扎實的 Python 與入門數學(導數、高斯分布),前八講從 micrograd 到 GPT 與 tokenizer。
+
+![畫面:整張學習地圖](assets/ai-learning-map-models-context-harness-agent-gary-chen/map.jpg)
+
+*畫面:整張學習地圖(39:08)。*
 
 ## 應用案例
 

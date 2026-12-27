@@ -41,6 +41,10 @@ flowchart TD
 
 每次呼叫前,四個控制值先填成 NaN([2:18](https://www.youtube.com/watch?v=wbwP6f7IOys&t=128s))。漏寫任何一條路徑(包含提早 return)就過不了檢查。
 
+![畫面:WASM 駕駛程式的四個匯出函式與 60Hz 節奏](assets/vercel-racing-club-offline-agent-code-wasm-driver-why-qq/abi.jpg)
+
+*畫面:WASM 駕駛程式的四個匯出函式與 60Hz 節奏(1:46)。*
+
 ## 3. 斷網沙箱與檔案信箱([2:44](https://www.youtube.com/watch?v=wbwP6f7IOys&t=154s))
 
 - 沙箱 deny-all;服務憑證留在主機。主機轉送模型請求前會固定模型、移除供應商端執行的工具、拒絕遠端資源。
@@ -48,6 +52,10 @@ flowchart TD
 - 主機工具呼叫最多等 40 秒,沒完成就回 job ID,之後查狀態,不因逾時取消工作。
 - 官方文章:Workflow 每兩秒檢查待辦工作,步驟間存狀態,中斷可續跑。
 - 試跑在主機上跑,模型看不到其他模型的原始碼。
+
+![畫面:斷網沙箱用檔案信箱,每 2 秒輪詢](assets/vercel-racing-club-offline-agent-code-wasm-driver-why-qq/mailbox.jpg)
+
+*畫面:斷網沙箱用檔案信箱,每 2 秒輪詢(3:20)。*
 
 ## 4. 驗收與瀏覽器防護([3:56](https://www.youtube.com/watch?v=wbwP6f7IOys&t=226s))
 
@@ -73,6 +81,10 @@ flowchart TD
 作者讀日誌的解釋([6:44](https://www.youtube.com/watch?v=wbwP6f7IOys&t=394s)):agent 把側向加速度保守限制在 4.65 附近,隨機搜索直接衝到 15.5;後者有離軌、變異大。建議混合:模型設計結構,常數交給數值搜索。
 
 ⚠️ 讀這組數字要保留:沒有公開程式;沒交代兩邊試驗次數與算力是否相同;自製模擬器不是官方賽事;只有一個低維任務。它能當「值得自己測」的假設,不能當 LLM 與搜索的一般結論。
+
+![畫面:三組實驗的圈速(作者自報)](assets/vercel-racing-club-offline-agent-code-wasm-driver-why-qq/lap-times.jpg)
+
+*畫面:三組實驗的圈速(作者自報)(6:29)。*
 
 ## 應用案例
 

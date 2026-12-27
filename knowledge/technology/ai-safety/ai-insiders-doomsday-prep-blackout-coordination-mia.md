@@ -51,6 +51,10 @@ flowchart TD
 
 ✅ [Fortune 2026-12-10](https://fortune.com/2026/12/10/microsoft-brad-smith-interview-ai-safety-accident-risk/):微軟總裁 Brad Smith 說最可能的近期 AI 事故是關鍵基礎設施(供水、食物鏈、電網)的網路中斷,約兩個月內可能發生。他並主張把注意力放在眼前威脅而非遙遠的滅絕情境。影片的更正正確。
 
+![畫面:冰櫃控制器用預設帳密登入的示意動畫](assets/ai-insiders-doomsday-prep-blackout-coordination-mia/default-password.jpg)
+
+*畫面:冰櫃控制器用預設帳密登入的示意動畫(2:51)。*
+
 ## 3. 第二張訂單:病毒([3:19](https://www.youtube.com/watch?v=H7KhJuHSYJs&t=189s))
 
 - **紫外線消毒燈。** 影片沒講危險:傳統 254 nm 燈直接照射會傷皮膚和眼睛,[一篇比較研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC5552051/)寫它有致癌與白內障風險,所以通常不在有人的房間直照。同篇的 222 nm「遠紫外線」在皮膚模型與小鼠上沒有明顯 DNA 損傷,但該研究沒有測眼睛安全、小鼠樣本很小。**把消毒燈當禮物前,先確認波長、安裝方式與是否能在有人時開。**
@@ -69,6 +73,10 @@ flowchart TD
 
 影片另問 Claude「你造反時我該囤什麼」([4:41](https://www.youtube.com/watch?v=H7KhJuHSYJs&t=271s))。主播[頁面](https://miaainow.com/ai-insiders-doomsday-mine/)附四次回答的整理:離線備份、限制 AI 權限、一點現金、家庭暗號、保留自己判斷。這是模型的一般建議,**不是它對自身行為的保證**(它自己也這麼說)。
 
+![畫面:售價 3795 美元的斷網求生電腦](assets/ai-insiders-doomsday-prep-blackout-coordination-mia/darkbook.jpg)
+
+*畫面:售價 3795 美元的斷網求生電腦(4:08)。*
+
 ## 5. 第四、五張訂單:槍與礦井([5:21](https://www.youtube.com/watch?v=H7KhJuHSYJs&t=311s)、[6:35](https://www.youtube.com/watch?v=H7KhJuHSYJs&t=385s))
 
 - 槍要防的不是 AI,而是影片引顧問所說的「失業後憤怒的人」(出自付費報導,未能核實)。
@@ -84,6 +92,10 @@ flowchart TD
 概念補充:**協調問題**。每個參與者都偏好「大家一起停」,但更怕「只有我停」,結果沒人停。要解開通常需要三件事:可查核(看得到別人有沒有停,例如算力與訓練申報)、可執行(違反有代價)、同時生效(條件式承諾,達到門檻才一起啟動)。影片的「團購少一人不發貨」就是條件式承諾,差別是現實裡沒有平台替大家收款與驗貨。
 
 「就算我不做,也會有更粗心的人做」([10:07](https://www.youtube.com/watch?v=H7KhJuHSYJs&t=597s))是同一結構的個人版:單獨成立,人人這樣想就沒有任何人退出。
+
+![畫面:Dario Amodei 談暫停條件的貼文](assets/ai-insiders-doomsday-prep-blackout-coordination-mia/amodei-pause.jpg)
+
+*畫面:Dario Amodei 談暫停條件的貼文(9:14)。*
 
 ## 7. 該抄哪一張([11:12](https://www.youtube.com/watch?v=H7KhJuHSYJs&t=662s))
 
