@@ -1,13 +1,13 @@
 # 腦機介面兩年多的實況:Neuralink 首位受試者電極線回縮、PRIMA 視網膜晶片,以及「植入物能用多久」(Rayz)
 
 > 影片:[馬斯克首位腦芯片受試者出事了!他求醫生再開一次刀,醫生為什麼不願意?](https://www.youtube.com/watch?v=e7ZW-HYEEOw)|頻道:Rayz調查中|2026-12-23|15:35
-> 逐字稿取自 YouTube 字幕(含時間)。未見業配。敘事型影片,情節與對話多為轉述受訪內容。
+> 逐字稿取自 YouTube 字幕(含時間);插圖為影片畫面截圖。未見業配。敘事型影片,情節與對話多為轉述受訪內容。
 > 查證讀了 Neuralink 官方進度更新、NEJM PRIMA 論文(PMC 全文)、ClinicalTrials.gov、IEEE Spectrum、Wikipedia。
 
 ## 重點整理
 
 - Neuralink 首位受試者 Noland Arbaugh 2024 年 1 月植入,數週後多條電極線回縮;公司**沒換硬體**,改解碼演算法後表現超過回縮前。
-- 「85% 滑出」是患者與媒體的估計,**Neuralink 官方沒有公布數字**。
+- 「85% 滑出」是估計值(影片畫面標為《衛報》估算),**Neuralink 官方沒有公布數字**。
 - 盲人側:PRIMA 視網膜下晶片 38 人植入,32 人一年後平均多認 25.5 個字母;代價是 19 人發生 26 件嚴重不良事件。
 - 真正沒解的問題:試驗結束後植入物怎麼辦。試驗登記**沒寫**取出、停用或試驗後維護。
 
@@ -26,6 +26,10 @@ flowchart LR
 - 2024 年 1 月底在鳳凰城 Barrow 神經研究所,由 R1 手術機器人把柔性電極線插入運動皮層([0:45](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=35s))。
 - 脊髓受傷切斷的是往下傳的路,運動皮層仍會在「想動右手」時放電,解碼後變成游標移動([3:39](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=209s)–[3:54](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=224s))。
 
+![R1 手術機器人與成排的柔性電極線](assets/neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz/r1-robot-threads.jpg)
+
+畫面 0:48;影片引用的示範畫面。
+
 ## 2. 電極線回縮與軟體補救([4:15](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=245s))
 
 - 約一個月後游標越來越不聽使喚,原來是線滑出原位([4:36](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=266s)–[4:44](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=274s))。
@@ -35,6 +39,10 @@ flowchart LR
 
 官方 2024-05-08 更新的說法:「modified the recording algorithm to be more sensitive to neural population signals」,並改進翻譯成游標動作的方法與介面。第一次使用的紀錄 4.6 BPS(每秒位元,量游標操作速度與準確度),回縮期間掉到約 2,改版後到約 8.0;同文稱用滑鼠的 Neuralink 工程師約 10。
 後續做法:之後的手術減少術中大腦移動、縮小晶片與腦表面間隙([7:53](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=463s)),影片稱第二位受試者未見回縮。
+
+![植入物與電極線樣件,畫面標示約 85% 回縮](assets/neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz/retracted-threads.jpg)
+
+畫面 4:44;左上角寫明 85% 是《衛報》估算,不是 Neuralink 公布的數字。
 
 ## 3. 從游標到語言([8:29](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=499s))
 
@@ -49,6 +57,14 @@ flowchart LR
 - 安全性([11:49](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=699s)):19 人共 26 件嚴重不良事件,21 件在前 2 個月,其中 20 件兩個月內緩解。
 - 限制:恢復的是一小塊黑白畫面,要訓練才會看。試驗是單組、與自身基線比較,沒有對照組。
 - 影片說這是 Neuralink 共同創辦人 Max Hodak 的 Science Corp 成果([10:43](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=633s))。**需補充**:PRIMA 原本是法國 Pixium Vision 開發、奠基於史丹佛 Daniel Palanker 的研究;Science 2024 年 4 月在 Pixium 清算時收購其資產。
+
+![PRIMA 晶片與鑰匙的大小對照](assets/neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz/prima-chip-size.jpg)
+
+畫面 11:00。
+
+![原廠示範:左為鏡頭畫面,右為處理後投進眼內的黑白影像](assets/neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz/prima-output.jpg)
+
+畫面 11:52;可看出恢復的是一小塊高對比黑白影像,不是一般視力。
 
 ## 5. 植入物能用多久([13:32](https://www.youtube.com/watch?v=e7ZW-HYEEOw&t=802s))
 
@@ -72,7 +88,7 @@ flowchart LR
 |---|---|---|
 | 64 條線、1,024 電極 | ✅ | Wikipedia(二手) |
 | 回縮後改解碼器,超過原紀錄 | ✅ | Neuralink 2024-05-08 更新 |
-| 85% 滑出 | ⚠️ 估計值 | 患者自述與媒體轉述;官方只說「a number of threads」 |
+| 85% 滑出 | ⚠️ 估計值 | 影片畫面 4:44 標《衛報》估算;官方只說「a number of threads」 |
 | PRIMA 38/32 人、25.5 字母、19 人 26 件、21 件與 20 件 | ✅ | [PMC7618305](https://pmc.ncbi.nlm.nih.gov/articles/PMC7618305/) |
 | 整個研究約六年 | ✅ | 登記追蹤至 72 個月 |
 | 植入逾 30 人、FDA 批准首個關鍵試驗(2026-11) | ⚠️ 部分核實 | 媒體轉述公司公告([MassDevice](https://www.massdevice.com/neuralink-receives-fda-go-ahead-for-pivotal-brain-implant-trial/),只看搜尋摘要) |
