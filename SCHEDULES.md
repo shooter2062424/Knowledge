@@ -649,6 +649,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 
 | 日期 | 事件 |
 |---|---|
+| 2026-12-27(排程 A 巡檢) | 處理 9 支(Gary 1、Why QQ 1、YAHA 1、Nick 1、Redknot 1、橘鴉 1、Mia 3),新篇 5(Gary、Why QQ、YAHA、Mia 2),其餘增補,存量 0;IT咖啡馆、美投君、Caleb、小Lin、白白、轩辕、煉金術士無可處理新片;清單內僅剩先前已記的會員限定與非知識內容 |
 | 2026-12-26(排程 A、B 巡檢) | A:處理 7 支(Why QQ 1、橘鴉 1、Mia 3、YAHA 1、白白 1),新篇 2(Why QQ 1、Mia 1),其餘增補,存量 0;IT咖啡馆第 143 期 `sc-jtlUkm-8` 首播後補做完成(新篇 `github-weekly/issue-143.md`;首播中抓的逐字稿缺前段,播完需重抓);略過:Gary `Sq1i5HPW3VQ` `4LUtbEsNA3Y`、轩辕 `onOT4mmJ17M` `0PmaZM2d1Qg` `36p9xfanAB8` `KooNvc6HjP4` `jGCv-sPjVUU`(會員限定)、Why QQ `L39IZQ99KxE`(遊戲預告)、白白 `5hneifDv_z0`(無新內容)、Redknot `oQC6U8v00EE`(開箱)、Mia `joyqqbQC45Y`(先前已列略過)。B:收件匣無新素材 |
 | 2026-12-25(排程 A、B 巡檢) | A:處理 7 支(Why QQ 1、橘鴉 1、Agent 煉金術士 2、Mia 3),新篇 2(皆 Mia),其餘增補,存量 0;略過:Gary `Sq1i5HPW3VQ` `4LUtbEsNA3Y`、轩辕 `onOT4mmJ17M` `0PmaZM2d1Qg` `36p9xfanAB8` `KooNvc6HjP4` `jGCv-sPjVUU`(會員限定)、Why QQ `L39IZQ99KxE`(遊戲預告)、白白 `5hneifDv_z0`(無新內容)、Redknot `oQC6U8v00EE`(開箱)、Mia `joyqqbQC45Y`(先前已列略過)。B:收件匣無新素材 |
 | 2026-12-24(排程 A、B 巡檢) | A:處理 17 支(Why QQ 1、Agent 煉金術士 2、YAHA 1、橘鴉 1、小Lin 1、Mia 6、Redknot 5),存量 0;略過:Gary `Sq1i5HPW3VQ` `4LUtbEsNA3Y`、轩辕 `onOT4mmJ17M` `0PmaZM2d1Qg` `36p9xfanAB8` `KooNvc6HjP4` `jGCv-sPjVUU`(會員限定)、Why QQ `L39IZQ99KxE`(遊戲預告)、白白 `5hneifDv_z0`(無新內容)、Redknot `oQC6U8v00EE`(開箱)。B:收件匣無新素材 |
