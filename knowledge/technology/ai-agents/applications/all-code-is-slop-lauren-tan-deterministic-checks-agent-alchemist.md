@@ -299,6 +299,7 @@ flowchart LR
 - [[more-ambitious-with-models-altitude-depth-range-rieseberg]] — Poteto「妄想型提示」:目標要超出成本直覺,但要附檢查器
 - [[always-on-agent-grok-bot-lee-robinson]] — Grok Bot 的產品側
 - [[antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele]] — 實讀 `kele` 原始碼:Hook 不做密鑰檢查
+- [[expo-exact-agent-native-rust-app-framework-repo-radar]] — 給 agent 用的 App 框架
 
 ## 來源
 

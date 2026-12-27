@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-639_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-640_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -184,6 +184,7 @@ flowchart LR
 | **基地** — 半導體/AI 趨勢拆解 | 2 | [NVIDIA N1X vs x86](./knowledge/technology/ai-industry/nvidia-n1x-vs-x86.md) · [Sutton 行動認知 AI](./knowledge/technology/llm-internals/world-models/sutton-enactive-ai.md) |
 | **Redknot-乔红** — 動畫講硬核硬體/半導體原理 | 12 | [CPU 快取怎麼存資料:6T SRAM 與 AMD X3D](./knowledge/technology/hardware/cpu-cache-sram-6t-amd-3d-vcache.md) · [手把扳機原理:霍爾感測與馬達阻尼](./knowledge/technology/hardware/gamepad-haptic-trigger-hall-motor-xinput.md) · [OLED 怎麼造:FMM、ViP 光刻與 Tandem](./knowledge/technology/hardware/oled-manufacturing-fmm-vip-photolithography-tandem.md) · [AR 光波導:奈米壓印 vs DUV 光刻](./knowledge/technology/hardware/ar-waveguide-nanoimprint-vs-duv-lithography.md) · [HBM 原理](./knowledge/technology/ai-industry/hbm-high-bandwidth-memory-principle.md) · [先進封裝](./knowledge/technology/ai-industry/advanced-packaging-explained.md) · [RAID 陣列/RAID 5 安全性](./knowledge/technology/system-design/raid-explained-why-raid5-unsafe.md) · [玻璃基板與 TGV(併入先進封裝第八節)](./knowledge/technology/ai-industry/advanced-packaging-explained.md) · [光刻機原理系列(EUV 與 ASML)](./knowledge/technology/ai-industry/lithography-euv-light-source-and-asml-light-control.md) · [玄戒 O100 的 TSV 與混合鍵合](./knowledge/technology/ai-industry/xring-o100-tsv-hybrid-bonding-3d-stack.md) · [磁軸鍵盤原理](./knowledge/technology/hardware/magnetic-switch-keyboard-hall-effect-principle.md) · [SSD 怎麼存資料](./knowledge/technology/hardware/ssd-nand-flash-floating-gate-engineering.md) |
 | **Rayz調查中** — 科技事件敘事影片 | 1 | [腦機介面兩年多的實況:電極線回縮、PRIMA 與植入物壽命(Rayz)](./knowledge/technology/hardware/neuralink-first-patient-thread-retraction-prima-device-lifetime-rayz.md) |
+| **Repo Radar** — 開源專案快報 | 1 | [Expo Exact:給 coding agent 用的 Rust App 框架(Repo Radar + 原始碼)](./knowledge/technology/dev-tools/expo-exact-agent-native-rust-app-framework-repo-radar.md) |
 | **硅谷101(陳茜)** — 矽谷深度科技/商業訪談 | 2 | [SpaceX 崛起史](./knowledge/investing/equity-research/spacex-rise-history.md) · [田淵棟 RSI 與 AI 自進化](./knowledge/technology/ai-industry/tian-yuandong-rsi-recursive-self-improvement.md) |
 | **Debug Tuboshu** — AI 寫網站/前端 | 2 | [零程式碼做網站](./knowledge/technology/applied-ai/design/ai-website-building-claude-code.md) · [手搖飲看網站架構擴展](./knowledge/technology/system-design/scaling-web-architecture-bubble-tea.md) |
 | **邦妮區塊鏈 Bonnie Blockchain** — 加密與金融人物訪談 | 1 | [John D'Agostino:退休數學與散戶打不贏機構](./knowledge/investing/strategy/retirement-risk-math-john-dagostino-coinbase.md) |
@@ -917,6 +918,7 @@ flowchart LR
 ### 🌲 dev-tools(開發者工具)
 | 主題 | 一句話 |
 |---|---|
+| [Expo Exact:給 coding agent 用的 Rust App 框架(Repo Radar + 原始碼)](./knowledge/technology/dev-tools/expo-exact-agent-native-rust-app-framework-repo-radar.md) | Contract 語言 + Rust,各平台原生渲染,agent 十指令操作;26 KB vs React 81 KB 查不到出處;README 提示詞會讓 agent 把日記送回 Expo |
 | [Cohere Transcribe 2 Nano 能取代 faster-whisper large-v3-turbo 嗎?官方數字核實與中英夾雜實測](./knowledge/technology/dev-tools/cohere-transcribe-2-nano-vs-whisper-turbo-evaluation.md) | 目前用 large-v3-turbo(CPU int8);短片 Nano 持平,但 5 段 20 分鐘長片:台灣腔中文 turbo CER 6.8% 勝 Cohere 2B 8.4%、Nano 10.1%;英文長片 Cohere clean 約 9% 略勝 turbo 10.7%(僅 1 支);速度 Nano 0.09、2B 0.31、turbo 0.5;⚠️ 官方中文 CER 8.83 差於 turbo;結論:不取代預設,做成雙模型比對標可疑處(dual_transcribe.py)|
 | [dbx:單一執行檔的跨平台資料庫客戶端(Rust)+ MCP Server](./knowledge/technology/dev-tools/dbx-rust-database-client-mcp.md) | 70+ 資料庫約 20MB、免 Java、可攜模式;MCP 獨立發布且**權限只能收緊**(白名單 + read_only/safe_write/high_risk_write);**DuckDB 直接 SELECT 查大型 CSV/JSON** |
 | [VHS:把終端機操作寫成腳本,改一行就重新生成 GIF 和 MP4(YAHA學堂 + 原始碼)](./knowledge/technology/dev-tools/vhs-terminal-recording-tape-script.md) | `.tape` 腳本:Output/Require/Set/Type/Sleep/Enter;⭐⭐ **`Sleep` 是死等、`Wait` 等輸出**,但預設只看最後一行、樣式 `/>$/`、逾時 15 秒 ⇒ 用 `Wait+Screen`、`Set WaitPattern`;Hide/Show 藏準備動作;348 個主題;`vhs record` 錄出來要自己補 Output;可放 CI 自動更新 README 動圖 |

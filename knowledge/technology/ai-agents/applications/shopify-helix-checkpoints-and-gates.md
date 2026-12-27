@@ -249,6 +249,7 @@ flowchart TB
 
 - [[ub-mode-uncle-bob-quality-gate-skill-crapper-dryer-mutator]] — 同主題:ub-mode:Bob 大叔給 coding agent 的「工程質量門禁」技能
 - [[harness-loop-graph-troubleshooting-map]] — Harness / Loop / Graph 排障地圖;§8 給出 checkpoint、轉移表與外部副作用恢復範本
+- [[expo-exact-agent-native-rust-app-framework-repo-radar]] — 給 agent 用的 App 框架
 
 ## 來源
 
