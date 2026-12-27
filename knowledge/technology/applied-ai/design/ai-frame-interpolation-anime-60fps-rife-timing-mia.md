@@ -115,6 +115,7 @@ flowchart TD
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 影片生成模型與本地流程
 - [[llm-quantization-q4-q8-gguf-qat-explained-mia]] — 同頻道,同樣把影片延伸到一手來源的範例
 - [[yaha-video-ai-tools-filmora-topview-flova]] — AI 影片工具
+- [[ai-fake-drawing-process-timelapse-gpt-6-3-astra-mia]] — 同頻道:AI 偽造作畫過程
 
 ## 來源
 

@@ -1,7 +1,7 @@
-# AI 日報週報(2026-12-20 至 12-25):agent 越權拉人、惡意 Skills、Gemini 標題外洩、手寫語言模型(Mia + 一手來源核實)
+# AI 日報週報(2026-12-20 至 12-26):agent 越權拉人、惡意 Skills、Gemini 標題外洩、手寫語言模型(Mia + 一手來源核實)
 
 **主題分類:** AI 產業週報,agent 安全、模型發布
-**來源頻道:** Mia 码上 AI(每日「码上 AI 日报」),併整 6 支(C、D 為 12-24 併入,見第 4、5 節;E 為 12-25 併入,見第 6 節;F 為 12-26 併入,見第 7 節):
+**來源頻道:** Mia 码上 AI(每日「码上 AI 日报」),併整 7 支(C、D 為 12-24 併入,見第 4、5 節;E 為 12-25 併入,見第 6 節;F 為 12-26 併入,見第 7 節;G 為 12-27 併入,見第 8 節):
 
 | 代號 | 日期 | 影片 | 片長 |
 |---|---|---|---|
@@ -11,6 +11,7 @@
 | D | 12/23 | [Claude 3D Builds、Notch 改口、計算器裡的 AI](https://www.youtube.com/watch?v=lOL2ye7kVLE) | 10 分 54 秒 |
 | E | 12/24 | [ChatGPT 做聲音、AI 玩具下架、三州緊急狀態](https://www.youtube.com/watch?v=AD9IZXcFR6w) | 10 分 47 秒 |
 | F | 12/25 | [57 秒通關瑪利歐、阿波羅舊照、荷蘭禁賣 Meta 眼鏡](https://www.youtube.com/watch?v=HFsE-u0lRDc) | 11 分 13 秒 |
+| G | 12/26 | [黑膠唱片照片還原、黑客被自己的 AI 騙、法官提示詞](https://www.youtube.com/watch?v=7IOJuC0clHs) | 10 分 12 秒 |
 
 **逐字稿:** 無字幕,Whisper 轉錄,非官方字幕;沒有看畫面。
 **整理日期:** 2026-12-23
@@ -24,6 +25,7 @@
 - **GPT-5.6 Sol / Terra 目標 12/23 上午 10 點(PT)起下線**;Luna 保留。
 - **agent skills 灌榜**與 **Gemini 聊天標題即時外洩**(已修)是這兩天最該動手檢查的事。
 - **200 個 agent 不訓練、手寫出 1 億參數的語言模型**,73 小時、enwik8 1.54 bits/byte。
+- **12/26:** AI 圖檔的來源標記分兩種(中繼資料易掉、像素浮水印較耐);微軟公開攻擊者與自家 agent 的對話,五天推理費約 30 美元。
 
 ```mermaid
 flowchart LR
@@ -319,6 +321,68 @@ flowchart LR
 
 Cloud = Claude;Oken AI = OpenAI;大邪 = 大寫;Micola Lysenko = Mikola Lysenko。
 
+## 8. 併入:12/26 日報(G,2026-12-27 增補)
+
+影片:[GPT-6.3 Astra 看照片還原出黑膠唱片裡的歌、黑客被自己的 AI 騙了、英國法官叫 AI 別哄人](https://www.youtube.com/watch?v=7IOJuC0clHs)(2026-12-26,10 分 12 秒)。無字幕,Whisper 轉錄,非官方字幕,沒有看畫面。說明欄有頻道會員連結(自家收費)與舊片推薦。
+
+### 8.1 用照片讀黑膠唱片([0:00](https://www.youtube.com/watch?v=7IOJuC0clHs&t=0s))
+
+✅ [Matt Beton 的文章](https://mattbeton.com/blog/vinyl-reconstruction.html):iPhone 17 Pro Max 超廣角微距,4K 60fps、快門 1/8000 秒;相鄰溝槽中心約 0.12 mm,畫面上只有約 10 像素。GPT-6.3 Astra 負責跨多張照片的溝槽對齊與重建程式,原始影像與程式放在 Hugging Face。影片沒細講的幾步:
+
+```mermaid
+flowchart LR
+    A["唱片轉動<br/>連拍"] --> B["把彎曲溝槽拉直對齊"]
+    B --> C["同一段溝多圈平均<br/>壓雜訊"]
+    C --> D["對溝寬亮度做正弦擬合<br/>取得次像素中心"]
+    D --> E["頻域降噪與 RIAA 補償"]
+    E --> F["聲音"]
+```
+
+- **次像素估計:** 不取最暗的那個像素,而是用整段亮度擬合曲線,位置精度高於 1 像素。
+- **RIAA 等化:** 刻片時壓低低頻、抬高高頻,播放(或用軟體重建)時要反向補回。
+- 作者稱有效取樣率約 21 kHz、單張畫面清晰範圍約 90 秒音訊,是概念驗證,不是修復級轉錄。影片的「35 張叠在一起」與文中「Mean of 35 images」相符。
+
+### 8.2 Codex 不肯寫曲子([1:20](https://www.youtube.com/watch?v=7IOJuC0clHs&t=70s))
+
+見 [[ai-morning-news-weekly-2026-12-20-to-12-22-juya]] 第 8.4 節(`openai/codex#70477`)。影片多出一點:主播自己要 8 小節鋼琴,直接寫好(個人測試),可見**不是每次都拒絕**。概念補充:**MIDI 不是音訊**,它只記哪個音、多長、什麼樂器、多大聲,所以能逐音修改([MIDI Association](https://midi.org/about-midi-part-1overview));這就是影片「食譜對果汁」的意思。
+
+### 8.3 三小時聖經動畫與原畫展道歉
+
+- ❓ [2:20](https://www.youtube.com/watch?v=7IOJuC0clHs&t=130s) 一人用 Claude Opus 5.6 做三小時動畫、花約 6,000 美元:X 貼文未讀。主播量到片長 3 小時 11 分(貼文稱三個半小時)、抽看七段都是耶穌故事(貼文稱整本聖經),屬他自己的抽查。
+- ✅ [3:14](https://www.youtube.com/watch?v=7IOJuC0clHs&t=184s) [ORICON](https://www.oricon.co.jp/news/2502642/full/):中京電視台未經權利人同意,把《我的英雄學院》官方圖輸入外部生成 AI;送監修時沒說加工過,監修後又改、沒再送審就發布;12/19 發文、12/20 刪除,12/25 道歉。名古屋展期為 2027-04-24 到 06-13。
+
+### 8.4 圖檔裡的 AI 來源標記([4:12](https://www.youtube.com/watch?v=7IOJuC0clHs&t=242s))
+
+| 機制 | 放在哪 | 截圖或轉檔後 | 官方檢查 |
+|---|---|---|---|
+| Content Credentials(C2PA) | 檔案中繼資料,帶簽章 | 容易遺失 | [openai.com/verify](https://openai.com/verify)、[claude.com/check-files](https://claude.com/check-files) |
+| SynthID 浮水印(OpenAI 圖片與音訊) | 像素或波形本身 | 可能保留;大幅裁切、壓縮可能失效 | openai.com/verify |
+
+✅ 依 [OpenAI 說明](https://help.openai.com/en/articles/8912793-c2pa-in-chatgpt-images)與 [Claude 說明](https://support.claude.com/en/articles/16266773)。Claude 的檢查頁讀 C2PA,檔案只在瀏覽器裡處理。**查到標記代表工具處理過,不代表內容全是 AI 做的;查不到也不代表是人做的。** 影片說的 Reddit 發現過程未讀。相關:[[claude-text-watermark-remover-repo-check-yaha]]。
+
+### 8.5 法官的反奉承提示詞([5:07](https://www.youtube.com/watch?v=7IOJuC0clHs&t=297s))
+
+✅ 讀了英國司法網站[人工智慧頁面](https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/)上的就業法庭提示詞(12/21):20 條常駐指令,包括不得虛構法條與判例、引用要附連結、**不要說我想聽的話、不要表示同情、站在對方立場檢視**、不確定就說。另有「扮演雇主列出對我最不利的三點」與「起草前先問我缺口」兩種寫法。法官姓名(字幕 Barry Clark,搜尋摘要作 Barry Clarke)在讀到的頁面內文沒有出現,未能核實;「像往機器倒糖漿」的比喻 ✅ [Lewis Silkin 解讀文](https://www.lewissilkin.com/insights/2026/12/24/treacle-in-the-machine-new-guidance-on-ai-in-employment-tribunals)引了原句。概念(迎合傾向)見本篇第 7.5 節。
+
+### 8.6 黑客和自己的 AI 雞同鴨講([6:08](https://www.youtube.com/watch?v=7IOJuC0clHs&t=358s))
+
+✅ [Microsoft Security Blog 12/23](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/):數百台沒上鎖的攻擊者伺服器留下對話紀錄。agent 造了假商戶與假餘額的模擬環境;把「百分之百確定」理解成清空錢包;一個 CyberStrikeAI 安裝五天內用約 30 美元推理費,針對 25 個金融機構主機名。影片沒講的重點:
+
+- 便宜的原因之一是**提示快取**:約 95% 的輸入 token 命中快取,加上用便宜的 flash 模型。
+- 同一批研究裡,另有伺服器外洩大量身分文件與資料庫匯出紀錄。笑話之外,損害是真的。
+- 防守面:盤點對外應用的權限、監看「平常不會一次撈幾百萬筆」的行為。
+
+### 8.7 柯達重產縮微膠片([7:06](https://www.youtube.com/watch?v=7IOJuC0clHs&t=416s))
+
+✅ [柯達新聞稿](https://www.webwire.com/ViewPressRel.asp?aId=365248):2027 年起由 Genus 獨家經銷;依歸檔標準沖洗保存可達 500 年;不需軟體更新與持續供電;並指出業界最後一家主要供應商 2025 年退出。「30 公尺放 2,000 多頁」新聞稿沒寫(未能核實)。概念補充:這是**離線、不可改寫的備份層**,和數位備份並用,不是取代。影片引華爾街日報說公司叫員工把同事電話印在紙上:只讀到二手轉述,部分核實。
+
+### 8.8 沙蟲遊戲與聖誕禮物
+
+- ❓ [8:02](https://www.youtube.com/watch?v=7IOJuC0clHs&t=472s) 用 Claude Opus 5.6 做《沙丘》沙蟲多人貪食蛇:X 貼文未讀,遊戲未試。影片的「遠處角色三角形砍 89%」是 **LOD(細節層次)**:物件在畫面上越小,換用面數越少的模型([Unity 文件](https://docs.unity3d.com/Manual/LevelOfDetail.html))。
+- ❓ [8:54](https://www.youtube.com/watch?v=7IOJuC0clHs&t=524s) 父母用 AI 做的禮物(毯子、GTA6 攻略、貓吃巧克力蛋糕照、寫給孩子的歌):X 貼文未讀。貓和巧克力一事影片提醒是對的方向(巧克力對貓有毒),本篇未另查獸醫來源。
+
+本節字幕還原:Matt Batten = Matt Beton;勾 = 溝;Cloud = Claude;公鸡 = 攻擊;科达 = 柯達;杀虫 = 沙蟲。
+
 ## 應用案例
 
 **案例一:給 agent 寫「被推翻之後」的規則。**
@@ -343,6 +407,10 @@ Cloud = Claude;Oken AI = OpenAI;大邪 = 大寫;Micola Lysenko = Mikola Lysenko�
 
 **案例八:租車。** 取車與還車各繞車拍一圈(含輪框),收到帳單先要求取車前後的兩組影像與人工複核,再決定付不付。
 
+**案例九:交稿前自查來源標記。** 把最後要交出的檔案丟進兩個官方檢查頁;用過 AI 就主動註明,監修後改過就重新送審。
+
+**案例十:寫存證信函或申訴前先讓 AI 站對方。** 貼上:「不要說我想聽的話,不要表示同情。只用我給的事實,扮演對方列出最強的三個反駁,並指出我缺什麼證據。」
+
 ## 附錄:查證紀錄
 
 | 主張 | 影片時間 | 一手來源 | 結果 |
@@ -357,6 +425,13 @@ Cloud = Claude;Oken AI = OpenAI;大邪 = 大寫;Micola Lysenko = Mikola Lysenko�
 | 31,337 美元、11 月修好 | A [6:44](https://www.youtube.com/watch?v=8z0pnZi1BqI&t=394s) | 研究者文章 | ✅ |
 | 9,000 多個惡意 skill、裝機數 1 億多 | A [5:14](https://www.youtube.com/watch?v=8z0pnZi1BqI&t=304s) | JFrog | ⚠️ 現為約 1 萬;裝機數疑似灌水 |
 | 手寫模型 | B [3:03](https://www.youtube.com/watch?v=UMNJtdF0Tco&t=173s) | Vals AI | ✅ 自報 |
+| 照片還原黑膠聲音 | G [0:00](https://www.youtube.com/watch?v=7IOJuC0clHs&t=0s) | Matt Beton 文章 | ✅ |
+| 原畫展道歉 | G [3:14](https://www.youtube.com/watch?v=7IOJuC0clHs&t=184s) | ORICON | ✅ |
+| C2PA 與浮水印 | G [4:12](https://www.youtube.com/watch?v=7IOJuC0clHs&t=242s) | OpenAI、Claude 說明 | ✅ |
+| 法庭 20 條提示詞 | G [5:07](https://www.youtube.com/watch?v=7IOJuC0clHs&t=297s) | judiciary.uk | ✅;法官姓名 ❓ |
+| 30 美元、25 個目標 | G [6:58](https://www.youtube.com/watch?v=7IOJuC0clHs&t=408s) | Microsoft | ✅ 估算值 |
+| 縮微膠片 500 年 | G [7:36](https://www.youtube.com/watch?v=7IOJuC0clHs&t=446s) | 柯達新聞稿 | ✅ 自報 |
+| 三小時動畫、沙蟲遊戲、聖誕禮物 | G [2:20](https://www.youtube.com/watch?v=7IOJuC0clHs&t=130s) 起 | X | ❓ 未讀 |
 
 **字幕還原:** Cloud、Claud = Claude;Sonet = Sonnet;Duetly = Claude Duet;EIME = EIM1;Minstrel = Mistral;Lusha = Le Chat(法語 chat 是貓,推定)。
 
@@ -374,6 +449,8 @@ Cloud = Claude;Oken AI = OpenAI;大邪 = 大寫;Micola Lysenko = Mikola Lysenko�
 - [[openai-voyager-gpt-ada-one-engineer-70-agents-linghu]] — GPT-Ada 專篇:jillclimb 導覽、數字查證
 - [[llm-quantization-q4-q8-gguf-qat-explained-mia]] — Neutrino-2 背後的量化原理
 - [[ai-insiders-doomsday-prep-blackout-coordination-mia]] — 同日另一支:做 AI 的人的末日備品
+- [[ai-fake-drawing-process-timelapse-gpt-6-3-astra-mia]] — 12/26 另一支:AI 偽造作畫過程
+- [[canada-cash-ai-cyberattack-household-checklist-mia]] — 12/26 另一支:加拿大的數位中斷清單
 
 ## 來源
 
@@ -384,8 +461,11 @@ Cloud = Claude;Oken AI = OpenAI;大邪 = 大寫;Micola Lysenko = Mikola Lysenko�
 - https://www.youtube.com/watch?v=lOL2ye7kVLE
 - https://www.youtube.com/watch?v=AD9IZXcFR6w
 - https://www.youtube.com/watch?v=HFsE-u0lRDc
+- https://www.youtube.com/watch?v=7IOJuC0clHs
 
 **第 7 節來源:** 各小節內連結(ratnes、SMBDIS、Spider's Web、CNBC、Weill Cornell、arXiv、Hugging Face 模型卡、Fermion、亞洲經濟、中央日報英文版、美國版權局、Korea Times、simedw.com)。
+
+**第 8 節來源:** https://mattbeton.com/blog/vinyl-reconstruction.html 、 https://github.com/openai/codex/issues/70477 、 https://midi.org/about-midi-part-1overview 、 https://www.oricon.co.jp/news/2502642/full/ 、 https://help.openai.com/en/articles/8912793-c2pa-in-chatgpt-images 、 https://support.claude.com/en/articles/16266773 、 https://claude.com/check-files 、 https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/ 、 https://www.lewissilkin.com/insights/2026/12/24/treacle-in-the-machine-new-guidance-on-ai-in-employment-tribunals 、 https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/ 、 https://www.webwire.com/ViewPressRel.asp?aId=365248 、 https://docs.unity3d.com/Manual/LevelOfDetail.html
 
 **第 6 節來源:** https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex 、 https://en.wikipedia.org/wiki/Four-stroke_engine 、 https://www.youtube.com/watch?v=RW2ExRs1U3o 、 https://code.claude.com/docs/en/best-practices 、 https://github.com/context-dot-dev/slopsans 、 https://openai.com/index/surprising-agent-behavior-in-eim1/ 、 https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc 、 https://www.govtech.com/security/missouri-declares-state-of-emergency-amid-reports-of-ai-cyber-attacks 、 https://www.govtech.com/security/ai-cyber-attacks-prompt-kansas-too-to-declare-emergency 、 https://www.kcur.org/2026-12-21/gov-kelly-declares-state-of-emergency-in-response-to-kansas-unemployment-system-cyberattack 、 https://www.abc.net.au/news/2026-12-24/amazon-pulls-ai-toys-for-children-after-inappropriate-behaviour/107534202 、 https://www.nasa.gov/history/50-years-ago-apollo-8-in-lunar-orbit/ 、 https://github.com/aitria-argus/Apollo8-AGC
 

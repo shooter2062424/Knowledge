@@ -146,6 +146,7 @@ python clean_text.py s.txt --stats -o s.out
 - [[flashprove-zk-proof-of-model-identity-api-gateway]] — 同樣驗證 AI 來源與真偽的方法
 - [[llm-api-relay-stations]] — 第三方轉接服務的真偽查核
 - [[anthropic-threat-intelligence-2026-09]] — 蹭流量與濫用情境的威脅情報
+- [[ai-fake-drawing-process-timelapse-gpt-6-3-astra-mia]] — 過程影片也能偽造時,來源標記能證明到哪裡
 
 ## 來源
 
