@@ -225,6 +225,7 @@ sequenceDiagram
 - [[defeating-nondeterminism-batch-invariance]] — 低溫為何仍不可重現
 - [[ai-agent-beginner-course-five-elements-knowledge-base]] — 同主題:AI Agent 入門課:五大核心要素、知識庫(RAG)與 Cherry Stu
 - [[ai-essential-13-concepts-beginner-map]] — 同主題:AI 入門 13 個必懂概念:LLM、Token、神經網路、幻覺、LoRA、Mo
+- [[ai-learning-map-models-context-harness-agent-gary-chen]] — Gary Chen 的 AI 學習地圖:四個要素、產業三層與學習路線
 
 ## 來源
 

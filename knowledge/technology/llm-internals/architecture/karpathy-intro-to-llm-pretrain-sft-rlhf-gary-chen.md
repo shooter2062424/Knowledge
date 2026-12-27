@@ -129,6 +129,7 @@ flowchart LR
 - [[prompt-injection-5-techniques-defenses]] — 提示詞注入的五種技術與防禦
 - [[why-reinforcement-learning-is-hard-caleb]] — 強化學習為什麼難
 - [[llm-explained-3blue1brown]] — LLM 原理的圖解版
+- [[ai-learning-map-models-context-harness-agent-gary-chen]] — 同一作者的全景版:從模型原理到 agent 與學習路線
 
 ## 來源
 
