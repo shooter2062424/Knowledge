@@ -27,6 +27,10 @@ flowchart LR
 
 概念補充:擴散模型是從雜訊開始,一步步去噪成圖([Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239))。中間步驟是「越來越清楚的整張圖」,不是「先草稿、再線稿、再上色」,所以過程長得像人的影片一度有鑑別力。
 
+![畫面:先生成成品,再補一段「怎麼畫的」錄影](assets/ai-fake-drawing-process-timelapse-gpt-6-3-astra-mia/finished-art.jpg)
+
+*畫面:先生成成品,再補一段「怎麼畫的」錄影(0:15)。*
+
 ## 2. 第一版:兩句話、16 分鐘([1:26](https://www.youtube.com/watch?v=Pk7Uq093Qy4&t=76s))
 
 - 提示的意思:先生成一張日系可愛角色;假設它是手畫的,按正確順序做延時影片。
@@ -45,11 +49,19 @@ flowchart LR
 | 翻畫布沒動手改 | 翻過去什麼都沒改又翻回來 | 翻過去之後真的改 |
 | 沒有圖層與遮罩 | 整段畫在同一層 | 交出 30 個命名圖層 |
 
+![畫面:程式裡故意標成 WRONG 再改正的一筆](assets/ai-fake-drawing-process-timelapse-gpt-6-3-astra-mia/wrong-stroke.jpg)
+
+*畫面:程式裡故意標成 WRONG 再改正的一筆(6:22)。*
+
 ## 4. 第二版:造了一個畫畫軟體([5:19](https://www.youtube.com/watch?v=Pk7Uq093Qy4&t=309s))
 
 主播只說「照這幾條重做一版」並要求分層檔,13 分半後拿到:自繪的工具列、調色盤、圖層面板與橡皮擦游標;失誤的作法是**先有畫對的那一筆,再把它挪歪**([6:15](https://www.youtube.com/watch?v=Pk7Uq093Qy4&t=365s))。回報文字自己寫著「安排了一次斜肩方向的擦改」。交付時也寫明這是依 AI 成品重建的模擬過程,但這句話不在畫面上,轉發者不說就沒人知道([7:38](https://www.youtube.com/watch?v=Pk7Uq093Qy4&t=448s))。
 
 **把挑出的破綻餵回去,等於替偽造者寫驗收清單。** 討論鑑別方法時,公開的檢查項目會很快失效。
+
+![畫面:第二版自製的繪圖軟體介面](assets/ai-fake-drawing-process-timelapse-gpt-6-3-astra-mia/painting-app.jpg)
+
+*畫面:第二版自製的繪圖軟體介面(6:53)。*
 
 ## 5. 延伸:「反推作畫過程」是現成的研究題目
 
