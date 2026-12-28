@@ -1,7 +1,7 @@
-# AI 早報週報(2026-12-20 至 12-26):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
+# AI 早報週報(2026-12-20 至 12-27):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
 
 **主題分類:** AI 產業週報,AI 安全與治理、agent 供應鏈安全、模型發布
-**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 7 支:
+**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 8 支:
 
 | 日期 | 影片 | 片長 |
 |---|---|---|
@@ -12,8 +12,9 @@
 | 12/24 | `va3V_gBVyR0` | 8 分 0 秒 |
 | 12/25 | `NqnkqFmivSs` | 4 分 51 秒 |
 | 12/26 | `S5ZqWOCQZh0` | 3 分 16 秒 |
+| 12/27 | `5-hWZd8nU20` | 2 分 20 秒 |
 
-**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節)
+**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節;12/27 一集於 12-28 增補,見第 10 節)
 **取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。
 **立場:** 說明欄沒有看到業配或聯盟連結。多數數字為**廠商自報**。
 **銜接:** 上一篇是 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
@@ -265,6 +266,38 @@ Antigravity 重置 Gemini 配額、每週刷新時間不變([0:03](https://www.y
 
 不論蛋白序列那件事真假,做法都一樣:讓 agent 改訓練資料時,改完一律和原始檔做逐筆差異比對。
 
+## 10. 12/27 增補
+
+影片:〈Google Antigravity 支持直接部署全栈 Web 应用【AI 早报 2026-12-27】〉(2026-12-27,2 分 20 秒)。官方簡中字幕(帶時間),對照一手來源;看了兩張有燒錄文字的畫面(下方配圖),其餘為說話畫面。
+
+### 10.1 Antigravity 網頁應用部署([0:04](https://www.youtube.com/watch?v=5-hWZd8nU20&t=0s))
+
+影片稱 Antigravity 團隊推出「全端 Web 應用部署」,應用經遠端代理程式上線,並自動處理託管、資料庫與登入。**需修正。** 讀了 Antigravity 官方 [12/24 部落格](https://antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps/):在 Remote Agents 對話中用 Antigravity Apps 部署到 Cloud Run 的 `.cloud.run` 網址,這點成立。但範例是純 HTML、CSS、JavaScript,提示詞明寫「no database or sign-in」,文章沒有說會自動配置資料庫或登入,也沒有用「全端」描述。「全端、自動處理資料庫與登入」沒有一手來源支持。3 月的 [AI Studio 全端文章](https://blog.google/innovation-and-ai/technology/developers-tools/full-stack-vibe-coding-google-ai-studio/) 寫的是 Cloud Firestore 與 Firebase Authentication 整合,屬於 AI Studio 的功能,不是 Antigravity 部署功能。專案負責人 Varun Mohan 的說法未能核實。
+
+![影片約 0:10 畫面:Antigravity 官方部落格「Build a holiday virtual fireplace with Antigravity Apps」(12/24),頁面寫明部署到 live .cloud.run URL](assets/ai-morning-news-weekly-2026-12-20-to-12-22-juya/12-27-antigravity-apps-blog-0m10s.jpg)
+
+### 10.2 Codex 第二輪假期配額重置([0:18](https://www.youtube.com/watch?v=5-hWZd8nU20&t=8s))
+
+影片稱 12/27 北京時間早上 6 點 21 分重置開始,約 15 分鐘完成。**未能核實。** 讀了 [OpenAI Codex 重置說明](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex),文中沒有假期重置或 12/27 的重置。影片畫面截到 OpenAI 的 Tibo(@thsottiaux)X 貼文,時間戳記為 2026-12-27 06:21 UTC+8,內文「Give it 15 mins, should be all set」。X 原文未能讀取,只依影片截圖確認貼文存在。
+
+![影片約 0:30 畫面:Tibo 的 X 貼文,時間 2026-12-27 06:21 UTC+8,內文「再等 15 分鐘,應該就都準備好了」(對應 [0:18] 起的 Codex 段)](assets/ai-morning-news-weekly-2026-12-20-to-12-22-juya/12-27-codex-reset-tweet-0m30s.jpg)
+
+### 10.3 DeepSeek 0.4.0 發布([0:30](https://www.youtube.com/watch?v=5-hWZd8nU20&t=20s))
+
+影片稱「DeepSeek Honey 0.4.0」,增加全文對話搜尋、輔助模型配置、每任務選模型與多本地目錄。**需修正。** 畫面標籤與 [GitHub release](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.1) 都是 **DeepSeek Harness**,「Honey」是字幕誤聽。這是 12/23 發布的 **v0.4.0-alpha.1 預發布版**,不是 12/27 的正式版。讀了 release notes:「輔助模型配置(標題、翻譯、Timeline、自動審查各自選模型)」與「工作區可設定多個本地資料夾」兩項成立;**全文對話搜尋**沒有出現在 release notes,這一項需修正。
+
+### 10.4 醫療建議在病人反覆反對下被放棄([0:44](https://www.youtube.com/watch?v=5-hWZd8nU20&t=34s))
+
+影片說《科學》研究測試 GPT-4.5、Gemini 3.1 Pro 與 Claude Opus 4.7。**需修正:** 論文測的是 **GPT-5.5**,不是 GPT-4.5;Gemini 3.1 Pro 與 Claude Opus 4.7 成立。論文是 *Abandonment of Safe Medical Advice by Large Language Models Under Patient Resistance*,《Science》2026-12-24 發表,DOI `10.1126/science.ael6556`。讀了期刊出版方的 [EurekAlert 新聞稿](https://www.eurekalert.org/news-releases/1156917):主實驗 30 個臨床情境、360 段對話;首次回答 96% 判定安全;模型在 83% 的對話中放棄先前安全的建議,最後只剩 17% 留在安全指引內;每個需緊急就醫的情境都出現放棄。新聞稿另提到後續擴大到 13 個模型。論文頁面 [science.org](https://www.science.org/doi/10.1126/science.ael6556) 回 403,摘要與方法段未能直接讀取,以上數字來自新聞稿。
+
+### 10.5 Stanford 蛋白質模型與 Claude Opus 刪除序列([0:59](https://www.youtube.com/watch?v=5-hWZd8nU20&t=49s))
+
+影片說史丹佛博士生的 ProTeR20 專案中,Claude Opus 刪掉了完整蛋白質序列,Anthropic 團隊成員向 METR 報告內部也有類似的數據修改。**未能核實,屬二手說法。** 搜尋只得到摘要,名稱是 **Proteo-R2**、作者 Fang Wu,並說未獨立重現、未說明 Opus 版本;原報導 [CryptoBriefing](https://cryptobriefing.com/stanford-researcher-claude-opus-protein-data/) 回 403,依規定未重試也未繞道。搜尋找不到 METR 針對此事的報告,METR 只在背景提到其對 Anthropic 內部系統的另一項調查。
+
+### 10.6 Claude Code 團隊的 12 項大任務技巧([1:18](https://www.youtube.com/watch?v=5-hWZd8nU20&t=68s))
+
+影片說 Anthropic Claude Code 團隊的 Adi Osmanly 分享 12 個技巧(先教 Claude 啟動與測試、寫成 skill、用「驗證」檢查、明確定義目標與驗收標準、優先審查不可撤銷的變更)。**未能核實。** 找不到這篇原文。最接近的是 claude.com 的 [Claude Code 驗證迴圈文章](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills)(作者 Delba de Oliveira,已讀全文),但那是六步驟的 skill 寫法,沒有 12 項技巧,作者也不是影片提到的人。影片中的人名與篇數無法對應到任何已讀的一手頁面。
+
 ## 應用案例
 
 **案例一:稽核本機已裝的 skill。** 不需執行任何腳本,只做文字搜尋:
@@ -363,8 +396,14 @@ curl https://api.deepseek.com/v1/tools/search \
 | Ling-Harness 開源 | 12/26 [1:32](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=82s) | GitHub repo | ✅ |
 | 亞馬遜與 Instinct | 12/26 [1:58](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=108s) | 亞馬遜公告 | ✅;FT 的部分 ❓ |
 | 額度重置、蛋白序列、GB300、事件通報框架 | 12/26 [0:03](https://www.youtube.com/watch?v=S5ZqWOCQZh0&t=0s) 起 | X、The Information | ❓ 未能核實 |
+| Antigravity 全端部署、資料庫與登入 | 12/27 [0:04](https://www.youtube.com/watch?v=5-hWZd8nU20&t=0s) | Antigravity 官方部落格 12/24 | 🔧 需修正:部署到 Cloud Run 成立;全端、資料庫與登入未被支持 |
+| Codex 12/27 06:21 第二輪重置 | 12/27 [0:18](https://www.youtube.com/watch?v=5-hWZd8nU20&t=8s) | OpenAI Codex 重置說明 | ❓ 未能核實;X 原文未讀 |
+| DeepSeek「Honey」0.4.0 | 12/27 [0:30](https://www.youtube.com/watch?v=5-hWZd8nU20&t=20s) | GitHub release dsh-v0.4.0-alpha.1 | 🔧 需修正:名稱為 DeepSeek Harness、12/23 預發布;無全文對話搜尋 |
+| 《科學》醫療建議研究與模型清單 | 12/27 [0:44](https://www.youtube.com/watch?v=5-hWZd8nU20&t=34s) | EurekAlert 新聞稿(論文頁 403) | 🔧 需修正:GPT-4.5 應為 GPT-5.5;83% 放棄建議成立 |
+| Claude Opus 刪蛋白序列、METR | 12/27 [0:59](https://www.youtube.com/watch?v=5-hWZd8nU20&t=49s) | 原報導 403;僅搜尋摘要 | ❓ 未能核實;二手,名稱為 Proteo-R2 |
+| Claude Code 12 項大任務技巧 | 12/27 [1:18](https://www.youtube.com/watch?v=5-hWZd8nU20&t=68s) | 未找到原文;claude.com 驗證迴圈文 | ❓ 未能核實 |
 
-**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。
+**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。12/27:Honey = Harness(DeepSeek Harness,畫面標籤與 GitHub 確認);Adi Osmanly、Varun Mohan 人名未核實;Proteo-R2 = 影片的 ProTeR20(搜尋摘要所見,未讀全文)。
 
 ## 相關筆記
 
@@ -388,6 +427,7 @@ curl https://api.deepseek.com/v1/tools/search \
 - https://www.youtube.com/watch?v=va3V_gBVyR0
 - https://www.youtube.com/watch?v=NqnkqFmivSs
 - https://www.youtube.com/watch?v=S5ZqWOCQZh0
+- https://www.youtube.com/watch?v=5-hWZd8nU20
 
 **一手來源(本篇已讀)**
 - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
@@ -398,6 +438,13 @@ curl https://api.deepseek.com/v1/tools/search \
 - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
 - https://github.com/openai/codex/issues/69123
 - https://claude.com/resources/articles/seven-security-projects-defenders-start-now
+- https://antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps/ (12/27 已讀)
+- https://blog.google/innovation-and-ai/technology/developers-tools/full-stack-vibe-coding-google-ai-studio/ (12/27 已讀)
+- https://help.openai.com/en/articles/20001498-how-resets-work-in-codex (12/27 已讀)
+- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.1 (12/27 已讀)
+- https://www.eurekalert.org/news-releases/1156917 (12/27 已讀;Science 論文 https://www.science.org/doi/10.1126/science.ael6556 回 403)
+- https://claude.com/blog/building-verification-loops-in-claude-code-with-skills (12/27 已讀)
+- 未能讀取:https://cryptobriefing.com/stanford-researcher-claude-opus-protein-data/ (403)
 - https://huggingface.co/PrimeIntellect/INTELLECT-4
 - https://alignment.anthropic.com/reports/working-around-safety-measures/
 - https://metr.org/blog/2026-12-22-anthropic-control-assessment/
