@@ -145,6 +145,7 @@ flowchart TD
 
 - [[local-ai-every-hardware-size]]:每種硬體尺寸能跑什麼本地 AI
 - [[rtx-spark-gb10-soc]]:NVIDIA RTX Spark(GB10)與 M5 Max 並列的本地推理平台
+- [[architect-replaced-opus-5-6-japan-word-ai-mia-20261227]]:Epoch 的「前沿落後」指標:筆電能跑的開源模型落後前沿幾個月(2026-12-27 Mia 影片)
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]]:Mac 上跑 MiniMax H3 影片生成
 - [[llmfit-local-model-hardware-fit]]:下載前先算機器跑不跑得動
 - [[issue-128]]:oMLX(為 Mac 優化的 LLM 推理伺服器)

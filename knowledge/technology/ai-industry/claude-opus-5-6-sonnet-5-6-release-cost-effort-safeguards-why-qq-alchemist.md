@@ -145,9 +145,11 @@ Astra 另在 Terminal-Bench-Science 與 FrontierPhysics 勝出。Opus 開 high �
 
 - [[santa-one-night-fermi-tsp-claude-assumption-audit-mia]] — 同一位主播讓 Claude 排路線,人查假設
 - [[claude-sonnet-5-5-release-effort-migration]] — 上一代的 effort 與遷移
+- [[architect-replaced-opus-5-6-japan-word-ai-mia-20261227]] — Opus 5.6 的成本案例(建築師測繪 300 歐元 vs 收費 2 萬歐元,未能核實)
 - [[claude-model-vs-effort-diagonal-fable-low-sonnet-max-agent-alchemist]] — 換模型還是換檔位
 - [[anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist]] — 預訓練研究封鎖的脈絡
 - [[gemini-4-neon-harness-swe-sweep-12-8-vs-39-why-qq]] — 同一跑分換 harness 差很多
+- [[four-ai-buzzer-race-first-two-characters-mia-20261227]] — 同題型的搶答測試,用的是較舊的 Opus 5.5 而非 5.6
 
 ## 來源
 

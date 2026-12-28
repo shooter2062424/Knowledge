@@ -93,6 +93,7 @@ flowchart TD
 - [[astra-vs-fable-find-bugs-vs-fix-bugs]] — 找 bug 與修 bug 的能力差異
 - [[ai-morning-news-weekly-2026-11-12-to-11-17-juya]] — 同期 AI 早報(Gemini Decisions 等)
 - [[antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele]] — Neon 在 Antigravity 做完整專案的示範與限制
+- [[four-ai-buzzer-race-first-two-characters-mia-20261227]] — 自製四模型搶答測試,Gemini 4 Neon 全場只按 8 次且全對
 
 ## 七、來源
 

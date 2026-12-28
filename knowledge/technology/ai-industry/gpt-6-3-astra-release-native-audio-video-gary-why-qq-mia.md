@@ -332,6 +332,7 @@ flowchart TD
 - [[mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax]] — 後續:Astra 聽鍵盤聲還原打字(未核實)與聲學側通道研究、Gemini 跟進持久模式、Pro 100 月卡
 - [[gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao]]:持續模式的實際長跑案例:24 小時用 Blender 重建圓明園
 - [[openai-voyager-gpt-ada-one-engineer-70-agents-linghu]] — 後續:GPT-Ada 與 Astra 的對照數字及查證
+- [[four-ai-buzzer-race-first-two-characters-mia-20261227]] — 同一批四模型搶答實測,Astra 的「把握」與按鈴行為
 
 ## 來源
 
