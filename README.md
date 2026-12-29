@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-661_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-662_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -755,6 +755,7 @@ flowchart LR
 ### 🎨 applied-ai(應用)
 | 主題 | 一句話 |
 |---|---|
+| [Codex + Claude Code + Gemini 做一人 3D 遊戲:Tripo MCP、Blender MCP Bridge、外掛清單與角色提示詞 A–D(oceanads_dev)](./knowledge/technology/applied-ai/design/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130.md) | ⚠️ 作者自家遊戲案例;Blender MCP 工具數 98 與外掛「13 vs 11」未能核實;MotionBricks、MengTo、lilToon 授權核實 |
 | [用 Codex 自動搭 Blender 白膜,方塊白膜加三十圖與提示詞控制 AI 影片(雪踏乌云)](./knowledge/technology/applied-ai/design/codex-blender-white-model-cheap-ai-video-shot-control-xuetawuyun-20261009.md) | 白膜只管位置與鏡頭;方塊白膜用藍橘區分人物;成本數字為作者自述未核實;Seedance 2.5 名稱已核實 |
 | [AI 漫畫《傘葬》拿下少年 Jump+ 連載權:連載爭奪榜、AI 申告開關與一手查證(Mia 码上 AI)](./knowledge/technology/applied-ai/design/ai-manga-jump-plus-contest-winner-mia-20261228.md) | AI 漫畫《傘葬》拿下 Jump+ 秋季榜第一的規則與展示設定;獎項是獨立連載,影片有需修正處 |
 | [不會寫遊戲也能做武俠像素遊戲?用 AI 做《霜燈渡》的流程、踩雷點與查證(Agent 煉金術士)](./knowledge/technology/applied-ai/design/no-coding-wuxia-pixel-game-with-ai-alchemist-20261228.md) | 不會寫遊戲也能用 AI 做出武俠像素遊戲的實機示範;Godot、Claude Code、Codex、Lyria 4 官方規格核實 |

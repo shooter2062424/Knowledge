@@ -80,6 +80,7 @@ flowchart TB
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — MiniMax H3 本地影片生成
 - [[code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq]] — 程式生成畫面與影像模型的分工
 - [[conceptual-smooth-rigging-skin-stretch-scan-blender-agent-skill]] — 同樣由 agent 操作 Blender 的綁定檢查技能
+- [[codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130]] — 遊戲向的 3D 資產管線(Tripo 生模、Blender MCP、白膜與綁骨驗收)
 
 ## 來源
 

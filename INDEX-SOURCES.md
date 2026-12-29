@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**904 個 YouTube video id**、**338 個 arXiv 編號**,涵蓋 **599 篇**筆記。
+> 統計:**905 個 YouTube video id**、**339 個 arXiv 編號**,涵蓋 **600 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(904 部,依 video id 排序)
+## YouTube(905 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -94,6 +94,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `3ZVWhFI5bpw` | herdr:讓 Agent 互相指揮的終端 runtime —— 用 Claude Code 做計畫、Codex 審核、便宜模型執行 | [knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md](./knowledge/technology/ai-agents/applications/herdr-terminal-runtime-agent-to-agent.md) |
 | `41LR-NhwHfI` | 為什麼你該開始做產品給 AI 用:UX → AX → AXO 三層框架(從瑞幸開放 MCP 談起) | [knowledge/technology/ai-agents/applications/products-for-ai-ax-axo-luckin-mcp.md](./knowledge/technology/ai-agents/applications/products-for-ai-ax-axo-luckin-mcp.md) |
 | `479-FVtko2c` | 29 個邏輯閘玩通馬里奧:沒有浮點數、沒有矩陣乘法的「AI」是什麼 | [knowledge/technology/llm-internals/architecture/differentiable-logic-gate-networks-mario-29-gates.md](./knowledge/technology/llm-internals/architecture/differentiable-logic-gate-networks-mario-29-gates.md) |
+| `47WjVPZklmU` | 一個人做 3D 遊戲的資產管線:Codex + Claude Code + Gemini 串起建模、場景、動作與 2D 像素(愛文芒果 / oceanads_dev) | [knowledge/technology/applied-ai/design/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130.md](./knowledge/technology/applied-ai/design/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130.md) |
 | `4CZiE0Y0FFQ` | 多 Agent 系統的資料一致性:為什麼數字越傳越亂,以及四層工程解法 | [knowledge/technology/ai-agents/foundations/multi-agent-data-consistency-reliability.md](./knowledge/technology/ai-agents/foundations/multi-agent-data-consistency-reliability.md) |
 | `4FJs4nd2uDA` | 交易的「贏家數學」:四個核心概念,以及一份完整的數學學習路線圖 | [knowledge/investing/strategy/trading-math-expectancy-variance-risk.md](./knowledge/investing/strategy/trading-math-expectancy-variance-risk.md) |
 | `4fpZhuJuIls` | Claude Dynamic Workflows 解析:什麼時候該用、什麼時候別用? | [knowledge/technology/ai-agents/foundations/claude-dynamic-workflows.md](./knowledge/technology/ai-agents/foundations/claude-dynamic-workflows.md) |
@@ -935,7 +936,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(338 篇,依編號排序)
+## arXiv(339 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -1187,6 +1188,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2603.27745` | AI 寫代碼越快,系統越脆?Merz「脆弱代碼庫」與四項研究核實(Why QQ) | [knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md](./knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md) |
 | `2603.28592` | AI 寫代碼越快,系統越脆?Merz「脆弱代碼庫」與四項研究核實(Why QQ) | [knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md](./knowledge/technology/software-engineering/ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq.md) |
 | `2604.09666` | GraphRAG 到 2026 年底:Microsoft 轉向 GraphRAG Zero,獨立基準怎麼說 | [knowledge/technology/ai-agents/memory-retrieval/graphrag-evolution-2026-graphrag-zero-independent-benchmarks.md](./knowledge/technology/ai-agents/memory-retrieval/graphrag-evolution-2026-graphrag-zero-independent-benchmarks.md) |
+| `2604.24833` | 一個人做 3D 遊戲的資產管線:Codex + Claude Code + Gemini 串起建模、場景、動作與 2D 像素(愛文芒果 / oceanads_dev) | [knowledge/technology/applied-ai/design/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130.md](./knowledge/technology/applied-ai/design/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130.md) |
 | `2604.25850` | Agentic Harness Engineering:讓 harness 自己演化自己,而瓶頸不是能力是「可觀測性」 | [knowledge/technology/ai-agents/foundations/agentic-harness-engineering-observability-evolution.md](./knowledge/technology/ai-agents/foundations/agentic-harness-engineering-observability-evolution.md) |
 | `2605.03546` | Agensh 1.5:16 個 Agent 並行為什麼可能比 1 個更快更省錢——自組織生命週期與跨認領建議 | [knowledge/technology/ai-agents/foundations/agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq.md](./knowledge/technology/ai-agents/foundations/agensh-1-5-self-organized-lifecycle-peer-suggestions-why-qq.md) |
 | `2605.05242` | Grep、Vector、Hybrid:Agent 檢索半年後的證據總整理(2026-05 至 2026-12) | [knowledge/technology/ai-agents/memory-retrieval/agentic-retrieval-grep-vector-hybrid-2026-deep-report.md](./knowledge/technology/ai-agents/memory-retrieval/agentic-retrieval-grep-vector-hybrid-2026-deep-report.md) |

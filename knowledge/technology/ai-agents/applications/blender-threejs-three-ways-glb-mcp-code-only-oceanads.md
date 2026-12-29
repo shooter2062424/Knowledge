@@ -277,6 +277,7 @@ Seedance、Veo 這類 AI 生影片**不在表內**:它們產出的是一張張�
 - [[ai-orchestrators-32-tools-seven-dimensions]]:Claude Code 與周邊工具的選型
 - [[claude-code-mods-explained]]:Claude Code 擴充機制
 - [[code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq]] — 為什麼用程式畫圖:SVG、Blender 腳本與圖像模型的分工(Why QQ × Simon Willison)
+- [[codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130]]:同頻道另一支影片(11-30),Codex + Claude Code + Gemini 的遊戲 3D/2D 資產管線(含 Tripo MCP、Blender MCP Bridge 與 MotionBricks)
 - [[gpt-6-3-astra-yuanmingyuan-blender-24h-critic-subagents-khazix-sanshao]]:純寫程式建模的大型案例,靠子 agent 當評審提升寫實度
 
 ## 來源
