@@ -1,7 +1,7 @@
-# AI 早報週報(2026-12-20 至 12-27):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
+# AI 早報週報(2026-12-20 至 12-28):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
 
 **主題分類:** AI 產業週報,AI 安全與治理、agent 供應鏈安全、模型發布
-**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 8 支:
+**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 9 支:
 
 | 日期 | 影片 | 片長 |
 |---|---|---|
@@ -13,8 +13,9 @@
 | 12/25 | `NqnkqFmivSs` | 4 分 51 秒 |
 | 12/26 | `S5ZqWOCQZh0` | 3 分 16 秒 |
 | 12/27 | `5-hWZd8nU20` | 2 分 20 秒 |
+| 12/28 | `bb6yhbvhW_Q` | 3 分 0 秒 |
 
-**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節;12/27 一集於 12-28 增補,見第 10 節)
+**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節;12/27 一集於 12-28 增補,見第 10 節;12/28 一集於 12-29 增補,見第 11 節)
 **取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。
 **立場:** 說明欄沒有看到業配或聯盟連結。多數數字為**廠商自報**。
 **銜接:** 上一篇是 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
@@ -298,6 +299,55 @@ Antigravity 重置 Gemini 配額、每週刷新時間不變([0:03](https://www.y
 
 影片說 Anthropic Claude Code 團隊的 Adi Osmanly 分享 12 個技巧(先教 Claude 啟動與測試、寫成 skill、用「驗證」檢查、明確定義目標與驗收標準、優先審查不可撤銷的變更)。**未能核實。** 找不到這篇原文。最接近的是 claude.com 的 [Claude Code 驗證迴圈文章](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills)(作者 Delba de Oliveira,已讀全文),但那是六步驟的 skill 寫法,沒有 12 項技巧,作者也不是影片提到的人。影片中的人名與篇數無法對應到任何已讀的一手頁面。
 
+## 11. 12/28 增補
+
+影片:〈OpenAI Codex 發放新一輪節日額度重置【AI 早報 2026-12-28】〉(2026-12-28,3 分 0 秒)。以 CPU 版 Whisper 轉錄的帶時間稿(非官方字幕),對照一手來源。影片畫面無法下載(工具回 403,未重試),本段**無配圖**。
+
+### 11.1 Codex 節日額度第三次重置([0:03](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=0s))
+
+影片說 OpenAI 的 Tibo 表示,在前兩次重置之後,於太平洋時間 12/27 下午 4 點(北京時間 12/28 早上 8 點)啟動新一輪 Codex 節日額度重置。**未能核實。** 時間換算本身正確(PT 12/27 16:00 = UTC 12/28 00:00 = 北京 12/28 08:00)。
+
+- 讀了 [OpenAI 重置說明](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex) 全文:文中沒有假期重置,也沒有 12/27 或 12/28 的重置,只提到 11/24 的 ChatGPT Business 一次性 banked reset。文中寫「Free banked and automatic resets are discretionary promotional benefits, with no guaranteed availability or schedule」,並要求以原公告為準。**這份說明不能證實或否定本次重置。**
+- 搜尋摘要(二手報導,未讀全文)顯示 Tibo 稍早宣布過 12/25 太平洋時間 13:00 前、12/26 16:00 前的兩次重置;與影片「前兩次」相符,但 12/27 那一次未見於已讀內容。
+- X 原文未讀取,也沒有官方公告頁可核對。
+- 前一集 §10.2 寫的是 12/27 北京時間 06:21 的 Tibo 貼文(依前集影片畫面),與本集的「北京 12/28 08:00」不一致。兩者都未核實,**不要互相引用**。
+
+### 11.2 OpenAI Math 的 BSD 證明主張([0:15](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=5s))
+
+影片說 OpenAI 更新了 OpenAI Math 倉庫,聲稱證明了數域上阿貝爾簇的「完整 BSD 猜想」(字幕寫「BSD 制猜想」,推定為 BSD 秩猜想)。**未能核實。**
+
+- 讀了 [openai/math README](https://github.com/openai/math) 全文:列出 10 個結果家族,**沒有提到 BSD、橢圓曲線的秩或阿貝爾簇**;作者註明「並非所有結果都有 Lean 形式化」、「部分未形式化的結果可能有問題」。
+- [CONTENTS.md](https://github.com/openai/math/blob/main/CONTENTS.md) 只載到頁面外殼,正文未載入,無法查完整清單。
+- 二手報導(搜尋摘要)稱 12/19 加入的手稿範圍是「有理數上橢圓曲線的秩等式」,L 函數首項係數未定,並非完整解決;另一伴隨手稿涉及數域上阿貝爾簇的 Tate–Shafarevich 群有限性。這與影片的「完整猜想」不一致,但無法依一手來源確認,需讀完整 CONTENTS.md 或手稿後再定。
+
+### 11.3 蔡泽凡的 KV cache 主張與江汉文的反駁([0:28](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=18s))
+
+影片說威斯康辛大學麥迪遜分校博士生蔡泽凡宣稱「徹底解決 KV cache 問題」、記憶體降到十分之一;Adobe Research 研究科學家江汉文反駁,認為帖中指的是他參與的專案,承認記憶體縮減成果,但指出優化都有工程權衡,且合作者事先未被告知,不認可「誇大表述」。**未能核實。** 搜尋找不到這兩人與此主張的任何紀錄(結果只有一般 KV cache 壓縮論文),也沒有讀到貼文原文。
+
+### 11.4 Google DeepMind 的 Gemini 密碼分析護欄([0:53](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=43s))
+
+影片說 Gemini 的 Carbon 與 Neon 兩款模型逐步推出密碼分析護欄,限制利用模型破解廣泛使用的加密方案;DeepMind 表示仍支持防禦性安全工作。**未能核實。** 搜尋只找到 Gemini 4 Carbon 網路安全護欄與受限開放的二手報導,沒有密碼分析護欄的紀錄;未讀到 Google 官方部落格的相關段落,「Neon」也未找到對應型號。
+
+### 11.5 50 多家支付機構遭 AI 工具入侵([1:13](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=63s))
+
+影片說 50 多家第三方支付機構的銀企直連端口與結算帳戶遭黑客借助 AI 工具入侵,部分企業帳戶被盜數百萬元;攻擊者進入企業系統後下發付款指令。**未能核實。** 二手報導(財新的摘要,經 cryptobriefing 轉載)內容與影片一致,但未讀到財新原文,也沒有官方證實。另有 Group-IB 12/10 報告提到 54 家金融機構的 AI agent 攻擊,那是另一項研究,不能用來佐證這起事件。
+
+### 11.6 Tim Sweeney 轉發 Neon 2 跑分與 Musk 回應([1:30](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=80s))
+
+影片說 Epic Games 創辦人 Tim Sweeney 轉發網傳的 Gemini 4 Neon 2 跑分圖,Musk 回覆稱 Grok 4.8 在多項測試中領先 Neon,並貼出內部 Artificial Analysis 測試圖(1.8T 候選模型 56.8 分排第 6)。**未能核實。** 搜尋找不到 Sweeney 轉發與 Neon 2 跑分的紀錄;Musk 談 Grok 4.8 的報導只有二手來源,且說法互相矛盾。影片的人名與型號多為字幕誤聽(Grok 被寫成 Grog 與 Glock 等),正確名稱未確認。
+
+### 11.7 Google AI Studio 用自選 coding agent 免費部署([2:02](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=112s))
+
+影片說 AI Studio 團隊表示,使用者將能用自選的 coding agent 免費部署應用,目前是早期測試、尚未正式上線。**需修正。** 讀了 [AI Studio Build mode 官方文件](https://aistudio.google.com/docs/aistudio-build-mode)(ai.google.dev 301 轉址後的頁面)全文:文件寫的是部署到 Cloud Run,由 AI Studio 內建的 Antigravity agent 協助建置與編輯;寫明「Pricing for Google Cloud Run may apply based on usage」(Cloud Run 可能依用量計費)。文件中**沒有「使用者自選 coding agent 部署」,也沒有「早期測試」**的說明。「免費」與文件的計費說明不符。
+
+### 11.8 Claude 桌面版的「Umber Finch」裝置檢查([2:12](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=122s))
+
+影片說有用戶發現 Claude 桌面版(字幕寫「Claw Desktop」,推定為 Claude Desktop)內建名為 Umber Finch 的裝置檢查模組,在 Windows 離線測試中執行了 153 次系統查詢;Claude Code 團隊回應此測試針對部分帳號、已經關閉,目的是識別帳號農場與違規轉售存取權的人,並稱沒有讀取聊天內容。**未能核實。** 搜尋找不到「Umber Finch」或 153 次查詢的紀錄。Claude 官方文件只描述 Cowork 的 Windows 就緒檢查(虛擬機平台、VM 服務權限等),沒有提到這個模組。
+
+### 11.9 Artificial Analysis「付費上榜」說法([2:35](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=145s))
+
+影片說有用戶稱 Artificial Analysis 上榜每月收 2.5 萬美元、最低承諾 7.5 萬美元,平台還協助客戶優化基準表現;AA 員工回應稱上榜一直免費,企業可付費購買用於約定服務標準的 SLA。**需修正。** 讀了 [Artificial Analysis 官方定價頁](https://artificialanalysis.ai/pricing) 全文:頁面寫明「Providers cannot pay for results, methodology changes, or listing on the website」(供應商不能付費換取結果、方法論變更或網站上榜),頁面**沒有**上榜費或 7.5 萬最低承諾。企業版為客製報價,附加項目是客製化模型與硬體基準測試及策略諮詢。頁面未提 SLA,「企業可付費買 SLA」**未能核實**。
+
 ## 應用案例
 
 **案例一:稽核本機已裝的 skill。** 不需執行任何腳本,只做文字搜尋:
@@ -402,8 +452,17 @@ curl https://api.deepseek.com/v1/tools/search \
 | 《科學》醫療建議研究與模型清單 | 12/27 [0:44](https://www.youtube.com/watch?v=5-hWZd8nU20&t=34s) | EurekAlert 新聞稿(論文頁 403) | 🔧 需修正:GPT-4.5 應為 GPT-5.5;83% 放棄建議成立 |
 | Claude Opus 刪蛋白序列、METR | 12/27 [0:59](https://www.youtube.com/watch?v=5-hWZd8nU20&t=49s) | 原報導 403;僅搜尋摘要 | ❓ 未能核實;二手,名稱為 Proteo-R2 |
 | Claude Code 12 項大任務技巧 | 12/27 [1:18](https://www.youtube.com/watch?v=5-hWZd8nU20&t=68s) | 未找到原文;claude.com 驗證迴圈文 | ❓ 未能核實 |
+| Codex 第三次節日重置(PT 12/27 16:00 = 北京 12/28 08:00) | 12/28 [0:03](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=0s) | OpenAI 重置說明(全文);X 原文未讀 | ❓ 未能核實;說明頁未提假期重置,與前集 12/27 06:21 時間不一致 |
+| OpenAI Math 完整 BSD 猜想 | 12/28 [0:15](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=5s) | openai/math README(全文)、CONTENTS.md(僅外殼) | ❓ 未能核實;README 未提 BSD;二手稱範圍為有理數上橢圓曲線的秩 |
+| 蔡泽凡 KV cache 十分之一、江汉文反駁 | 12/28 [0:28](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=18s) | 無 | ❓ 未能核實 |
+| Gemini Carbon / Neon 密碼分析護欄 | 12/28 [0:53](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=43s) | 無一手;Carbon 網路安全護欄僅二手 | ❓ 未能核實 |
+| 50 多家支付機構遭 AI 工具入侵 | 12/28 [1:13](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=63s) | 財新(二手摘要,原文未讀) | ❓ 未能核實 |
+| Sweeney 轉發 Neon 2 跑分、Musk 回應 | 12/28 [1:30](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=80s) | 無 | ❓ 未能核實;Musk 談 Grok 4.8 僅二手 |
+| AI Studio 自選 coding agent 免費部署 | 12/28 [2:02](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=112s) | AI Studio Build mode 官方文件(全文) | 🔧 需修正:文件寫 Cloud Run 可能計費;無自選 agent 部署或早期測試說明 |
+| Claude 桌面版 Umber Finch 裝置檢查 | 12/28 [2:12](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=122s) | 無;Claude 官方文件未提 | ❓ 未能核實 |
+| Artificial Analysis 付費上榜 2.5 萬 / 7.5 萬 | 12/28 [2:35](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=145s) | AA 官方定價頁(全文) | 🔧 需修正:頁面禁止付費上榜且無此收費;SLA 未能核實 |
 
-**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。12/27:Honey = Harness(DeepSeek Harness,畫面標籤與 GitHub 確認);Adi Osmanly、Varun Mohan 人名未核實;Proteo-R2 = 影片的 ProTeR20(搜尋摘要所見,未讀全文)。
+**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。12/27:Honey = Harness(DeepSeek Harness,畫面標籤與 GitHub 確認);Adi Osmanly、Varun Mohan 人名未核實;Proteo-R2 = 影片的 ProTeR20(搜尋摘要所見,未讀全文)。12/28:Tibo = Thibault Sottiaux(搜尋確認);Claw Desktop = Claude Desktop(推定);Grog / Glock = Grok;SpaceXSI = SpaceXAI(推定);BabyGlock = Baby Grok(推定);KVCash = KV cache(推定);BSD 制猜想 = BSD 秩猜想;阿贝尔簇 = 阿貝爾簇;直联端口 = 直連端口;话款指令 = 付款指令;Umber Finch 寫法未能確認。
 
 ## 相關筆記
 
@@ -428,6 +487,7 @@ curl https://api.deepseek.com/v1/tools/search \
 - https://www.youtube.com/watch?v=NqnkqFmivSs
 - https://www.youtube.com/watch?v=S5ZqWOCQZh0
 - https://www.youtube.com/watch?v=5-hWZd8nU20
+- https://www.youtube.com/watch?v=bb6yhbvhW_Q
 
 **一手來源(本篇已讀)**
 - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
@@ -455,6 +515,10 @@ curl https://api.deepseek.com/v1/tools/search \
 - https://www.kimi.ai/blog/kimi-k3-2-flash
 - https://claude.com/changelog/saved-logins-for-browser-tasks
 - https://huggingface.co/Zyphra/ZONOS3-Small
+- https://github.com/openai/math (12/28 已讀)
+- https://github.com/openai/math/blob/main/CONTENTS.md (12/28 僅載到外殼)
+- https://artificialanalysis.ai/pricing (12/28 已讀)
+- https://aistudio.google.com/docs/aistudio-build-mode (12/28 已讀)
 - https://earendil.com/posts/announcing-roam-and-seed/
 - https://github.com/anthropics/crypto-notes
 - https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting
