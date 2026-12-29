@@ -439,6 +439,7 @@ flowchart LR
 
 - [[claude-code-team-how-they-work]] — §11 整理 Boris Cherny 的 12 個用法(依他台影片轉述,功能面已對官方文件)
 - [[ai-morning-news-weekly-2026-12-14-to-12-18-mia]] — 上一週的 Mia 日報
+- [[ai-manga-jump-plus-contest-winner-mia-20261228]] — 《傘葬》AI 漫畫拿下連載爭奪榜首的完整規則查證(Jump Rookie 申告開關、季度制)
 - [[ai-morning-news-weekly-2026-12-20-to-12-22-juya]] — 同期 Juya 早報
 - [[claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist]] — Claude 5.6 全貌
 - [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]] — Skydive 架構與額度
