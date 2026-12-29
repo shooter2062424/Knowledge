@@ -280,6 +280,8 @@ flowchart LR
 
 - [[kimi-k3-1-pro-open-weight-coding-acceptance]]:另一個用 Unity / Unreal / Godot 展示遊戲能力的模型,同樣強調「能重新 clone、重新跑通才算可交付」。
 - [[opus-5-5-prompting-guide-13-points]]:Opus 5.5 的提示詞寫法。
+- [[handmade-engine-4k60-game-and-local-qwen-port-why-qq-20261228]]:「零第三方引擎」其實是作者自寫 D3D12 渲染器;4K60 與本地 Qwen 移植的查證結果。
+- [[no-coding-wuxia-pixel-game-with-ai-alchemist-20261228]]:不寫遊戲引擎程式,用 AI 做像素遊戲的流程與驗收(Agent 煉金術士)
 - [[harness-loop-graph-troubleshooting-map]]:「兩次失敗就回滾、把任務切小」在 agent 排障上的通用版本。
 
 ---

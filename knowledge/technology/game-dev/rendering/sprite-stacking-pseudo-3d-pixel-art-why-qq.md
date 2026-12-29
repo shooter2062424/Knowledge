@@ -74,6 +74,7 @@ translate(pos)
 - [[code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq]] — 圖像模型直接出圖與用程式畫圖的差別
 - [[ai-frame-interpolation-anime-60fps-rife-timing-mia]] — 2D 美術流程裡 AI 能做與不能做的部分
 - [[gta-v-frame-rendering-graphics-study-deferred-gbuffer-devidxu]] — GTA V 延遲渲染流程拆解
+- [[no-coding-wuxia-pixel-game-with-ai-alchemist-20261228]] — 用 AI 做武俠像素遊戲:2D 角色與 3D 場景的取捨、截圖並排驗收
 
 ## 來源
 
