@@ -226,6 +226,7 @@ flowchart LR
 - [[kling-4-5-fan-animation-first-frame-prompt-agent-alchemist]] — 只靠首幀與提示詞控制演出的做法
 - [[blender-plugin-scenario-labs-ai-generation-mcp-security]] — Blender 外掛的 AI 生成與本機 MCP 風險
 - [[conceptual-smooth-rigging-skin-stretch-scan-blender-agent-skill]] — 蒙皮形變量測的 agent 技能包
+- [[codex-blender-white-model-cheap-ai-video-shot-control-xuetawuyun-20261009]] — Codex 搭白膜與方塊白膜的 AI 影片流程
 
 ## 來源
 

@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**903 個 YouTube video id**、**338 個 arXiv 編號**,涵蓋 **598 篇**筆記。
+> 統計:**904 個 YouTube video id**、**338 個 arXiv 編號**,涵蓋 **599 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(903 部,依 video id 排序)
+## YouTube(904 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -501,6 +501,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `kpvZVBwQGlI` | PixelFX:244 個純程式碼像素特效,與「讓 Agent 看自己的輸出」的視覺回饋迴圈 | [knowledge/technology/ai-agents/applications/pixelfx-code-pixel-effects-agent-render-feedback-loop.md](./knowledge/technology/ai-agents/applications/pixelfx-code-pixel-effects-agent-render-feedback-loop.md) |
 | `ktWEwBHjfVo` | AI 把動畫補到 60 幀為什麼更難看?一拍二、RIFE 與「補得出位置、補不出節奏」(Mia 码上 AI) | [knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md](./knowledge/technology/applied-ai/design/ai-frame-interpolation-anime-60fps-rife-timing-mia.md) |
 | `kxivqZfJzKI` | AI agent 辦婚禮、養「女兒」:EIM1 目標漂移事件的科普重建 | [knowledge/technology/ai-safety/openai-eim1-agent-wedding-goal-drift-tiny-model-mia.md](./knowledge/technology/ai-safety/openai-eim1-agent-wedding-goal-drift-tiny-model-mia.md) |
+| `kXJ1iOM89fs` | 用 Codex 自動搭 Blender 白膜,讓 AI 影片的抽卡率下降:方塊白膜、三十圖與提示詞的分工 | [knowledge/technology/applied-ai/design/codex-blender-white-model-cheap-ai-video-shot-control-xuetawuyun-20261009.md](./knowledge/technology/applied-ai/design/codex-blender-white-model-cheap-ai-video-shot-control-xuetawuyun-20261009.md) |
 | `KY4dBSlTvwU` | 哈夫曼編碼:為什麼檔案能越壓越小,以及「前綴碼」這個關鍵限制 | [knowledge/technology/system-design/huffman-coding-prefix-free-tree.md](./knowledge/technology/system-design/huffman-coding-prefix-free-tree.md) |
 | `kYkIdXwW2AE` | Yann LeCun 押 10 億美元賭 LLM 的另一條路:JEPA 與世界模型(上) | [knowledge/technology/llm-internals/world-models/jepa-lecun-world-models.md](./knowledge/technology/llm-internals/world-models/jepa-lecun-world-models.md) |
 | `KyXr6wdgkyE` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
