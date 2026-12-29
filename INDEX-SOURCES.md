@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**905 個 YouTube video id**、**339 個 arXiv 編號**,涵蓋 **600 篇**筆記。
+> 統計:**906 個 YouTube video id**、**339 個 arXiv 編號**,涵蓋 **601 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(905 部,依 video id 排序)
+## YouTube(906 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -387,6 +387,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `gPmPOP6kNvM` | LoRA 是什麼:微調為什麼吃顯存,以及「兩個小矩陣」怎麼把 26GB 壓到 8GB(程序员老王) | [knowledge/technology/machine-learning/lora-fine-tuning-explained.md](./knowledge/technology/machine-learning/lora-fine-tuning-explained.md) |
 | `gQmPD4I62rU` | GPT-6 Astra:智能指數原地踏步,但 token 效率與 computer use 換代 —— 以及「分數到底在測模型還是測外殼」 | [knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md](./knowledge/technology/ai-industry/gpt-6-astra-token-efficiency-and-harness.md) |
 | `GrNbuWWJYiI` | 19 分鐘搞懂四個 AI Agent 熱詞:Harness、Loop、LLM Ops、Eval(一張圖串起記憶/RAG/Tracing) | [knowledge/technology/ai-agents/foundations/agent-harness-loop-llmops-eval-explained.md](./knowledge/technology/ai-agents/foundations/agent-harness-loop-llmops-eval-explained.md) |
+| `GT-D4n2jaVA` | TapNow 的 Cinemap:用對話搭片場、白模預演到 AI 成片的完整流程(太阳鸽鸽) | [knowledge/technology/applied-ai/design/tapnow-cinemap-ai-film-set-whitebox-to-video-taiyang-gege-20261121.md](./knowledge/technology/applied-ai/design/tapnow-cinemap-ai-film-set-whitebox-to-video-taiyang-gege-20261121.md) |
 | `GU9dkt2r1AA` | AI 把碎紙拼回來:碎紙機的安全假設變了 | [knowledge/technology/ai-safety/ai-reassembles-shredded-documents-shredder-privacy-mia.md](./knowledge/technology/ai-safety/ai-reassembles-shredded-documents-shredder-privacy-mia.md) |
 | `gv9IGo9qqZM` | 第 133 期:給 Agent 開家公司(Paperclip)、讓 Agent 剪影片(video-use)、騰訊開源 Octop、免費股票看板與 25MB 資料庫客戶端 | [knowledge/technology/github-weekly/issue-133.md](./knowledge/technology/github-weekly/issue-133.md) |
 | `GvlftOu2uNA` | 模型名裡的 Q4、Q8 是什麼?量化(PTQ / QAT / GGUF / 三值)完整地圖 | [knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md](./knowledge/technology/llm-internals/inference/llm-quantization-q4-q8-gguf-qat-explained-mia.md) |
