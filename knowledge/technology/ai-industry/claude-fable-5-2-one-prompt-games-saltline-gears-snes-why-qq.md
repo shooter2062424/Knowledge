@@ -175,6 +175,7 @@ flowchart TD
 ## 相關筆記
 
 - [[ai-subscription-api-equivalent-value-semianalysis]] — 訂閱與 API 的成本換算,補足帳單背景
+- [[handmade-engine-4k60-game-and-local-qwen-port-why-qq-20261228]] — 同類「AI 一次做出遊戲」的宣稱,本篇查證了 4K60、零引擎與本地移植的說法
 - [[long-running-agents-goal-evaluation]] — 長時間 Agent 的成本與評估
 - [[claude-haiku-5-5-cheap-model-computer-use]] — 同一系列模型的價格結構
 - [[prompting-claude-fable-5-2-official-guide-checklist-why-qq]] — 同主題:Fable 5.2 該怎麼下提示:Anthropic 官方提示指南的十項調整與影

@@ -236,6 +236,7 @@ flowchart LR
 ## 相關筆記
 
 - [[mistral-5-nano-flash-nemotron-coalition-license-caleb]] — Nemotron 聯盟的第一批 Mistral 模型
+- [[handmade-engine-4k60-game-and-local-qwen-port-why-qq-20261228]] — 影片宣稱「家用 RTX 5080 跑 Qwen 4」的查證:Qwen4-35B-A3B 存在且 Apache-2.0,但實測細節未能核實
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — 同主題:在 Mac mini 上免費跑 MiniMax H3 影片生成:vpipe 實測
 - [[issue-105]] — 同主題:GitHub Weekly 第 105 期:Rust 版 OpenClaw、本地
 
