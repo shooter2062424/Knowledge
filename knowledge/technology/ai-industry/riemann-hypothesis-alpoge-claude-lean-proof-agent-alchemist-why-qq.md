@@ -218,12 +218,14 @@ flowchart LR
 - [[issue-143]]:GitHub 週報第 143 期介紹 Rattle repo 的三個部分
 - [[p-vs-np-turing-machine-reduction-np-complete-caleb]] — 同系列:另一個千禧年難題 P vs NP
 - [[claude-fable-5-2-1000-agents-os-fermat-harness-why-qq]] — Claude 用 Lean 當驗收器做費馬大定理形式化
+- [[ai-era-sleep-first-start-later-agent-alchemist-20261229]] — Anthropic 費馬定理 Lean 形式化(11 天)在影片中作為「先準備的工作不會白費」的例子
 - [[openai-navier-stokes-agent-swarm-and-attribution]] — 九月 Navier–Stokes 風波與 Alpöge、Buckmaster 的貢獻歸屬爭議
 - [[agent-verification-before-scale-lauren-tan-reaction]] — 先有確定性驗證再擴大 agent 規模
 - [[karpathy-ai-capability-funnel-perception-gap]] — AI 能力與外界認知落差的另一個視角
 - [[matt-pocock-skills-teardown]] — 影片提到的 Data Clumps 指引詞出處
 - [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 另一個 AI 數學成果:整數乘法低於 n log n 與「人類讀不懂、問 Claude」的 Harvey 案例
 - [[mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax]] — 後續:Alpöge 12/7 宣布 abc 與 ERH、OpenAI 12/12 的 Dedekind ERH 證明與 Sutherland 用 Claude Code 檢查
+- [[ai-morning-news-daily-2026-12-29-mia]] — 12/29 日報:匿名 GitHub repo `constantterm/gln` 宣稱黎曼猜想證明;README 只寫「可見於 Challenge.lean」,與本篇的 Alpöge 證明是不同事件
 ## 來源
 
 - 影片:[AI Has Cracked the Riemann Hypothesis: Where Should You Focus(Gary Chen,2026-12)](https://www.youtube.com/watch?v=lAeB3KZljss)(字幕,時間連結見第八節)
