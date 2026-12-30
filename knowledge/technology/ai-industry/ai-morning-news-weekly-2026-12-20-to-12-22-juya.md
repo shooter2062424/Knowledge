@@ -1,7 +1,7 @@
-# AI 早報週報(2026-12-20 至 12-28):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
+# AI 早報週報(2026-12-20 至 12-29):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
 
 **主題分類:** AI 產業週報,AI 安全與治理、agent 供應鏈安全、模型發布
-**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 9 支:
+**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 10 支:
 
 | 日期 | 影片 | 片長 |
 |---|---|---|
@@ -14,9 +14,10 @@
 | 12/26 | `S5ZqWOCQZh0` | 3 分 16 秒 |
 | 12/27 | `5-hWZd8nU20` | 2 分 20 秒 |
 | 12/28 | `bb6yhbvhW_Q` | 3 分 0 秒 |
+| 12/29 | `GoT2SUmLXkc` | 2 分 57 秒 |
 
-**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節;12/27 一集於 12-28 增補,見第 10 節;12/28 一集於 12-29 增補,見第 11 節)
-**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。
+**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節;12/27 一集於 12-28 增補,見第 10 節;12/28 一集於 12-29 增補,見第 11 節;12/29 一集於 12-30 增補,見第 12 節)
+**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。12/29 一集以 CPU 版 Whisper 轉錄的帶時間稿(非官方字幕),對照一手來源;畫面只有一張與語音重複的摘要投影片,未嵌圖。
 **立場:** 說明欄沒有看到業配或聯盟連結。多數數字為**廠商自報**。
 **銜接:** 上一篇是 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
 
@@ -348,6 +349,40 @@ Antigravity 重置 Gemini 配額、每週刷新時間不變([0:03](https://www.y
 
 影片說有用戶稱 Artificial Analysis 上榜每月收 2.5 萬美元、最低承諾 7.5 萬美元,平台還協助客戶優化基準表現;AA 員工回應稱上榜一直免費,企業可付費購買用於約定服務標準的 SLA。**需修正。** 讀了 [Artificial Analysis 官方定價頁](https://artificialanalysis.ai/pricing) 全文:頁面寫明「Providers cannot pay for results, methodology changes, or listing on the website」(供應商不能付費換取結果、方法論變更或網站上榜),頁面**沒有**上榜費或 7.5 萬最低承諾。企業版為客製報價,附加項目是客製化模型與硬體基準測試及策略諮詢。頁面未提 SLA,「企業可付費買 SLA」**未能核實**。
 
+## 12. 12/29 增補
+
+影片:〈OpenAI Codex 啟動第四輪節日額度重置【AI 早報 2026-12-29】〉(2026-12-29,2 分 57 秒)。以 CPU 版 Whisper 轉錄的帶時間稿(非官方字幕),對照一手來源。畫面只有一張摘要投影片(文字與語音相同),本段**無配圖**。
+
+### 12.1 Codex 第四輪節日額度重置([0:03](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=0s))
+
+影片說 Codex 第四輪節日額度重置已於北京時間 12/29 早上 8 點前完成;Tibo 被問為何不提前通知時,表示第二天還會再重置一次。**未能核實。**
+
+- 讀了 [OpenAI 重置說明](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex)。工具取得的是摘要式內容,不是逐字原文。文中沒有假期重置,也沒有 12/29 的重置;寫明免費的 banked 與自動重置是「discretionary promotional benefits, with no guaranteed availability or schedule」(自由裁量的促銷福利,不保證可用或有時程),且不提供人工或補償性重置。這份說明**不能證實或否定**本次重置,也不能證實「次日再重置」。
+- 搜尋找不到 12/29 那一輪的報導或官方公告。12/25、12/26 的重置有二手報導,例如 [CryptoBriefing](https://cryptobriefing.com/openai-global-reset-chatgpt-work-codex/) 與 [Inside](https://www.inside.com.tw/article/43265-openai-codex-chatgpt-holiday-daily-usage-resets-tibo-sottiaux-dec-25-26);12/27 只有一篇單一媒體提到。
+- Tibo 的 X 貼文未讀取。「第四輪」與「次日再重置」只來自字幕與一張轉述的投影片,不視為已證實。
+
+### 12.2 與前兩集的時間對照(未解決的衝突)
+
+| 集數 | 來源 | 時間說法 | 狀態 |
+|---|---|---|---|
+| §10.2(12/27) | 影片截圖中的 Tibo X 貼文 | 2026-12-27 06:21(UTC+8),「再等 15 分鐘」 | 未能核實 |
+| §11.1(12/28) | 影片轉述 | PT 12/27 16:00 啟動,即北京 12/28 08:00 | 未能核實 |
+| 本集(12/29) | 影片轉述 | 北京 12/29 08:00 **前完成** | 未能核實 |
+
+- 本集給的是**完成時間**,沒有啟動時間,無法直接與前兩集的啟動時間換算。
+- 前兩集的 12/27 06:21 與 12/28 08:00 仍互相不一致,本集沒有解決。三者都未核實,**不要互相引用**。
+- 說明頁只寫明「沒有保證的時程」,不足以判定「次日再重置」的真假。
+
+### 12.3 其餘條目(僅字幕與章節,未核實)
+
+- **MAGI-2([0:43](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=33s)):** 字幕寫「MAGIR」,畫面分頁為 MAGI-2。影片說三代科技開源音視訊生成基礎模型,總參數 4820 億、啟用約 270 億,可同步生成影片與聲音;非商用免費、商用需另取得書面許可。未查證。
+- **Codex Cloud iPhone / iPad App([1:13](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=63s)):** 影片說有雲端權限的 ChatGPT Plus、Pro、Business 可在手機或電腦描述需求開發 app,並在聊天旁看即時預覽。未查證。
+- **Kimi K3.2 Flash API([1:30](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=80s)):** 影片說 API 正式開放,預設開啟思考模式、五檔推理強度。未查證(12/23 集已讀的官方部落格未包含此條)。
+- **MOBIUS-1 Flash、DeepSeek Harness AppImage、Step Code 桌面版([1:08](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=58s)、[1:40](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=90s)、[1:49](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=99s)):** 未查證。
+- **Grok 接龍與 AA 60 分([2:01](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=111s)、[2:27](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=137s)):** 字幕誤聽多(Groker 即 Grok),榜單與分數未查。
+- **Claude Desktop 移除 Umber Finch 模組([2:40](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=150s)):** 字幕寫「Claw Desktop」。影片說最新更新已移除該模組,但仍保留裝置訊號回報與硬體金鑰驗證;Anthropic 工程師稱是部分帳號的反濫用測試,沒有讀取聊天內容。與 §11.8 是同一件事,都未能核實。
+- **Antigravity 重置 Gemini 額度([0:30](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=20s)):** 與 §8.5 同類,未核實。
+
 ## 應用案例
 
 **案例一:稽核本機已裝的 skill。** 不需執行任何腳本,只做文字搜尋:
@@ -461,8 +496,13 @@ curl https://api.deepseek.com/v1/tools/search \
 | AI Studio 自選 coding agent 免費部署 | 12/28 [2:02](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=112s) | AI Studio Build mode 官方文件(全文) | 🔧 需修正:文件寫 Cloud Run 可能計費;無自選 agent 部署或早期測試說明 |
 | Claude 桌面版 Umber Finch 裝置檢查 | 12/28 [2:12](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=122s) | 無;Claude 官方文件未提 | ❓ 未能核實 |
 | Artificial Analysis 付費上榜 2.5 萬 / 7.5 萬 | 12/28 [2:35](https://www.youtube.com/watch?v=bb6yhbvhW_Q&t=145s) | AA 官方定價頁(全文) | 🔧 需修正:頁面禁止付費上榜且無此收費;SLA 未能核實 |
+| Codex 第四輪節日重置,北京 12/29 08:00 前完成 | 12/29 [0:03](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=0s) | OpenAI 重置說明(摘要式讀取,不能證實或否定);搜尋無 12/29 紀錄;X 原文未讀 | ❓ 未能核實 |
+| 次日再重置一次 | 12/29 [0:26](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=16s) | 無 | ❓ 未能核實 |
+| 完成時間與 §10.2、§11.1 的啟動時間不一致 | 12/29 [0:03](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=0s) | 前兩集的 X 貼文與影片轉述 | ⚠️ 衝突未解,三者都未核實 |
+| MAGI-2 4820 億 / 270 億、非商用免費 | 12/29 [0:43](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=33s) | 無 | ❓ 未能核實(未查) |
+| Claude Desktop 移除 Umber Finch 模組 | 12/29 [2:40](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=150s) | 無 | ❓ 未能核實;與 §11.8 同一件事 |
 
-**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。12/27:Honey = Harness(DeepSeek Harness,畫面標籤與 GitHub 確認);Adi Osmanly、Varun Mohan 人名未核實;Proteo-R2 = 影片的 ProTeR20(搜尋摘要所見,未讀全文)。12/28:Tibo = Thibault Sottiaux(搜尋確認);Claw Desktop = Claude Desktop(推定);Grog / Glock = Grok;SpaceXSI = SpaceXAI(推定);BabyGlock = Baby Grok(推定);KVCash = KV cache(推定);BSD 制猜想 = BSD 秩猜想;阿贝尔簇 = 阿貝爾簇;直联端口 = 直連端口;话款指令 = 付款指令;Umber Finch 寫法未能確認。
+**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。12/27:Honey = Harness(DeepSeek Harness,畫面標籤與 GitHub 確認);Adi Osmanly、Varun Mohan 人名未核實;Proteo-R2 = 影片的 ProTeR20(搜尋摘要所見,未讀全文)。12/28:Tibo = Thibault Sottiaux(搜尋確認);Claw Desktop = Claude Desktop(推定);Grog / Glock = Grok;SpaceXSI = SpaceXAI(推定);BabyGlock = Baby Grok(推定);KVCash = KV cache(推定);BSD 制猜想 = BSD 秩猜想;阿贝尔簇 = 阿貝爾簇;直联端口 = 直連端口;话款指令 = 付款指令;Umber Finch 寫法未能確認。12/29:Groker = Grok;MAGIR = MAGI-2、MOBIUS-1 Flash、DeepSea Harness = DeepSeek Harness、KamiK 3.2 = Kimi K3.2、Step Code 為畫面分頁所見(分頁確認);Claw Desktop = Claude Desktop(推定,同 12/28)。
 
 ## 相關筆記
 
@@ -488,6 +528,7 @@ curl https://api.deepseek.com/v1/tools/search \
 - https://www.youtube.com/watch?v=S5ZqWOCQZh0
 - https://www.youtube.com/watch?v=5-hWZd8nU20
 - https://www.youtube.com/watch?v=bb6yhbvhW_Q
+- https://www.youtube.com/watch?v=GoT2SUmLXkc
 
 **一手來源(本篇已讀)**
 - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
@@ -500,7 +541,9 @@ curl https://api.deepseek.com/v1/tools/search \
 - https://claude.com/resources/articles/seven-security-projects-defenders-start-now
 - https://antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps/ (12/27 已讀)
 - https://blog.google/innovation-and-ai/technology/developers-tools/full-stack-vibe-coding-google-ai-studio/ (12/27 已讀)
-- https://help.openai.com/en/articles/20001498-how-resets-work-in-codex (12/27 已讀)
+- https://help.openai.com/en/articles/20001498-how-resets-work-in-codex (12/27 已讀;12/29 再讀,僅摘要式取得)
+- https://cryptobriefing.com/openai-global-reset-chatgpt-work-codex/ (12/29 搜尋摘要,二手)
+- https://www.inside.com.tw/article/43265-openai-codex-chatgpt-holiday-daily-usage-resets-tibo-sottiaux-dec-25-26 (12/29 搜尋摘要,二手)
 - https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.1 (12/27 已讀)
 - https://www.eurekalert.org/news-releases/1156917 (12/27 已讀;Science 論文 https://www.science.org/doi/10.1126/science.ael6556 回 403)
 - https://claude.com/blog/building-verification-loops-in-claude-code-with-skills (12/27 已讀)
