@@ -65,6 +65,7 @@ flowchart LR
 ## 相關筆記
 
 - [[enterprise-ai-adoption-competency-process-gap-basis-mitch-ai-lanrenbao]] — 同主題:個人用 AI 快 100 倍、公司卻沒感覺:能力落差與流程落差,以及原演講沒被摘
+- [[ai-era-sleep-first-start-later-agent-alchemist-20261229]] — 同主題:有對手時該不該先睡、何時開工的大睡理論,與企業競賽速度的關係
 
 ## 來源
 
