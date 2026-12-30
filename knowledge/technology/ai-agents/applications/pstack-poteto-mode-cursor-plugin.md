@@ -224,6 +224,7 @@ Gary 的結論:兩者互補(Lauren 本人也這樣說),**一般人建議先從 M
 - [[always-on-agent-grok-bot-lee-robinson]]:同為 Cursor 團隊的 agent 實務,pstack 也有對接 Grok Bot 的 skill。
 
 ---
+- [[poteto-three-skills-design-principles-project-goals-empirical-research]] — poteto 推文三個技能與 pstack principle 的對照
 
 ## 來源
 

@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-669_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-671_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -431,6 +431,7 @@ flowchart LR
 **foundations — 基礎概念**
 | 主題 | 一句話 |
 |---|---|
+| [poteto 推文的三個技能:design-principles / project-goals / empirical-research 對照 pstack 的延伸](./knowledge/technology/ai-agents/applications/poteto-three-skills-design-principles-project-goals-empirical-research.md) | 三個技能名稱在 pstack 與網路上找不到來源;對照 24 個 principle 與 benchmark、interrogate;「只需三個技能」為觀點 |
 | [不用 LLM 的 Graph RAG:GraphRAG Zero、LinearRAG](./knowledge/technology/ai-agents/memory-retrieval/llm-free-graph-rag-graphrag-zero-linearrag-2026.md) | 建索引/檢索/作答三段分開看;哪些方法其實有用 LLM;LinearRAG 讀碼 |
 | [GraphRAG 到 2026 年底](./knowledge/technology/ai-agents/memory-retrieval/graphrag-evolution-2026-graphrag-zero-independent-benchmarks.md) | graphrag 進維護模式、GraphRAG Zero、零 LLM 建圖的路線、獨立基準(token 對齊後差距幾乎消失) |
 | [Grep、Vector、Hybrid:半年後的證據總整理](./knowledge/technology/ai-agents/memory-retrieval/agentic-retrieval-grep-vector-hybrid-2026-deep-report.md) | 原論文引用追蹤、支持與反證、語料放大後的掉分與 token 成本、選型決策圖;附 5 張重畫圖表 |
@@ -756,6 +757,7 @@ flowchart LR
 ### 🎨 applied-ai(應用)
 | 主題 | 一句話 |
 |---|---|
+| [OpenGame 角色資料庫:2,375 個綁骨 3D 角色的用法、GLB 材質與骨骼實測、商用授權](./knowledge/technology/applied-ai/design/opengame-game-character-database-license-rig-glb-check.md) | 可商用但不可再散布、不可進 asset pack;角色圖片未收錄;材質與 52 骨為單一角色實測 |
 | [TapNow 的 Cinemap:用對話搭片場、白模預演到 AI 成片(太阳鸽鸽)](./knowledge/technology/applied-ai/design/tapnow-cinemap-ai-film-set-whitebox-to-video-taiyang-gege-20261121.md) | 對話搭場景、排戲、機位與白模預演;Cinemap 名稱與成本數字未能核實;Seedance 2.5 已核實 |
 | [Codex + Claude Code + Gemini 做一人 3D 遊戲:Tripo MCP、Blender MCP Bridge、外掛清單與角色提示詞 A–D(oceanads_dev)](./knowledge/technology/applied-ai/design/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130.md) | ⚠️ 作者自家遊戲案例;Blender MCP 工具數 98 與外掛「13 vs 11」未能核實;MotionBricks、MengTo、lilToon 授權核實 |
 | [用 Codex 自動搭 Blender 白膜,方塊白膜加三十圖與提示詞控制 AI 影片(雪踏乌云)](./knowledge/technology/applied-ai/design/codex-blender-white-model-cheap-ai-video-shot-control-xuetawuyun-20261009.md) | 白膜只管位置與鏡頭;方塊白膜用藍橘區分人物;成本數字為作者自述未核實;Seedance 2.5 名稱已核實 |
