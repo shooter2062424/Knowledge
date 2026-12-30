@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**914 個 YouTube video id**、**341 個 arXiv 編號**,涵蓋 **607 篇**筆記。
+> 統計:**915 個 YouTube video id**、**341 個 arXiv 編號**,涵蓋 **607 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(914 部,依 video id 排序)
+## YouTube(915 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -290,6 +290,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `dahAcRvxhiw` | 4 個 AI 匿名交換禮物:先猜不如先問三個問題 | [knowledge/technology/ai-productivity/ai-secret-santa-ask-three-questions-before-gifting-mia.md](./knowledge/technology/ai-productivity/ai-secret-santa-ask-three-questions-before-gifting-mia.md) |
 | `DcD77bx12wM` | YAHA 影音 AI 工具:Filmora 16、Topview、Flova(Seedance 2.5)的可複用方法論 | [knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md](./knowledge/technology/applied-ai/design/yaha-video-ai-tools-filmora-topview-flova.md) |
 | `DcibeCh1aZ4` | 美股連漲 13 天還能追嗎?「真實通脹」數據、AI 情緒三大轉向信號,與「踏空風險 > 回調風險」 | [knowledge/investing/strategy/us-stocks-ai-turning-point-fomo-over-pullback.md](./knowledge/investing/strategy/us-stocks-ai-turning-point-fomo-over-pullback.md) |
+| `DcoAgpOORBk` | 自架 Hermes Agent 新手教學:VPS 部署、接模型、記憶與 Skills、排程、Kanban 與 /goal(Gary Chen) | [knowledge/technology/ai-agents/applications/hermes-agent-self-hosted-beginner-guide-gary-chen.md](./knowledge/technology/ai-agents/applications/hermes-agent-self-hosted-beginner-guide-gary-chen.md) |
 | `DCxDZ84WR0U` | OpenAI Skydive:用即時畫面串流操作 Mac,反應快 17–26 倍,但額度與隱私要先看清楚(Gary Chen、Agent 煉金術士、Mia 码上 AI 合寫) | [knowledge/technology/ai-industry/openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia.md](./knowledge/technology/ai-industry/openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia.md) |
 | `dECosPI6SUc` | 「Loop 已死,Graph 當立」?從工程視角看透這場名詞之爭 | [knowledge/technology/ai-agents/foundations/loop-vs-graph-debate-engineering-view.md](./knowledge/technology/ai-agents/foundations/loop-vs-graph-debate-engineering-view.md) |
 | `dGHLg9NfvEo` | Fable 5.1:榜單全線第一,官方卻叫你先用 Opus 5 —— 旗艦模型開始為「可用性」讓路 | [knowledge/technology/ai-industry/fable-5-1-usability-over-capability.md](./knowledge/technology/ai-industry/fable-5-1-usability-over-capability.md) |

@@ -95,6 +95,43 @@ Hermes 本身**沒有大腦**,真正思考的是背後接的 GPT、Claude 或 Ge
 - **選型**:要百分之百掌握就 Hermes;追求開箱即用與多 Bot 體驗選 Grok Bot;重度用 Instagram/Threads 選 Meta Muse;專心寫程式選 Codex 與 Claude Code([31:36 起](https://youtu.be/YoQtlLDjk0I?t=1886)–[31:55 起](https://youtu.be/YoQtlLDjk0I?t=1905))。
 - **個人資產模組化**:用 GitHub 管理 Skill repo,其他 agent 定期拉取就能共用,「個人 context 與 AI 資產模組化,隨插隨拔,才不被模型商綁手綁腳」([32:07 起](https://youtu.be/YoQtlLDjk0I?t=1917)–[32:37 起](https://youtu.be/YoQtlLDjk0I?t=1947))。
 
+## 9. 2026-12-30 增補:桌面改版、跨機群聊與官方手機 App(Gary Chen〈十分鐘帶你看完 Hermes Agent 大更新!〉)
+
+> 影片:[十分鐘帶你看完 Hermes Agent 大更新!](https://youtu.be/DcoAgpOORBk)|頻道:Gary Chen|2026-12-30|12:28|字幕取自 YouTube(zh-TW,含時間)
+> ⚠️ 影片贊助商為 Hostinger(說明欄附優惠碼與連結),本節不推薦任何主機方案。手機 App 的付費內購價格以 App Store 頁面為準。
+
+### 9.1 影片說法與查證
+
+| 影片說法 | 判定 | 依據 |
+| --- | --- | --- |
+| 桌面版左側欄改為 Chats、Agents、Connections、Hermes Market、Library、Routines、Inbox | ✅ 已核實 | 影片截圖(2:53 附近)與 `apps/desktop/src` 含 Hermes Market、Routines 字樣 |
+| 多 Agent 集中管理,群聊(Group chats) | ✅ 已核實(程式碼) | `apps/desktop` 含 group chat 的測試與 `docs/canonical-groups.md` |
+| 跨電腦、跨模型的群組聊天 | ⚠️ 部分核實 | 群聊程式碼已核實;跨機連線程式碼有 Tailscale 相關檔(`connection-config.ts`、`connection-registry.ts`),但未實際連線測試 |
+| Routines 排程集中在同一頁、標出哪隻 Agent 在跑 | ✅ 已核實(截圖) | 影片截圖(2:53 附近)顯示 Routines 頁與「Paused」狀態 |
+| 官方手機 App 上架 iOS、iPad、Android 免費下載 | ⚠️ 部分核實 | App Store 頁面:Hermes Agent by Nous Research,賣家 Nous Research Inc,免費(內購);**Google Play 未取得,Android 未能核實** |
+| 手機 App 可用 Tailscale 連回自己的電腦,免費連自架伺服器 | ✅ 已核實(App Store 頁面) | App Store 頁面寫明 self-hosted 連線免費、Hermes Cloud 與 Nous Portal 用量需內購 |
+| 手繪(Drawings)傳訊給 Agent | ❓ 未能核實 | 桌面源碼搜尋無此功能;手機端原始碼不在本 repo |
+| 記憶與 Skill 的網狀圖 | ❓ 未能核實 | 同上 |
+| 「Hermes 更新後 UI 與 Grok Bot、Muse 相近」的比較 | 觀點 | 影片作者判斷,未做比較測試 |
+
+**版本號提醒**:本 repo 的 `pyproject.toml` 版本為 **1.0.6**(HEAD 2026-12-30),與前文「v0.23.6(2026-12-02)」不同。這裡只是讀到的數字,未追查版本規則的變化;使用時以 repo 的 release 為準。
+
+### 9.2 截圖
+
+![桌面版左側欄與 Routines 頁(影片 2:53 附近)](assets/hermes-agent-self-hosted-beginner-guide-gary-chen/hermes-desktop-nav-routines-2-53.jpg)
+
+*影片截圖。左側欄依序為 Chats、Agents、Connections、Hermes Market、Library、Routines、Inbox;右側為一個暫停中的每日排程。*
+
+![App Store 上的 Hermes Agent 頁面(影片 9:29 附近)](assets/hermes-agent-self-hosted-beginner-guide-gary-chen/hermes-mobile-app-store-9-29.jpg)
+
+*影片截圖。iOS、iPad、Android 三個平台標示為免費;App Store 頁面確認賣家與內購項目。*
+
+### 9.3 應用案例
+
+- **電腦上的 Agent 也能從手機管理**:出門時用手機 App 看排程有沒有失敗、叫 Agent 追加任務。須先設定 Tailscale,否則手機連不回家裡的電腦。
+- **排程清理**:把不再看的 Routines 暫停或刪除,避免它每天照跑、耗用 token。
+- **敏感資料分工**:需要本地檔案的工作留在本機;寄信、收通知交給雲端的 Hermes。影片說明這種做法,實際行為未測。
+
 ## 我的判斷
 
 | 觀點 | 說明 |
@@ -128,6 +165,9 @@ Hermes 本身**沒有大腦**,真正思考的是背後接的 GPT、Claude 或 Ge
 
 ## 來源
 
+- 影片(§9 增補):[https://youtu.be/DcoAgpOORBk](https://youtu.be/DcoAgpOORBk)(Gary Chen,2026-12-30,zh-TW 字幕,含時間)
+- App Store:[Hermes Agent by Nous Research](https://apps.apple.com/app/id6807440627)(賣家 Nous Research Inc,2026-12-30 讀取)
+- Hermes 桌面原始碼:[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)(淺 clone `e5cdfcbf`,2026-12-30;讀 `apps/desktop/src` 的 Routines、Hermes Market、group chat 相關檔)
 - 影片:[https://youtu.be/YoQtlLDjk0I](https://youtu.be/YoQtlLDjk0I)(Gary Chen,2026-12-03,官方 zh-TW 字幕;說明欄章節 0:00/3:42/7:57/10:39/16:49/24:59)
 - [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)(淺 clone `ded88261`,MIT;讀 `agent/agent_init.py`、`agent/curator.py`、`hermes_cli/goals.py`、`hermes_cli/kanban*.py`、`skills/` 與 `optional-skills/` 目錄、README)
 - [Hermes Agent 官網](https://hermes-agent.nousresearch.com/)(影片所稱桌面 App 下載處;我未操作)
