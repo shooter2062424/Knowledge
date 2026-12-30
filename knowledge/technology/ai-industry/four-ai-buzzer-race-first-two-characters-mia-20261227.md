@@ -143,6 +143,7 @@
 - [[claude-opus-5-6-sonnet-5-6-release-cost-effort-safeguards-why-qq-alchemist]](Claude Opus 5.6 的發布與推理強度設定)
 - [[santa-one-night-fermi-tsp-claude-assumption-audit-mia]](同頻道 Mia 的 Claude 行為實測,未逐字讀過,僅依主題相近而連結)
 - [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]](同期 Mia 碼上 AI 的 AI 日報週報)
+- [[four-ai-texas-holdem-deception-test-mia-20261229]](同頻道的四模型德州撲克對戰,同樣是作者自設的行為實測)
 
 ## 來源
 
