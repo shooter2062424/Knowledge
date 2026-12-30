@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**916 個 YouTube video id**、**341 個 arXiv 編號**,涵蓋 **607 篇**筆記。
+> 統計:**918 個 YouTube video id**、**341 個 arXiv 編號**,涵蓋 **608 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(916 部,依 video id 排序)
+## YouTube(918 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -881,6 +881,8 @@ grep -rlF --include=*.md -- "<id>" .
 | `Y31OgSV-S8k` | 不會打字的模型:Jev、System One,與「返回枚舉值的調用可以下沉」 | [knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md](./knowledge/technology/llm-internals/architecture/system-one-models-jev-calibrated-decisions.md) |
 | `Y5BGRE7XfHo` | AI 日報週報(2026-12-10 至 12-12):Astra 的第三方成績、「搜索走私」、Claude 學到安全論文裡的壞毛病、GitLab 藏給 AI 的指令(Mia + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-12-mia.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-10-to-12-12-mia.md) |
 | `y8iRPqEoZ9o` | 4 組頂級 Agent Skill:從「自我進化」到「工程／設計／內容」生產力套件 | [knowledge/technology/ai-agents/applications/top-skills-for-agents.md](./knowledge/technology/ai-agents/applications/top-skills-for-agents.md) |
+| `YArpDqoceD0` | 五件 AI Agent Skill 推薦查證:last30days、book-to-skill、Impeccable、rea-video、Stickman Video Director(令狐 2026-12-30) | [knowledge/technology/ai-agents/applications/five-agent-skills-last30days-book-to-skill-rea-video-stickman-linghu-20261230.md](./knowledge/technology/ai-agents/applications/five-agent-skills-last30days-book-to-skill-rea-video-stickman-linghu-20261230.md) |
+| `YArpDqoceD0` | Impeccable 深度解析:AI 做的網站為什麼有「AI 味」,以及一個 skill 怎麼把設計師流程教給 AI | [knowledge/technology/applied-ai/design/impeccable-frontend-design-skill-ai-slop.md](./knowledge/technology/applied-ai/design/impeccable-frontend-design-skill-ai-slop.md) |
 | `ycfwZXnQO2Q` | 發明印刷機的人破產了,AI 呢?〈The Commanding Heights〉:模型每年便宜 13 倍,長期收錢的是入口與付款軌道(Agent 煉金術士) | [knowledge/technology/ai-industry/commanding-heights-ai-moat-distribution-payment-rails-agent-alchemist.md](./knowledge/technology/ai-industry/commanding-heights-ai-moat-distribution-payment-rails-agent-alchemist.md) |
 | `YCswP_xmxu0` | 一段提示詞把 Gemini CLI 變成自動化 Agent:拆成輸入/輸出/過程,再讓 AI 記「工作筆記」 | [knowledge/technology/ai-agents/applications/gemini-cli-prompt-to-agent-progress-notes.md](./knowledge/technology/ai-agents/applications/gemini-cli-prompt-to-agent-progress-notes.md) |
 | `yDGpqBKJBpc` | 英偉達 FY27Q2:三十年來第一次提前給全年指引,以及「循環融資」如何改寫它的估值結構 | [knowledge/investing/equity-research/nvda-fy27q2-guidance-and-circular-financing.md](./knowledge/investing/equity-research/nvda-fy27q2-guidance-and-circular-financing.md) |

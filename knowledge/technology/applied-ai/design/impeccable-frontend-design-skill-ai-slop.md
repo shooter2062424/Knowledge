@@ -219,6 +219,27 @@ flowchart LR
 
 ---
 
+![影片截圖:菜名、價錢、營業時間一個字都沒有動(9:00 附近)](assets/impeccable-frontend-design-skill-ai-slop/impeccable-demo-claim-9-00.jpg)
+
+*影片截圖(9:00 附近)。這是作者對翻新結果的描述,不是獨立測試。*
+
+## 9. 增補:令狐 2026-12-30 影片的 Impeccable 說法與 repo 現況
+
+> 影片:[GitHub 近 30 萬星的五件神器,全部免費!一人公司完整部署教學](https://www.youtube.com/watch?v=YArpDqoceD0)(令狐AI複利實驗室,2026-12-30,14:02,Whisper 轉錄,非官方字幕)。影片為推廣性質,見 [[five-agent-skills-last30days-book-to-skill-rea-video-stickman-linghu-20261230]]。
+
+| 影片說法 | 判定 | 依據 |
+| --- | --- | --- |
+| 星數約 13.2 萬 | ✅ 已核實 | GitHub API(2026-12-30):133,850 |
+| 授權 | ✅ 已核實 | Apache-2.0(GitHub API) |
+| 作者「P.Bakows」 | ⚠️ 需修正 | 正確帳號為 `pbakaus`(GitHub 擁有者) |
+| 安裝:`npx impeccable install`,再 `/impeccable init` | ✅ 已核實 | 本 repo README |
+| 63 條確定性規則偵測 AI 味 | ✅ 已核實 | README 明寫「63 deterministic rules」 |
+| 老面館網頁 40 分只得 19 分、翻新後的前後對比 | ❓ 作者示範 | 影片截圖(9:00 附近)為作者自己的文字;無法重現,未能核實 |
+
+![影片截圖:菜名、價錢、營業時間一個字都沒有動(9:00 附近)](assets/impeccable-frontend-design-skill-ai-slop/impeccable-demo-claim-9-00.jpg)
+
+*影片截圖(9:00 附近)。這是作者對翻新結果的描述,不是獨立測試。*
+
 ## 相關筆記
 
 - [[opendesign-claude-code-design-workbench-yaha]] — 用本機 Claude Code 當引擎的開源設計工作台,含權限與安裝範圍提醒

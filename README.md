@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-671_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-672_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -103,6 +103,7 @@ flowchart LR
 
 | 來源 | 篇數 | 筆記 |
 |---|---|---|
+| **令狐AI複利實驗室** — AI 工具與一人公司 | 1 | [五件 AI Agent Skill 推薦查證(令狐)](./knowledge/technology/ai-agents/applications/five-agent-skills-last30days-book-to-skill-rea-video-stickman-linghu-20261230.md) |
 | Semi AI Radar(增補) | 1 | [先別蓋工廠:Lauren Tan × Matt Palmer 直播的 Software Factory(併入 Lauren Tan 確定性檢查筆記 §八;Whisper 轉錄,逐條對回直播原片英文字幕;更正「她叫它 weasel word」為她否認、「認知複合」為 cognitive load)](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
 | Agent 煉金術士(增補) | 1 | [Nano Banana 3 做 Live2D 能開台嗎:拆件四步、實作案例與工具授權(併入 Nano Banana 3 筆記 §5;讀 Gemini API 文件、Live2D 教學與價格、VTube Studio、ずんだもん原片與五個 repo;See-through 是 23 層、12/9 新 repo 約 30 個、momotomo1 沒用 Live2D、LangCore 示範角色不可商用)](./knowledge/technology/applied-ai/design/nano-banana-3-layers-transparent-svg-model-card-juya.md) |
 | Agent 煉金術士(增補) | 1 | [Altman 的「智力上限」與四種煞車方案(併入 OpenAI 困惑度量尺筆記 §7;讀 a16z 訪談全文、OpenAI 11/30 文章、Amodei、Kaplan、Dwarkesh、NSA/CISA、NIST IR 8547;訪談錄於 12/3 早於 12/5 聲明、等待期是 Amodei 提案非回應、Hassabis 演講未找到)](./knowledge/technology/ai-safety/openai-perplexity-intelligence-ruler-stop-line-mia.md) |
@@ -431,6 +432,7 @@ flowchart LR
 **foundations — 基礎概念**
 | 主題 | 一句話 |
 |---|---|
+| [五件 AI Agent Skill 推薦查證:last30days、book-to-skill、Impeccable、rea-video、Stickman(令狐)](./knowledge/technology/ai-agents/applications/five-agent-skills-last30days-book-to-skill-rea-video-stickman-linghu-20261230.md) | 星數與作者已核實;示範為作者自述;book-to-skill 被冒充事件僅部分核實;「五虎點將令」配套未能核實 |
 | [poteto 推文的三個技能:design-principles / project-goals / empirical-research 對照 pstack 的延伸](./knowledge/technology/ai-agents/applications/poteto-three-skills-design-principles-project-goals-empirical-research.md) | 三個技能名稱在 pstack 與網路上找不到來源;對照 24 個 principle 與 benchmark、interrogate;「只需三個技能」為觀點 |
 | [不用 LLM 的 Graph RAG:GraphRAG Zero、LinearRAG](./knowledge/technology/ai-agents/memory-retrieval/llm-free-graph-rag-graphrag-zero-linearrag-2026.md) | 建索引/檢索/作答三段分開看;哪些方法其實有用 LLM;LinearRAG 讀碼 |
 | [GraphRAG 到 2026 年底](./knowledge/technology/ai-agents/memory-retrieval/graphrag-evolution-2026-graphrag-zero-independent-benchmarks.md) | graphrag 進維護模式、GraphRAG Zero、零 LLM 建圖的路線、獨立基準(token 對齊後差距幾乎消失) |
