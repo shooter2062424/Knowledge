@@ -58,6 +58,7 @@ flowchart TD
 ## 相關筆記
 
 - [[nubank-brazil-election-selloff-and-sofi-q3-2026-nick]]:同作者的拉美金融股與政治風險
+- [[nick-stockcafe-costco-ten-thousand-percent-company-20261229]]:同作者的 PriceSmart(PSMT)分析,同樣用 FCF 折現與利潤率框架
 - [[when-to-add-reason-not-percent-fico-nick]]:下跌理由與加碼
 - [[google-amazon-q3-2026-selloff-nick]]:資本支出壓低現金流的另一例
 - [[ai-proof-five-moat-stocks-nick]]:護城河型公司清單
