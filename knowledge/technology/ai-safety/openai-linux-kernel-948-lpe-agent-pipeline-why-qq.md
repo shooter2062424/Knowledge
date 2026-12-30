@@ -124,6 +124,7 @@ OpenAI 從 166 個利用樣本抽樣研究技術,稱至少有十種過去沒見�
 ## 相關筆記
 
 - [[tailworm-tailscale-ssh-ai-coding-agent-boundary]] — 同主題:Tailworm:Tailscale SSH 的轉發與 AI Coding 代理
+- [[claude-reverse-engineering-sony-camera-locked-feature-mia-20261229]] — AI 協助找漏洞與逆向的另一例,對象是相機韌體與簽章金鑰
 
 ## 來源
 
