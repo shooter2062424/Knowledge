@@ -215,6 +215,47 @@ Gary 的結論:兩者互補(Lauren 本人也這樣說),**一般人建議先從 M
 
 ---
 
+## 八、Rayz 補充:三招與 pstack 技能實測說法(2026-12-28)
+
+> 影片:[三招讓AI 提速 60%，降本40%！SpaceX土豆姐自用開源技能，全Agents通用效率直接起飛！](https://youtu.be/97VIVNElT_w)|頻道:Rayz調查中|2026-12-28|8:58|字幕取自 YouTube(含時間)
+> ⚠️ 影片標題與開場寫「SpaceX 工程師」與「3,127 個 PR」,以及兩位開發者的省 Token 數字,**來源未能核實**(見 8.1)。影片的 pstack 技能說明則以 repo 的 SKILL.md 為準。
+
+### 8.1 影片說法與查證
+
+| 影片說法 | 判定 | 依據 |
+| --- | --- | --- |
+| 三個技能:`in-your-own-words`(先用自己的話複述目標)、`reframe`(教行話、再重寫描述)、`no-prose`(砍掉無強制力的文字規則) | ✅ 已核實 | `pstack/skills/` 的三份 SKILL.md(frontmatter 與本文) |
+| `create-verification-skill`(產生驗收技能、用功能地圖驅動程式) | ✅ 已核實 | `pstack/skills/create-verification-skill/SKILL.md` |
+| 技能都只能手動觸發 | ✅ 已核實 | SKILL.md frontmatter 皆為 `disable-model-invocation: true`(影片說的「只能手動觸發」與此相符) |
+| `no-prose` 的盲測:A(完整規則)、B(僅領域說明)、C(只有根指令)三組,各 3 次獨立重跑,共 9 輪 | ✅ 已核實(設計) | `no-prose/SKILL.md` §3:「3 fresh isolated replicates per condition」與 Condition A/B/C 定義。**實際結果未核實** |
+| 刪規則的門檻:完整組中位數沒有比精簡組高至少 2 分就刪 | ✅ 已核實(設計) | `no-prose/SKILL.md` §3.2:「beats the smaller set by at least 2 points」 |
+| 評分由另一家廠商的模型做盲審 | ✅ 已核實(設計) | `no-prose/SKILL.md` §3.5:「a separate judge model from another vendor」 |
+| 「65,824 條註解砍到 1,227 條」 | ⚠️ 部分核實 | 演講投影片(4:05 附近,AI Engineer Code Summit,標題「comments are liabilities」)顯示 65,824 → 1,227,並註明 `/no-comments` 在 pstack。**影片說是「打造 Grok Bot」時的數字,投影片未標示專案名,此處需修正或未能確認** |
+| 團隊強制檢查項從 7 條增到 167 條 | ❓ 未能核實 | 影片口述;repo 與演講投影片都未見此數字 |
+| 「prove empirically」作為起手式 | ⚠️ 部分核實 | repo 的 `poteto-mode` 參考文件有 empirically 字眼,但影片所說的完整句式未在 SKILL 中找到 |
+| 演講者 Lauren Tan 是 SpaceX「主任工程師」 | ❓ 未能核實 | 演講投影片只標 `AI Engineer · Lauren Tan` 與 `@poteto`,沒有職稱;網路搜尋無結果 |
+| 十月合併 3,127 個 PR | ❓ 未能核實 | 影片自述,無來源 |
+| 兩位開發者實測:輸入 Token 省 40%、輸出省 39%、速度快六成以上;另一人省 43%、快三成 | ❓ 未能核實 | 影片與說明欄自述,找不到原始實測紀錄;說明欄的「317.9 秒降到 194.5 秒」也未找到來源 |
+| 重度用戶約七成 Token 花在自動驗證上 | ❓ 未能核實 | 影片引用「同行的數據」,未標出處 |
+
+### 8.2 截圖
+
+![演講投影片:comments are liabilities,註解 65,824 → 1,227(4:05 附近)](assets/pstack-poteto-mode-cursor-plugin/talk-comments-are-liabilities-4-05.jpg)
+
+*影片截圖(4:05 附近)。投影片來源為 AI Engineer Code Summit 的演講,標示 `/no-comments` 在 pstack。*
+
+![Podcast 畫面:假完工到底要怎麼治(6:19 附近)](assets/pstack-poteto-mode-cursor-plugin/podcast-fake-done-6-19.jpg)
+
+*影片截圖(6:19 附近)。影片引用「AI 看到編譯沒報錯就說修好了」的問題,對應 `prove empirically` 的做法。*
+
+### 8.3 應用案例
+
+- **先複述再動手**:任務開始前用 `in-your-own-words` 讓 AI 用自己的話說目標;先確認理解,比事後改十幾個檔便宜。
+- **規則檔瘦身**:把「不准導入某模組」這類硬規定寫成 lint 或測試;只留無法寫成程式的原則,用 `no-prose` 的盲測決定刪不刪。
+- **驗收不靠自述**:在驗收條件寫明要實際執行結果(例如截圖、錄影),而不是只看編譯或單一測試。
+
+> 影片結尾的觀點「寫作就是思考,不讓 AI 代寫自己的文字」是作者立場,本節不評論。
+
 ## 相關筆記
 
 - [[all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist]]:同一位 Lauren 的演講,談把每次糾正變成確定性檢查。

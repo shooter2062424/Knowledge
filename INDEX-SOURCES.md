@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**915 個 YouTube video id**、**341 個 arXiv 編號**,涵蓋 **607 篇**筆記。
+> 統計:**916 個 YouTube video id**、**341 個 arXiv 編號**,涵蓋 **607 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(915 部,依 video id 排序)
+## YouTube(916 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -159,6 +159,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `91yRxsdc0gA` | 這次半導體狂歡是 2000 泡沫重演嗎?五個相同、四個不同、兩個要盯的信號 | [knowledge/investing/strategy/semiconductor-2000-bubble-vs-2026-ai.md](./knowledge/investing/strategy/semiconductor-2000-bubble-vs-2026-ai.md) |
 | `930Is-102Qk` | Silent Earth 2027:發現人類不在了,五個模型各自做了什麼 | [knowledge/technology/ai-agents/autonomy/silent-earth-2027-agents-no-humans-left-autonomy-boundary-mia.md](./knowledge/technology/ai-agents/autonomy/silent-earth-2027-agents-no-humans-left-autonomy-boundary-mia.md) |
 | `95m4T_oe42o` | 觸摸屏不是重點:M5 Max 新款 MacBook Pro 是「最適合 Agent 的筆電」嗎?(Luv Letter 評測 × Apple 官方規格核實) | [knowledge/technology/ai-industry/macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter.md](./knowledge/technology/ai-industry/macbook-pro-proled-m5-max-agent-laptop-local-ai-luv-letter.md) |
+| `97VIVNElT_w` | pstack:Cursor 內部最火的 agent 工作流插件(poteto-mode、23 個劇本、24 條原則) | [knowledge/technology/ai-agents/applications/pstack-poteto-mode-cursor-plugin.md](./knowledge/technology/ai-agents/applications/pstack-poteto-mode-cursor-plugin.md) |
 | `98Mz0a1wJag` | AI 時代最被低估的技能:語音輸入,以及「把世界看成一場 context 轉換遊戲」 | [knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md](./knowledge/technology/ai-productivity/voice-input-ai-context-transformation.md) |
 | `9Be7ALZBv0Q` | 「Token 省 120 倍」該怎麼讀?Codebase-Memory-MCP vs CodeGraph:同一個痛點的兩條路線 | [knowledge/technology/ai-agents/memory-retrieval/codebase-memory-vs-codegraph-two-routes.md](./knowledge/technology/ai-agents/memory-retrieval/codebase-memory-vs-codegraph-two-routes.md) |
 | `9BvovCrgmnI` | 同樣 200 美元，Claude 訂閱值 OpenAI 的五倍？SemiAnalysis 訂閱額度實測與「補貼算力」的生意 | [knowledge/technology/ai-industry/ai-subscription-api-equivalent-value-semianalysis.md](./knowledge/technology/ai-industry/ai-subscription-api-equivalent-value-semianalysis.md) |
