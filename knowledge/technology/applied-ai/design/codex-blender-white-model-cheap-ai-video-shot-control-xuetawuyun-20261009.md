@@ -76,6 +76,7 @@ flowchart TB
 
 ## 相關筆記
 
+- [[blender-opus-5-6-racing-game-retopo-kexue-20261223]] — Opus 5.6 + Blender MCP 實測:賽車遊戲與四邊面重構(氪學家)
 - [[blender-previz-mcp-ai-video]] — 用 Blender 預覽作為 AI 影片參考(MCP 路線)
 - [[minimax-h3-local-video-mac-mini-vpipe-ai-strategy-room]] — MiniMax H3 本地影片生成
 - [[code-driven-ai-illustrations-svg-blender-vs-image-models-why-qq]] — 程式生成畫面與影像模型的分工
