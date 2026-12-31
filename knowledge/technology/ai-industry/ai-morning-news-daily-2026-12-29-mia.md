@@ -175,6 +175,7 @@ flowchart TD
 - [[gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia]]:GPT-6.3 Astra 的發布資訊,作為本篇 ③ 的背景
 - [[claude-opus-5-6-cpu-design-5x-vs-gpt-6-3-astra-mia-20261228]]:同頻道 12/28 的 Opus 5.6 與 Astra 比較
 - [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]]:前一段 Mia 日報週報(未涵蓋 12/29)
+- [[mia-grok-claude-distillation-gemini4-weights-fake-20261230]]:12/30 影片續報 Gemini 4 外流:已讀 Google 官方公告(只提程式碼、未提權重),並查證 Grok 蒸餾與生圖來源規則
 
 ## 來源
 

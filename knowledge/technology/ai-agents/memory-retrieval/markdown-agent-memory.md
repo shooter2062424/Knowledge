@@ -130,6 +130,7 @@ flowchart LR
 
 - [[kepano-obsidian-vault-format-and-team-rollout-plan]] — 同主題:kepano 的 Obsidian vault 格式(categories + 
 - [[claude-md-from-zero-to-mastery]] — 同主題:15 分鐘學完 CLAUDE.md:三個位置、做減法的三問、做加法的五問、以及怎
+- [[mia-ai-amnesia-daily-reset-memory-20261230]] — 同主題:每天失憶的 AI 比喻:筆記本、摘要與提示詞注入寫入記憶
 - [[issue-103]] — 同主題:GitHub Weekly 第 103 期:超輕量 OpenClaw 復刻、程式
 
 ## 來源

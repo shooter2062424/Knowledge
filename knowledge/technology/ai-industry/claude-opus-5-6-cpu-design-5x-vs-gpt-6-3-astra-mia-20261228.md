@@ -111,6 +111,7 @@
 - [[gpt-6-astra-token-efficiency-and-harness]]:Astra 的 token 效率與 harness 條件
 - [[claude-model-vs-effort-diagonal-fable-low-sonnet-max-agent-alchemist]]:模型與 effort 的對角比較（比較時條件一致的重要性）
 - [[architect-replaced-opus-5-6-japan-word-ai-mia-20261227]]:同一頻道的 Opus 5.6 報導，可對照作者的報導風格
+- [[mia-claude-photo-geolocation-privacy-20261230]]:同一頻道的 Claude 照片定位影片查證(Bellingcat 實測與隱私風險)
 
 ## 來源
 
