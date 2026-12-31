@@ -191,6 +191,7 @@ agy -p "檢查 logic.js 的金額換算和 README.md 是否一致,只輸出結�
 
 - [[antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele]] — Hook fail-open 與 Remote 預設權限的詳細核實
 - [[antigravity-swarm-board-coordinator-verifier-sdk-source]] — `/swarm`、sidecar 與 SDK 的 workflow 原語
+- [[yaha-antigravity-migration-guide-20261230]] — 從 Claude Code、Codex、Cursor 遷移設定的逐項核實(同頻道)
 - [[claude-code-hooks-complete-guide]] — 對照 Claude Code 的 hook 事件與阻擋方式
 - [[gemini-skills-and-claude-code-shared-skill-md-yaha]] — 同一份 SKILL.md 在 Gemini 與 Claude Code 之間共用
 - [[claude-code-2-1-335-seven-features-pitfalls-yaha]] — 同頻道:Claude Code 同類功能的更新實測
