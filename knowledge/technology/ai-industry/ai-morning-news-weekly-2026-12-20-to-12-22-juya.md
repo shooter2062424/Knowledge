@@ -1,4 +1,4 @@
-# AI 早報週報(2026-12-20 至 12-29):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
+# AI 早報週報(2026-12-20 至 12-30):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
 
 **主題分類:** AI 產業週報,AI 安全與治理、agent 供應鏈安全、模型發布
 **來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 10 支:
@@ -15,9 +15,10 @@
 | 12/27 | `5-hWZd8nU20` | 2 分 20 秒 |
 | 12/28 | `bb6yhbvhW_Q` | 3 分 0 秒 |
 | 12/29 | `GoT2SUmLXkc` | 2 分 57 秒 |
+| 12/30 | `g4F1pIopKFk` | 4 分 45 秒 |
 
-**整理日期:** 2026-12-23(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節;12/27 一集於 12-28 增補,見第 10 節;12/28 一集於 12-29 增補,見第 11 節;12/29 一集於 12-30 增補,見第 12 節)
-**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。12/29 一集以 CPU 版 Whisper 轉錄的帶時間稿(非官方字幕),對照一手來源;畫面只有一張與語音重複的摘要投影片,未嵌圖。
+**整理日期:** 2026-12-30(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節;12/27 一集於 12-28 增補,見第 10 節;12/28 一集於 12-29 增補,見第 11 節;12/29 一集於 12-30 增補,見第 12 節;12/30 一集於 12-30 增補,見第 13 節)
+**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。12/29 一集以 CPU 版 Whisper 轉錄的帶時間稿(非官方字幕),對照一手來源;畫面只有一張與語音重複的摘要投影片,未嵌圖。12/30 一集用官方簡中字幕(帶時間),對照 SEC 8-K 申報與 Google 一手頁面,沒有看畫面,本段無配圖。
 **立場:** 說明欄沒有看到業配或聯盟連結。多數數字為**廠商自報**。
 **銜接:** 上一篇是 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
 
@@ -383,6 +384,39 @@ Antigravity 重置 Gemini 配額、每週刷新時間不變([0:03](https://www.y
 - **Claude Desktop 移除 Umber Finch 模組([2:40](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=150s)):** 字幕寫「Claw Desktop」。影片說最新更新已移除該模組,但仍保留裝置訊號回報與硬體金鑰驗證;Anthropic 工程師稱是部分帳號的反濫用測試,沒有讀取聊天內容。與 §11.8 是同一件事,都未能核實。
 - **Antigravity 重置 Gemini 額度([0:30](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=20s)):** 與 §8.5 同類,未核實。
 
+## 13. 12/30 增補
+
+影片:〈Google 披露測試環境遭入侵致兩款 Gemini 4 代碼被竊【AI 早報 2026-12-30】〉(2026-12-30,4 分 45 秒)。官方簡中字幕(帶時間),對照 SEC EDGAR 上的 Alphabet 8-K 申報;沒有看畫面,本段**無配圖**。
+
+### 13.1 Alphabet 8-K 網路事件揭露([0:04](https://www.youtube.com/watch?v=g4F1pIopKFk&t=0s))
+
+影片說 Alphabet 首次向 SEC 提交重大網路安全事件揭露報告。**已核實。** EDGAR 上 Alphabet(CIK 1652044)於 2026-12-29 申報 Item 1.05(Material Cybersecurity Incidents)的 8-K,accession `0001652044-26-000091`,主文件為 `goog-20261224.htm`。
+
+- **事件時間與入侵方式([0:12](https://www.youtube.com/watch?v=g4F1pIopKFk&t=2s)):** 12/24 至 12/25,攻擊者利用涉及員工憑證的漏洞,進入託管 Gemini 模型的獨立雲端測試環境,並取得 Gemini 4 Hydrogen 與 Gemini 4 Carbon 的程式碼副本。**已核實**(8-K 內容)。
+- **影響範圍與聲明([0:25](https://www.youtube.com/watch?v=g4F1pIopKFk&t=15s)):** 安全團隊已阻止存取;沒有模型遭篡改、內部人員參與,或客戶、用戶、訓練資料洩露的跡象;未發布的下一代模型未受影響;產品與營運正常;正與執法單位合作追查。**已核實**(8-K 內容)。
+- **型號名稱:** 影片寫作 Gemini4Hydrogen / Gemini4Carbon,8-K 內容寫作 Gemini 4 Hydrogen / Gemini 4 Carbon(中間有空格)。名稱與 8-K 相符,**字幕的無空格寫法是字幕寫法**。
+
+⚠️ **查證方法說明:** 8-K 的正文是經工具轉成的摘要式內容,不是逐字原文。上列數字與名稱是依該摘要核對,未逐字比對 EDGAR 原文;正式引用前請以 EDGAR 頁面為準。
+
+### 13.2 Google 對抓取與模型程式碼竊取的防護說法([0:42](https://www.youtube.com/watch?v=g4F1pIopKFk&t=32s))
+
+影片說 Google 表示,試圖存取、抓取或竊取 AI 模型程式碼在業界很常見,Google 以自動偵測、反抓取採樣與分層安全框架應對。**未能核實。** 8-K 摘要中沒有這段內容(摘要提到的只有入侵與程式碼副本);搜尋也找不到 Google 官方部落格的 2026-12 同主題文章。找到的是 2026 年 2 月前後的模型萃取(distillation)報導,內容不同,不能拿來佐證。
+
+### 13.3 第三方批評([0:52](https://www.youtube.com/watch?v=g4F1pIopKFk&t=42s))
+
+影片說各方指 Google 未具體說明被竊程式碼的功能,也未確認模型權重是否外洩。**未能核實。** 找不到批評的來源;8-K 摘要只提「程式碼副本」,未提及權重。
+
+### 13.4 其餘條目(僅字幕與章節,未核實)
+
+- **SeedWorld 1.0 Preview([1:00](https://www.youtube.com/watch?v=g4F1pIopKFk&t=50s)):** 字節跳動的可編程世界模型,向受邀企業夥伴開放;影片說能以自然語言或拖放控制 3D 場景與機器人運動策略訓練。未查證。
+- **MiniCPM-O 5.5([1:26](https://www.youtube.com/watch?v=g4F1pIopKFk&t=76s)):** ModelBest 依 Apache 2.0 開源權重,總參數 350 億、活動參數 30 億,HuggingFace 與 ModelScope 可用。未查證。
+- **Llama 3.0 Live([1:38](https://www.youtube.com/watch?v=g4F1pIopKFk&t=88s)):** 螞蟻集團雙語全雙工多模態模型。字幕寫作「Llama 3.0 Live」,名稱推定為字幕誤聽,**未核實**。
+- **MiliTTS([2:00](https://www.youtube.com/watch?v=g4F1pIopKFk&t=110s)):** 開發者 Kevin Zhou 的中文語音合成,每模型 450 萬參數、5.1 MB,影片說可商用。未查證。
+- **MiniMax 訂閱用戶更新([2:08](https://www.youtube.com/watch?v=g4F1pIopKFk&t=118s))**、**Moore Threads Musea 大會 GPU([2:15](https://www.youtube.com/watch?v=g4F1pIopKFk&t=125s)):** 影片列 MTTS180(96GB)、MTTX500(192GB 顯存)、MTTS6000、MTTS1000,價格未公布。未查證。
+- **Anthropic 設備檢查模組聲明([2:43](https://www.youtube.com/watch?v=g4F1pIopKFk&t=153s)):** 影片說 Anthropic 澄清測試於 12/15 至 27 進行,影響不到 10% 的個人雲端桌面帳戶,正刪除收集的資料,並停止在 iOS / Android 做類似測試;團隊成員另發道歉聲明([3:07](https://www.youtube.com/watch?v=g4F1pIopKFk&t=187s))。未查證(與 12/29 集的 Umber Finch 條目為同一事件,見 §12.3)。
+- **Anthropic 地緣政治分析師招聘([3:14](https://www.youtube.com/watch?v=g4F1pIopKFk&t=194s)):** 招聘資訊 12/16 公開;美國眾議院能源和商務委員會將於 2027-02-09 舉行 AI 安全聽證會,並傳喚 Anthropic、Google、Meta、OpenAI、SpaceX 執行長作證。未查證。
+- **Meta 首席 AI 長道歉([3:52](https://www.youtube.com/watch?v=g4F1pIopKFk&t=232s))**、**馬斯克澄清 Grok 模型([4:12](https://www.youtube.com/watch?v=g4F1pIopKFk&t=252s))**、**小米 MiMo 秘密 beta([4:34](https://www.youtube.com/watch?v=g4F1pIopKFk&t=274s))。** 未查證。
+
 ## 應用案例
 
 **案例一:稽核本機已裝的 skill。** 不需執行任何腳本,只做文字搜尋:
@@ -501,8 +535,14 @@ curl https://api.deepseek.com/v1/tools/search \
 | 完成時間與 §10.2、§11.1 的啟動時間不一致 | 12/29 [0:03](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=0s) | 前兩集的 X 貼文與影片轉述 | ⚠️ 衝突未解,三者都未核實 |
 | MAGI-2 4820 億 / 270 億、非商用免費 | 12/29 [0:43](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=33s) | 無 | ❓ 未能核實(未查) |
 | Claude Desktop 移除 Umber Finch 模組 | 12/29 [2:40](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=150s) | 無 | ❓ 未能核實;與 §11.8 同一件事 |
+| Alphabet 8-K 事件(12/24–25、員工憑證、程式碼副本、無模型篡改與客戶資料洩露) | 12/30 [0:12](https://www.youtube.com/watch?v=g4F1pIopKFk&t=2s)、[0:25](https://www.youtube.com/watch?v=g4F1pIopKFk&t=15s) | SEC EDGAR 8-K `0001652044-26-000091`(工具摘要,非逐字) | ✅ 依摘要核實 |
+| Gemini4Hydrogen / Gemini4Carbon 型號名稱 | 12/30 [0:12](https://www.youtube.com/watch?v=g4F1pIopKFk&t=2s) | 同上 | ✅ 8-K 寫作 Gemini 4 Hydrogen / Gemini 4 Carbon(字幕無空格);名稱相符 |
+| Google 的自動偵測、反抓取採樣、分層安全框架 | 12/30 [0:42](https://www.youtube.com/watch?v=g4F1pIopKFk&t=32s) | 8-K 摘要無此段;Google 官方部落格未找到 | ❓ 未能核實 |
+| 第三方批評:未說明功能、權重是否外洩 | 12/30 [0:52](https://www.youtube.com/watch?v=g4F1pIopKFk&t=42s) | 無來源 | ❓ 未能核實 |
+| SeedWorld、MiniCPM-O 5.5、MiliTTS、Moore Threads GPU 等其餘條目 | 12/30 [1:00](https://www.youtube.com/watch?v=g4F1pIopKFk&t=50s) 起 | 未查 | ❓ 未查證 |
+| Anthropic 設備檢查模組聲明(12/15–27、<10% 帳戶) | 12/30 [2:43](https://www.youtube.com/watch?v=g4F1pIopKFk&t=153s) | 未查 | ❓ 未查證;與 12/29 集同一事件 |
 
-**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。12/27:Honey = Harness(DeepSeek Harness,畫面標籤與 GitHub 確認);Adi Osmanly、Varun Mohan 人名未核實;Proteo-R2 = 影片的 ProTeR20(搜尋摘要所見,未讀全文)。12/28:Tibo = Thibault Sottiaux(搜尋確認);Claw Desktop = Claude Desktop(推定);Grog / Glock = Grok;SpaceXSI = SpaceXAI(推定);BabyGlock = Baby Grok(推定);KVCash = KV cache(推定);BSD 制猜想 = BSD 秩猜想;阿贝尔簇 = 阿貝爾簇;直联端口 = 直連端口;话款指令 = 付款指令;Umber Finch 寫法未能確認。12/29:Groker = Grok;MAGIR = MAGI-2、MOBIUS-1 Flash、DeepSea Harness = DeepSeek Harness、KamiK 3.2 = Kimi K3.2、Step Code 為畫面分頁所見(分頁確認);Claw Desktop = Claude Desktop(推定,同 12/28)。
+**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。12/27:Honey = Harness(DeepSeek Harness,畫面標籤與 GitHub 確認);Adi Osmanly、Varun Mohan 人名未核實;Proteo-R2 = 影片的 ProTeR20(搜尋摘要所見,未讀全文)。12/28:Tibo = Thibault Sottiaux(搜尋確認);Claw Desktop = Claude Desktop(推定);Grog / Glock = Grok;SpaceXSI = SpaceXAI(推定);BabyGlock = Baby Grok(推定);KVCash = KV cache(推定);BSD 制猜想 = BSD 秩猜想;阿贝尔簇 = 阿貝爾簇;直联端口 = 直連端口;话款指令 = 付款指令;Umber Finch 寫法未能確認。12/29:Groker = Grok;MAGIR = MAGI-2、MOBIUS-1 Flash、DeepSea Harness = DeepSeek Harness、KamiK 3.2 = Kimi K3.2、Step Code 為畫面分頁所見(分頁確認);Claw Desktop = Claude Desktop(推定,同 12/28)。12/30:Gemini4Hydrogen / Gemini4Carbon = Gemini 4 Hydrogen / Gemini 4 Carbon(8-K 寫法,字幕無空格);Llama 3.0 Live 推定誤聽、未核實。
 
 ## 相關筆記
 
@@ -529,8 +569,11 @@ curl https://api.deepseek.com/v1/tools/search \
 - https://www.youtube.com/watch?v=5-hWZd8nU20
 - https://www.youtube.com/watch?v=bb6yhbvhW_Q
 - https://www.youtube.com/watch?v=GoT2SUmLXkc
+- https://www.youtube.com/watch?v=g4F1pIopKFk
 
 **一手來源(本篇已讀)**
+- https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm (12/30 已讀;工具回傳摘要式內容,非逐字)
+- https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm (12/30 EDGAR 索引頁)
 - https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
 - https://www.anthropic.com/news/piloting-a-speed-limit
 - https://www.anthropic.com/news/expanding-safeguards-ai-research
