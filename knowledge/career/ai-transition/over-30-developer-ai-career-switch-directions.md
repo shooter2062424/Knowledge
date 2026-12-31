@@ -120,6 +120,7 @@ flowchart LR
 - [[ai-app-dev-learning-roadmap-four-tiers]]
 - [[fde-and-ordinary-people-ai-entry-guide]]
 - [[programmer-meaning-crisis-hn-thread]]
+- [[ai-job-impact-pace-quitting-data-why-qq-20261230]]
 
 ## 來源
 

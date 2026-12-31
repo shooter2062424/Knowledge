@@ -191,6 +191,7 @@ flowchart LR
 
 - [[ai-monetization-reality-xianyu-data-five-cases-lin-yi]] — 閒魚 AI 服務數據與五位實戰者:賺錢靠既有人脈與經驗,不靠一鍵能做的能力
 - [[over-30-developer-ai-career-switch-directions]] — 同主題:30+ 程式設計師轉型方向
+- [[ai-job-impact-pace-quitting-data-why-qq-20261230]] — AI 對職業的衝擊數據查證(Why QQ 2026-12-30),含入口收窄與 PwC 技能溢價的一手核實
 
 ## 來源
 
