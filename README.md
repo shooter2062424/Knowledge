@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-680_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-681_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -757,6 +757,7 @@ flowchart LR
 | [一人加 AI 開網店:按需生產與商標檢查](./knowledge/technology/ai-productivity/solo-ai-shop-print-on-demand-trademark-check-mia.md) | 整支為自家商店廣告;取出 POD 取捨、印字前查商標、附和行為 |
 | [4 個 AI 匿名交換禮物:先猜不如先問三個問題](./knowledge/technology/ai-productivity/ai-secret-santa-ask-three-questions-before-gifting-mia.md) | 四模型交換禮物實驗、問三題再送的提示詞,與混淆因素查核 |
 | [xQc 咆哮式寫程式:把 AI 當人、用嘴說、少教怎麼做,別學蟲群](./knowledge/technology/ai-productivity/xqc-rage-prompting-voice-fewer-rules-swarm-mia.md) | 八個詞、三件做對的事、蟲群四個代價,附一手研究查證 |
+| [用 AI 探索未知:十種思考方法與「意外知識發現」提問法(附對照表,概念來源已核實)](./knowledge/technology/ai-productivity/ai-exploration-ten-thinking-methods-serendipity-prompt.md) |
 
 ### 🎨 applied-ai(應用)
 | 主題 | 一句話 |
