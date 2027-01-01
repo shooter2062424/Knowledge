@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-678_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-679_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -953,6 +953,7 @@ flowchart LR
 | [Claude 近期十個更新怎麼分:新手先做三件事(JayLuxAI + 官方文件)](./knowledge/technology/claude-code/claude-code-ten-concepts-three-first-steps-jayluxai.md) | ⭐ CLAUDE.md 少於 200 行、Skill 描述常駐全文才載入;⭐⭐ `/goal` 另一模型判斷終點、本機排程電腦睡眠會跳過;Duet/Dashboards/Motion 僅二手報導核實 |
 | [Opus 5.5 官方 Prompting Guide 十三點(Gary Chen)](./knowledge/technology/claude-code/opus-5-5-prompting-guide-13-points.md) | ⭐ effort 預設 medium、同檔位想更多;⭐⭐⭐ 任務+終點+停下條件、checklist 檔、刪「仔細思考」、不要求寫出推理;時間預算加速 agent 團隊;📌 補正:改頂層 effort 仍讓 API 快取失效、提早停官方列四種、預算非硬上限;⭐⭐ **2026-10-15 增補 §10(YAHA學堂第二版)**:✅ 核實 **有 CLAUDE.md(含 CLAUDE.local.md)就不讀 AGENTS.md**,可設 `claude-md-and-agents-md` 兩者都讀;✅ 分類器誤判會自動換舊模型且整段對話留在舊模型,可在 `/config` 關閉;📌 「編輯舊訊息不失效快取」需補正,官方要求 append-only |
 | [Claude Code 的 Code Mode](./knowledge/technology/claude-code/claude-code-code-mode-test-vs-docs-yaha.md) | 實測省 token 與並行提速,權限與沙箱邊界對照官方文件 |
+| [如何把更大的工作交給 Claude Code:Addy Osmani 十二個方法(圖解 + 原文摘要核實,原文未能全文讀取)](./knowledge/technology/claude-code/claude-code-hand-bigger-work-osmani-twelve-tips-20261227.md) |
 
 ### 🌲 dev-tools(開發者工具)
 | 主題 | 一句話 |
