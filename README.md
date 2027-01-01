@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-679_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-680_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -799,6 +799,7 @@ flowchart LR
 | [HyperFrames 風格複刻工廠:Antigravity 寫程式出動態圖形](./knowledge/technology/applied-ai/design/hyperframes-antigravity-style-clone-video-as-code-yaha.md) | 量測參考片、風格規格、一景一檔並行、check 把關;Pro 付費邊界(YAHA學堂) |
 | [AI 連作畫過程都能造](./knowledge/technology/applied-ai/design/ai-fake-drawing-process-timelapse-gpt-6-3-astra-mia.md) | GPT-6.3 Astra 假縮時、破綻與補法、作畫過程還能證明什麼 |
 | [Claude Opus 5.6 + Blender 實測:50 分鐘做可開的 3D 賽車、一小時把 54 萬面角色重構成四邊面(氪學家,BenchCAD 與官方說法核實)](./knowledge/technology/applied-ai/design/blender-opus-5-6-racing-game-retopo-kexue-20261223.md) |
+| [用 Claude Code 操作 Blender 改動漫角色 VRM:八方向設定圖、分層修形與表情(Mirei 大小姐;Claude Code 方案說明已修正)](./knowledge/technology/applied-ai/design/anime-vrm-blender-claude-code-eight-angle-reference-mirei-20270101.md) |
 
 ### 📊 ai-industry(AI 產業與算力經濟)
 | 主題 | 一句話 |
