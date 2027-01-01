@@ -32,11 +32,11 @@
 
 ### 影片畫面
 
-![[0:30] 原文開頭:影片以部落格截圖引用「回看這一年,我錯得很厲害」,並標出「年初認為模型已到頂」](assets/flask-armin-ronacher-ai-architecture-snapshot-gate-why-qq-20261231/blog-quote-0-30.jpg)
+![\[0:30] 原文開頭:影片以部落格截圖引用「回看這一年,我錯得很厲害」,並標出「年初認為模型已到頂」](assets/flask-armin-ronacher-ai-architecture-snapshot-gate-why-qq-20261231/blog-quote-0-30.jpg)
 
-![[4:20] 實驗賽程:三種架構 × 五輪,畫面為跑到 R2 的中途截圖(動畫未完)](assets/flask-armin-ronacher-ai-architecture-snapshot-gate-why-qq-20261231/race-setup-4-20.jpg)
+![\[4:20] 實驗賽程:三種架構 × 五輪,畫面為跑到 R2 的中途截圖(動畫未完)](assets/flask-armin-ronacher-ai-architecture-snapshot-gate-why-qq-20261231/race-setup-4-20.jpg)
 
-![[5:16] 結果卡:Group A 隱式 Vibe 1/5(2 次靜默回歸)、Group B 重 Mock 單測 1/5(2912 tokens);畫面中未見 C 組數字](assets/flask-armin-ronacher-ai-architecture-snapshot-gate-why-qq-20261231/results-card-5-16.jpg)
+![\[5:16] 結果卡:Group A 隱式 Vibe 1/5(2 次靜默回歸)、Group B 重 Mock 單測 1/5(2912 tokens);畫面中未見 C 組數字](assets/flask-armin-ronacher-ai-architecture-snapshot-gate-why-qq-20261231/results-card-5-16.jpg)
 
 ## 數據與查證
 
