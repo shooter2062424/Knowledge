@@ -1,5 +1,7 @@
 # Antigravity 實戰:CLI 進階玩法(Hook、無頭管線、匯入外掛)與桌面端新手流程,逐項對照官方文件
 
+> 2027-01-01 相關筆記增補:同頻道〈[Google Antigravity 31 個斜線指令真機全測](https://www.youtube.com/watch?v=fwZzTbU34ik)〉(2026-12-31,27 分 40 秒)已逐項對照官方斜線指令總表,見 [[yaha-antigravity-slash-commands-31-tested-20261231]]。
+
 > 整理自 YouTube 頻道 **YAHA學堂**〈[別只把 Antigravity CLI 當聊天框!Hook 改寫指令、直接匯入 Claude 外掛與 GitHub 驗證教學](https://www.youtube.com/watch?v=a2AqVK4X9dc)〉(2026-11-28,11 分 2 秒)。整理日期 2026-12-23。
 > 逐字稿:**YouTube 自動字幕**(有明顯機器翻譯痕跡,指令名稱多處聽錯,已依說明欄、官方文件與 CHANGELOG 校正)。說明欄只附 Google 官方連結,未見贊助或聯盟連結。
 > 我讀了 antigravity.google 的 Hooks、CLI Reference、Plugins、Sidecars、Skills、Remote Control 頁,以及 clone [google-antigravity/antigravity-cli](https://github.com/google-antigravity/antigravity-cli)(commit `d394863`,最新版 1.6.2)讀 CHANGELOG。**影片裡的終端操作我沒有重現。**
@@ -192,6 +194,7 @@ agy -p "檢查 logic.js 的金額換算和 README.md 是否一致,只輸出結�
 - [[antigravity-project-lifecycle-google-ecosystem-hooks-fail-open-kele]] — Hook fail-open 與 Remote 預設權限的詳細核實
 - [[antigravity-swarm-board-coordinator-verifier-sdk-source]] — `/swarm`、sidecar 與 SDK 的 workflow 原語
 - [[yaha-antigravity-migration-guide-20261230]] — 從 Claude Code、Codex、Cursor 遷移設定的逐項核實(同頻道)
+- [[yaha-antigravity-slash-commands-31-tested-20261231]] — 同頻道〈Google Antigravity 31 個斜線指令真機全測〉逐項對照官方總表,含 `/effort` 持久化與 `/automation` 模糊匹配兩個踩坑的官方原文
 - [[claude-code-hooks-complete-guide]] — 對照 Claude Code 的 hook 事件與阻擋方式
 - [[gemini-skills-and-claude-code-shared-skill-md-yaha]] — 同一份 SKILL.md 在 Gemini 與 Claude Code 之間共用
 - [[claude-code-2-1-335-seven-features-pitfalls-yaha]] — 同頻道:Claude Code 同類功能的更新實測

@@ -1,5 +1,7 @@
 # Google Antigravity `/swarm`:共享看板、coordinator 與 verifier,以及 SDK 原始碼裡看得到的底層
 
+> 2027-01-01 相關筆記增補:同頻道〈[Google Antigravity 31 個斜線指令真機全測](https://www.youtube.com/watch?v=fwZzTbU34ik)〉(2026-12-31,27 分 40 秒)的 `/swarm` 實測與官方按鍵,見 [[yaha-antigravity-slash-commands-31-tested-20261231]]。
+
 > 2026-11-24 整理。起點是 Will 保哥的非官方指南〈Antigravity Swarm 指南〉,再對照 **Google 官方 `/swarm` 文件**、**官方 Python SDK 原始碼(google-antigravity/antigravity-sdk-python,已 clone 讀完)**、官方 sidecar 文件與多篇報導。
 > ⚠️ 先講結論:**`/swarm` 本體(Antigravity App / CLI 內的編排器)沒有公開原始碼**;能讀到的是 SDK 的 subagent / workflow 原語,以及「第三方 Swarm 看板外掛」的做法。下文每一項都標來源與核實狀態。
 
@@ -216,6 +218,7 @@ def phase(name); def log(*values)
 
 ## 相關筆記
 
+- [[yaha-antigravity-slash-commands-31-tested-20261231]] — 同頻道實測 `/swarm` 的按鍵(Alt+S、Alt+X)與付費/免費方案,對照官方斜線指令總表
 - [[codex-multi-agent-v2-graph-engineering]] — OpenAI 側的主 agent 調度加動態 subagent,可與 swarm 對照
 - [[hermes-main-agent-orchestration]] — 主 agent 中樞式編排
 - [[cross-model-review-claude-codex-harness]] — verifier 用不同模型審的同一思路
