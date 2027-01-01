@@ -81,6 +81,7 @@ DIN 66399 的紙張安全等級(本篇讀的是德文維基的整理,不是標�
 - [[os-ai-agents-screen-reading-signal-responsibility-framing-mia]] — AI 讓原本的隱私假設失效的另一例
 - [[claude-text-watermark-remover-repo-check-yaha]] — 「看不出來就安全」的另一個反例
 - [[claude-reverse-engineering-sony-camera-locked-feature-mia-20261229]] — 同樣是 AI 讓逆向工程變便宜,這次對象是相機韌體
+- [[mia-ai-video-six-experiments-fact-check-20261231]]:同為 Mia 影片的事實查核,六個 AI 實驗逐條對照一手來源。
 - [[openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia]] — 同一代模型的視覺能力
 
 ## 來源

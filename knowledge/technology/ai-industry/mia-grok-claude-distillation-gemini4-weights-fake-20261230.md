@@ -81,6 +81,7 @@
 - [[gemini-4-argon-release-benchmarks-pricing]]:Gemini 4 發表與規格
 - [[china-frontier-model-gap-compute-distillation-post-training-why-qq]]:蒸餾與模型差距的相關討論
 - [[claude-opus-5-6-cpu-design-5x-vs-gpt-6-3-astra-mia-20261228]]:同系列 Mia 12-28 日報
+- [[mia-grok5-release-chatgpt-mac-code-upload-20261231]]:同頻道 12-31 影片,Grok 5 測試版發布與 ChatGPT Mac 上傳疑慮的查證
 
 ## 來源
 

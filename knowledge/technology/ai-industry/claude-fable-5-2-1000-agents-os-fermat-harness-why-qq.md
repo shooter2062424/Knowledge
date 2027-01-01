@@ -295,6 +295,7 @@ flowchart LR
 - [[gpt-6-astra-napoleon-marmont-cipher]] — 同主題:GPT-6 Astra 解開 217 年的拿破崙密信:從一張模糊掃描圖到可重現的
 - [[astra-ten-open-problems-and-agi-two-axes-caleb]] — 同主題:Astra 解出十個數學開放問題,然後呢?用「機制」與「能力」兩條軸看 AGI
 - [[managing-agent-teams-anthropic-scaling-report-deepmind-organizing-intelligence-ez-encoder]] — agent 團隊規模化的數據、瓶頸轉移與協作能力
+- [[mia-ai-awards-2026-ballot-controversy-20261231]] — Mia 跨年頒獎節目提到 Fable 5.2 八天 OS 實驗;一手來源已核實,節目中 Astra 成本「十分之一」的說法需修正
 
 ## 來源
 

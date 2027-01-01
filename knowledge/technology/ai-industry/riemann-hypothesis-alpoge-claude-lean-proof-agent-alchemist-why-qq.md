@@ -222,6 +222,7 @@ flowchart LR
 - [[openai-navier-stokes-agent-swarm-and-attribution]] — 九月 Navier–Stokes 風波與 Alpöge、Buckmaster 的貢獻歸屬爭議
 - [[agent-verification-before-scale-lauren-tan-reaction]] — 先有確定性驗證再擴大 agent 規模
 - [[karpathy-ai-capability-funnel-perception-gap]] — AI 能力與外界認知落差的另一個視角
+- [[mia-ai-awards-2026-ballot-controversy-20261231]] — Mia 跨年頒獎節目把「年度科學突破」寫成黎曼猜想證明;逐條查證後判為需修正(僅廣義 L 函數、尚待審查)
 - [[matt-pocock-skills-teardown]] — 影片提到的 Data Clumps 指引詞出處
 - [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 另一個 AI 數學成果:整數乘法低於 n log n 與「人類讀不懂、問 Claude」的 Harvey 案例
 - [[mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax]] — 後續:Alpöge 12/7 宣布 abc 與 ERH、OpenAI 12/12 的 Dedekind ERH 證明與 Sutherland 用 Claude Code 檢查

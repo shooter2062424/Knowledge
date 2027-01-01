@@ -196,6 +196,7 @@
 - [[system-one-models-jev-calibrated-decisions]]:校準後的決策模型與「知道自己不知道」。
 - [[llm-evals-how-to-know-ai-works]]:評測怎麼設計,才不獎勵猜測。
 - [[safety-evaluation-crisis]]:安全評測本身的信度問題。
+- [[mia-ai-video-six-experiments-fact-check-20261231]]:AI 生成的實驗影片把錯的細節說得很具體,逐條查證的例子。
 - [[rag-from-scratch-buffett-clone-gary]]:用檢索把正確資料擺到模型眼前,降低編造的空間。
 - [[grep-vs-vector-agentic-search]]:agent 查證時怎麼找資料。
 
