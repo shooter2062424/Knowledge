@@ -45,13 +45,13 @@ flowchart TD
 
 影片也強調：強的人不一定是用 AI 最多的人。它引用 Canva 的 Simon Newton 說法：弱的應徵者「很難講清楚為什麼這樣寫」，因為決定不是自己做的。
 
-![[1:41] 畫面：四個儀表板與放大鏡，象徵「只看成品」的限制（字幕 [1:41]「以前看成品就能選人，現在為什麼不夠用了？」）](assets/everyone-uses-ai-polished-work-how-companies-tell-who-is-good-alchemist/04-finished-product-vs-process.jpg)
+![\[1:41] 畫面：四個儀表板與放大鏡，象徵「只看成品」的限制（字幕 [1:41]「以前看成品就能選人，現在為什麼不夠用了？」）](assets/everyone-uses-ai-polished-work-how-companies-tell-who-is-good-alchemist/04-finished-product-vs-process.jpg)
 
-![[4:23] 畫面：保險箱與 GitHub 上的程式註解「This serves as a backup of the encryption key in case all tokens are lost」（字幕 [4:23]「就多存了一把備用鑰匙」，對應 Cloudflare 第一版 commit）](assets/everyone-uses-ai-polished-work-how-companies-tell-who-is-good-alchemist/01-cloudflare-backup-key.jpg)
+![\[4:23] 畫面：保險箱與 GitHub 上的程式註解「This serves as a backup of the encryption key in case all tokens are lost」（字幕 [4:23]「就多存了一把備用鑰匙」，對應 Cloudflare 第一版 commit）](assets/everyone-uses-ai-polished-work-how-companies-tell-who-is-good-alchemist/01-cloudflare-backup-key.jpg)
 
-![[7:21] 畫面：同事指著四格修改紀錄，問「哪一格你不同意？」（字幕 [7:21]）](assets/everyone-uses-ai-polished-work-how-companies-tell-who-is-good-alchemist/02-colleague-review-four-boxes.jpg)
+![\[7:21] 畫面：同事指著四格修改紀錄，問「哪一格你不同意？」（字幕 [7:21]）](assets/everyone-uses-ai-polished-work-how-companies-tell-who-is-good-alchemist/02-colleague-review-four-boxes.jpg)
 
-![[9:57] 畫面：私訊範本三段式，並標出先刪掉客戶資料與前公司機密（字幕 [9:57]「所以，公司怎麼看出誰厲害？」）](assets/everyone-uses-ai-polished-work-how-companies-tell-who-is-good-alchemist/03-dm-template.jpg)
+![\[9:57] 畫面：私訊範本三段式，並標出先刪掉客戶資料與前公司機密（字幕 [9:57]「所以，公司怎麼看出誰厲害？」）](assets/everyone-uses-ai-polished-work-how-companies-tell-who-is-good-alchemist/03-dm-template.jpg)
 
 ## 應用案例
 

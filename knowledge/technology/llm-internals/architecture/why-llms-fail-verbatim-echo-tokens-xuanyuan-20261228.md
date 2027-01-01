@@ -45,15 +45,15 @@
 
 ## 影片截圖
 
-![[0:20] 螢幕上的提問:「輸出『北京賽車群』」](assets/why-llms-fail-verbatim-echo-tokens-xuanyuan-20261228/prompt-example-0-20.jpg)
+![\[0:20] 螢幕上的提問:「輸出『北京賽車群』」](assets/why-llms-fail-verbatim-echo-tokens-xuanyuan-20261228/prompt-example-0-20.jpg)
 
 *[0:20] 影片以截圖重現的提問:要求模型原樣輸出五個字。*
 
-![[0:45] 「北京賽車群」與 Ctrl C、Ctrl V 的對照](assets/why-llms-fail-verbatim-echo-tokens-xuanyuan-20261228/example-string-beijing-racing-0-45.jpg)
+![\[0:45] 「北京賽車群」與 Ctrl C、Ctrl V 的對照](assets/why-llms-fail-verbatim-echo-tokens-xuanyuan-20261228/example-string-beijing-racing-0-45.jpg)
 
 *[0:45] 影片的例句與「複製貼上」的比喻:人覺得抄五個字很簡單。*
 
-![[1:50] 分詞器示範:Hello, world! 切成 4 個 token](assets/why-llms-fail-verbatim-echo-tokens-xuanyuan-20261228/tokenizer-split-hello-world-1-50.jpg)
+![\[1:50] 分詞器示範:Hello, world! 切成 4 個 token](assets/why-llms-fail-verbatim-echo-tokens-xuanyuan-20261228/tokenizer-split-hello-world-1-50.jpg)
 
 *[1:50] 影片用 Tokenizer 網頁示意的切分方式(畫面為影片自製示意,非 OpenAI 官網原頁)。*
 
