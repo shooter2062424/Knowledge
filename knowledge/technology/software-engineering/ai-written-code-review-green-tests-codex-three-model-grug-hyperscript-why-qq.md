@@ -120,6 +120,7 @@ flowchart TD
 - [[ai-coding-fragile-codebase-merz-needle-in-repo-dora-why-qq]](脆弱程式庫中 AI 寫碼的風險)
 - [[vibe-coding-security-threat-modeling]](AI 寫碼的安全威脅建模)
 - [[cross-model-review-claude-codex-harness]](跨模型 review 的做法)
+- [[flask-armin-ronacher-ai-architecture-snapshot-gate-why-qq-20261231]](同頻道:Armin Ronacher 年底認錯與快照門禁實驗,延伸「Mock 全綠不等於安全」)
 
 ## 來源
 
