@@ -136,6 +136,7 @@ flowchart LR
 
 ## 相關筆記
 
+- [[designing-your-life-three-methods-good-time-journal-odyssey-prototype-weisway-20270102]](不知道自己要什麼時的三個生命設計方法)
 - [[harness-learning-proposer-rl]]：用強化學習訓練改程式的模型，文中對照他的 Learning Beyond Gradients
 - [[lisa-su-mit-commencement]]：主動挑難題解決的職涯觀
 - [[google-tech-lead-three-lessons-tradeoffs-context-impact]]：從影響力角度看工程工作

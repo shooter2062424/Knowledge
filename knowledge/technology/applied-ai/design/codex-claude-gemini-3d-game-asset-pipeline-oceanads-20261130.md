@@ -76,6 +76,70 @@ flowchart LR
 
 *圖 4:[6:21 Godot × Tripo 沙漠區域](https://youtu.be/47WjVPZklmU?t=371)。影片說明為「一個下午做出整片沙漠區域的四步循環」。這是一位前微軟獨立開發者的作品(作者引用);道具來自 Tripo 批次生成。*
 
+## 45 秒精華版畫面導覽(Shorts)
+
+> 2026-12-05 同頻道發布 [一個人也能做 3D 遊戲！45 秒看完 AI 做遊戲全管線](https://youtube.com/shorts/HbjyjH5Im38),是本篇長片的濃縮版,沒有新增主張;畫面上補了各案例的原作者帳號。時間為 Shorts 內時間,字幕為官方 zh-TW。數字皆為作者自述,查證見附錄。
+
+![第一站建模|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s01-tripo-mcp.jpg)
+
+*0:11 第一站建模:Tripo Studio MCP 接 Claude Code / Codex。畫面標示範例角色。*
+
+![官方頁畫面 studio.tripo3d.ai/mcp,標語是在對話中使用 Studio 的 3D 工具、使用自己的 Studio 點數|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s02-tripo-page.jpg)
+
+*0:12 官方頁畫面 `studio.tripo3d.ai/mcp`,標語是在對話中使用 Studio 的 3D 工具、使用自己的 Studio 點數。*
+
+![頭髮網格左右對照|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s03-hair-topology.jpg)
+
+*0:14 頭髮網格左右對照:左標 API / CLI,右標 Studio MCP → Blender(來源標記 @baku_lab)。*
+
+![11 支 AI 寫的腳本清單,畫面可見 Unity C# 的 ShoulderLilToonImport.cs、AnimeGirlLilToonCapture.cs 等(@Goguma_93)|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s04-scripts.jpg)
+
+*0:15 11 支 AI 寫的腳本清單,畫面可見 Unity C# 的 `ShoulderLilToonImport.cs`、`AnimeGirlLilToonCapture.cs` 等(@Goguma_93)。*
+
+![起點|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s05-gray-model.jpg)
+
+*0:17 起點:Tripo 原始灰模。*
+
+![終點|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s06-unity-liltoon.jpg)
+
+*0:19 終點:Unity + lilToon 的二次元角色。*
+
+![Claude Code 操作 Blender|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s07-remesh.jpg)
+
+*0:23 Claude Code 操作 Blender:395,358 面降到 80,014 面(@0xKense1,作者自述)。*
+
+![自動綁 129 根骨頭,下擺一排布料骨清楚可見|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s08-bones.jpg)
+
+*0:24 自動綁 129 根骨頭,下擺一排布料骨清楚可見。*
+
+![綁好後的成品在 Blender 內的畫面|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s09-boss.jpg)
+
+*0:26 綁好後的成品在 Blender 內的畫面。*
+
+![Godot × Tripo 的沙漠區域(@zer0point_eth)|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s10-desert.jpg)
+
+*0:29 Godot × Tripo 的沙漠區域(@zer0point_eth)。*
+
+![NVIDIA MotionBricks 動作示範|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s11-motionbricks.jpg)
+
+*0:30 NVIDIA MotionBricks 動作示範。*
+
+![MotionBricks|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s12-parkour.jpg)
+
+*0:32 MotionBricks:翻越、閃避等動作銜接。*
+
+![pixel-art-fixer 偵測假像素的網格(@aiiii498,MIT)|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s13-pixel-grid.jpg)
+
+*0:34 pixel-art-fixer 偵測假像素的網格(@aiiii498,MIT)。*
+
+![清理後的原生像素圖|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s14-pixel-frog.jpg)
+
+*0:36 清理後的原生像素圖。*
+
+![驗收標準|420](assets/codex-claude-gemini-3d-game-asset-pipeline-oceanads-20261130/s15-eighty.jpg)
+
+*0:39 驗收標準:左「腦中的畫面」(設定圖)、右「AI 做出來」(3D 模型),八成還原才算合格。*
+
 ## 延伸：影片提到但沒細講的概念
 
 ### Tripo Studio MCP 與 MCP 本身
@@ -199,6 +263,7 @@ AI 生成的角色圖常是「假像素」(放大後的模糊、格子不齊)。
 
 ## 相關筆記
 
+- [[blender-rigging-basics-60s-royal-skies]](60 秒綁骨步驟截圖版)
 - [[blender-threejs-three-ways-glb-mcp-code-only-oceanads]](同一頻道 oceanads_dev 的 11-27 影片;Blender + Three.js 三條路線,本篇不合併,僅相互參照)
 - [[blender-previz-mcp-ai-video]](Blender MCP 用於前期分鏡與影片的做法)
 - [[conceptual-smooth-rigging-skin-stretch-scan-blender-agent-skill]](角色綁骨與蒙皮拉伸的檢查流程)

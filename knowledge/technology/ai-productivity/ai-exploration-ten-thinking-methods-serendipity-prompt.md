@@ -75,6 +75,7 @@
 
 ## 相關筆記
 
+- [[designing-your-life-three-methods-good-time-journal-odyssey-prototype-weisway-20270102]](不知道自己要什麼時的三個生命設計方法)
 - [[dialectical-negation-thinking-layered-cognition]] — 辯證否定與分層認知,同屬思考框架的整理
 - [[context-engineering-processing-vs-thinking]] — 讓模型處理與讓人思考的分工
 - [[defining-tasks-not-prompts]] — 把任務定義清楚,比寫提示詞更重要

@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**944 個 YouTube video id**、**350 個 arXiv 編號**,涵蓋 **627 篇**筆記。
+> 統計:**945 個 YouTube video id**、**350 個 arXiv 編號**,涵蓋 **628 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(944 部,依 video id 排序)
+## YouTube(945 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -941,6 +941,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Z-Fy1DghUvI` | pstack:Cursor 內部最火的 agent 工作流插件(poteto-mode、23 個劇本、24 條原則) | [knowledge/technology/ai-agents/applications/pstack-poteto-mode-cursor-plugin.md](./knowledge/technology/ai-agents/applications/pstack-poteto-mode-cursor-plugin.md) |
 | `z0IvtUIF65Y` | 股癌選股心法:籌碼/技術都是工具,本質是「選對題材的好股」 | [knowledge/investing/strategy/gooaye-stock-picking-philosophy.md](./knowledge/investing/strategy/gooaye-stock-picking-philosophy.md) |
 | `z2GFDO4HrZY` | AI 編程的三個致命錯覺(OpenCode 創辦人 Dax Raad) | [knowledge/technology/ai-productivity/ai-coding-three-illusions-opencode.md](./knowledge/technology/ai-productivity/ai-coding-three-illusions-opencode.md) |
+| `Z4Z96V3OTiY` | 不知道自己想要什麼:史丹佛「生命設計」三個方法(美好時光日誌、奧德賽計畫、原型設計) | [knowledge/life/growth/designing-your-life-three-methods-good-time-journal-odyssey-prototype-weisway-20270102.md](./knowledge/life/growth/designing-your-life-three-methods-good-time-journal-odyssey-prototype-weisway-20270102.md) |
 | `Z613KdxJpKg` | Claude Design 使用評測:AI 設計工具,以及設計師的核心競爭力往哪移動 | [knowledge/technology/applied-ai/design/claude-design-review.md](./knowledge/technology/applied-ai/design/claude-design-review.md) |
 | `Z6AxbfCXeX8` | 一萬個 agent 破解千禧年難題:Navier-Stokes、抄襲指控,與「誰該被署名」 | [knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md](./knowledge/technology/ai-industry/openai-navier-stokes-agent-swarm-and-attribution.md) |
 | `Z6uQdViE1Js` | OpenAI Skydive:用即時畫面串流操作 Mac,反應快 17–26 倍,但額度與隱私要先看清楚(Gary Chen、Agent 煉金術士、Mia 码上 AI 合寫) | [knowledge/technology/ai-industry/openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia.md](./knowledge/technology/ai-industry/openai-skydive-realtime-computer-use-mac-17x-26x-gary-agent-alchemist-mia.md) |

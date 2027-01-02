@@ -130,6 +130,7 @@ python tests/check.py                                 # 離線測試
 
 ## 相關筆記
 
+- [[blender-rigging-basics-60s-royal-skies]](綁骨與自動權重的入門步驟)
 - [[blender-plugin-scenario-labs-ai-generation-mcp-security]] — 同為 Blender 的 agent 外掛,另一種權限模型
 - [[blender-previz-mcp-ai-video]] — Blender 與 agent 的工作流
 - [[blender-threejs-three-ways-glb-mcp-code-only-oceanads]] — 程式化操作 Blender 的路線
