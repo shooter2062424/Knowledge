@@ -272,6 +272,7 @@ Seedance、Veo 這類 AI 生影片**不在表內**:它們產出的是一張張�
 
 ## 相關筆記
 
+- [[gpt-6-3-astra-blender-cinematic-visualization-skill-laizhende-20261217]](建築渲染 Skill 的流程與偷懶踩雷)
 - [[unreal-engine-mcp-claude-game-dev-reality-check]]:同類「用 MCP 讓 Claude 直接操作 3D 引擎」的真實水位
 - [[claude-fable-5-2-one-prompt-games-saltline-gears-snes-why-qq]]:一句提示做網頁遊戲的成本與限制
 - [[ai-orchestrators-32-tools-seven-dimensions]]:Claude Code 與周邊工具的選型

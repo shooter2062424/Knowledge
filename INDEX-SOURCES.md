@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**945 個 YouTube video id**、**350 個 arXiv 編號**,涵蓋 **628 篇**筆記。
+> 統計:**947 個 YouTube video id**、**351 個 arXiv 編號**,涵蓋 **630 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(945 部,依 video id 排序)
+## YouTube(947 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -124,6 +124,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `6bvEcpm72W0` | 給非技術人員的部署:為什麼 localhost 傳給朋友打不開,以及三個問題選平台 | [knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md](./knowledge/technology/ai-productivity/deployment-for-vibe-coders-platform-selection.md) |
 | `6d9s_hmXQX0` | llmfit:下載前先算——你的電腦跑得動哪個本地大模型、跑多快 | [knowledge/technology/llm-internals/inference/llmfit-local-model-hardware-fit.md](./knowledge/technology/llm-internals/inference/llmfit-local-model-hardware-fit.md) |
 | `6GbTk753Muk` | CPU 快取怎麼存資料:6T SRAM 的讀寫,以及 AMD X3D 為什麼吃香 | [knowledge/technology/hardware/cpu-cache-sram-6t-amd-3d-vcache.md](./knowledge/technology/hardware/cpu-cache-sram-6t-amd-3d-vcache.md) |
+| `6HoaFQ8wFJc` | AI 辦公室除了好看有什麼用?PA Cafe:讓多個 Personal Agent 共用行政後勤與交接(人蔘 Try Catch) | [knowledge/technology/ai-agents/applications/pa-cafe-virtual-office-personal-agent-team-handoff-ginseng-20261231.md](./knowledge/technology/ai-agents/applications/pa-cafe-virtual-office-personal-agent-team-handoff-ginseng-20261231.md) |
 | `6jJMbqg4jbI` | 壞膽固醇 160 降到 55:心肌梗塞的警訊、LDL 目標值,與斑塊為什麼能縮小 | [knowledge/health/cardiovascular/ldl-cholesterol-targets-plaque-regression.md](./knowledge/health/cardiovascular/ldl-cholesterol-targets-plaque-regression.md) |
 | `6LiHFqguqcQ` | 投資能賺錢還做博主?美投君談財經博主的行業內幕,以及怎麼篩選好博主 | [knowledge/investing/strategy/meitoujun-why-blog-and-how-to-pick-finance-bloggers.md](./knowledge/investing/strategy/meitoujun-why-blog-and-how-to-pick-finance-bloggers.md) |
 | `6LLVoqhNfHc` | 大模型怎麼「看懂」圖片:ViT(Vision Transformer)切塊、編碼器與多模態接法(程序员老王) | [knowledge/technology/llm-internals/architecture/vit-vision-transformer-how-llm-sees-images.md](./knowledge/technology/llm-internals/architecture/vit-vision-transformer-how-llm-sees-images.md) |
@@ -501,6 +502,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `jNOQ4yQRn3M` | 進化波浪理論:一套可照做的波浪分析方式(黃培碩「進化波浪實戰教學」全 8 集整理) | [knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md](./knowledge/investing/technical-analysis/evolved-elliott-wave-analysis-method.md) |
 | `JNVK-fd2pH4` | AI 名詞地圖:從 Token 到 Agent Skills——三種分層框架對照(八概念演進鏈 / 四層技術全景 / 職場四層選型) | [knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md](./knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md) |
 | `JPGo_5fczaA` | 模型越強,Superpowers 和 Matt Skills 該刪掉誰?兩套 AI 編程工作流的選擇框架 | [knowledge/technology/ai-agents/applications/superpowers-vs-matt-skills-strong-model.md](./knowledge/technology/ai-agents/applications/superpowers-vs-matt-skills-strong-model.md) |
+| `jRDWn0gTKPA` | GPT-6.3 Astra 指揮 Blender 做電影級建築效果圖:開源 Skill 的流程、踩雷與原始碼拆解(来真的) | [knowledge/technology/applied-ai/design/gpt-6-3-astra-blender-cinematic-visualization-skill-laizhende-20261217.md](./knowledge/technology/applied-ai/design/gpt-6-3-astra-blender-cinematic-visualization-skill-laizhende-20261217.md) |
 | `jvOuOlSj108` | 網路安全憑什麼成為 AI 新王?Agent 時代的兩大需求與兩大趨勢(美投君) | [knowledge/investing/equity-research/cybersecurity-ai-agent-identity-platformization.md](./knowledge/investing/equity-research/cybersecurity-ai-agent-identity-platformization.md) |
 | `jyCPA0zR68Q` | Anthropic 上市:9,009 億美元算力帳單,成長跑得贏嗎(Agent 煉金術士 + 招股書 424B4 核實) | [knowledge/technology/ai-industry/anthropic-ipo-compute-bill-vs-growth-424b4-agent-alchemist.md](./knowledge/technology/ai-industry/anthropic-ipo-compute-bill-vs-growth-424b4-agent-alchemist.md) |
 | `JZcIzxi3zwk` | 第 140 期:MAGI-2 Preview、Claude-BugHunter、ffmpeg-skill、Ghost Downloader 3 與 PaperOrchestra | [knowledge/technology/github-weekly/issue-140.md](./knowledge/technology/github-weekly/issue-140.md) |
@@ -976,7 +978,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## arXiv(350 篇,依編號排序)
+## arXiv(351 篇,依編號排序)
 
 | arXiv | 筆記 | 路徑 |
 |---|---|---|
@@ -1329,6 +1331,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `2612.22573` | 「已徹底解決 JEPA」?INTACT、SADL 兩篇前置論文讀原文對帳,加非官方復現與 360°-JEPA(Why QQ) | [knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md](./knowledge/technology/llm-internals/world-models/jepa-intact-sadl-solved-claim-verification-why-qq.md) |
 | `2612.38225` | AI 早報週報(2026-12-20 至 2027-01-01):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實) | [knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md](./knowledge/technology/ai-industry/ai-morning-news-weekly-2026-12-20-to-12-22-juya.md) |
 | `2612.38354` | AI 時代的大睡理論:換不了模型的大工作,先睡再開工反而先做完? | [knowledge/career/workplace/ai-era-sleep-first-start-later-agent-alchemist-20261229.md](./knowledge/career/workplace/ai-era-sleep-first-start-later-agent-alchemist-20261229.md) |
+| `2612.38354` | AI 辦公室除了好看有什麼用?PA Cafe:讓多個 Personal Agent 共用行政後勤與交接(人蔘 Try Catch) | [knowledge/technology/ai-agents/applications/pa-cafe-virtual-office-personal-agent-team-handoff-ginseng-20261231.md](./knowledge/technology/ai-agents/applications/pa-cafe-virtual-office-personal-agent-team-handoff-ginseng-20261231.md) |
 | `2612.39353` | Multivac-RSI:給 AI 配「教練」和「督導」真的比較強嗎?論文、官方 repo 與賽車沙盒復現(Why QQ) | [knowledge/technology/ai-agents/autonomy/multivac-rsi-layered-self-improvement-racing-replication-why-qq.md](./knowledge/technology/ai-agents/autonomy/multivac-rsi-layered-self-improvement-racing-replication-why-qq.md) |
 
 ---

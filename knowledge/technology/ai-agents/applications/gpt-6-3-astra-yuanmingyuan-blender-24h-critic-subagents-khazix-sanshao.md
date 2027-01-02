@@ -245,6 +245,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[gpt-6-3-astra-blender-cinematic-visualization-skill-laizhende-20261217]](建築渲染 Skill 的流程與偷懶踩雷)
 - [[gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia]]:Astra 規格、定價、持續模式限制
 - [[blender-threejs-three-ways-glb-mcp-code-only-oceanads]]:讓 agent 做 3D 的三條路線
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]]:驗證器品質決定系統能不能越跑越好

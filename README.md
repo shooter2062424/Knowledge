@@ -10,7 +10,7 @@
 
 <br/>
 
-![Notes](https://img.shields.io/badge/筆記-694_篇-4c8bf5?style=flat-square)
+![Notes](https://img.shields.io/badge/筆記-696_篇-4c8bf5?style=flat-square)
 ![Categories](https://img.shields.io/badge/大類-4-9b59b6?style=flat-square)
 ![Language](https://img.shields.io/badge/語言-繁體中文-e74c3c?style=flat-square)
 ![Updated](https://img.shields.io/badge/更新-每週-2ecc71?style=flat-square)
@@ -520,6 +520,7 @@ flowchart LR
 | [Claude 5 時代的 Context Engineering 新規則:Claude Code 刪掉 80% 系統提示詞(01Coder)](./knowledge/technology/ai-agents/foundations/context-engineering-claude-5-unhobbling.md) | unhobbling 給模型鬆綁;六組變化(給規則→給判斷力/堆示例→設計接口/全塞前面→漸進式披露…);CLAUDE.md 輕量、Skills 別寫太死但留真鐵律;/doctor 自動瘦身 |
 | [一段提示詞把 Gemini CLI 變成自動化 Agent:輸入/輸出/過程 + 工作筆記(程序员老王)](./knowledge/technology/ai-agents/applications/gemini-cli-prompt-to-agent-progress-notes.md) | ⭐⭐ 一句話→輸入輸出→加上過程三次迭代;指定 Links、curl 消除工具差異;⭐⭐⭐ progress.md 工作筆記讓長任務不跑偏——上下文開頭是提示詞、結尾是筆記(✅ Lost in the Middle);✅ Gemini CLI 自訂指令 TOML + `{{args}}` |
 | [GPT-6 Astra 解開 217 年的拿破崙密信:從模糊掃描圖到可重現解法包(Why QQ)](./knowledge/technology/ai-agents/applications/gpt-6-astra-napoleon-marmont-cipher.md) | ⭐ 約 6 小時完成轉錄、同音替換破譯與史料校驗;⭐⭐⭐ 原圖在回路、刪史料消融重跑、verify/reproduce 解法包;門檻是跨學科人力成本而非難度;✅ 數字全部對照當事人復盤 |
+| [AI 辦公室有什麼用:PA Cafe 的共用後勤與交接(人蔘)](./knowledge/technology/ai-agents/applications/pa-cafe-virtual-office-personal-agent-team-handoff-ginseng-20261231.md) | 收件、派工、看板、審片、書櫃筆記;換沒做過的 Agent 驗證交接;⚠️ 作者自家產品;19 張截圖 |
 
 **autonomy — 自主與長時間運行**
 | 主題 | 一句話 |
@@ -804,6 +805,7 @@ flowchart LR
 | [AI 連作畫過程都能造](./knowledge/technology/applied-ai/design/ai-fake-drawing-process-timelapse-gpt-6-3-astra-mia.md) | GPT-6.3 Astra 假縮時、破綻與補法、作畫過程還能證明什麼 |
 | [Claude Opus 5.6 + Blender 實測:50 分鐘做可開的 3D 賽車、一小時把 54 萬面角色重構成四邊面(氪學家,BenchCAD 與官方說法核實)](./knowledge/technology/applied-ai/design/blender-opus-5-6-racing-game-retopo-kexue-20261223.md) |
 | [用 Claude Code 操作 Blender 改動漫角色 VRM:八方向設定圖、分層修形與表情(Mirei 大小姐;Claude Code 方案說明已修正)](./knowledge/technology/applied-ai/design/anime-vrm-blender-claude-code-eight-angle-reference-mirei-20270101.md) |
+| [GPT-6.3 Astra 指揮 Blender 的電影級建築渲染 Skill(来真的)](./knowledge/technology/applied-ai/design/gpt-6-3-astra-blender-cinematic-visualization-skill-laizhende-20261217.md) | 給高品質參考圖、盯住摳圖偷懶、獨立子 Agent 審核;已讀 Skill 原始檔;⚠️ 僅限非商用;24 張截圖 |
 
 ### 📊 ai-industry(AI 產業與算力經濟)
 | 主題 | 一句話 |

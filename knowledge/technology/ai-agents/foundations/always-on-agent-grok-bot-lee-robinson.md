@@ -622,6 +622,7 @@ flowchart TD
 
 ## 相關筆記
 
+- [[pa-cafe-virtual-office-personal-agent-team-handoff-ginseng-20261231]](多個 Personal Agent 的共用後勤與交接)
 - [[meta-muse-beginner-guide-instagram-threads-gary-chen]] — Gary Chen 新手教學:Muse 註冊、介面、IG/Threads 連接器與權限設定
 - [[issue-102]] — 同主題:GitHub Weekly 第 102 期:個人 AI 助理、React 生成影
 - [[pstack-poteto-mode-cursor-plugin]] — dr eggbot v2 作者 Lauren Tan 的 pstack(§9 MetaBot)

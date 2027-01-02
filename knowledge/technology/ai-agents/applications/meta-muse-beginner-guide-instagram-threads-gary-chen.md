@@ -211,6 +211,7 @@ Meta 說明中心、新聞稿與條款原文讀到後,影片大部分說法成�
 
 ## 相關筆記
 
+- [[pa-cafe-virtual-office-personal-agent-team-handoff-ginseng-20261231]](多個 Personal Agent 的共用後勤與交接)
 - [[personal-agent-muse-meta-google-race]] — Muse 為何爆紅、成本與誰會贏(投資角度)
 - [[always-on-agent-grok-bot-lee-robinson]] — 同類常駐 Agent Grok Bot 的運作與新手教學
 - [[agent-paid-api-cost-guardrails-mcp]] — 讓 Agent 花錢/代發之前要設的護欄
