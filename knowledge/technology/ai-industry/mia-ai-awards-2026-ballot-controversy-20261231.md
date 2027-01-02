@@ -112,6 +112,7 @@
 - [[mia-ai-daily-2026-12-09-claude-cryptanalysis-ban-dwarf-planet-knuth-nemesiis]]:Knuth 與 Claude 相關的早前日報
 - [[gpt-6-astra-token-efficiency-and-harness]]:Astra 的成本與效率數字
 - [[gpt-6-3-astra-release-native-audio-video-gary-why-qq-mia]]:GPT-6.3 Astra 發布
+- [[mia-2027-predictions-claude-gpt-gemini-20270101]] — 同頻道讓三家寫 2027 預言書並匿名互評
 
 ## 來源
 

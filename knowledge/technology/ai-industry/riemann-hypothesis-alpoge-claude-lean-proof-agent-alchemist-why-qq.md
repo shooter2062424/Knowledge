@@ -227,6 +227,8 @@ flowchart LR
 - [[openai-integer-multiplication-below-n-log-n-karatsuba-fft-mia]] — 另一個 AI 數學成果:整數乘法低於 n log n 與「人類讀不懂、問 Claude」的 Harvey 案例
 - [[mia-ai-daily-2026-12-13-openai-riemann-claude-verify-astra-keystroke-tax]] — 後續:Alpöge 12/7 宣布 abc 與 ERH、OpenAI 12/12 的 Dedekind ERH 證明與 Sutherland 用 Claude Code 檢查
 - [[ai-morning-news-daily-2026-12-29-mia]] — 12/29 日報:匿名 GitHub repo `constantterm/gln` 宣稱黎曼猜想證明;README 只寫「可見於 Challenge.lean」,與本篇的 Alpöge 證明是不同事件
+- [[mia-2027-predictions-claude-gpt-gemini-20270101]] — Mia 用這件事做對照:不讓查資料時三家仍押黎曼 2027 年前被證明只有 1% 到 2%
+
 ## 來源
 
 - 影片:[AI Has Cracked the Riemann Hypothesis: Where Should You Focus(Gary Chen,2026-12)](https://www.youtube.com/watch?v=lAeB3KZljss)(字幕,時間連結見第八節)
