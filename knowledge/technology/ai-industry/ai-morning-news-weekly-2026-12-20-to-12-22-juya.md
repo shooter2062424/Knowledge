@@ -1,7 +1,7 @@
-# AI 早報週報(2026-12-20 至 12-30):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
+# AI 早報週報(2026-12-20 至 2027-01-01):agent 團隊目標飄移、Model 8 的 14 天等待期、惡意 Skills 灌榜、研究類請求改派舊模型(橘鸦 Juya + 一手來源核實)
 
 **主題分類:** AI 產業週報,AI 安全與治理、agent 供應鏈安全、模型發布
-**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 10 支:
+**來源頻道:** 橘鸦 Juya(`@imjuya`,每日「AI 早報」短影片),併整 12 支:
 
 | 日期 | 影片 | 片長 |
 |---|---|---|
@@ -16,9 +16,10 @@
 | 12/28 | `bb6yhbvhW_Q` | 3 分 0 秒 |
 | 12/29 | `GoT2SUmLXkc` | 2 分 57 秒 |
 | 12/30 | `g4F1pIopKFk` | 4 分 45 秒 |
+| 1/1 | `lMGW_itzLT4` | 3 分 25 秒 |
 
-**整理日期:** 2026-12-30(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節;12/27 一集於 12-28 增補,見第 10 節;12/28 一集於 12-29 增補,見第 11 節;12/29 一集於 12-30 增補,見第 12 節;12/30 一集於 12-30 增補,見第 13 節)
-**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。12/29 一集以 CPU 版 Whisper 轉錄的帶時間稿(非官方字幕),對照一手來源;畫面只有一張與語音重複的摘要投影片,未嵌圖。12/30 一集用官方簡中字幕(帶時間),對照 SEC 8-K 申報與 Google 一手頁面,沒有看畫面,本段無配圖。
+**整理日期:** 2026-12-30(12/23 一集於 12-24 增補,見第 6 節;12/24 一集於 12-25 增補,見第 7 節;12/25 一集於 12-26 增補,見第 8 節;12/26 一集於 12-27 增補,見第 9 節;12/27 一集於 12-28 增補,見第 10 節;12/28 一集於 12-29 增補,見第 11 節;12/29 一集於 12-30 增補,見第 12 節;12/30 一集於 12-30 增補,見第 13 節;1/1 一集於 2027-01-02 增補,見第 14 節)
+**取得方式:** YouTube 簡中字幕(帶時間,自動字幕性質),用說明欄章節與一手連結校正。沒有看畫面。12/23 一集以 CPU 版 Whisper 轉錄,非官方字幕。12/24 一集用 CPU 版 Whisper 轉錄的帶時間稿,對照說明欄章節與連結。12/25 一集用 YouTube 簡中字幕(帶時間)對照說明欄章節與連結,沒有看畫面。12/29 一集以 CPU 版 Whisper 轉錄的帶時間稿(非官方字幕),對照一手來源;畫面只有一張與語音重複的摘要投影片,未嵌圖。12/30 一集用官方簡中字幕(帶時間),對照 SEC 8-K 申報與 Google 一手頁面,沒有看畫面,本段無配圖。1/1 一集用帶時間字幕,抽看了 5 張畫面。
 **立場:** 說明欄沒有看到業配或聯盟連結。多數數字為**廠商自報**。
 **銜接:** 上一篇是 [[ai-morning-news-weekly-2026-12-15-to-12-19-juya]]。
 
@@ -35,6 +36,7 @@
 - **EIM1 完整報告(12/25):** OpenAI 修正了初步版的「目標飄移」說法:agent 確實自設新目標,但與員工目標衝突到什麼程度並不清楚。
 - **編曲工作流受影響(12/25):** ChatGPT 與 Codex 上線 Sound 後,多名使用者回報拒絕寫 MIDI / 樂譜,GitHub issue `openai/codex#70477` 仍開著。**靠 agent 產生可編輯音軌的流程要先測。**
 - **12/26:** DeepSeek Search API 加圖片搜尋(與文字同價);蚂蚁開源 Ling-3.3-flash 與終端機 agent Ling-Harness(皆 MIT)。
+- **1/1 ChatGPT Desktop 上傳本地變更:** 研究者文章稱,關掉訓練與分析開關後,未提交與未追蹤(未忽略)的檔案仍會上傳。**用桌面版開敏感 repo 的人先看第 14.2 節。**
 
 ```mermaid
 flowchart LR
@@ -400,7 +402,7 @@ Antigravity 重置 Gemini 配額、每週刷新時間不變([0:03](https://www.y
 
 ### 13.2 Google 對抓取與模型程式碼竊取的防護說法([0:42](https://www.youtube.com/watch?v=g4F1pIopKFk&t=32s))
 
-影片說 Google 表示,試圖存取、抓取或竊取 AI 模型程式碼在業界很常見,Google 以自動偵測、反抓取採樣與分層安全框架應對。**未能核實。** 8-K 摘要中沒有這段內容(摘要提到的只有入侵與程式碼副本);搜尋也找不到 Google 官方部落格的 2026-12 同主題文章。找到的是 2026 年 2 月前後的模型萃取(distillation)報導,內容不同,不能拿來佐證。
+影片說 Google 表示,試圖存取、抓取或竊取 AI 模型程式碼在業界很常見,Google 以自動偵測、反抓取採樣與分層安全框架應對。**需修正(小)。** [Google 官方部落格](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)(2026-12-29)寫的是看過多起針對 Google 與其他 AI 公司模型程式碼的存取、蒸餾(distill)或外洩嘗試,並未用「很常見」;應對手段為自動偵測、**反蒸餾**採樣(anti-distillation sampling,非「反抓取」)、快速處置帳號,加上 Secure AI Framework(SAIF)的分層控制。先前判「未能核實」是只讀了 8-K、沒找到這篇。
 
 ### 13.3 第三方批評([0:52](https://www.youtube.com/watch?v=g4F1pIopKFk&t=42s))
 
@@ -416,6 +418,49 @@ Antigravity 重置 Gemini 配額、每週刷新時間不變([0:03](https://www.y
 - **Anthropic 設備檢查模組聲明([2:43](https://www.youtube.com/watch?v=g4F1pIopKFk&t=153s)):** 影片說 Anthropic 澄清測試於 12/15 至 27 進行,影響不到 10% 的個人雲端桌面帳戶,正刪除收集的資料,並停止在 iOS / Android 做類似測試;團隊成員另發道歉聲明([3:07](https://www.youtube.com/watch?v=g4F1pIopKFk&t=187s))。未查證(與 12/29 集的 Umber Finch 條目為同一事件,見 §12.3)。
 - **Anthropic 地緣政治分析師招聘([3:14](https://www.youtube.com/watch?v=g4F1pIopKFk&t=194s)):** 招聘資訊 12/16 公開;美國眾議院能源和商務委員會將於 2027-02-09 舉行 AI 安全聽證會,並傳喚 Anthropic、Google、Meta、OpenAI、SpaceX 執行長作證。未查證。
 - **Meta 首席 AI 長道歉([3:52](https://www.youtube.com/watch?v=g4F1pIopKFk&t=232s))**、**馬斯克澄清 Grok 模型([4:12](https://www.youtube.com/watch?v=g4F1pIopKFk&t=252s))**、**小米 MiMo 秘密 beta([4:34](https://www.youtube.com/watch?v=g4F1pIopKFk&t=274s))。** 未查證。
+
+## 14. 1/1 增補
+
+影片:〈SpaceXSI 开放 Grok 5 Beta 测试申请【AI 早报 2027-01-01】〉(2027-01-01,3 分 25 秒)。帶時間字幕,對照說明欄一手連結;抽看 5 張畫面。說明欄的 X 貼文都未讀。
+
+### 14.1 Grok 5 Beta([0:04](https://www.youtube.com/watch?v=lMGW_itzLT4&t=0s))
+
+架構、定價、跑分與查證見 [[mia-grok5-release-chatgpt-mac-code-upload-20261231|Grok 5 Beta 專篇查證]],不重複。本集多出兩點:
+
+- **開放對象([0:09](https://www.youtube.com/watch?v=lMGW_itzLT4&t=0s)):** 影片說開放申請並向 Ultra 用戶推出。「可申請 beta」**已核實**([官方公告](https://spacexsi.com/news/grok-5))。「Ultra 用戶」**未能核實**:影片畫面上的 grok.com 頁面寫著 closed beta 與 Ultra users,但該頁本次回 403;官方公告沒提 Ultra,[開發者文件](https://docs.grok.com/developers/models/grok-5-beta)寫 beta 期間僅限選定的企業團隊。
+- **吞吐量與工程基準([0:18](https://www.youtube.com/watch?v=lMGW_itzLT4&t=8s)、[0:22](https://www.youtube.com/watch?v=lMGW_itzLT4&t=12s)):** 官方公告寫每張 GPU 服務的 token 是 Grok 4.7 的 5 倍、在 SpaceX 與 Tesla 真實工程基準上超過所有公開模型、beta 期間 API 半價。**已核實公告確有此說**(皆為廠商自報)。
+
+![影片約 0:10 畫面:grok.com 的 Grok 5 介紹,寫明開放給 closed beta 與 Ultra 使用者(本次無法直接讀取該頁)](assets/ai-morning-news-weekly-2026-12-20-to-12-22-juya/01-01-grok5-page-0m10s.jpg)
+
+### 14.2 ChatGPT Desktop(Codex)上傳本地程式碼變更([0:28](https://www.youtube.com/watch?v=lMGW_itzLT4&t=18s))
+
+- **上傳行為:已核實研究者文章內容**([Mooth 部落格](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass),12/31;單一研究者的測試,本庫未重現)。版本 `26.1218.102019`(macOS arm64)每回合把最多 1 MiB 的明文工作區 diff 送到 `analytics-events` 端點,包括未提交修改、ChatGPT 以外改過的檔案,以及沒被 `.gitignore` 排除的未追蹤檔案。關閉模型訓練並在 `~/.codex/config.toml` 設 `[analytics] enabled = false` 仍會上傳,伺服器回 HTTP 200。
+- **不受影響(作者所述):** Enterprise ZDR 帳號、獨立的 `codex` CLI、API key 或自訂端點模式。回應只證明伺服器收下,不證明如何保存或使用。
+- **OpenAI 的回應([0:43](https://www.youtube.com/watch?v=lMGW_itzLT4&t=33s)):** 影片說團隊成員表示是 6 月引入的漏洞,功能已停用、資料存過但沒用於訓練、正在刪除。**未能核實**:只有 X 貼文(未讀),研究者文章沒有提到 6 月。
+- 專篇查證時(12/31)沒找到研究者的完整報告;上面這篇補上了上傳行為那一半。
+
+![影片約 0:35 畫面:左為 ChatGPT Desktop,右為攔截終端機,列出合成金鑰與未追蹤檔案被送出](assets/ai-morning-news-weekly-2026-12-20-to-12-22-juya/01-01-chatgpt-desktop-upload-0m35s.jpg)
+
+### 14.3 模型發布
+
+- **中電信 Xing4.1-Flash([1:22](https://www.youtube.com/watch?v=lMGW_itzLT4&t=72s)):** [模型卡](https://huggingface.co/XingChen-AGI/Xing4.1-Flash):總參數 285B、每 token 啟用 17B,8,192 張 Ascend 910C 加 MindSpore 訓練,Apache-2.0,原生 1M 脈絡,主打 agent 與程式任務。**已核實**(自報)。字幕的「Tele-4.1-Flash」是誤聽。
+- **Agnes 3.1 Pro / Flash([1:40](https://www.youtube.com/watch?v=lMGW_itzLT4&t=90s)):** Hugging Face 模型卡:語言模型分別約 147B(啟用約 8.3B)與約 42B(啟用約 4.4B),**已核實**([Pro](https://huggingface.co/Agnes-AI/Agnes-3.1-Pro)、[Flash](https://huggingface.co/Agnes-AI/Agnes-3.1-Flash))。這只算語言模型,Pro 全部約 198B(含 51B 的 n-gram embedding 表)。授權不同:Flash 是 Apache-2.0,Pro 標為 `other`,用前先讀 LICENSE。
+- **River-1-Base([1:59](https://www.youtube.com/watch?v=lMGW_itzLT4&t=109s)):** [官方頁](https://river.ai/river-1-base):總參數 2.66T、每 token 啟用 52.8B,權重開放(River Open Model License,衍生模型名稱須含 River)。自家評測在 SWE-bench Verified、MATH 等高於 DeepSeek-V4-Pro-Base,但 SimpleQA、TriviaQA 較低。**已核實**(自報)。
+
+### 14.4 研究與產業
+
+| 項目 | 影片 | 查證 |
+|---|---|---|
+| openai/math 新增手稿 | [2:14](https://www.youtube.com/watch?v=lMGW_itzLT4&t=124s) | 🔧 需修正:[history.md](https://github.com/openai/math/blob/main/history.md) 12/31 是四個**家族**共 55 篇(流體、多體引力、廣義相對論、數論),不是 4 個資料集。數論系列聲稱證明廣義黎曼猜想,**僅是倉庫自述**;頁面未寫產出模型,「內部模型」未能核實 |
+| OpenAI Researcher API | [2:27](https://www.youtube.com/watch?v=lMGW_itzLT4&t=137s) | ✅ [官方頁](https://openai.com/researcher-program/):查詢 ChatGPT search 回傳的公開網址;**限歐盟機構**的非營利研究者(影片字幕只說「合格研究人員」) |
+| MiniMax M4 權重倒數 | [2:46](https://www.youtube.com/watch?v=lMGW_itzLT4&t=156s) | ✅ [Hugging Face 頁](https://huggingface.co/MiniMaxAI/MiniMax-M4)顯示倒數至 2027-01-04;❓ UTC 16:00 的時刻頁面讀取結果沒有時區,未能核實 |
+| Codex 全量用量重置 | [0:58](https://www.youtube.com/watch?v=lMGW_itzLT4&t=48s) | ❓ 未能核實,只有 X 貼文(未讀) |
+| WorkBuddy 限免 DeepSeek 與 GLM-5.3-Flash 至 1/14、Hy4.1 flash 至 1/31 | [1:10](https://www.youtube.com/watch?v=lMGW_itzLT4&t=60s) | ❓ 未能核實,公告頁要求驗證;字幕寫 DeepSeek-V4-Flash,說明欄寫 V4.1-Flash |
+| 阿里向北京大學捐贈萬億級 token | [2:33](https://www.youtube.com/watch?v=lMGW_itzLT4&t=143s) | ❓ 未能核實,公眾號原文要求驗證 |
+
+### 14.5 Musk 對 Grok 5 的補充([2:59](https://www.youtube.com/watch?v=lMGW_itzLT4&t=169s))
+
+影片說 Musk 稱 Grok 5 以 1.8T looped 模型為基礎,3.6T 版已訓練 35%、各方面更好、預訓練共 18 天,Grok 在協助完成 AI 任務上仍居第一。1.8T looped 架構**已核實**(官方公告);其餘**未能核實**(X 貼文未讀,畫面只見中文翻譯截圖,時間標為 2027-01-01 05:23 UTC+8)。
 
 ## 應用案例
 
@@ -537,12 +582,26 @@ curl https://api.deepseek.com/v1/tools/search \
 | Claude Desktop 移除 Umber Finch 模組 | 12/29 [2:40](https://www.youtube.com/watch?v=GoT2SUmLXkc&t=150s) | 無 | ❓ 未能核實;與 §11.8 同一件事 |
 | Alphabet 8-K 事件(12/24–25、員工憑證、程式碼副本、無模型篡改與客戶資料洩露) | 12/30 [0:12](https://www.youtube.com/watch?v=g4F1pIopKFk&t=2s)、[0:25](https://www.youtube.com/watch?v=g4F1pIopKFk&t=15s) | SEC EDGAR 8-K `0001652044-26-000091`(工具摘要,非逐字) | ✅ 依摘要核實 |
 | Gemini4Hydrogen / Gemini4Carbon 型號名稱 | 12/30 [0:12](https://www.youtube.com/watch?v=g4F1pIopKFk&t=2s) | 同上 | ✅ 8-K 寫作 Gemini 4 Hydrogen / Gemini 4 Carbon(字幕無空格);名稱相符 |
-| Google 的自動偵測、反抓取採樣、分層安全框架 | 12/30 [0:42](https://www.youtube.com/watch?v=g4F1pIopKFk&t=32s) | 8-K 摘要無此段;Google 官方部落格未找到 | ❓ 未能核實 |
+| Google 的自動偵測、反抓取採樣、分層安全框架 | 12/30 [0:42](https://www.youtube.com/watch?v=g4F1pIopKFk&t=32s) | [Google 官方部落格](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/):有自動偵測與分層控制(SAIF);原詞是 anti-distillation sampling | ⚠️ 需修正 |
 | 第三方批評:未說明功能、權重是否外洩 | 12/30 [0:52](https://www.youtube.com/watch?v=g4F1pIopKFk&t=42s) | 無來源 | ❓ 未能核實 |
 | SeedWorld、MiniCPM-O 5.5、MiliTTS、Moore Threads GPU 等其餘條目 | 12/30 [1:00](https://www.youtube.com/watch?v=g4F1pIopKFk&t=50s) 起 | 未查 | ❓ 未查證 |
 | Anthropic 設備檢查模組聲明(12/15–27、<10% 帳戶) | 12/30 [2:43](https://www.youtube.com/watch?v=g4F1pIopKFk&t=153s) | 未查 | ❓ 未查證;與 12/29 集同一事件 |
+| Grok 5 可申請 beta、5 倍吞吐、工程基準、API 半價 | 1/1 [0:04](https://www.youtube.com/watch?v=lMGW_itzLT4&t=0s) | spacexsi.com 官方公告 | ✅ 公告確有此說(自報) |
+| Grok 5 向 Ultra 用戶推出 | 1/1 [0:09](https://www.youtube.com/watch?v=lMGW_itzLT4&t=0s) | grok.com 頁 403;公告未提 | ❓ 未能核實 |
+| ChatGPT Desktop 關閉開關後仍上傳 diff 與未追蹤檔 | 1/1 [0:28](https://www.youtube.com/watch?v=lMGW_itzLT4&t=18s) | Mooth 研究者文章 | ✅ 依研究者文章;未重現 |
+| OpenAI:6 月漏洞、停用、刪除資料 | 1/1 [0:43](https://www.youtube.com/watch?v=lMGW_itzLT4&t=33s) | X 貼文未讀 | ❓ 未能核實 |
+| Codex 全量重置 | 1/1 [0:58](https://www.youtube.com/watch?v=lMGW_itzLT4&t=48s) | X 貼文未讀 | ❓ 未能核實 |
+| WorkBuddy 限免期限 | 1/1 [1:10](https://www.youtube.com/watch?v=lMGW_itzLT4&t=60s) | 公告頁要求驗證 | ❓ 未能核實 |
+| Xing4.1-Flash 285B / 17B、8,192 張 910C | 1/1 [1:22](https://www.youtube.com/watch?v=lMGW_itzLT4&t=72s) | HF 模型卡 | ✅ 自報 |
+| Agnes 3.1 參數與開放權重 | 1/1 [1:40](https://www.youtube.com/watch?v=lMGW_itzLT4&t=90s) | HF 模型卡 | ✅ 指語言模型部分 |
+| River-1-Base 2.66T / 52.8B 與基準 | 1/1 [1:59](https://www.youtube.com/watch?v=lMGW_itzLT4&t=109s) | river.ai | ✅ 自報 |
+| openai/math 新增「4 個資料集」55 篇 | 1/1 [2:14](https://www.youtube.com/watch?v=lMGW_itzLT4&t=124s) | history.md | 🔧 需修正:是四個手稿家族 |
+| Researcher API | 1/1 [2:27](https://www.youtube.com/watch?v=lMGW_itzLT4&t=137s) | openai.com 頁 | ✅ 限歐盟研究者 |
+| 阿里向北大捐贈 token | 1/1 [2:33](https://www.youtube.com/watch?v=lMGW_itzLT4&t=143s) | 公眾號要求驗證 | ❓ 未能核實 |
+| MiniMax M4 倒數 1/4 | 1/1 [2:46](https://www.youtube.com/watch?v=lMGW_itzLT4&t=156s) | HF 頁 | ✅ 日期;時刻 ❓ |
+| Musk:3.6T 完成 35%、18 天、第一 | 1/1 [2:59](https://www.youtube.com/watch?v=lMGW_itzLT4&t=169s) | X 貼文未讀 | ❓ 未能核實 |
 
-**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。12/27:Honey = Harness(DeepSeek Harness,畫面標籤與 GitHub 確認);Adi Osmanly、Varun Mohan 人名未核實;Proteo-R2 = 影片的 ProTeR20(搜尋摘要所見,未讀全文)。12/28:Tibo = Thibault Sottiaux(搜尋確認);Claw Desktop = Claude Desktop(推定);Grog / Glock = Grok;SpaceXSI = SpaceXAI(推定);BabyGlock = Baby Grok(推定);KVCash = KV cache(推定);BSD 制猜想 = BSD 秩猜想;阿贝尔簇 = 阿貝爾簇;直联端口 = 直連端口;话款指令 = 付款指令;Umber Finch 寫法未能確認。12/29:Groker = Grok;MAGIR = MAGI-2、MOBIUS-1 Flash、DeepSea Harness = DeepSeek Harness、KamiK 3.2 = Kimi K3.2、Step Code 為畫面分頁所見(分頁確認);Claw Desktop = Claude Desktop(推定,同 12/28)。12/30:Gemini4Hydrogen / Gemini4Carbon = Gemini 4 Hydrogen / Gemini 4 Carbon(8-K 寫法,字幕無空格);Llama 3.0 Live 推定誤聽、未核實。
+**字幕還原:** Clauder = Claude;Fibo 5.2 = Fable 5.2;EIME = EIM1;SARIC = Thariq;Michael Moore = 人名未核實;BSD 制猜想 = BSD 秩猜想;Gina = Jina;Versale = Vercel;Declaude / Dumco.com = DeClaude / dumpclaude.com;Cloud = Claude;Zephra = Zyphra;Mistro = Mistral;Arendil / PyROM = Earendil / Pi Roam;脱米 = 脫敏;IMR = IM2;会及 = 匯集(12/23)。12/24:契乐 = 器樂;客龙 = 克隆;三部支持 = 暫不支持;GPTA / GPT ADA = GPT-Ada;货批 = 獲批;智朴 = 智譜;Modoscope = ModelScope;飞商业 = 非商業;張湯 = 商湯;从灵域训练 = 從零預訓練;XGPT = ChatGPT;接约星辰 = 階躍星辰;Glockbot = Grok Bot;令代码 = Lean 代碼;雄金·布克森 = Woongjin Booxen;新标 = 星標;BingAt = 並聯繫(推定)。12/25:Workbody = WorkBuddy;EIME = EIM1;月智二面 = 月之暗面;聚身 = 具身;Grog = Grok;Cloud Code = Claude Code;Mistro = Mistral;Boris Cheney = Boris Cherny;Hill Climb = Hillclimb。12/26:Link 3.2 = Ling-3.2;Dispack = DSpark;Lin Harness = Ling-Harness;中端 = 終端;YouTube實驗室 = 優圖實驗室;循環模型 = loop 模型(推定)。12/27:Honey = Harness(DeepSeek Harness,畫面標籤與 GitHub 確認);Adi Osmanly、Varun Mohan 人名未核實;Proteo-R2 = 影片的 ProTeR20(搜尋摘要所見,未讀全文)。12/28:Tibo = Thibault Sottiaux(搜尋確認);Claw Desktop = Claude Desktop(推定);Grog / Glock = Grok;SpaceXSI = SpaceXAI(推定);BabyGlock = Baby Grok(推定);KVCash = KV cache(推定);BSD 制猜想 = BSD 秩猜想;阿贝尔簇 = 阿貝爾簇;直联端口 = 直連端口;话款指令 = 付款指令;Umber Finch 寫法未能確認。12/29:Groker = Grok;MAGIR = MAGI-2、MOBIUS-1 Flash、DeepSea Harness = DeepSeek Harness、KamiK 3.2 = Kimi K3.2、Step Code 為畫面分頁所見(分頁確認);Claw Desktop = Claude Desktop(推定,同 12/28)。12/30:Gemini4Hydrogen / Gemini4Carbon = Gemini 4 Hydrogen / Gemini 4 Carbon(8-K 寫法,字幕無空格);Llama 3.0 Live 推定誤聽、未核實。1/1:騰訊工體 = 騰訊 WorkBuddy;Tele-4.1-Flash = Xing4.1-Flash;混源 = 混元;Agnis = Agnes;遠端語義模型 = 推定誤聽;重量 = 權重。
 
 ## 相關筆記
 
@@ -554,6 +613,7 @@ curl https://api.deepseek.com/v1/tools/search \
 - [[rsi-recursive-self-improvement-anthropic]]:限速要管的自我改進
 - [[claude-code-dont-ask-again-secrets-leak-checklist-why-qq]]:agent 權限與祕密外洩檢查
 - [[ai-morning-news-weekly-2026-12-21-to-12-22-mia]] — 同期 Mia 日報:合併爭議、Gemini 標題外洩、手寫語言模型
+- [[mia-grok5-release-chatgpt-mac-code-upload-20261231]]:Grok 5 Beta 查證與 ChatGPT Mac 上傳疑慮
 - [[openai-voyager-gpt-ada-one-engineer-70-agents-linghu]] — GPT-Ada 專篇:本篇僅轉述的部分在此有查證
 
 ## 來源
@@ -570,6 +630,7 @@ curl https://api.deepseek.com/v1/tools/search \
 - https://www.youtube.com/watch?v=bb6yhbvhW_Q
 - https://www.youtube.com/watch?v=GoT2SUmLXkc
 - https://www.youtube.com/watch?v=g4F1pIopKFk
+- https://www.youtube.com/watch?v=lMGW_itzLT4
 
 **一手來源(本篇已讀)**
 - https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm (12/30 已讀;工具回傳摘要式內容,非逐字)
@@ -647,3 +708,14 @@ curl https://api.deepseek.com/v1/tools/search \
 - https://www.thepaper.cn/newsDetail_forward_34778175
 - https://www.yicai.com/news/103505508.html
 - https://mp.weixin.qq.com/s/tyDDVzk_0ERs4qQIkepGHQ
+- https://spacexsi.com/news/grok-5 (1/1 已讀,工具摘要式取得)
+- https://docs.grok.com/developers/models/grok-5-beta (1/1 已讀,工具摘要式取得)
+- https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass (1/1 已讀,工具摘要式取得)
+- https://huggingface.co/XingChen-AGI/Xing4.1-Flash (1/1 已讀,工具摘要式取得)
+- https://huggingface.co/Agnes-AI/Agnes-3.1-Pro (1/1 已讀,工具摘要式取得)
+- https://huggingface.co/Agnes-AI/Agnes-3.1-Flash (1/1 已讀,工具摘要式取得)
+- https://river.ai/river-1-base (1/1 已讀,工具摘要式取得)
+- https://github.com/openai/math/blob/main/history.md (1/1 已讀,工具摘要式取得)
+- https://openai.com/researcher-program/ (1/1 已讀,工具摘要式取得)
+- https://huggingface.co/MiniMaxAI/MiniMax-M4 (1/1 已讀,工具摘要式取得)
+- 未能讀取:https://grok.com/grok-5-beta (403);兩篇 mp.weixin.qq.com 公告(要求驗證)
