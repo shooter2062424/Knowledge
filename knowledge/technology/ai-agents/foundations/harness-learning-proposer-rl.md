@@ -305,6 +305,7 @@ Reasoning Gym 有幾十種程式化生成的推理題(迷宮、數獨、幾何�
 
 ## 相關筆記
 
+- [[weng-jiayi-slow-learner-openai-path-alchemist-20270101]] — 人物：Learning Beyond Gradients 作者翁家翌的經歷與後續 Heuristic Learning 實驗
 - [[tian-yuandong-rsi-recursive-self-improvement]] — 同主題:再訪田淵棟:46.5 億美金估值的 RSI,押注「AI 自進化」與前沿實驗室的組
 - [[harnessed-agentic-rl-agent-lightning]] — 同主題:Harnessed Agentic RL:當 harness 而不是訓練器擁有互
 

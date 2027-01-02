@@ -1711,6 +1711,7 @@ p_i ∝ s_i * h_i
 - [[errorbook-rsi-gain-loss-two-ledger-why-qq]] — DGM 後繼系統的能力回歸問題
 - [[agent-swarm-four-layers-loop-swarm-memory-hillclimbing-gdymind]] — 爬山迴圈與鑽評分空子
 - [[anthropic-pretraining-research-block-compute-multiplier-pulling-up-ladder-agent-alchemist]] — Anthropic 為防算力優化算法擴散而封鎖預訓練研究
+- [[microsoft-ai-ceo-15-predictions-2027-alchemist-20270101]] — Microsoft AI 執行長對 2027 年 RSI、失控事件與協調放慢的 15 個預測
 - [[aws-reimagine-154-executives-ai-value-gap-agent-alchemist]] — 同一個阿姆達爾結構在企業流程:簽核與會議是最慢的那一段
 
 ## 來源
