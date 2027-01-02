@@ -650,6 +650,7 @@ B 其餘十一頻道:Why QQ、Caleb Writes Code、YAHA學堂、白白说大模�
 
 | 日期 | 事件 |
 |---|---|
+| 2027-01-02(排程 A 巡檢;含 01-01 巡檢收尾) | A:01-02 新片 10 部:Agent 煉金術士 2(翁家翌、微軟 AI CEO 15 預測,皆新篇)、橘鸦Juya 1(併入週報 §14)、Why QQ 2(Gemini 4 增補、Grok 5 併入 Mia Grok 5 筆記)、Mia 2(Grok 5 併入、2027 預言新篇)、IT咖啡馆 1(GitHub 2026 年度盤點)、YAHA 1(LLM 入門課新篇)。略過 1:`pIzuhCFCnrg`(Alchemist 軒轅劍3 HD-2D 展示,Whisper 0 段、無人聲旁白)。01-01 巡檢 5 篇(Why QQ 1、YAHA 1、Mia 3)一併補上 README/索引。存量 0。轉錄:無字幕者用 Whisper large-v3-turbo。Gary Chen、美投君、Caleb、小Lin、白白、Redknot、Nick、轩辕 無可處理新片。`new/` 收件匣無新素材。 |
 | 2026-12-30(排程 A 巡檢,補跑 + 收件人工觸發) | 新片 6 部(橘鸦 Juya 1、Mia 3、Why QQ 1、YAHA 1)全數整理:Juya 併入週報 §13(8-K 原文核實);Why QQ 新篇(AI 職業衝擊,career/ai-transition);Mia 三篇新篇(Grok 蒸餾/Gemini 4 權重、照片定位隱私、AI 失憶);YAHA 新篇(Antigravity 遷移指南,官方文件核實,標出 `agy plugin import` 只支援 Claude/Gemini)。跳過/未處理:無。存量 0。另:氪學家 `ir0gf7lutg4`(Opus 5.6 + Blender,非 14 清單頻道)為使用者貼連結手動整理。IT咖啡馆、Gary Chen、美投君、Caleb、小Lin、白白、Redknot、Nick、轩辕、Alchemist 無新片。 |
 | 2026-12-27(排程 A 巡檢) | 處理 9 支(Gary 1、Why QQ 1、YAHA 1、Nick 1、Redknot 1、橘鴉 1、Mia 3),新篇 5(Gary、Why QQ、YAHA、Mia 2),其餘增補,存量 0;IT咖啡馆、美投君、Caleb、小Lin、白白、轩辕、煉金術士無可處理新片;清單內僅剩先前已記的會員限定與非知識內容 |
 | 2026-12-30(排程 A 巡檢,手動執行) | A:14 來源掃描,新片 7 部,全數處理:Nick 美股咖啡館 1(Costco 10000%?實為 PriceSmart,⚠️非投資建議)、Agent 煉金術士 1(AI 時代先大睡還是先開工)、Why QQ 1(Claude Code 自驗收 22 條鐵律)、Mia 码上 AI 3(索尼相機鎖定功能、四 AI 打德州撲克、AI 日報 12-29);橘鸦Juya 增補 1(12-29 段併入週報第 12 節)。略過:無。存量 0。轉錄:Juya 與三部 Mia 用 Whisper。
