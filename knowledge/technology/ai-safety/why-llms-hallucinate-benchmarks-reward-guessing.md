@@ -199,6 +199,7 @@
 - [[mia-ai-video-six-experiments-fact-check-20261231]]:AI 生成的實驗影片把錯的細節說得很具體,逐條查證的例子。
 - [[rag-from-scratch-buffett-clone-gary]]:用檢索把正確資料擺到模型眼前,降低編造的空間。
 - [[grep-vs-vector-agentic-search]]:agent 查證時怎麼找資料。
+- [[yaha-rag-agent-finetuning-beginner-course-20270101]]:同頻道 53 分鐘入門課,把幻覺成因接到四道工程防線。
 
 ---
 - [[karpathy-ai-capability-funnel-perception-gap]] — 同主題:Karpathy 的「能力漏斗」:為什麼你覺得 AI 很蠢,有人卻說已經看到另一

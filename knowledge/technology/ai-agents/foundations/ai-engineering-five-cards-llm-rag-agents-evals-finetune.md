@@ -180,6 +180,7 @@ flowchart LR
 - [[function-calling-mcp-a2a]] — Tool call 與 MCP 的運作
 - [[ai-compute-token-economics]] — token 計價與算力成本
 - [[hybrid-search-nim-embedding-bm25-rerank-knowledge-base-eval]] — 本庫實測:BM25 + NIM 向量(70/30)+ 重排,困難題庫 R@1 0.96 → 1.00
+- [[yaha-rag-agent-finetuning-beginner-course-20270101]] — 入門課版本:提示詞、RAG、微調的順序與幻覺防線,附數字查證
 
 
 ## 來源
