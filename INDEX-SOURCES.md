@@ -3,7 +3,7 @@
 貼連結前先在這裡查,就知道有沒有整理過。
 
 > ⚠️ **本檔由 `scripts/knowledge/build_source_index.py` 自動產生,請勿手動編輯。**
-> 統計:**943 個 YouTube video id**、**350 個 arXiv 編號**,涵蓋 **626 篇**筆記。
+> 統計:**944 個 YouTube video id**、**350 個 arXiv 編號**,涵蓋 **627 篇**筆記。
 
 ---
 
@@ -24,7 +24,7 @@ grep -rlF --include=*.md -- "<id>" .
 
 ---
 
-## YouTube(943 部,依 video id 排序)
+## YouTube(944 部,依 video id 排序)
 
 | video id | 筆記 | 路徑 |
 |---|---|---|
@@ -953,6 +953,7 @@ grep -rlF --include=*.md -- "<id>" .
 | `Zez7CMkSZsI` | AI 名詞地圖:從 Token 到 Agent Skills——三種分層框架對照(八概念演進鏈 / 四層技術全景 / 職場四層選型) | [knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md](./knowledge/technology/ai-agents/foundations/ai-concepts-layered-map-baibai.md) |
 | `zfScEvQh0hg` | 推理比訓練重要 12 倍?輸出為何比輸入貴、拼車(批次)、KV Cache 與「同一模型換家店就變笨」(Mia 码上 AI × YC Paper Club,核實版) | [knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md](./knowledge/technology/llm-internals/inference/inference-12x-training-yc-paper-club-decode-batching-kv-cache-provider-gap-mia.md) |
 | `zFSWbN7VKB8` | RSI(遞迴自我改進)是新的 AGI:Anthropic 為何呼籲全球按下暫停鍵 | [knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md](./knowledge/technology/ai-safety/rsi-recursive-self-improvement-anthropic.md) |
+| `zGndQygmXhM` | 元工具的五種作用:用一張圖看懂 AI Agent 工具(Topbook,2026-12-31) | [knowledge/technology/ai-productivity/topbook-meta-tool-five-roles-ai-agent-learning-map-20261231.md](./knowledge/technology/ai-productivity/topbook-meta-tool-five-roles-ai-agent-learning-map-20261231.md) |
 | `zhdPha7V1BM` | 所有程式碼都是垃圾,除了我的:Lauren Tan 把每次糾正變成確定性檢查(Agent 煉金術士) | [knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md](./knowledge/technology/ai-agents/applications/all-code-is-slop-lauren-tan-deterministic-checks-agent-alchemist.md) |
 | `zjkBMFhNj_g` | 一支影片搞懂 LLM 底層邏輯:預訓練、SFT、RLHF,以及 Karpathy 三年前的預言有幾個成真(Gary Chen 導讀) | [knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md](./knowledge/technology/llm-internals/architecture/karpathy-intro-to-llm-pretrain-sft-rlhf-gary-chen.md) |
 | `ZJkfmrbmuFg` | Claude 的「做夢」:記憶四層、三個老化問題與手動整理法(Gary Chen + Anthropic 原文核實) | [knowledge/technology/claude-code/claude-memory-dreaming-four-layers-gary.md](./knowledge/technology/claude-code/claude-memory-dreaming-four-layers-gary.md) |

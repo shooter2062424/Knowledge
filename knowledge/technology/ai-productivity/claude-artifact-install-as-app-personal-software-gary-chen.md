@@ -110,6 +110,7 @@ Felix 的「影片編輯器、桌面寵物」合集:說明欄給了 claude.ai �
 ## 相關筆記
 
 - [[eleven-ai-life-cases-bitcoin-hospital-bill-audit-gary-chen]] — 同作者的 11 個 AI 生活案例(個人化應用)
+- [[topbook-meta-tool-five-roles-ai-agent-learning-map-20261231]] — 元工具製造與摧毀標準化工具的框架
 
 ## 來源
 

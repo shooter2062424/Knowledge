@@ -112,6 +112,7 @@ Anthropic 的[提示詞指南](https://platform.claude.com/docs/en/build-with-cl
 - [[ai-ppt-claude-vs-gpt-four-prompt-steps-mia]] — 同主題:讓 Claude 和 GPT 做 PPT:差的是那幾句話——從「一句話」到能上台
 - [[claude-cowork-overtime-pay-audit-prompt]] — 同主題:一段提示詞、五個工具、3 分鐘抓出加班費算法裡的三個漏洞:Claude Cowo
 - [[fowler-llm-voice-ai-writing-uncanny-valley]] — 同主題:Martin Fowler〈LLM Voice〉:AI 文字的恐怖谷,與工程師該
+- [[topbook-meta-tool-five-roles-ai-agent-learning-map-20261231]] — 說清需求在元工具五種作用裡的位置
 
 ## 來源
 

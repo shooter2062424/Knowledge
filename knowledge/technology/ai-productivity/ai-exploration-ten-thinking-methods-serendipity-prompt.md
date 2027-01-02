@@ -79,6 +79,7 @@
 - [[context-engineering-processing-vs-thinking]] — 讓模型處理與讓人思考的分工
 - [[defining-tasks-not-prompts]] — 把任務定義清楚,比寫提示詞更重要
 - [[learning-as-game-testing-effect-overjustification-mia]] — 學習方法與測試效應
+- [[topbook-meta-tool-five-roles-ai-agent-learning-map-20261231]] — 冰山模型:哪些能力值得慢慢累積
 
 ## 來源
 
