@@ -7,6 +7,7 @@
 > - 片長:10:54
 > - 逐字稿:無官方字幕,以 faster-whisper large-v3-turbo 轉錄,非官方字幕(可能有少量聽寫誤差;已依畫面與一手來源校正)
 > - 時間標記:影片時間 `[m:ss]`;連結 `t` = 標記減 10 秒
+> - 增補影片(增補 1):〈Gemini 4 代码泄露:从 8-K 和 Torrent 元数据拆解 5TB 种子疑云〉,Why QQ,2027-01-01,6:39,[https://www.youtube.com/watch?v=I-vUJDdCmJI](https://www.youtube.com/watch?v=I-vUJDdCmJI);官方字幕
 
 ## 重點整理
 
@@ -75,6 +76,34 @@
 - **畫面**:影片 [0:05]、[1:26]、[2:26] 有來源標示(分別為 NYT·Electrek、Google 官方政策、The Verge)。[0:28] 的畫面只是動畫時間軸,沒有證據價值,未收錄。第一次截圖遇 HTTP 403,重試一次成功。
 - **逐字稿校正**:`Grock`/`Grog` → Grok;`Cloud` → Claude;`权众` → 權重(weights);`Gemini 4 代码` 與官方用詞「程式碼」一致。
 
+## 增補 1:Why QQ 2027-01-01 拆解「5TB 權重種子」
+
+影片:〈Gemini 4 代码泄露:从 8-K 和 Torrent 元数据拆解 5TB 种子疑云〉(6:39)。官方字幕(帶時間)。本段**沒有本片截圖**:影片下載回 HTTP 403,重試一次仍失敗,沒有看畫面。
+
+影片結論三點([5:37](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=327)–[6:10](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=360)):入侵屬實;官方只說 code、沒提 weights;網傳種子大概率不可信。
+
+| 主張 | 時間 | 判定 | 依據 |
+|---|---|---|---|
+| 12/24–25 利用員工憑證漏洞進入獨立雲端測試環境,取得 Gemini 4 Hydrogen、Carbon 的程式碼副本 | [1:03](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=53) | **已核實** | [8-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm)、[Google 部落格](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) |
+| 8-K 申報項目是 Item 1.05,須在認定事件重大後四個工作日內揭露 | [1:28](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=78) | **已核實** | [8-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm);[Form 8-K 表格說明](https://www.sec.gov/files/form8-k.pdf) |
+| 官方沒有公開重大性認定日 | [1:41](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=91) | **已核實**(限本次讀到的內容) | 8-K 節錄與摘要中沒有認定日 |
+| 公告與 8-K 只說 code,沒提 weights,既未承認也未排除權重外流 | [2:07](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=117) | **已核實** | 同上兩份一手來源均未提 weights |
+| `ocdbt.process_0/d` 是 Orbax 使用 OCDBT 時的目錄結構 | [3:20](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=190) | **已核實**(路徑本身) | [Orbax 文件](https://orbax.readthedocs.io/en/latest/guides/checkpoint/optimized_checkpointing.html)的程式範例有 `0/default/ocdbt.process_0/d`;截圖原件未見 |
+| OCDBT 會把大量參數合併成較少的大檔 | [3:33](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=203) | **已核實** | [Orbax 文件](https://orbax.readthedocs.io/en/latest/guides/checkpoint/optimized_checkpointing.html) |
+| 截圖宣稱 8199 個檔案、5.02TB | [3:00](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=170) | 未能核實 | 只有次級報導:[文章](https://pasqualepillitteri.it/en/news/49928/gemini-4-leak-weights-torrent) 寫 8,199 檔、約 5TB;未見截圖原件 |
+| 截圖在 Google 公告發布幾小時後才出現 | [3:06](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=176) | 未能核實 | [次級文章](https://pasqualepillitteri.it/en/news/49928/gemini-4-leak-weights-torrent) 只說 12/29 發文,與公告同一天;先後時距沒有依據 |
+| 名稱中的 5p1 與被盜的 Gemini 4 對不上 | [3:42](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=212) | **需修正**(說法不完整) | 次級報導的名稱為 `gemini-5p1-rev27-carbon`:5p1 確實不像 Gemini 4,但 carbon 與代號 Carbon 相同 |
+| 社群稱截圖偽造,公開索引與 DHT 找不到,沒有 infohash 或磁力連結 | [3:48](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=218)–[3:56](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=226) | 未能核實 | [次級文章](https://www.mindstudio.ai/blog/gemini-4-weights-leak-fact-check/) 稱有 Community Note 指該站沒有此種子;[另一篇](https://pasqualepillitteri.it/en/news/49928/gemini-4-leak-weights-torrent) 只提特定站點搜尋無結果,兩篇都沒提 DHT 查詢。本次未自行搜尋外流檔案 |
+| 發圖帳號以前發過假外流消息 | [4:00](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=230) | 未能核實 | 僅[次級文章](https://www.mindstudio.ai/blog/gemini-4-weights-leak-fact-check/) 提及,未讀原貼文 |
+| 只含中繼資料的 .torrent 可以宣稱任意大小 | [5:10](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=300) | **已核實**(格式層面) | [BEP 3](https://www.bittorrent.org/beps/bep_0003.html):檔案清單的 `length` 是宣告值,另附各分片的 SHA-1;.torrent 本身不含檔案資料 |
+| 本機實驗 0.13 秒、7.3MB 捏出 8199 檔 / 5.02TB 假種子 | [4:45](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=275)–[5:04](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=294) | 未能核實 | 未重現,影片字幕沒給腳本與分片大小;僅檔案大小量級合理(見下) |
+
+**大小估算(本筆記自行計算,非影片資料)**:若分片為 16 MiB、5.02 以 TiB 計,分片數約 32.9 萬,每片 20 bytes 的 SHA-1 合計約 6.6MB,再加 8199 筆檔案路徑,與影片的 7.3MB 同一量級。分片大小是假設值。
+
+> ⚠️ 「種子大概率不可信」是合理的懷疑,但不是證明。「.torrent 很容易偽造」只說明 5.02TB 這個數字沒有證明力,不能推出該截圖一定是假的,更不能推出權重沒有外流(影片 [6:22](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=372) 也這樣提醒)。
+
+**應用案例**:看到「模型權重外流」的種子截圖時,依序問三件事:(1) 公司公告寫的是 code 還是 weights;(2) 畫面上的檔名、大小、目錄結構是否只是中繼資料就能寫出來;(3) 有沒有可信第三方驗證過內容。三項沒過就記為「未能核實」。不要自己去下載驗證,影片也提醒可能是釣魚陷阱([6:26](https://www.youtube.com/watch?v=I-vUJDdCmJI&t=376))。
+
 ## 相關筆記
 
 - [[ai-morning-news-daily-2026-12-29-mia]]:同一波 Gemini 4 外流報導的 12-29 版,當時的 Google 公告未讀到
@@ -90,3 +119,10 @@
 - Google 生成式 AI 禁用政策:[https://policies.google.com/terms/generative-ai/use-policy](https://policies.google.com/terms/generative-ai/use-policy)
 - Google 禁用政策更新頁(en-IN):[https://policies.google.com/terms/generative-ai/use-policy/update?hl=en-IN](https://policies.google.com/terms/generative-ai/use-policy/update?hl=en-IN)
 - The Decoder(次級,引 The Information):[https://the-decoder.com/elon-musks-xai-reportedly-trained-its-coding-models-on-claude-outputs-for-months-before-getting-cut-off/](https://the-decoder.com/elon-musks-xai-reportedly-trained-its-coding-models-on-claude-outputs-for-months-before-getting-cut-off/)
+- 影片(增補 1):[https://www.youtube.com/watch?v=I-vUJDdCmJI](https://www.youtube.com/watch?v=I-vUJDdCmJI)
+- Alphabet 8-K(2026-12-29,SEC EDGAR):[https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm)
+- SEC Form 8-K 表格說明:[https://www.sec.gov/files/form8-k.pdf](https://www.sec.gov/files/form8-k.pdf)
+- Orbax 文件:[https://orbax.readthedocs.io/en/latest/guides/checkpoint/optimized_checkpointing.html](https://orbax.readthedocs.io/en/latest/guides/checkpoint/optimized_checkpointing.html)
+- BitTorrent BEP 3:[https://www.bittorrent.org/beps/bep_0003.html](https://www.bittorrent.org/beps/bep_0003.html)
+- MindStudio(次級):[https://www.mindstudio.ai/blog/gemini-4-weights-leak-fact-check/](https://www.mindstudio.ai/blog/gemini-4-weights-leak-fact-check/)
+- Pasquale Pillitteri(次級):[https://pasqualepillitteri.it/en/news/49928/gemini-4-leak-weights-torrent](https://pasqualepillitteri.it/en/news/49928/gemini-4-leak-weights-torrent)
