@@ -312,6 +312,7 @@ flowchart LR
 - [[orca-bots-how-many-bots-to-build-ai-suifeng]] — Orca 的 Bot 功能實作:建法、核實,以及「先分類再分三個 Bot」(AI随风)
 - [[herdr-terminal-runtime-agent-to-agent]] — Herdr 的 agent 對 agent 用法
 - [[anthropic-skills-over-agents-six-levels-andy-lin]] — 管很多 agent 之外,先把做法寫成 skill
+- [[annual-2026-it-coffee-20270101|IT咖啡馆 2026 GitHub 年度盤點]]:年度盤點中的多 agent 編排段落,附 Vibe Kanban 下線等現況
 
 ## 來源
 

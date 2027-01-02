@@ -183,6 +183,7 @@ winget install --id XPDLN196NKSW10 --source msstore   # Windows,需先裝 VC++ r
 - [[ai-live2d-vtuber-see-through-anime25drig-pipeline-mia]]:另一條做虛擬角色的路線,2D 拆層綁骨
 - [[opus-5-5-video-agent-tool-selection-self-check]]:agent 做影片時的工具選擇與自我檢查
 - [[voice-input-ai-context-transformation]]:語音轉文字進入 AI 工作流的另一面
+- [[annual-2026-it-coffee-20270101|IT咖啡馆 2026 GitHub 年度盤點]]:全年 Agent 主線回顧,本期之後的年度總結
 
 ## 來源
 

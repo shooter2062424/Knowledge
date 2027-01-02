@@ -1149,6 +1149,7 @@ git add -A && git commit -m "before: <要嘗試的事>"
 ## 相關筆記
 
 - [[issue-100]] — 同主題:GitHub Weekly 第 100 期:開源程式 Agent、AI 技能框架
+- [[annual-2026-it-coffee-20270101|IT咖啡馆 2026 GitHub 年度盤點]]:年度盤點中 Pi 與 DeepSeek Harness、FreeHand 的並列定位
 
 ## 來源
 
